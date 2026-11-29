@@ -4760,6 +4760,15 @@
 						"compatEnableDate": "2026-12-16"
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "fetchRedirectError",
+					"annotations": {
+						"compatEnableFlag": "fetch_redirect_error",
+						"compatDisableFlag": "no_fetch_redirect_error",
+						"compatEnableDate": "2026-12-22"
+					},
+					"type": "Bool"
 				}
 			]
 		},
