@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/workers-auth",
 	"dist-tags": {
-		"latest": "0.19.0"
+		"latest": "0.19.1"
 	},
 	"versions": {
 		"0.1.0": {
@@ -3128,12 +3128,60 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIFCqMuHqnTS/6RONR82+JM8Etn92kUbH1mNNLM8yMll6AiEA/N8YT0xMJPLCQsCmMcpUpxiWSlrVlg5BqcN+jpSzJ90="
+						"sig": "MEUCIFCqMuHqnTS/6RONR82+JM8Etn92kUbH1mNNLM8yMll6AiEA/N8YT0xMJPLCQsCmMcpUpxiWSlrVlg5BqcN+jpSzJ90=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-auth@0.19.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 334762
+			}
+		},
+		"0.19.1": {
+			"name": "@cloudflare/workers-auth",
+			"version": "0.19.1",
+			"dependencies": {
+				"undici": "7.30.2",
+				"@cloudflare/workers-utils": "0.59.0"
+			},
+			"devDependencies": {
+				"msw": "2.14.6",
+				"tsdown": "0.22.14",
+				"vitest": "5.0.4",
+				"date-fns": "^4.1.0",
+				"smol-toml": "1.9.0",
+				"ts-dedent": "^2.2.0",
+				"@vitest/ui": "5.0.4",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"concurrently": "^8.2.2",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"peerDependencies": {
+				"msw": "2.14.6",
+				"vitest": "^4.1.0 || ^5.0.0"
+			},
+			"dist": {
+				"shasum": "8749b07e6b5e2f8a935844e4de6f38917b42640b",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-auth/-/workers-auth-0.19.1.tgz",
+				"fileCount": 15,
+				"integrity": "sha512-9tOxCU3rjxpHZ1F+vlO9iRzPczfI84BJlUdINzoUHf66SHMsKLHisMmPkRAboChZSuJbVHC9l0byIX4Y/6q/nw==",
+				"signatures": [
+					{
+						"sig": "MEQCIFpvVEVqpPJM3FH48+3F7bq57CiXiKOQoM9/flN2K6jPAiB+nnEifvCtoRBpBXU29Qw+X2KWk4A3cbRdnAb7mAy4fg==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQC4Hkrl35FKMn8EiqdAEE/YC4avHfWP52toNyGDRUGB0wIgDX2a6afry+7V/1iZn+uHlqNRloYhxgMfITuUkOe8rTw="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-auth@0.19.1",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
