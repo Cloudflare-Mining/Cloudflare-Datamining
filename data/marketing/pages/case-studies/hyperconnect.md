@@ -36,7 +36,7 @@ Cloudflare performance services improved Hyperconnect's time to first byte (TTFB
 
 "Since we started using Cloudflare, we've seen significant performance gains across the board, regardless of region," says Park. "That keeps our users engaged and active online and improves conversion to our paid services." 
 
-![Hyperconnect social image](//images.ctfassets.net/slt3lc6tev37/4U0tKfw1Fh6S9sXVyzNfNq/9fbd663019aaf89442df80683715c6e8/hyperconnect_social_1.png)
+![Hyperconnect social image](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4U0tKfw1Fh6S9sXVyzNfNq/9fbd663019aaf89442df80683715c6e8/hyperconnect_social_1.png)
 
 By caching static and frequently requested content on its global network, Cloudflare also helped reduce bandwidth demands and round trips to Hyperconnect's origin servers. The reduced demand resulted in significant cuts to the company's operational costs. 
 
@@ -56,7 +56,7 @@ For a company that depends on providing reliable connectivity between geographic
 
 "Maintaining excellence is central to ensuring positive outcomes and seamless growth for the business," says Park. "Cloudflare helps us translate our technical advancements into business advantages." 
 
-![Hyperconnect logo](https://images.ctfassets.net/slt3lc6tev37/5iak71a4u7WFJ0RVGCjU4w/d108ace9f88b611f5c28886462b45aba/hyperconnect_logo.png) 
+![Hyperconnect logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5iak71a4u7WFJ0RVGCjU4w/d108ace9f88b611f5c28886462b45aba/hyperconnect_logo.png) 
 
 Hyperconnect accelerates and secures its global live video streaming and communication services by using Cloudflare's connectivity cloud for security and performance.
 

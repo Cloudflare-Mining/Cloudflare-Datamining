@@ -32,7 +32,7 @@ In one month, Verto Health's sites saw over 66 million requests and 1 million un
 
 At first, Verto Health used a couple of Waiting Rooms to support COVID-19 vaccination scheduling sites. Now, it is a critical part of their ability to serve healthcare organizations and their patients. According to Michael Millar, CEO at Verto Health, "Our relationship with Cloudflare went from 'Let's try Waiting Room' to 'Unless you have this, we're not going live with that public facing site.' Our solution is all about patient relationship management, so, as we expand with hospitals, it is going to be part of our default recommendation to them and how they deal with their security stance for opening up their surfaces to the community."
 
-![Verto logo](https://images.ctfassets.net/slt3lc6tev37/69sqlCWI1xueZUyGMqpKnF/356eabda9f98aa9fc9a05862546aca13/logo_verto-health.png) 
+![Verto logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/69sqlCWI1xueZUyGMqpKnF/356eabda9f98aa9fc9a05862546aca13/logo_verto-health.png) 
 
 Cloudflare Waiting Room enables Verto Health to manage millions of daily requests on its COVID-19 vaccine scheduling infrastructure.
 

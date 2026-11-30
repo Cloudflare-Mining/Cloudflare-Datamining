@@ -40,7 +40,7 @@ The foundation's site also faces thousands of distributed denial-of-service (DDo
 
 With the [Cloudflare Business Plan](https://www.cloudflare.com/plans/), the Poetry Foundation gets built-in [protection against DDoS attacks](https://www.cloudflare.com/ddos/) as well as known bots. 
 
-![Poetry Foundation logo](https://images.ctfassets.net/slt3lc6tev37/5k4jEjFrHaTDH0Ukxr6jVg/a5e5a1be76fc9fff4b121897a8df76a8/POETRY_STANDARD_WEB__1_.png) 
+![Poetry Foundation logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5k4jEjFrHaTDH0Ukxr6jVg/a5e5a1be76fc9fff4b121897a8df76a8/POETRY_STANDARD_WEB__1_.png) 
 
 The Poetry Foundation uses Cloudflare solutions to host a web archive that fairly compensates poets
 

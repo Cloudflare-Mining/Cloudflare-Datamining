@@ -28,7 +28,7 @@ The bottom-line benefits don't end there. Since implementing Cloudflare, Zenprin
 
 And while there's plenty keeping the Zenprint team busy, Cloudflare is happy to give them a little peace of mind: as it grows, Zenprint stands to become a bigger target for hostile actors. But thanks to Cloudflare's security protections like [DDoS mitigation](https://www.cloudflare.com/ddos/), their servers are secure and protected.
 
-![Zenprint logo](https://images.ctfassets.net/slt3lc6tev37/6PQppqzXzO4WSA8eU0II0I/0aabdb8862f6f1d7cb371c948b8e5e69/zenprint-01.png) 
+![Zenprint logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6PQppqzXzO4WSA8eU0II0I/0aabdb8862f6f1d7cb371c948b8e5e69/zenprint-01.png) 
 
 Zenprint is a part of Gogoprint, a regional group connecting a large marketplace of consumers and high-quality print suppliers together.
 

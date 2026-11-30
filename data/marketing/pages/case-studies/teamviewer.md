@@ -36,7 +36,7 @@ Cloudflare's China Network also fixed TeamViewer's challenges with reaching its 
 
 While web performance and DDoS attacks were the initial impetus to partner with Cloudflare, TeamViewer has also adopted additional Cloudflare solutions to meet its needs. "As the cybersecurity industry and threat landscape evolve, we've adopted more Cloudflare solutions, such as Cloudflare's WAF, Workers, and Bot Management," Bernal said. "There are many things that Cloudflare has that no other company can provide to us, and we're always excited to test new offerings."
 
-![TeamViewer logo](https://images.ctfassets.net/slt3lc6tev37/4VmQJVd6brbRRKpwms9CmE/e0a06810c9b40a3fc2d12f8c11875793/teamviewer_logo.png) 
+![TeamViewer logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4VmQJVd6brbRRKpwms9CmE/e0a06810c9b40a3fc2d12f8c11875793/teamviewer_logo.png) 
 
 TeamViewer deploys Cloudflare WAF, Workers, and CDN to decrease latency for its website and downloads and protect against DDoS attacks
 

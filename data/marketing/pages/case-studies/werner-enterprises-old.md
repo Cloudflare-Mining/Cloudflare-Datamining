@@ -62,7 +62,7 @@ Cloudflare has helped to accelerate Werner's migration to the cloud, improved it
 
 "We're trying to use a single vendor as much as possible, and so far we've liked everything Cloudflare has sent our way. Cloudflare cares about its customers, about us — it just feels like a good fit," adds Mahon.
 
-![Werner Enterprises logo](https://images.ctfassets.net/slt3lc6tev37/5o27CnqY9pwnJVQG9JpBqv/9adaf35d662073bc337ce0495c3a6bbb/werner_logo.png) 
+![Werner Enterprises logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5o27CnqY9pwnJVQG9JpBqv/9adaf35d662073bc337ce0495c3a6bbb/werner_logo.png) 
 
 Werner Enterprises moved its legacy applications to the cloud, protected its users from email-borne threats, and consolidated its network security with Cloudflare
 

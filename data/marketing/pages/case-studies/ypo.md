@@ -42,7 +42,7 @@ While the initial driver for deploying Cloudflare was for a Web Application Fire
 
 2 Mobile times via Google, times went from 7 seconds to 4.9 seconds (based on a 3G connection).
 
-![YPO  logo](https://images.ctfassets.net/slt3lc6tev37/5B8qjkHjociEw4SAiACYQe/0d0ee9ec85566342192d2a31cf842f63/ypo.png) 
+![YPO  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5B8qjkHjociEw4SAiACYQe/0d0ee9ec85566342192d2a31cf842f63/ypo.png) 
 
 YPO explored various WAF solutions, but thought Cloudflare offered the best solution.
 

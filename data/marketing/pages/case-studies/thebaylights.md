@@ -38,7 +38,7 @@ The site saw the largest influx of traffic between 8:00-9:00 pm, but the average
 
 The Bay Lights will continue to shine for the next two years, creating yet another tourist stop in San Francisco. At Cloudflare, we are excited to be a part of the experience and look forward to helping keep TheBayLights.org shining online.
 
-![The Bay Lights logo](https://images.ctfassets.net/slt3lc6tev37/5Hb9VyMXjUWimmEuuiQcAM/2fe4ff6958a38a1e5f75e9912f064b30/baylights.svg) 
+![The Bay Lights logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5Hb9VyMXjUWimmEuuiQcAM/2fe4ff6958a38a1e5f75e9912f064b30/baylights.svg) 
 
 TheBayLights.org reached out to Cloudflare to make sure the site was ready to handle the increase in traffic.
 

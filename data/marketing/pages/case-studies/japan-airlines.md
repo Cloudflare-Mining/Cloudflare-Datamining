@@ -44,7 +44,7 @@ Mr Yamawaki has also been pleased with the level of assistance he's received fro
 
 Receiving this level of support and partnership with Cloudflare has proven to be highly beneficial for JAL, as they now have greater peace of mind, knowing that their emails are kept safe from malicious attacks.
 
-![Japan Airlines logo](https://images.ctfassets.net/slt3lc6tev37/21FlE4L4AeV6beMoPkjaug/22df196f83dae17748e809ba7d693454/Suggested_Social_Japan_Airlines__one_of_Japan___s_leading_high-quality_airlines__leverages_Cloudflare_Area_1_to_safeguard_th.png) 
+![Japan Airlines logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/21FlE4L4AeV6beMoPkjaug/22df196f83dae17748e809ba7d693454/Suggested_Social_Japan_Airlines__one_of_Japan___s_leading_high-quality_airlines__leverages_Cloudflare_Area_1_to_safeguard_th.png) 
 
 Cloudflare detects and preemptively blocks malicious emails with great accuracy at Japan Airlines
 

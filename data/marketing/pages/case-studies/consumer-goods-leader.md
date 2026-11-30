@@ -32,7 +32,7 @@ In addition to protecting against phishing email, Cloudflare also includes a rec
 
 Cloudflare is now operational company-wide, protecting this Fortune 500 leader against email and web-based phishing attacks. Over one year, the service processed 375 million email messages and stopped upwards of eight million targeted phishing attempts. The multitude of stopped attacks includes credential harvesting threats that spoof brands such as Outlook, Paypal, UPS, and Apple; links resolving to sites or files with malicious payloads; and email attachments with embedded malicious code or links. 
 
-![Consumer Goods Leader logo](https://images.ctfassets.net/slt3lc6tev37/6EF5wfcq9YJCdyHqLYcnK0/062f7bce1b39b6e9520c77ab7b05317f/BDES-3693_AnonymizedConsumer_ProductsCompany_graphiclockup-1.png) 
+![Consumer Goods Leader logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6EF5wfcq9YJCdyHqLYcnK0/062f7bce1b39b6e9520c77ab7b05317f/BDES-3693_AnonymizedConsumer_ProductsCompany_graphiclockup-1.png) 
 
 Defeating a Fortune 500 company's cloud email threats
 

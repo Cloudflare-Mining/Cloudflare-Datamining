@@ -26,7 +26,7 @@ One of 123Milhas' biggest challenges was to have a secure platform that was stil
 
 André explains how this solution was necessary for the team: "A reality in our sector is the speed at which we present information to our customers. Every second we gain is worth a lot, and as we are in an area where information changes very quickly, our cache wasn't working properly. After a conversation with the Cloudflare team, this problem was resolved through an email exchange," he says.
 
-![123Milhas logo](https://images.ctfassets.net/slt3lc6tev37/6R7cgDXzucWeBovdnXXAP1/940b9cf484f3f867b34e380448499bb9/123Milhas-Logo.svg__1_.png) 
+![123Milhas logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6R7cgDXzucWeBovdnXXAP1/940b9cf484f3f867b34e380448499bb9/123Milhas-Logo.svg__1_.png) 
 
 Cloudflare protects 123Milhas from DDoS attacks and reduces manual effort for the company's IT team
 

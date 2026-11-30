@@ -54,7 +54,7 @@ Cloudflare Spectrum is another important tool in Entain's cybersecurity arsenal 
 
 The flexibility of the Cloudflare security suite helps Entain prioritize compliance as the company penetrates new markets, and it supports Entain's mergers and acquisitions strategy. "The gaming industry is arguably even more regulated than banking. In every country we enter, we have to comply with national, regional, and local regulations," Haas explains. "Cloudflare gives us the agility we need to rapidly deploy in new markets while ensuring compliance with all applicable regulations. It's great to have one partner whose solutions we can use in each and every country where we do business."
 
-![Entain logo](https://images.ctfassets.net/slt3lc6tev37/51MarGADdvlQ9tfi4jL9y4/757a1d84ad473e810d2dba4d629563d9/Entain_PLC_logo.png) 
+![Entain logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/51MarGADdvlQ9tfi4jL9y4/757a1d84ad473e810d2dba4d629563d9/Entain_PLC_logo.png) 
 
 Cloudflare's performance and security solutions support Entain's quick, efficient entry into new markets.
 

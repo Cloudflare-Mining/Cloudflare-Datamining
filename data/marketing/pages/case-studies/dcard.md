@@ -38,7 +38,7 @@ Dcard started using Cloudflare products in 2015, starting with the [free plan](h
 
 Dcard's Backend Lead, Chang Wen Lin, said, "Cloudflare's service meets all of our needs, and it's extremely helpful. We're now able to use a single platform to complete all of our complicated development tasks." Dcard has also begun to try out Cloudflare Zero Trust, using the Cloudflare network to replace their traditional security perimeter. This provides teams around the world with a faster, more secure Internet. In the future, Cloudflare will continue to assist Dcard as they expand into even more new territories.
 
-![Dcard logo](https://images.ctfassets.net/slt3lc6tev37/4ZYWZtgB7ult8EkaITkez9/cdbd889e10b41559d4507ae1b961a751/dcard_logo.png) 
+![Dcard logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4ZYWZtgB7ult8EkaITkez9/cdbd889e10b41559d4507ae1b961a751/dcard_logo.png) 
 
 Dcard uses Cloudflare solutions to provide users with a safe and efficient community experience
 

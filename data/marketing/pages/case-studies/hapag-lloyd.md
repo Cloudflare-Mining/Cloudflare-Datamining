@@ -1,7 +1,7 @@
 ---
 title: Hapag-Lloyd &amp; Cloudflare | Customer Story
 description: Cloudflare helps Hapag-Lloyd consolidate security and performance, cut costs, and improve reliability worldwide.
-image: https://images.ctfassets.net/slt3lc6tev37/6yrtCaucx5pm9mwhEuYngu/d8f9b68c72bf216b503d0fe5024e02c1/hapag_lloyd_meta_image.png
+image: https://cf-assets.www.cloudflare.com/slt3lc6tev37/6yrtCaucx5pm9mwhEuYngu/d8f9b68c72bf216b503d0fe5024e02c1/hapag_lloyd_meta_image.png
 ---
 
 # Hapag-Lloyd

@@ -71,7 +71,7 @@ Looking ahead, EQS sees Cloudflare as a strategic partner, supporting secure exp
 
 "Cloudflare fits the way we operate," says Ermini. "As highly proactive, motivated, and engineering-driven companies with an appetite for discovering new solutions, we are very like-minded. There is a strong chemistry between us."
 
-![EQS Group logo](https://images.ctfassets.net/slt3lc6tev37/2wTdilp9fenkO3OPdlnwPm/7936b6a3fa3546d174dd57d660c38863/EQS_Group_vertical.png) 
+![EQS Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2wTdilp9fenkO3OPdlnwPm/7936b6a3fa3546d174dd57d660c38863/EQS_Group_vertical.png) 
 
 EQS Group accelerates global growth and secures sensitive compliance workflows with a self-managed Zero Trust architecture powered by Cloudflare.
 

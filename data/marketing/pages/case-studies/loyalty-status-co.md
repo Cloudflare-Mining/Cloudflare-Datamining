@@ -75,7 +75,7 @@ Building on its successes using Cloudflare to scale the business and manage a gr
 
 Reflecting on his company's Cloudflare journey, Sly concludes: "Cloudflare's people and support have been nothing short of extraordinary. Their quick response times and in-depth knowledge have not only resolved issues promptly but have also showcased a level of commitment that sets them apart. It's a partnership built on trust and reliability. Don't run your internet-based business without Cloudflare."
 
-![Loyalty Status Co logo](https://images.ctfassets.net/slt3lc6tev37/34j6cHxygS9thP1APujRjR/93fd7b374144cf34b235baa7cc4ff45e/logo-LoyaltyStatusCo_1.png) 
+![Loyalty Status Co logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/34j6cHxygS9thP1APujRjR/93fd7b374144cf34b235baa7cc4ff45e/logo-LoyaltyStatusCo_1.png) 
 
 Loyalty Status Co accelerates international growth and adapts to the dynamic market demands of the international travel loyalty industry with Cloudflare
 

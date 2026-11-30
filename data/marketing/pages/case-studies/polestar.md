@@ -70,7 +70,7 @@ Looking forward, Polestar intends to strengthen its partnership with Cloudflare 
 
 [1](https://www.forbes.com/sites/russellflannery/2021/11/13/ev-share-of-china-passenger-car-market-more-than-tripled-to-nearly-19-in-october/?sh%3D104ff31b2c21&sa=D&source=docs&ust=1652516160991840&usg=AOvVaw2g4ebZTrSyGO52TpPwqGiK)
 
-![Polestar logo](https://images.ctfassets.net/slt3lc6tev37/4OOdISR8NhkOxU6s9Npcpf/8b5a52b17a04b3b9c3557f18b27b8ede/case_study_logo_polestar.png) 
+![Polestar logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4OOdISR8NhkOxU6s9Npcpf/8b5a52b17a04b3b9c3557f18b27b8ede/case_study_logo_polestar.png) 
 
 Cloudflare's connectivity cloud powers Polestar's global ecommerce and development operations, giving them resilience during launches and promotions.
 

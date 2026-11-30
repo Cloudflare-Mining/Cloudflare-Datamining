@@ -40,7 +40,7 @@ Cloudflare ensures that Zalando is not only protected from attacks, but can prov
 
 With Cloudflare protection in place, Zalando can tackle their ambitious growth plans with confidence. The company can scale as rapidly and as much as they wish while maintaining the world-class customer service the Zalando brand is known for.
 
-![Zalando logo](https://images.ctfassets.net/slt3lc6tev37/7IzQ7Ii5DU9fDkdRUCMix9/f5b2df5d94b91fa5536337fafa78ac7a/Zalando-SE_logo.png) 
+![Zalando logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7IzQ7Ii5DU9fDkdRUCMix9/f5b2df5d94b91fa5536337fafa78ac7a/Zalando-SE_logo.png) 
 
 Cloudflare Magic Transit provides the security and performance for Zalando to maintain smooth customer fulfillment operations
 

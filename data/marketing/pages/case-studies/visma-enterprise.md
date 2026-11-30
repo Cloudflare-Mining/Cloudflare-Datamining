@@ -40,7 +40,7 @@ According to Hisinger, the switch to Cloudflare has been a positive experience t
 
 Visma looks forward to continuing their working relationship with Cloudflare, and cites Cloudflare Services and Support as one of the reasons. "It's not every day that you get a company that really invests in your experience. I can tell that Cloudflare really wants us to succeed. Even if we're on a call in the middle of the night, the Cloudflare team is always helpful and professional," said Hisinger. 
 
-![Visma Enterprise logo](https://images.ctfassets.net/slt3lc6tev37/PfzTHNkx0HmGGOJ8TpCSU/0e055736e92e7104fd4618efb7f1c917/visma_logo.png) 
+![Visma Enterprise logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/PfzTHNkx0HmGGOJ8TpCSU/0e055736e92e7104fd4618efb7f1c917/visma_logo.png) 
 
 Visma uses Magic Transit to protect against DDoS attacks and ensure the availability of vital resources for Finnish schools
 

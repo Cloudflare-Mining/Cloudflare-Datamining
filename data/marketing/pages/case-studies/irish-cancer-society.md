@@ -36,13 +36,13 @@ With that crucial day only weeks away, the society approached Cloudflare for hel
 
 As expected, traffic spiked during The Late Late Show.
 
-![ICS Graph 1](//images.ctfassets.net/slt3lc6tev37/6Flxn1QGW1fhN2oBLhbUCO/d8ab78f01e324e7ecf67bbe2473ede56/image005__1_.png)
+![ICS Graph 1](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6Flxn1QGW1fhN2oBLhbUCO/d8ab78f01e324e7ecf67bbe2473ede56/image005__1_.png)
 
 "During the Daffodil Day peak, we redirected 90% of donor traffic away from our website to Cloudflare, allowing us to keep our cancer information and support services available for people who needed them," Coffey recalls. 
 
 The staff closely monitored website performance and was able to keep the site running with faster response times and no availability issues, even though traffic on Daffodil Day was 100% higher than the previous year.
 
-![ICS Chart 2](//images.ctfassets.net/slt3lc6tev37/2jU94qdZYOgoP2n6JKZ1ti/9820f62e3fb7c127eb57d6c7700228cf/unnamed__2_.png)
+![ICS Chart 2](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2jU94qdZYOgoP2n6JKZ1ti/9820f62e3fb7c127eb57d6c7700228cf/unnamed__2_.png)
 
 "We measured response times during the week leading up to this year's Daffodil Day, and then again after enabling Cloudflare," Coffey notes. "Response times were 60% faster with Cloudflare." 
 
@@ -62,7 +62,7 @@ Solutions like Cloudflare Zero Trust are available to the Irish Cancer Society t
 
 "Other vendors give us heavy discounts, but Project Galileo's discount structure goes above and beyond what others provide," Coffey concludes. "It's very, very generous. And it gives us an affordable way to leverage Cloudflare's extensive functionality in support of our mission to assist cancer patients and their families."
 
-![Irish Cancer Society logo](https://images.ctfassets.net/slt3lc6tev37/6KYicW5jaKhXppaT1Bo5aS/98ceb95a598a115d5829c2707e29aa1d/ICS_MotherBrand_Linear_CMYK.png) 
+![Irish Cancer Society logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6KYicW5jaKhXppaT1Bo5aS/98ceb95a598a115d5829c2707e29aa1d/ICS_MotherBrand_Linear_CMYK.png) 
 
 With Cloudflare application services, Irish Cancer Society handled a 2X increase in fundraising traffic while cutting web response times by more than half
 

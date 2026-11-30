@@ -54,7 +54,7 @@ Along their journey, the Pacsun security team has formed strong relationships wi
 
 "Cloudflare have been absolute champions at preventing potential problems, increasing our efficiency, and making our journey over the last year highly successful on every front," says Forrest. "There isn't anything we wanted to accomplish since we made the switch that we haven't managed."
 
-![Pacsun logo](https://images.ctfassets.net/slt3lc6tev37/79mT5S9ap64UbNkw9bN1Va/e8835a40387ded42326d714bf53881fe/pacsun_logo.svg) 
+![Pacsun logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/79mT5S9ap64UbNkw9bN1Va/e8835a40387ded42326d714bf53881fe/pacsun_logo.svg) 
 
 Struggling with inventory hoarding bots incapacitating their website during critical drop sales, retailer Pacsun switched to Cloudflare to protect revenue and ensure a frictionless customer experience
 

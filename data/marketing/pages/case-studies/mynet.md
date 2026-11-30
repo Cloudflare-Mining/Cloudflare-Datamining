@@ -66,7 +66,7 @@ Maeda explains that Cloudflare's customer service has made as powerful an impres
 
 "During the onboarding process and throughout our engagement with Cloudflare, the customer service and engineering teams have kept us in the loop with regular status updates and Q&A sessions," he says. "When we provided input or requested functional improvements, It surprised me how rapidly Cloudflare incorporated those changes and confirmed new features. That high level of customer service is one reason we intend to continue partnering with Cloudflare as our products evolve."
 
-![Mynet logo](https://images.ctfassets.net/slt3lc6tev37/fVnhXIBbOiTjaEGe2B6fv/39a9e0c5e865118743bcc5b5c765d3a4/MynetLogo.jpeg) 
+![Mynet logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/fVnhXIBbOiTjaEGe2B6fv/39a9e0c5e865118743bcc5b5c765d3a4/MynetLogo.jpeg) 
 
 Mynet uses Cloudflare's Zero Trust platform to secure its service infrastructure and ensure seamless, work-from-anywhere employee access to its mission-critical servers and tools.
 

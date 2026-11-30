@@ -26,7 +26,7 @@ Nitesh Goel: I mean, Cloudflare Stream has saved us months of development effort
 
 Nitesh Goel: The most impressive thing for me about Cloudflare is just how easy all their products are to use out of the box.
 
-![Padlet logo](https://images.ctfassets.net/slt3lc6tev37/3wJ3YBBrA27YhhFfScczhx/7abb4016677568d752ee5b6c16f6be43/Padlet-Logo-PNG.png) 
+![Padlet logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3wJ3YBBrA27YhhFfScczhx/7abb4016677568d752ee5b6c16f6be43/Padlet-Logo-PNG.png) 
 
 Padlet simplifies video delivery with Cloudflare Stream
 

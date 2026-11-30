@@ -54,7 +54,7 @@ Cloudflare Access has not only simplified configuration, but also enabled more c
 
 Divio's customers need cloud infrastructure that offers performance and security, while facilitating their ability to meet compliance requirements. Cloudflare for SaaS and Access enable Divio to more efficiently provide high-quality cloud management services while meeting customers' security and compliance needs. According to Burch, "Divio wants to be a one-stop shop for cloud management services as well as tools, and features for the application lifecycle through the Divio PaaS. [Integrating Cloudflare](https://www.divio.com/cloudflare-through-divio/), with its global network and application security portfolio, is essential to this and enhances our service portfolio Divio customers are benefitting from."
 
-![Divio logo](https://images.ctfassets.net/slt3lc6tev37/01DriD1U7gqVYggbvD5kMD/eb9f5e54c8f83e302d98bfcd110cf269/divio_logo.png) 
+![Divio logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/01DriD1U7gqVYggbvD5kMD/eb9f5e54c8f83e302d98bfcd110cf269/divio_logo.png) 
 
 Divio uses the Cloudflare global network and Zero Trust services to expand its service offerings, and reduce downtime, as well as streamline and automate both its internal and client processes
 

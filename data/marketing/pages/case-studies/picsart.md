@@ -62,7 +62,7 @@ Looking ahead, Picsart plans to unify policy management, expand automation using
 
 "Cloudflare helps us deliver a faster, safer, creative experience to millions of users so they can focus on creating, not waiting," says Khachatryan. "We block the bad, accelerate the good, and ship faster."
 
-![Picsart logo](https://images.ctfassets.net/slt3lc6tev37/318WdQOx7cCeO9HEnMC0lG/2fe9b9d8d94e9b4ac34ea5df97a206d3/Picsart_Logo_Purple.png) 
+![Picsart logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/318WdQOx7cCeO9HEnMC0lG/2fe9b9d8d94e9b4ac34ea5df97a206d3/Picsart_Logo_Purple.png) 
 
 Picsart, a global AI-powered creative platform, uses Cloudflare to deliver faster, safer creative experiences while scaling security and performance worldwide.
 

@@ -91,7 +91,7 @@ For the future, Shopify plans to continue working with Cloudflare as it improves
 
 "Cloudflare is one of our most important partners," says Davidson. "We have faced so many challenges together it would be very difficult to find someone else we could scale with, build with, or rely on in the same way."
 
-![Shopify logo](https://images.ctfassets.net/slt3lc6tev37/7qWZqvPhHknK8R30DVAo8i/5901938d5a777f1e65a2a555a75ad18e/shopify_logo.jpg) 
+![Shopify logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7qWZqvPhHknK8R30DVAo8i/5901938d5a777f1e65a2a555a75ad18e/shopify_logo.jpg) 
 
 Shopify + Cloudflare: Powering 1,000,000 storefronts on the biggest shopping weekend of the year
 

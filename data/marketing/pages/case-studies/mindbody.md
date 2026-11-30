@@ -38,7 +38,7 @@ Mindbody works with a group of remote contractors who need access to certain int
 
 Mindbody is an innovation leader in the wellness space. As Mindbody's platform continues to evolve to meet the changing needs of its customers and consumers, Cloudflare provides [protection against modern and emerging cyber threats](https://www.cloudflare.com/cybersecurity/).
 
-![Mindbody  logo](https://images.ctfassets.net/slt3lc6tev37/YkLSHMg9kJi9UrnzQvAI8/43d851530ea0eb7239c28e7b70b32176/mindbody_logo.svg) 
+![Mindbody  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/YkLSHMg9kJi9UrnzQvAI8/43d851530ea0eb7239c28e7b70b32176/mindbody_logo.svg) 
 
 Mindbody helps people live happier, healthier lives by connecting the world to wellness and delivers a smooth, secure online experience with Cloudflare
 

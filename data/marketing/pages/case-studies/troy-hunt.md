@@ -24,7 +24,7 @@ Hunt was thus looking for a solution to maintain web performance and mitigate co
 
 Troy Hunt found a single solution for his multiple requirements in Cloudflare's Rate Limiting service. Rate Limiting helps Hunt manage traffic spikes by allowing him to set a limit on the number of requests from individual IP addresses that respectively hit his websites and API over a given period of time. Rate limiting prevents spikes in traffic from reducing performance because each unique user is limited to a certain number of requests. Hunt has set this limit such that normal users don't see any change in service, while people abusing Hunt's websites and API get throttled ensuring that his API stays high performing and reliable for legitimate traffic, while abusers are prevented and blocked. Hunt applauded, **"You have made the entire site more stable, faster for legitimate users, and more secure while reducing my costs."**
 
-![HaveIBeenPwned?  logo](https://images.ctfassets.net/slt3lc6tev37/3JbqHDe6SseiYamYwqoiQC/ba7a66d29089e31b923469122cea6c44/hibp.png) 
+![HaveIBeenPwned?  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3JbqHDe6SseiYamYwqoiQC/ba7a66d29089e31b923469122cea6c44/hibp.png) 
 
 Troy Hunt uses Cloudflare to protect his website and API to help people stay safe and secure online.
 

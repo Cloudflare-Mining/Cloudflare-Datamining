@@ -58,7 +58,7 @@ Having worked closely with Cloudflare and Mitsui Bussan Secure Directions, to en
 
 "Cloudflare continues to be remarkably helpful whether we are working to secure our applications or infrastructure or to improve performance," says Tsukasa Takada. "The whole solution is functionally rich, well-supported, and easy to use. I recommend Cloudflare to any business seeking a long-term security partner."
 
-![Money Forward logo](https://images.ctfassets.net/slt3lc6tev37/5WfJIXAd6FHUrf8JX87P7R/a0f06474b7a410c1e43b0890cb7450dd/___________Main.jpg) 
+![Money Forward logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5WfJIXAd6FHUrf8JX87P7R/a0f06474b7a410c1e43b0890cb7450dd/___________Main.jpg) 
 
 Market-leading Japanese fintech SaaS Money Forward chose Cloudflare to encrypt its web traffic and secure its websites, applications, and infrastructure.
 

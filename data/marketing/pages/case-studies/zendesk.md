@@ -66,7 +66,7 @@ When it comes to communications between the two companies, Cloudflare and Zendes
 
 "Working in the IT industry, nothing is ever perfect, but Cloudflare has always been transparent to ensure we understand exactly what is going on," says Nan Guo. "We talk, and we work together to solve problems. As a partner, Cloudflare stands out for their ability to communicate effectively. That transparency is extremely important to our common growth and the mutual trust we share."
 
-![Zendesk logo](https://images.ctfassets.net/slt3lc6tev37/7CtTiTFfcdBcJuhsa1SWHi/3e45402312719a5f0cffb3aba39d42ee/zendesk-medium.svg) 
+![Zendesk logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7CtTiTFfcdBcJuhsa1SWHi/3e45402312719a5f0cffb3aba39d42ee/zendesk-medium.svg) 
 
 Zendesk enhances global security, accelerates performance, and protects customer data using Cloudflare
 

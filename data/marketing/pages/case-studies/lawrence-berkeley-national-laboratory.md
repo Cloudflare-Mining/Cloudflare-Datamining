@@ -62,7 +62,7 @@ The Cloudflare CDN serves approximately 2TB of Berkeley Lab's traffic from cache
 
 After implementing the Cloudflare CDN and Load Balancing, the lab was able to see significant improvements in their WordPress hosts. 
 
-![Lawrence Berkeley National Laboratory logo](https://images.ctfassets.net/slt3lc6tev37/2cSlDzTqnKrMtCrFxWHWby/fd658bb94dc17bf7d5ae08539f97a18e/5_BL_Horiz_Tile_rgb.png) 
+![Lawrence Berkeley National Laboratory logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2cSlDzTqnKrMtCrFxWHWby/fd658bb94dc17bf7d5ae08539f97a18e/5_BL_Horiz_Tile_rgb.png) 
 
 Cloudflare's security suite is an important component of Lawrence Berkeley National Laboratory's security model
 

@@ -60,7 +60,7 @@ As Cinder grows, the company expects to handle even more sensitive data, expand 
 
 "Cloudflare has been an incredible partner that's allowed us to grow seamlessly, improve our systems, and serve more customers in more regions," says Cummings. 
 
-![Cinder logo](https://images.ctfassets.net/slt3lc6tev37/1dZREHf7sfJCktCJPJPxWA/0172cc31a1a859d3470c29181edf8848/Cinder.svg) 
+![Cinder logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1dZREHf7sfJCktCJPJPxWA/0172cc31a1a859d3470c29181edf8848/Cinder.svg) 
 
 Cinder, which provides mission-critical AI Safety infrastructure, relies on Cloudflare to onboard engineers in days, automate fraud and abuse detection, and scale securely worldwide.
 

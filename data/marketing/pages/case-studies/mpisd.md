@@ -44,7 +44,7 @@ While MPISD partnered with Cloudflare after the COVID-19 pandemic began, it has 
 
 Rather than simply asking peers what they are using, Arzate is a huge proponent of seeing what tools are available in other industries and investigating how they can be applied in education. His advice to CTOs in education: "We forget the technology that's available to Fortune 100 companies, it's also available to us. We just have to know who to talk to and how to communicate with those people and then figure out a way to bring that technology to our school districts. At the end of the day, once we have that in place and you have the right people in place, it just becomes a better experience for the end users."
 
-![Mount Pleasant Independent School District logo](https://images.ctfassets.net/slt3lc6tev37/6h7RmyWkkVuhwIe0is1iAd/26d6db5bb8c5e70094ac23c277b10f5a/MPISD_logo.png) 
+![Mount Pleasant Independent School District logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6h7RmyWkkVuhwIe0is1iAd/26d6db5bb8c5e70094ac23c277b10f5a/MPISD_logo.png) 
 
 Cloudflare makes MPISD's website and remote learning tools faster, more secure, and easier for staff to monitor 
 

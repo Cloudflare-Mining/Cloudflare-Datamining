@@ -62,7 +62,7 @@ The final factor in the collaboration's success is the way the partnership has e
 
 "Because Cloudflare shares our belief that we're all in this together — government or business, large or small — they are a critical partner in everything we want to achieve," says Murray. 
 
-![State of Arizona logo](https://images.ctfassets.net/slt3lc6tev37/5Dgrd8eTHGArtYPr5YYso7/1495b213f25846465f50bc09470d89a4/az_seal.png) 
+![State of Arizona logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5Dgrd8eTHGArtYPr5YYso7/1495b213f25846465f50bc09470d89a4/az_seal.png) 
 
 The State of Arizona is providing no-cost access to security tools to cities, counties, school districts and tribal governments through the Arizona Statewide Cyber Readiness Program
 

@@ -33,7 +33,7 @@ Also, the IT team no longer needs to tune email security rules and provide bette
 
 Like all things in security, it is important to have layers of protection. This tool has allowed Nuvolo to filter out many messages which were missed by other tools, and allows for the easy alerting of IT to quickly investigate and remediate phishing emails from end-to-end.
 
-![Nuvolo logo](https://images.ctfassets.net/slt3lc6tev37/3cTS4Fuk64q958bJggiWJk/6ccac16ec1b9750a8d63b8b44fb6a0e2/Nuvolo_Logo-Transparent-Large.png) 
+![Nuvolo logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3cTS4Fuk64q958bJggiWJk/6ccac16ec1b9750a8d63b8b44fb6a0e2/Nuvolo_Logo-Transparent-Large.png) 
 
 Nuvolo, the modern solutions provider company, deploys Cloudflare for comprehensive cloud-native email security for their Microsoft Office 365 inboxes.
 

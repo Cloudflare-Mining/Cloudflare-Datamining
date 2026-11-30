@@ -18,11 +18,11 @@ Trendyol began working with Cloudflare out of a desire to secure its site withou
 
 During that period, Trendyol saw the high request volumes it was expecting—far higher than it was expecting, in fact. These requests might have hurt Trendyol's site performance at a critical moment. Fortunately, the Cloudflare WAF was in place, and recognized over 85 million requests as malicious, blocking them easily:
 
-![trendyol image 1](//images.ctfassets.net/slt3lc6tev37/60FqzxGwk26PYIFYNkXNZI/25cf5c9b51a4852d3a5f83d706714327/trendyol_image_1.png)
+![trendyol image 1](https://cf-assets.www.cloudflare.com/slt3lc6tev37/60FqzxGwk26PYIFYNkXNZI/25cf5c9b51a4852d3a5f83d706714327/trendyol_image_1.png)
 
 Impressed by these results, Trendyol has continued to work with Cloudflare. And the Trendyol site has continued to stay secure. The chart below shows Trendyol's traffic for April 2020 and the events (malicious and non-malicious) that triggered Cloudflare's security protocols. In this month alone, Cloudflare supported Trendyol's business by blocking more than 180 million malicious requests. 
 
-![Trendyol Image 2](//images.ctfassets.net/slt3lc6tev37/3KW8XtjWrNJN1b0HpBfTUr/97c66583f1074e7527ca996b5b0487c2/Trendyol_Image_2.png)
+![Trendyol Image 2](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3KW8XtjWrNJN1b0HpBfTUr/97c66583f1074e7527ca996b5b0487c2/Trendyol_Image_2.png)
 
 ### **Rich Cloudflare features offer flexibility and scalability**
 
@@ -38,7 +38,7 @@ Already convinced of the value of Cloudflare technology, Mert is a fan of Cloudf
 
 Cloudflare thus plays a pivotal role in helping Trendyol carry out its online sales mission and maintain its growth. As Coskuner says, "we have concluded that Cloudflare offers the best of both worlds in terms of both performance and security."
 
-![Trendyol logo](https://images.ctfassets.net/slt3lc6tev37/3RjaUq5fi9vzAeIzZATBqP/ff070ca8d2164a0a5e7336c7ff3f5672/Trendyol_Social_Logo.png) 
+![Trendyol logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3RjaUq5fi9vzAeIzZATBqP/ff070ca8d2164a0a5e7336c7ff3f5672/Trendyol_Social_Logo.png) 
 
 Ecommerce platform Trendyol used Cloudflare to block hundreds of millions of malicious requests without impacting site performance.
 

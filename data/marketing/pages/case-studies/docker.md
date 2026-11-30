@@ -50,7 +50,7 @@ Inman appreciates the reliability of the Cloudflare global network and the ease 
 
 Container technology has revolutionized application development and Docker is the go-to platform for container developers. The company provides millions of active developers worldwide with fast, reliable downloads and airtight security for their applications and data. Docker is always looking for new ways to serve its developer community and Cloudflare will continue to play a key role in that endeavor.
 
-![Docker logo](https://images.ctfassets.net/slt3lc6tev37/371ISH6NzDSX5IoOdA1RpM/5ba2c6e9f6dc86253824fb44baa218c2/docker_logo.png) 
+![Docker logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/371ISH6NzDSX5IoOdA1RpM/5ba2c6e9f6dc86253824fb44baa218c2/docker_logo.png) 
 
 With Cloudflare Cache Reserve, Docker ensures swift, reliable, and secure delivery of 500+ million downloads daily
 

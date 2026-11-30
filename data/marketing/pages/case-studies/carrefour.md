@@ -46,7 +46,7 @@ As a result of vendor consolidation, Carrefour has not only optimized architectu
 
 Adopting Cloudflare also benefits Carrefour customers. Stronger security, reduced incident resolution times, and more effective bot detection translate into a smoother and more secure customer experience, and that means a higher level of customer satisfaction for more durable customer loyalty.
 
-![Carrefour logo](https://images.ctfassets.net/slt3lc6tev37/25MoMFEOo8nNv4YMdvVB6h/dcf50a84c0dedc4f0be46ef8ede5d348/logo_carrefour_dark.svg) 
+![Carrefour logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/25MoMFEOo8nNv4YMdvVB6h/dcf50a84c0dedc4f0be46ef8ede5d348/logo_carrefour_dark.svg) 
 
 Cloudflare's unified security platform slashes Carrefour's incident resolution time by 75%, saving time and money while enhancing the customer experience
 

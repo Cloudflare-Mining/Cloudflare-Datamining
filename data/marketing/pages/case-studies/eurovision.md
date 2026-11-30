@@ -30,7 +30,7 @@ As the Eurovision Song Contest used the service more, they discovered additional
 
 "The combination of attack mitigation and CDN is what makes it so powerful," said van Vliet. "Thanks to the great support we received from the Cloudflare team, especially during our peak weeks in May, we've felt more secure that the sites would keep running smooth regardless of amounts of traffic - and they have."
 
-![Eurovision logo](https://images.ctfassets.net/slt3lc6tev37/2RlX5eQktikM6qs4YgQ8cg/ab080e52541febc607886bb83c176e7d/eurovision.svg) 
+![Eurovision logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2RlX5eQktikM6qs4YgQ8cg/ab080e52541febc607886bb83c176e7d/eurovision.svg) 
 
 During the 2012 Eurovision Song Contest semi-final Eurovision.tv was targeted with a large DDoS attack.
 

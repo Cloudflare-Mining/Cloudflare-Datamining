@@ -44,7 +44,7 @@ Managing security across over 40 global ecommerce platforms can be a complex job
 
 Cloudflare's diverse product catalog was also a major selling point for Alpargatas. As the company engages in a digital transformation initiative to adapt to Industry 4.0 and 5G networks, centralizing key network security capabilities in a single solution helps them streamline their security operations and scale their business with ease.
 
-![Alpargatas logo](https://images.ctfassets.net/slt3lc6tev37/1h6HptFO1dOP4w2BpO4WzN/dadc2020927f5a26a128530be02cde11/alpargatas-logo-3__1_.png) 
+![Alpargatas logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1h6HptFO1dOP4w2BpO4WzN/dadc2020927f5a26a128530be02cde11/alpargatas-logo-3__1_.png) 
 
 Cloudflare optimizes performance and prevents fraud for Havaianas and other iconic brands 
 

@@ -33,7 +33,7 @@ Rob Hooper: We were able to deploy Cloudflare as a transparent layer of protecti
 
 Rob Hooper: Namely has had a good experience with Cloudflare. The solution is a very good value in terms of the amount of risk it mitigates to the dollars it costs. On top of that, it does its thing while requiring very little of our time and energy to maintain.
 
-![Namely logo](https://images.ctfassets.net/slt3lc6tev37/jqAdgryxIVCnbVfnE8MaY/5d0e8bb9d2c104a1f5e9ff0d7b29c2da/Namely_PressKit_Logo.png) 
+![Namely logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/jqAdgryxIVCnbVfnE8MaY/5d0e8bb9d2c104a1f5e9ff0d7b29c2da/Namely_PressKit_Logo.png) 
 
 Modern HR platform Namely protects clients and optimizes email security resources with Cloudflare
 

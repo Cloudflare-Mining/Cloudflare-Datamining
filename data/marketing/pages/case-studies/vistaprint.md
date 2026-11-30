@@ -80,7 +80,7 @@ Based on its successes, VistaPrint sees Cloudflare as an important development a
 
 "There is so much potential there," says Lee. "Cloudflare's low cost and global presence offer us endless opportunities as we shift more toward infrastructure-as-code, programmability and automation, AI, and a greater understanding of how we can use Zero Trust to improve cloud security and visibility."
 
-![VistaPrint logo](https://images.ctfassets.net/slt3lc6tev37/7znGAC2v639IvB8PgCxlgH/d5c79b8f342424115ea3bce27f7db264/Logo_RGB_Vista_Color.png) 
+![VistaPrint logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7znGAC2v639IvB8PgCxlgH/d5c79b8f342424115ea3bce27f7db264/Logo_RGB_Vista_Color.png) 
 
 VistaPrint enhances global content delivery and secure employee access with Cloudflare performance services and Zero Trust Network Access.
 

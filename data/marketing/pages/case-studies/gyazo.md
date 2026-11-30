@@ -22,11 +22,11 @@ To combat this issue Gyazo built out its own network of upload edge servers arou
 
 Gyazo saw Cloudflare's Early Access program for Load Balancing and thought it might provide the complementary functionality needed to perfect their proprietary solution. Cloudflare's Global Load Balancing now intelligently sends traffic from Gyazo's users to the nearest and healthiest upload server, which ensures that users are experiencing the fastest upload speeds possible and servers are not getting overloaded.
 
-![gyazo-graphic](//images.ctfassets.net/slt3lc6tev37/6lIoA4gbzauWuMg4ckGoeM/a1b461fd0d79bdfabc691d60a1583c6c/gyazo-graphic.png)
+![gyazo-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6lIoA4gbzauWuMg4ckGoeM/a1b461fd0d79bdfabc691d60a1583c6c/gyazo-graphic.png)
 
 Furthermore, by distributing traffic and maintaining server health, Load Balancing ensures Gyazo's users don't see the degraded performance that they were initially experiencing. Plus, with the Failover feature of Load Balancing, Gyazo's users are rapidly rerouted when a server goes down so they don't even notice if a server failed. "Failover was also very helpful for us," explained Rakusai, "With our previous DNS provider, we created a quick hack to do DNS based Failover, but this was complicated to set up, and changes took hours to fully propagate."
 
-![Gyazo logo](https://images.ctfassets.net/slt3lc6tev37/QlaUSEuuE8KOmmkaUeqMM/10e795d458b2067a841eed15aa45298a/gyazo.png) 
+![Gyazo logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/QlaUSEuuE8KOmmkaUeqMM/10e795d458b2067a841eed15aa45298a/gyazo.png) 
 
 Gyazo optimizes uploads to their screenshot sharing platforms with Cloudflare Load Balancing.
 

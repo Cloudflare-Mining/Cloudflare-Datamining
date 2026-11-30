@@ -52,7 +52,7 @@ Now that Cloudflare has secured the Villeroy and Boch infrastructure, and the co
 
 "Cloudflare has been extremely professional," says Heinen. "They have helped us more efficiently manage and secure our infrastructure. It gives peace of mind to know that we have an excellent product in front of our applications to protect us." 
 
-![Villeroy & Boch logo](https://images.ctfassets.net/slt3lc6tev37/5CxGr4G1x4POUl7XwzGjW5/20f47a74bc7a743623f6e362e596bb7e/V_B_logo.png) 
+![Villeroy & Boch logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5CxGr4G1x4POUl7XwzGjW5/20f47a74bc7a743623f6e362e596bb7e/V_B_logo.png) 
 
 Villeroy & Boch chose Cloudflare to ensure and improve security after migrating to the cloud
 

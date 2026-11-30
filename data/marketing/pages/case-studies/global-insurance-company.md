@@ -24,7 +24,7 @@ Although the firm relied on content and reputation-based email and web security 
 
 ### Solution
 
-The company chose Cloudflare email security to prevent phishing attacks, including adding the [Cloudflare PhishGuard](https://assets.ctfassets.net/slt3lc6tev37/axa1NGVawaALL5LnuqBhA/5037517a2715c2c43062f01d3d32b83c/Cloudflare%5FArea%5F1%5FSolution%5FBrief%5F-%5FPhishGuard%5FJUN%5F2022.pdf) service for managed email security. Cloudflare's [email security solution](https://www.cloudflare.com/sase/use-cases/email-security-services) is a cloud-native email security platform that preemptively and proactively crawls the web, discovering phishing campaigns and infrastructure vulnerabilities before targeted attacks such as [Business Email Compromise (BEC)](https://www.cloudflare.com/learning/email-security/business-email-compromise-bec/) can reach inboxes. The resulting early insight and threat information from Cloudflare's anti-phishing service supplements their [Microsoft 365 security](https://www.cloudflare.com/partners/technology-partners/microsoft-365/) and traditional SEG to better detect and block missed threats.
+The company chose Cloudflare email security to prevent phishing attacks, including adding the [Cloudflare PhishGuard](https://cf-assets.www.cloudflare.com/slt3lc6tev37/axa1NGVawaALL5LnuqBhA/5037517a2715c2c43062f01d3d32b83c/Cloudflare%5FArea%5F1%5FSolution%5FBrief%5F-%5FPhishGuard%5FJUN%5F2022.pdf) service for managed email security. Cloudflare's [email security solution](https://www.cloudflare.com/sase/use-cases/email-security-services) is a cloud-native email security platform that preemptively and proactively crawls the web, discovering phishing campaigns and infrastructure vulnerabilities before targeted attacks such as [Business Email Compromise (BEC)](https://www.cloudflare.com/learning/email-security/business-email-compromise-bec/) can reach inboxes. The resulting early insight and threat information from Cloudflare's anti-phishing service supplements their [Microsoft 365 security](https://www.cloudflare.com/partners/technology-partners/microsoft-365/) and traditional SEG to better detect and block missed threats.
 
 PhishGuard is an additional layer of security and automates fraud protection by providing dedicated resources for end-to-end phish and targeted attack management and response. PhishGuard provides customized notification, tailored threat hunting and personalized responses for fraud and [insider threats](https://www.cloudflare.com/the-net/malicious-insiders/).
 
@@ -44,7 +44,7 @@ In fact, the PhishGuard service was instrumental in saving the company from sign
 
 Cloudflare's preemptive, comprehensive, targeted phishing protection helped improve productivity and reduced cybersecurity risk.
 
-![Global Insurance Company logo](https://images.ctfassets.net/slt3lc6tev37/4hdZrOdVNnl6UxqZcAjsfN/e24a976d041497d6f7b9a2b38827d044/BDES-3687_AnonymizedGlobalInsurer_graphiclockup.png) 
+![Global Insurance Company logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4hdZrOdVNnl6UxqZcAjsfN/e24a976d041497d6f7b9a2b38827d044/BDES-3687_AnonymizedGlobalInsurer_graphiclockup.png) 
 
 A global insurance firm with hybrid architectures moves beyond content and reputation-based threat detection, with integrated cloud email security
 

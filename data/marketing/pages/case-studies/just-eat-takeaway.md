@@ -84,7 +84,7 @@ Potter also sees continued potential in the company's relationship with Cloudfla
 
 "Our partnership works because Cloudflare is transparent," he adds. "We can talk to the people building the product. That kind of access gives us a real say in how we solve problems and approach what comes next."
 
-![Just Eat Takeaway logo](https://images.ctfassets.net/slt3lc6tev37/nTDWPf61QnBqCBcKsyVY1/5af5f307d5d43fa390046a4920a67966/just_eat_logo.png) 
+![Just Eat Takeaway logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/nTDWPf61QnBqCBcKsyVY1/5af5f307d5d43fa390046a4920a67966/just_eat_logo.png) 
 
 Just Eat Takeaway partners with Cloudflare to eliminate global outages and block malicious bot traffic — helping restore platform reliability, safeguard revenue, and automate security operations.
 

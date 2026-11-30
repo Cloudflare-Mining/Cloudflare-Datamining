@@ -100,7 +100,7 @@ Working so closely with Cloudflare across multiple types of deployments has help
 
 "I can see the difference on a month-to-month basis in terms of the quality of the product and support," says Randolph. "With Cloudflare backing us, my teams work more effectively and can focus on our security strategy."
 
-![Applied Systems logo](https://images.ctfassets.net/slt3lc6tev37/4rqhRHQTLc1hKqOO33owO4/a1f6d8dcbdec0f065e2e8cb818085ac9/Applied_Logo_2C_2021_1200x600.svg) 
+![Applied Systems logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4rqhRHQTLc1hKqOO33owO4/a1f6d8dcbdec0f065e2e8cb818085ac9/Applied_Logo_2C_2021_1200x600.svg) 
 
 Applied Systems unifies security and networking with Cloudflare, reducing risk, improving productivity for employees, and delivering superior cloud-native experiences for customers
 

@@ -22,7 +22,7 @@ The Cloudflare team was there for us in every way. What we really loved about it
 
 Cloudflare is the biggest and most cost-effective security upgrade that you can take in the shortest period of time. 
 
-![Flutter logo](https://images.ctfassets.net/slt3lc6tev37/5OkwyN68LOwDEkqqSUR8rg/ecac7b470c6429361b0a81252eb290fc/flutter_entertainment.png) 
+![Flutter logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5OkwyN68LOwDEkqqSUR8rg/ecac7b470c6429361b0a81252eb290fc/flutter_entertainment.png) 
 
 Cloudflare solutions saves Flutter Entertainment money while giving them more control over their security
 

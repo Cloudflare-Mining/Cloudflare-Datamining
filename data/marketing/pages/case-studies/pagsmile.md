@@ -81,7 +81,7 @@ It is that broad functionality in the connectivity cloud that has fuelled the Pa
 
 "I admire Cloudflare's people and the culture of innovation it has created," says Wang. "Its products are strong, flexible, and solve a more comprehensive list of challenges than any other vendor in the industry."
 
-![Pagsmile logo](https://images.ctfassets.net/slt3lc6tev37/4p3mE7saUAo9Ha0xHEUdsr/2086195ea9be9cf0b7050d45f844f59d/Screenshot_2024-08-19_at_1.38.58_PM.png) 
+![Pagsmile logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4p3mE7saUAo9Ha0xHEUdsr/2086195ea9be9cf0b7050d45f844f59d/Screenshot_2024-08-19_at_1.38.58_PM.png) 
 
 Pagsmile improved international performance, security, scalability, and operational efficiency with the Cloudflare connectivity cloud
 

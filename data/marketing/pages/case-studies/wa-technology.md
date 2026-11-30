@@ -62,7 +62,7 @@ In working with Cloudflare over the years, the WA.Technology team has found a ve
 
 The strong relationship with Cloudflare will help WA.Technology continue to develop innovative services and reach new customers around the globe. "Our company is growing rapidly," says Campuzano. "With Cloudflare, we have a strong partner and flexible services that will keep growing with us in the future."
 
-![WA.Technology logo](https://images.ctfassets.net/slt3lc6tev37/6pF4kBfj4bpI7ft5CsHILc/794122b00821b3baada2bd029c378608/wa.tech-logo.png) 
+![WA.Technology logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6pF4kBfj4bpI7ft5CsHILc/794122b00821b3baada2bd029c378608/wa.tech-logo.png) 
 
 WA.Technology builds a stable, secure, and high-performance iGaming platform with Cloudflare
 

@@ -32,7 +32,7 @@ Since switching to Cloudflare, Chan says that 9GAG's performance issues have bec
 
 And since enabling Cloudflare's security protection — with features like [DDoS mitigation](https://www.cloudflare.com/ddos/ "DDoS Mitigation") and [rate limiting](https://www.cloudflare.com/rate-limiting/ "rate limiting") — 9GAG hasn't suffered any more downtime from malicious attacks.
 
-![everything just worked](//images.ctfassets.net/slt3lc6tev37/2xPVuHLfN7Jn3qFjoUXb3M/66c0e819d58ec093ca34890ab06bddab/everything_just_worked.jpg)
+![everything just worked](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2xPVuHLfN7Jn3qFjoUXb3M/66c0e819d58ec093ca34890ab06bddab/everything_just_worked.jpg)
 
 Cloudflare is built around innovative technology, but there's no substitute for having a team of experts on call. Chan says that on the rare occasion he's had reason to contact Cloudflare support, his experience has set Cloudflare even further apart from the competition.  
 
@@ -54,7 +54,7 @@ _\- 9GAG CTO & Cofounder_
 
 _Derek Chan_
 
-![How 9GAG Scaled Fun to 150 Million Users with Cloudflare logo](https://images.ctfassets.net/slt3lc6tev37/4rQh9J7Ai93sqMGQmLxhrq/de4bc5b13d7c75176d0d0698445ebe3b/9GAG_new_logo.svg) 
+![How 9GAG Scaled Fun to 150 Million Users with Cloudflare logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4rQh9J7Ai93sqMGQmLxhrq/de4bc5b13d7c75176d0d0698445ebe3b/9GAG_new_logo.svg) 
 
 Learn how 9GAG Scaled Fun to 150 Million Users with Cloudflare.
 

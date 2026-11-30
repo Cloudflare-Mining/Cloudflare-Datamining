@@ -74,7 +74,7 @@ Cloudflare's unified platform helped Fullscript scale with rising demand, elimin
 
 "Cloudflare has been amazing. I work with many technology vendors, and I can't think of a better partnership. Even though we're not their biggest customer, they treat us like we're the most important one," concludes Fouchard.
 
-![Fullscript logo](https://images.ctfassets.net/slt3lc6tev37/f41oJ1WdDsALCqzUJc9hY/0c54a0364b3d4d50f5bc39ebb658ff71/Fullscript_Logo.png) 
+![Fullscript logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/f41oJ1WdDsALCqzUJc9hY/0c54a0364b3d4d50f5bc39ebb658ff71/Fullscript_Logo.png) 
 
 By adopting Cloudflare's Connectivity Cloud, Fullscript accelerated deployments by 8x and reduced daily infrastructure costs by tens of thousands of dollars.
 

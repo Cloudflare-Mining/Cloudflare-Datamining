@@ -58,7 +58,7 @@ With Cloudflare solutions integrated into its IT infrastructure and customer app
 
 "OneTrust relies on Cloudflare to maintain our network perimeter, so we can focus on delivering technology that helps our customers be more trusted," Brannon adds. "With Cloudflare, we can easily build context-aware Zero Trust policies for secure access to our developer tools. Employees can connect to the tools they need so simply teams don't even know Cloudflare is powering the backend. It just works."
 
-![OneTrust logo](https://images.ctfassets.net/slt3lc6tev37/7LlGbIRbzwjQUcR7wMGih/32f4568927e7f93ce1f2d734438f98d3/onetrustlogo_new.png) 
+![OneTrust logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7LlGbIRbzwjQUcR7wMGih/32f4568927e7f93ce1f2d734438f98d3/onetrustlogo_new.png) 
 
 Cloudflare Workers acts as OneTrust serverless architecture, and Cloudflare security and access management solutions enhance OneTrust's context-aware zero trust security.
 

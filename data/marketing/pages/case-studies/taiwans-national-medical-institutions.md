@@ -50,7 +50,7 @@ Following deployment, the institutions saw a significant reduction in the impact
 
 Impressed by the results and the depth of support provided, the institutions renewed their Cloudflare-based service contracts for the following year, affirming their trust in both the platform and Twister5's strategic guidance.
 
-![Taiwan's National medical institutions logo](https://images.ctfassets.net/slt3lc6tev37/13nctMQ4P2S0ZZ9s5DBxa3/e3ff0066d8bdbdf6f487873b1eb95cb1/Taiwan-s-National-medical_institutions-Logo.png) 
+![Taiwan's National medical institutions logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/13nctMQ4P2S0ZZ9s5DBxa3/e3ff0066d8bdbdf6f487873b1eb95cb1/Taiwan-s-National-medical_institutions-Logo.png) 
 
 Taiwan's National medical institutions raise their defenses with unified security and Cloudflare-powered protection
 

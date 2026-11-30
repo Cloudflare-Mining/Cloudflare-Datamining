@@ -38,7 +38,7 @@ Now, Geizhals.at can remain always online with minimal effort from internal team
 
 Cloudflare's diverse set of product offerings was one of the factors that attracted Geizhals.at. According to Kröll, "As far as I know, there is no one else that provides a WAF and DDoS protection that is both convenient and powerful like Cloudflare." The company also likes the ability to match the services that it consumes to its business needs with the flexibility to explore and add new features, such as Cloudflare Workers' image transformation capabilities, at their leisure. The Geizhals.at team looks forward to continuing to work with Cloudflare in the future.
 
-![Geizhals.at logo](https://images.ctfassets.net/slt3lc6tev37/1kpvzhsyBaoBcdT4SMTnIK/09809d82f3440530b487341721b12149/geizhals_logo.png) 
+![Geizhals.at logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1kpvzhsyBaoBcdT4SMTnIK/09809d82f3440530b487341721b12149/geizhals_logo.png) 
 
 Cloudflare WAF and Magic Transit block automated attacks against Geizhals.at's services
 

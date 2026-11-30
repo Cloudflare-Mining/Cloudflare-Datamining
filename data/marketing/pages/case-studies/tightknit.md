@@ -41,7 +41,7 @@ The most significant benefit, however, is the simplified developer experience.
 
 The pay-as-you-go pricing was also a game-changer, allowing them to get a full-scale application up and running for an incredibly low cost. This approach enabled them to shift their focus from scalability and serverless infrastructure to pure application development, helping them build more, faster.
 
-![Tightknit logo](https://images.ctfassets.net/slt3lc6tev37/5ZlvPZChipVaij5xBoRtRy/082560ec03add456cd4c342dc131071e/Tightknit_logo.png) 
+![Tightknit logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5ZlvPZChipVaij5xBoRtRy/082560ec03add456cd4c342dc131071e/Tightknit_logo.png) 
 
 Zach Hawtof, CEO of Tightknit, shares how using Cloudflare allows them to focus on building great features, instead of managing infrastructure, and highlights its affordable, pay-as-you-go pricing.
 

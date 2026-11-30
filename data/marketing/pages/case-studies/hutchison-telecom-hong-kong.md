@@ -52,7 +52,7 @@ Looking ahead, HTHK is building on this foundation to meet new regulatory and op
 
 As digital services continue to grow, HTHK plans to deepen API security and bot protection, as well as explore AI-driven threat detection to further strengthen resilience and visibility across its platforms.
 
-![Hutchison Telecom Hong Kong logo](https://images.ctfassets.net/slt3lc6tev37/1uiELJ5sB1UAESkTeGjH8L/dceee732541d54d1c9726348ecb6035d/HTHK_Logo.jpg) 
+![Hutchison Telecom Hong Kong logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1uiELJ5sB1UAESkTeGjH8L/dceee732541d54d1c9726348ecb6035d/HTHK_Logo.jpg) 
 
 Hutchison Telecommunications (Hong Kong) Limited consolidated security and performance to reduce attacks, save costs, and deliver faster digital experiences across markets.
 

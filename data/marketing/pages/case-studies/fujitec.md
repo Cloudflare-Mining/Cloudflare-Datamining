@@ -1,7 +1,7 @@
 ---
 title: Fujitec &amp; Cloudflare | Customer Story
 description: Fujitec accelerates global safety and security with transitioning to Cloudflare One, eliminating VPNs and deploying zero trust in just 45 days
-image: https://images.ctfassets.net/slt3lc6tev37/4Qaq0Xq38sZsB2Ah1ADvXM/6d6aa09cefa597d5f68ae690e1333ab7/fujitec-meta.jpg
+image: https://cf-assets.www.cloudflare.com/slt3lc6tev37/4Qaq0Xq38sZsB2Ah1ADvXM/6d6aa09cefa597d5f68ae690e1333ab7/fujitec-meta.jpg
 ---
 
 # Fujitec
@@ -74,7 +74,7 @@ For Fujitec, this migration is a catalyst for broader transformation. The compan
 
 By polishing their "defensive security" to an ironclad standard, Fujitec continues to maximize their business agility. Powered by the Cloudflare connectivity cloud, Fujitec continues to evolve, ensuring that the urban functions of tomorrow — the elevators and escalators that people rely on every day — remain safe, secure, and seamless for everyone.
 
-![Fujitec logo](https://images.ctfassets.net/slt3lc6tev37/6eLNTSHLAgcRxjZYXmC6cK/f1bd0d70b285140bb64c1e460cde860c/fujitec-logo.jpg) 
+![Fujitec logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6eLNTSHLAgcRxjZYXmC6cK/f1bd0d70b285140bb64c1e460cde860c/fujitec-logo.jpg) 
 
 Fujitec accelerates global safety and security with transitioning to Cloudflare One, eliminating VPNs and deploying zero trust in just 45 days
 

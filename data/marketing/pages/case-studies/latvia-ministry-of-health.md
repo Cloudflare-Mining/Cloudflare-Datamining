@@ -42,7 +42,7 @@ Māris Dreimanis and his team's experience with Project Fair Shot was positive a
 
 Project Fair Shot is provided as a free service and is available to any organization scheduling COVID-19 vaccinations, regardless of whether they are a Cloudflare customer. Project Fair Shot was Dreimanis' first experience with Cloudflare, and he was extremely happy with how it went, saying, "I really like that even though we didn't have any contractual engagement, it felt like I had a trustworthy partner to work with." He noted they will continue to explore Cloudflare's product offerings in the future.
 
-![Latvia Ministry of Health logo](https://images.ctfassets.net/slt3lc6tev37/6owWIOM57gBi4O3ZUyt4Qt/35b745379689e0a2d1ea5880b1934d3d/latvia_logo_large.png) 
+![Latvia Ministry of Health logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6owWIOM57gBi4O3ZUyt4Qt/35b745379689e0a2d1ea5880b1934d3d/latvia_logo_large.png) 
 
 Project Fair Shot from Cloudflare enabled Latvia's Ministry of Health to cope with massive traffic load during the launch of a national COVID-19 vaccine registration system.
 

@@ -42,7 +42,7 @@ In addition to Cloudflare Load Balancing, Font Awesome also uses Workers - which
 
 For Font Awesome, Cloudflare Load Balancing is essential to the health of the business. In the past, infrastructure issues hurt the company's reputation and blocked the development pipeline. Now, the company can focus on developing and releasing icon updates and new features.
 
-![Font Awesome logo](https://images.ctfassets.net/slt3lc6tev37/5tMXpKS5YyL4EODxSP4FTC/b503b80652bef1b287978b7915fff5a8/font_awesome_logo.jpg) 
+![Font Awesome logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5tMXpKS5YyL4EODxSP4FTC/b503b80652bef1b287978b7915fff5a8/font_awesome_logo.jpg) 
 
 Cloudflare Load Balancing eliminates infrastructure stability issues that hurt Font Awesome's reputation and customer experience
 

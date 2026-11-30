@@ -48,7 +48,7 @@ In addition to the Cloudflare Web Application Firewall (WAF), DDoS protection, C
 
 "They lost our trust," Trummer says. "We trust Cloudflare to provide a secure environment. Over the years, Cloudflare has consistently provided us with professional, top-quality service, and I look forward to expanding our partnership as Bitpanda continues to grow."
 
-![Bitpanda  logo](https://images.ctfassets.net/slt3lc6tev37/c4WtfuzD1fSsYH0okOjbL/3e1170614d9c05a37d613150f1311923/Bitpanda_Black_Horizontal.png) 
+![Bitpanda  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/c4WtfuzD1fSsYH0okOjbL/3e1170614d9c05a37d613150f1311923/Bitpanda_Black_Horizontal.png) 
 
 Bitpanda depends on Cloudflare to secure its platform from automated attacks and account takeovers
 

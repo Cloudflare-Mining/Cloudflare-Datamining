@@ -62,7 +62,7 @@ It is one of many reasons Cloudflare continues to play a key role in Creditas' g
 
 "Cloudflare is trustworthy, performant, and intuitive. When I face a challenge with Cloudflare in my corner, I say, 'Yes. I can do that.' With any other vendor, I wouldn't be that confident." 
 
-![Creditas logo](https://images.ctfassets.net/slt3lc6tev37/6RAcdS0oA8zaTRLzB0sFiQ/be0c0b6eb8a7e542e2138aa3827b8e34/creditas_logo.png) 
+![Creditas logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6RAcdS0oA8zaTRLzB0sFiQ/be0c0b6eb8a7e542e2138aa3827b8e34/creditas_logo.png) 
 
 Brazilian Fintech Creditas secures its internal resources and keeps remote employees online using Cloudflare Zero Trust Network Access
 

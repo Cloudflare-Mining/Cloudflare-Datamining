@@ -50,7 +50,7 @@ As the mod.io team plans for the future, they are exploring ways to protect exte
 
 "We've had a very successful relationship with Cloudflare. In almost 20 years, we've never had a security breach," says Macsok. "We have a security-first philosophy internally. So, we plan to work extremely hard with Cloudflare to make sure our excellent track record continues." 
 
-![Mod.io logo](https://images.ctfassets.net/slt3lc6tev37/7N0SLlr9pDCTYmu6bQQA3O/85da0cfc07e100d09138da3396635777/mod.io_Logo.svg) 
+![Mod.io logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7N0SLlr9pDCTYmu6bQQA3O/85da0cfc07e100d09138da3396635777/mod.io_Logo.svg) 
 
 This fast-growing provider of user-generated content services for game developers strengthened security and reduced costs while refocusing on new feature development.
 

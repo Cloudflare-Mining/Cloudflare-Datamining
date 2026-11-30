@@ -44,7 +44,7 @@ While the ability to offload traffic through Cloudflare CDN has always helped To
 
 Murley enjoys working with Cloudflare's sales team. "I used to dread annual contract renewals," he admits, "but I haven't had any negative experiences with Cloudflare. Right now, during COVID-19, it's insane what some other companies are doing. It's refreshing to see a company like Cloudflare doing what they can to help their customers."
 
-![Cloudflare Magic Transit enables TownNews to enhance security & lower costs  logo](https://images.ctfassets.net/slt3lc6tev37/2NqpySxPSkusU1hzabnGF5/8ed8c8d27be1259106ec80ef7cace829/TownNewshorizontal.png) 
+![Cloudflare Magic Transit enables TownNews to enhance security & lower costs  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2NqpySxPSkusU1hzabnGF5/8ed8c8d27be1259106ec80ef7cace829/TownNewshorizontal.png) 
 
 Cloudflare Magic Transit helps TownNews mitigate DDoS attacks on their on-prem network infrastructure.
 

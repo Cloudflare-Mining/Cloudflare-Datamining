@@ -74,7 +74,7 @@ Reflecting on Indeed's collaboration with Cloudflare to date, Ortiz is positive.
 
 "Cloudflare sets the standard for all the vendors we work with," he says. "By reducing complexity and improving security across the board, Cloudflare is safeguarding the trust of our most important stakeholders — the employers and job seekers at the heart of the Indeed platform."
 
-![Indeed logo](https://images.ctfassets.net/slt3lc6tev37/6dy6dqjDdhCwfgpXk8KblO/07daf69f03ddabdf5ead6cf2fecd20bc/Indeed_Logo_RGB.png) 
+![Indeed logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6dy6dqjDdhCwfgpXk8KblO/07daf69f03ddabdf5ead6cf2fecd20bc/Indeed_Logo_RGB.png) 
 
 Global job matching and hiring platform Indeed reduces technical debt, secures employee and contractor access, and protects confidential information in Cloudflare's connectivity cloud
 

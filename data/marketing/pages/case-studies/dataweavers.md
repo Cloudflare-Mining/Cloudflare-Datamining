@@ -71,7 +71,7 @@ Based on its positive experiences working with Cloudflare solutions and the Clou
 
 "Cloudflare is extremely knowledgeable, responsive, and willing to find flexible solutions," concludes Shapiro. "I'm looking forward to working even more closely with the team to solve the unique challenges we encounter as we build more innovative products for our customers."
 
-![Dataweavers logo](https://images.ctfassets.net/slt3lc6tev37/1PsWPuFeRFqPMT4VvjLJiw/d30208a0cb36d442dfc66f284692994b/DataweaversLogo.png) 
+![Dataweavers logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1PsWPuFeRFqPMT4VvjLJiw/d30208a0cb36d442dfc66f284692994b/DataweaversLogo.png) 
 
 Dataweavers Platform-as-a-Service automates and manages Sitecore cloud infrastructure, enabling teams to focus on delivering exceptional digital experiences in the connectivity cloud
 

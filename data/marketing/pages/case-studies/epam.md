@@ -72,7 +72,7 @@ EPAM boosted the performance of dynamic requests by an additional 15% by impleme
 
 As an organization that strives to redefine technology and give its customers a technological advantage, EPAM expects the same drive from the solutions it partners with. EPAM and Cloudflare share a passion for innovation that works to their mutual benefit.
 
-![EPAM logo](https://images.ctfassets.net/slt3lc6tev37/53iyzH5H5sbGiDKBDNhtD4/bbab813b8a8c7115b227ad942f015e07/EPAM_LOGO_Black.png) 
+![EPAM logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/53iyzH5H5sbGiDKBDNhtD4/bbab813b8a8c7115b227ad942f015e07/EPAM_LOGO_Black.png) 
 
 EPAM uses the Cloudflare connectivity cloud to enhance security and amplify performance of EPAM's Digital Platform applications
 

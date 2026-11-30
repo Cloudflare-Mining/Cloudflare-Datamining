@@ -128,7 +128,7 @@ For example, Cloudflare operates its own internal 24x7 Security Incident Respons
 
 "Cloudflare's security-first culture makes my job easier," says Bourzikas. "Our employees are invested in making sure they have the highest quality security experiences, which in turn helps our teams build better services for our customers. This commitment is critical as we continue to extend capabilities and services with our Cloudflare One platform."
 
-![Securing Cloudflare with Cloudflare One logo](https://images.ctfassets.net/slt3lc6tev37/2KfOnCxEoRIFcSZjL5r6BY/768f898d3af1bb682823bc10e521a8a7/Cloudflare-logo.png) 
+![Securing Cloudflare with Cloudflare One logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2KfOnCxEoRIFcSZjL5r6BY/768f898d3af1bb682823bc10e521a8a7/Cloudflare-logo.png) 
 
 Cloudflare protects our growing hybrid workforce with our own Security Services Edge (SSE) / Zero Trust platform
 

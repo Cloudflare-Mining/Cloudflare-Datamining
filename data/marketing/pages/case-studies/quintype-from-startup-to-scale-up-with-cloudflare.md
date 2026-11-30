@@ -38,7 +38,7 @@ _"There are APIs that load user profiles when they log in. Because we use secure
 
 _"Overall, I would say that Cloudflare is very developer-friendly. It is simple but powerful, and continuously innovating. It keeps coming up with new products and improvements that we can actually use, and that creates real value. The support team is also fantastic and always available when we need them. We are delighted to have found a great partner in Cloudflare and look forward to a long-term relationship as we scale and grow."_ 
 
-![Quintype: From Startup to Scale up with Cloudflare logo](https://images.ctfassets.net/slt3lc6tev37/1CrSEgtlneafB1coAuSbiF/dc0183b73b32173e36b18e3124be54e6/quintype_logo2.png) 
+![Quintype: From Startup to Scale up with Cloudflare logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1CrSEgtlneafB1coAuSbiF/dc0183b73b32173e36b18e3124be54e6/quintype_logo2.png) 
 
 Quintype safeguards and turbocharges its publisher platform with Cloudflare.
 

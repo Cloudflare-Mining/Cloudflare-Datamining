@@ -72,7 +72,7 @@ Looking ahead, Ocado plans to deepen their partnership with Cloudflare, explorin
 
 "With Cloudflare, we are collaborating to solve real business problems. We're not just addressing today's challenges — we're working together to build a platform for the future," Donkin concludes.
 
-![Ocado Group logo](https://images.ctfassets.net/slt3lc6tev37/7bk2zJr8QcqtaVZKWb1b7h/c89d0b97214b02e54a5591ea8b7e2766/ocado-group-logo.png) 
+![Ocado Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7bk2zJr8QcqtaVZKWb1b7h/c89d0b97214b02e54a5591ea8b7e2766/ocado-group-logo.png) 
 
 Ocado Group accelerates global expansion and enhances security by replacing legacy VPNs with Cloudflare's Zero Trust solutions
 

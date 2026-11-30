@@ -48,7 +48,7 @@ Sage's and Cloudflare share a focus on innovation and creating solutions that br
 
 "Sage has the ambition to knock down barriers and transform the way people think and work, enabling their organisations to thrive." 
 
-![Sage logo](https://images.ctfassets.net/slt3lc6tev37/6dDSPSSsnB7C5aL2KHgZG7/7c548df6cd07a691d6b9042e2ee391e7/sage_logo.png) 
+![Sage logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6dDSPSSsnB7C5aL2KHgZG7/7c548df6cd07a691d6b9042e2ee391e7/sage_logo.png) 
 
 Sage leverages Cloudflare to improve application performance and security, enhance product development, secure user data, and streamline their digital footprint.
 

@@ -36,7 +36,7 @@ Right away, Cloudflare email security stopped more than 21,000 phishing attacks 
 
 Hyper-focused on custom-targeted, one-of-a-kind phishing attacks, Cloudflare ensures true inbox safety for its customers. Cloudflare arms D2iQ with full-coverage email protection using one simple integration, keeping the company quick, nimble, and secure. 
 
-![D2iQ logo](https://images.ctfassets.net/slt3lc6tev37/52SyNIoDMH5bnD5oBtKUVM/82ccdd97e21eecd0f0502267c7741c6d/download.jpg) 
+![D2iQ logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/52SyNIoDMH5bnD5oBtKUVM/82ccdd97e21eecd0f0502267c7741c6d/download.jpg) 
 
 D2iQ bolsters its security posture with Cloudflare email security to block phishing threats from reaching the company's Google Workspace users
 

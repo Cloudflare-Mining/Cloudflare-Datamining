@@ -62,7 +62,7 @@ Cloudflare [solutions](https://www.cloudflare.com/sase/use-cases/) and support a
 
 "In the past, when zero-day threats arose, we were only aware of them following the vulnerability. Now, the Cloudflare team responds immediately, providing advice and mitigating attacks before going offline. It is the speed of that response that we appreciate."
 
-![Blibli logo](https://images.ctfassets.net/slt3lc6tev37/5ZzoNXFSDbV6KoE6hg96Q8/536fc97879191e5289fc9dd2e0ad3cd2/blibli_logo.png) 
+![Blibli logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5ZzoNXFSDbV6KoE6hg96Q8/536fc97879191e5289fc9dd2e0ad3cd2/blibli_logo.png) 
 
 Blibli mitigates DDoS and bot attacks and secures its workspace with Cloudflare
 

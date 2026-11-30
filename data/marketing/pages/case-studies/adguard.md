@@ -10,7 +10,7 @@ image: https://www.cloudflare.com/preview.png
 
 [AdGuard](https://adguard.com/en/welcome.html) drops bandwidth costs while providing a faster service by using Cloudflare.
 
-![adguard-graphic](//images.ctfassets.net/slt3lc6tev37/6NaYzPgkQoAKEsK0m486GM/9541fbceb1c9cf895f3e38b169014498/adguard-graphic.svg)
+![adguard-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6NaYzPgkQoAKEsK0m486GM/9541fbceb1c9cf895f3e38b169014498/adguard-graphic.svg)
 
 Adguard focuses on enabling organizations to gain control of service delivery, simplify service management processes, acquire real-time visibility across their services and infrastructure, and orchestrate the interactions of people, process, and technology for optimum service performance.
 
@@ -26,7 +26,7 @@ A third challenge AdGuard faced was delivering the best Ad blocking possible to 
 
 As an added bonus, Cloudflare's DDoS mitigation has been able to block every attack that AdGuard has seen. "Though we weren't looking for a security product, we experienced a couple of DDoS attacks and Cloudflare really helped to block those."
 
-![AdGuard  logo](https://images.ctfassets.net/slt3lc6tev37/36tlwwfvzakeGQqQQc2IWi/cb50ec9b5be414836a82bdac16148769/adguard-logo.png) 
+![AdGuard  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/36tlwwfvzakeGQqQQc2IWi/cb50ec9b5be414836a82bdac16148769/adguard-logo.png) 
 
 AdGuard drops bandwidth costs while providing a faster service by using Cloudflare.
 

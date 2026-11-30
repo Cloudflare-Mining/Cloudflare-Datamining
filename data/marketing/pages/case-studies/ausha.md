@@ -24,7 +24,7 @@ As a CDN, Cloudflare just works day after day after day, it works and delivers l
 
 I really like Cloudflare's reliability. You don't have to worry. You can focus on something else.
 
-![Ausha logo](https://images.ctfassets.net/slt3lc6tev37/18eq8mRO0NhNAfLY9e3Jal/8ce0e965c72bdc60dd5c31d26e43a7b1/Logo_Ausha.png) 
+![Ausha logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/18eq8mRO0NhNAfLY9e3Jal/8ce0e965c72bdc60dd5c31d26e43a7b1/Logo_Ausha.png) 
 
 Ausha, a French podcast marketing platform, uses the Cloudflare network to deliver logs and protect their users
 

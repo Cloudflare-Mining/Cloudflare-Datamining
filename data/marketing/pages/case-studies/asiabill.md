@@ -34,7 +34,7 @@ Thanks to Cloudflare, AsiaBill has not only improved the consumer shopping exper
 
 With these challenges solved, AsiaBill's labor costs have also been reduced. Tian Jun said, "After solving the unusual order abandonment issue, we also saved a lot on labor costs, especially communication costs. It made communication between the sales department and the technical department easier. After our optimization, we have not received any abnormal cart abandonment feedback from sales."
 
-![AsiaBill logo](https://images.ctfassets.net/slt3lc6tev37/1HGEMqPU4Dn9VRXbzTRroH/a904f7b811b437d44b6d8738c5c919ef/asiabill_logo.png) 
+![AsiaBill logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1HGEMqPU4Dn9VRXbzTRroH/a904f7b811b437d44b6d8738c5c919ef/asiabill_logo.png) 
 
 Cross-border payment gateway service provider AsiaBill uses Cloudflare to fix slow-loading payment pages, speed up the payment experience, and reduce cart abandonment.
 

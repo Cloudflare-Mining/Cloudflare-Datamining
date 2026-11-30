@@ -56,7 +56,7 @@ The TELUS team hopes to achieve that performance goal by moving apps to the edge
 
 The TELUS team has also been investigating a Zero Trust security approach to better protect employees, whether they are working in corporate offices, retail locations, call centers, or elsewhere. "TELUS has a globally distributed workforce, and we need to ensure that we can safeguard employees and provide the right levels of network access," says Tannock. "We believe that the Cloudflare connectivity cloud will be instrumental in empowering our global employees while maintaining tight security. We can continue to deliver exceptional service and develop innovative products from anywhere."
 
-![TELUS logo](https://images.ctfassets.net/slt3lc6tev37/5yUNNcm4R4mXsEu9peDFNi/53ff1c4743556c777025221561a97491/Telus-logo.png) 
+![TELUS logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5yUNNcm4R4mXsEu9peDFNi/53ff1c4743556c777025221561a97491/Telus-logo.png) 
 
 Cloudflare's connectivity cloud helps TELUS improve their security team's agility, block attacks sooner, and cut the security budget by over C$11 million.
 

@@ -36,7 +36,7 @@ Cloudflare helped mitigate a multi-week attack and continues to block attack tra
 
 Looking forward, this NYC agency is exploring how Cloudflare can help it achieve other key security goals. "Zero Trust is the only way to achieve a manageable level of security assurance," they stated. "We're investigating how Cloudflare Access and Cloudflare One Client could help us to securely connect our workforce and contractors from wherever they are." 
 
-![NYC Government Financial Agency logo](https://images.ctfassets.net/slt3lc6tev37/6FUw6okd0JS1rwv0fudnHK/aec5d664cde3910b604f4751bddd7063/government-outline.svg) 
+![NYC Government Financial Agency logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6FUw6okd0JS1rwv0fudnHK/aec5d664cde3910b604f4751bddd7063/government-outline.svg) 
 
 A NYC government agency stopped a multi-week password-guessing attack, blocking 500M malicious requests and restoring platform stability, with Cloudflare.
 

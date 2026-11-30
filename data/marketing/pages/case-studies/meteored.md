@@ -48,7 +48,7 @@ Distributed denial-of-service (DDoS) attacks are a primary concern due to their 
 
 Alpred is looking forward to a long partnership with Cloudflare and is excited to see how Cloudflare solutions can help it to better serve its users in new ways. According to Navarro. "We're very excited about the level of personalization that Workers enables. We're currently looking into using it to provide news tailored to a user's unique interests, and we see Cloudflare being instrumental to our development processes for a long time to come." 
 
-![Meteored logo](https://images.ctfassets.net/slt3lc6tev37/4A5VLXb26sy4GUp0fr7Io4/86792c1216947434843b04a947ec4eaf/meteored_blue.svg) 
+![Meteored logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4A5VLXb26sy4GUp0fr7Io4/86792c1216947434843b04a947ec4eaf/meteored_blue.svg) 
 
 Alpred's Meteored offers location-specific reporting and weather powered by Cloudflare Workers
 

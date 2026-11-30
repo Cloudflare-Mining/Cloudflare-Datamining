@@ -68,7 +68,7 @@ EQT's positive experiences with Cloudflare have encouraged the company to contin
 
 "We have always taken a best-of-breed approach to our IT and security stack," says Gonçalves. "We are not afraid of killing security services that don't work, but, with everything Cloudflare offers and the positive experiences we've had, we keep increasing our adoption of a unified solution. That's a very positive sign for the future." 
 
-![EQT logo](https://images.ctfassets.net/slt3lc6tev37/4LY5HKIWEcIjvJPfuQ8uF/23016b6b020ab208f952fbe40d14cd50/EQT_Logo.png) 
+![EQT logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4LY5HKIWEcIjvJPfuQ8uF/23016b6b020ab208f952fbe40d14cd50/EQT_Logo.png) 
 
 Leveraging unified Cloudflare services in a connectivity cloud, leading global investment and private equity firm EQT improves security, performance, accessibility, and reliability
 

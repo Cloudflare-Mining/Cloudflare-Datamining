@@ -46,7 +46,7 @@ Despite its misgivings about entering a new, untested partnership when it embark
 
 "Given the global stakes and the number of people our email integration affected, we had some concerns about onboarding a new solutions partner," says Sato. "Cloudflare put an end to our fears by providing top-notch support from the day we began the project until everything was up and running smoothly." "We also contact the support desk when we have discussions about possible product malfunctions, and the customer success team is able to provide us with more in-depth answers in those discussions, which we feel leads to the expected results." says Tomatsu. "We really value Cloudflare's Premium Success instruction on product functionality, support for our functional improvement requests, and interest in our input on its product roadmaps."
 
-![Konoike Transport logo](https://images.ctfassets.net/slt3lc6tev37/6keUuoUCqXeeppQXtlHqPA/75f2dd752e242ab0ffb8586aacfa0474/KenoikeLogo.png) 
+![Konoike Transport logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6keUuoUCqXeeppQXtlHqPA/75f2dd752e242ab0ffb8586aacfa0474/KenoikeLogo.png) 
 
 Konoike Transport uses Cloudflare to secure its international staff and customer communications against viruses and socially engineered, email-borne threats.
 

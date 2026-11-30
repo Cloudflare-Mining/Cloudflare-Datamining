@@ -34,7 +34,7 @@ When JCB first started using Cloudflare, the focus was on CDN and DDoS protectio
 
 Mr. Kakinuma is excited about Cloudflare's product roadmap and innovation velocity. JCB intends to continue exploring and extending how they use Cloudflare as the company continues to grow.
 
-![JCB logo](https://images.ctfassets.net/slt3lc6tev37/RaV1Ea2bWpjDzQ83Y6k7S/f4a0bc4557f44ddbcfe1440f56bcfed9/CorpLogoColorTif-1.jpg) 
+![JCB logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/RaV1Ea2bWpjDzQ83Y6k7S/f4a0bc4557f44ddbcfe1440f56bcfed9/CorpLogoColorTif-1.jpg) 
 
 JCB optimizes their costs and streamlines their operations with Cloudflare 
 

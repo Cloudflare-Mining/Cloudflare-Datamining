@@ -60,7 +60,7 @@ As the company grows, it sees Cloudflare as a long-term partner, helping it scal
 
 "Cloudflare operates across the world without compromising on security or features," says Craig, "Within the Cloudflare ecosystem, there are endless opportunities for us to collaborate and create an even more capable, secure, safe, and versatile platform for our users."
 
-![Skyscanner logo](https://images.ctfassets.net/slt3lc6tev37/5vEPtae6l4DSDPZ1q2ednm/136f610b6ef4128b9c5530d7ddc81c5d/skyscanner_logo.png) 
+![Skyscanner logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5vEPtae6l4DSDPZ1q2ednm/136f610b6ef4128b9c5530d7ddc81c5d/skyscanner_logo.png) 
 
 Skyscanner modernizes its internal access infrastructure with Cloudflare, boosting speed, security, and enhancing developer focus.
 

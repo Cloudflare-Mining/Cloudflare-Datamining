@@ -58,7 +58,7 @@ WP Engine's contacts at Cloudflare work closely with WP Engine to ensure that WP
 
 "WP Engine has a true partnership with Cloudflare," adds Ellie Cooper, Senior Tech Partner Manager. "Their team has helped us think strategically, and they're always willing to connect us with product managers to get a first look at new solutions that Cloudflare is developing."
 
-![WP Engine logo](https://images.ctfassets.net/slt3lc6tev37/4za7ttQoBYJ6u4oz8hED8R/4cd0d9abafe45c66a6b6918ddb5bc307/WPE-LOGO-H-Default_4.svg) 
+![WP Engine logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4za7ttQoBYJ6u4oz8hED8R/4cd0d9abafe45c66a6b6918ddb5bc307/WPE-LOGO-H-Default_4.svg) 
 
 Partnering with Cloudflare enables WP Engine to optimize its WordPress hosting services.
 

@@ -46,7 +46,7 @@ Importantly, the expansive, scalable Cloudflare network helps ensure responsive 
 
 Going forward, the leadership team knows that the organization will continue to be a prime target for large-scale attacks. But they also know that with Cloudflare, they can successfully defend against those attacks while continuing to deliver reliable performance and responsive experiences for customers.
 
-![Taiwan financial trading institution logo](https://images.ctfassets.net/slt3lc6tev37/6CsG6CkGWpNWwNeAjbiJGt/b60fa7139679bc29713661a99f7ba8f2/Taiwan-Financial-Trading-Institution.png) 
+![Taiwan financial trading institution logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6CsG6CkGWpNWwNeAjbiJGt/b60fa7139679bc29713661a99f7ba8f2/Taiwan-Financial-Trading-Institution.png) 
 
 A financial trading organization in Taiwan blocks large-scale attacks without impacting customer experiences.
 

@@ -62,7 +62,7 @@ Cloudflare has become an essential partner in Boyner's mission to deliver happin
 
 "In retail, trust is everything. Cloudflare has become an integral partner in safeguarding that trust. As cyber threats evolve, Boyner relies on Cloudflare to protect customer data and online operations, reinforcing the trust that forms the foundation of customer relationships," says Cihan Yıldız.
 
-![Boyner logo](https://images.ctfassets.net/slt3lc6tev37/5STuj1CP48aPqre8m4Wfzh/2db14f2021d6887d8ef755806c6453d3/boyner_logo.jpg) 
+![Boyner logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5STuj1CP48aPqre8m4Wfzh/2db14f2021d6887d8ef755806c6453d3/boyner_logo.jpg) 
 
 Boyner leverages Cloudflare to secure its digital storefronts, enhance performance, and elevate customer satisfaction.
 

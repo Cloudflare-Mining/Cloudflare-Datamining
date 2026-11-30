@@ -32,7 +32,7 @@ The San Francisco Marathon made it through race week and weekend with snappy pag
 
 "I really love how simple it was to set up and use. Cloudflare is an easy to use CDN service with offerings at all levels," said Laura. "I would recommend anyone with a website, especially those that get big changes in traffic, to give it a try.
 
-![The San Francisco Marathon logo](https://images.ctfassets.net/slt3lc6tev37/1YX1mPd33aMMgg02WMK8ye/c95f9fa6ccf49dfa3b2aee2593be33ba/sfomarathon.png) 
+![The San Francisco Marathon logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1YX1mPd33aMMgg02WMK8ye/c95f9fa6ccf49dfa3b2aee2593be33ba/sfomarathon.png) 
 
 The San Francisco Marathon had a problem keeping their website up during race weekends. Cloudflare kept the site up and running.
 

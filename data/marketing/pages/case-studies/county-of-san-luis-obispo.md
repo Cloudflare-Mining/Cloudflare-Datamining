@@ -46,7 +46,7 @@ Recently, the County of San Luis Obispo has transitioned to a lottery-based appo
 
 The county has received positive feedback from several citizens on the usability and transparency of the new system. Penney says, "Our County Motto is 'Not for Ourselves Alone'. It's a joy to work with a company that shares our values and our commitment to a better society."
 
-![County of San Luis Obispo logo](https://images.ctfassets.net/slt3lc6tev37/45kexUlzvZG8y8vPXDcGMY/80d3f5f1108e061300373eaecddc7450/cslo_logo.png) 
+![County of San Luis Obispo logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/45kexUlzvZG8y8vPXDcGMY/80d3f5f1108e061300373eaecddc7450/cslo_logo.png) 
 
 The County of San Luis Obispo uses Cloudflare's Project Fair Shot to provide equal access to COVID-19 appointments.
 

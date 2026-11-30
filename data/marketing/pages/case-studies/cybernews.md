@@ -58,7 +58,7 @@ Cybernews uses the Cloudflare Zero Trust Platform to collaborate securely with i
 
 Cybernews works to extract maximum benefit from the Cloudflare platform, optimizing security settings and moving self-hosted data and programs to the Cloudflare Network. According to Skridaila, the Cloudflare support team went above and beyond when answering questions. He says, "The team not only answers your questions but also points to where the answer is on the Cloudflare website or documentation, allowing you to gain additional information and context." This enhanced support has been crucial to Cybernews' ability to find innovative and valuable ways of taking advantage of Cloudflare services.
 
-![Cybernews logo](https://images.ctfassets.net/slt3lc6tev37/6ejiDnqaVENmMeeG9Y2uBF/b9dec0e40f352edd95ffbf8f9ba83b09/CN_logo_black.svg) 
+![Cybernews logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6ejiDnqaVENmMeeG9Y2uBF/b9dec0e40f352edd95ffbf8f9ba83b09/CN_logo_black.svg) 
 
 Cybernews uses Cloudflare to protect sensitive data, handle spikes in readership, fend off malicious bots, and implement zero trust security for collaboration with freelancers
 

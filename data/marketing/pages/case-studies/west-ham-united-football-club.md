@@ -56,7 +56,7 @@ For the club and its sponsor, the benefits of the relationship with Cloudflare a
 
 "100% uptime speaks volumes as a testament to the Cloudflare, Skye Cloud, and West Ham collaboration. There isn't a better statistic to describe the results," says Ravenhill. "Cloudflare just works. They are a partner you can trust. A partner that responds when you need them and provides you with insights into product development, training, and a product you can rely on."
 
-![West Ham United Football Club logo](https://images.ctfassets.net/slt3lc6tev37/5q0hm2P8zoe51RLxMcpuMc/bea9cdee4a98c7a240cecfe85d612eaa/west_ham_logo.png) 
+![West Ham United Football Club logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5q0hm2P8zoe51RLxMcpuMc/bea9cdee4a98c7a240cecfe85d612eaa/west_ham_logo.png) 
 
 West Ham United FC and their sponsor Skye Cloud use Cloudflare to ensure 100% uptime for their ecommerce portal and real-time news updates during traffic surges
 

@@ -26,7 +26,7 @@ Creare observed that after it rolled out Cloudflare for various clients, SEO ran
 
 The SEO ranking improvements that Cloudflare were far more dramatic than any other on-page SEO performance technique Creare had attempted.
 
-![creare-seo-chart](//images.ctfassets.net/slt3lc6tev37/3RRbvG7MakgCg2iA6uGaky/30468599b57b238e936c10c055315c15/creare-seo-chart.png)
+![creare-seo-chart](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3RRbvG7MakgCg2iA6uGaky/30468599b57b238e936c10c055315c15/creare-seo-chart.png)
 
 **Performance Benefits**
 
@@ -42,7 +42,7 @@ Moreover, Creare was able to benefit from [Railgun™](https://blog.cloudflare.c
 
 Server statistics from Creare's Railgun instance indicated that Creare was able to achieve a 3x reduction in the amount of bandwidth needed to transmit out of their datacenter on Railgun optimized sites.
 
-![Creare logo](https://images.ctfassets.net/slt3lc6tev37/6Fp9B614nCO066IOi2Kek6/67761c53e881a2a13b84dcbeeb154389/creare.jpg) 
+![Creare logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6Fp9B614nCO066IOi2Kek6/67761c53e881a2a13b84dcbeeb154389/creare.jpg) 
 
 Clients' SEO rankings improved just by installing Cloudflare.
 

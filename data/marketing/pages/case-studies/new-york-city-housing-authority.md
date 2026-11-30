@@ -88,7 +88,7 @@ Meanwhile, the highly successful project earned NYCHA an award for the Best Appl
 
 Going forward, the team can use lessons learned from this project to deliver new digital experiences, quickly and efficiently. "We created a solid framework for building large, public-facing applications," said Deutsch. "With help from Cloudflare and other technology partners, we know that we can be successful and deliver results with even a small team."
 
-![New York City Housing Authority logo](https://images.ctfassets.net/slt3lc6tev37/6ijgqj2hiGJL9Vj9x3LLO4/fdc74f8db78b71efc413271afc6831e6/NYCHA-logo-1-300x300.png) 
+![New York City Housing Authority logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6ijgqj2hiGJL9Vj9x3LLO4/fdc74f8db78b71efc413271afc6831e6/NYCHA-logo-1-300x300.png) 
 
 New York City Housing Authority opens the housing assistance waitlist for the first time in 15 years, implementing Cloudflare services to deliver reliable, secure access to a new online portal
 

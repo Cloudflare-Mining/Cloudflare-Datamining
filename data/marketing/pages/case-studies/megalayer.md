@@ -34,7 +34,7 @@ In addition to guaranteeing network quality, Cloudflare reduces work pressure an
 
 In just three months, Magic Transit has shown Megalayer the strength of Cloudflare's products and the professional competence of their team. Zhu Ling said, "The communication was smooth. And the whole configuration process was quite smooth, too. Magic Transit allowed our resources to operate normally, even when under attack. The DDoS protection is very reliable." 
 
-![Megalayer logo](https://images.ctfassets.net/slt3lc6tev37/46WgkGcc1M5DkCum7emF5K/8ba2f80221680f7be188eb6d99a13f2b/Megalayer_Logo.png) 
+![Megalayer logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/46WgkGcc1M5DkCum7emF5K/8ba2f80221680f7be188eb6d99a13f2b/Megalayer_Logo.png) 
 
 Megalayer defends itself against prolonged, large-scale attacks with Cloudflare Magic Transit. Cloudflare has also helped Megalayer improve network quality, reduce customer churn, and lower O&M costs
 

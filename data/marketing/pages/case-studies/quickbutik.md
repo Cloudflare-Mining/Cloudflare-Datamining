@@ -54,7 +54,7 @@ Plus, unlike a VPN, Access follows default-deny, identity-aware best practices t
 
 Before partnering with Cloudflare, scaling was a significant concern for Quickbutik. Now, that anxiety is gone. Benberkan says, "When you grow, you don't want the technical details of platform maintenance to get in the way of creating value for your customers. Cloudflare takes away the anxiety of scaling the business and enables us to focus on building new features."
 
-![Quickbutik  logo](https://images.ctfassets.net/slt3lc6tev37/4odQnqPgYMHqizNSdwMb4R/9fdde755cf63d814d5f21093e75c0fed/Primary_Quickbutik_Logo_Pos.svg) 
+![Quickbutik  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4odQnqPgYMHqizNSdwMb4R/9fdde755cf63d814d5f21093e75c0fed/Primary_Quickbutik_Logo_Pos.svg) 
 
 Quickbutik secures and supports a rapidly growing ecommerce platform with Cloudflare
 

@@ -42,7 +42,7 @@ Cloudflare's [application security products](https://www.cloudflare.com/applicat
 
 Cloudflare has not only upleveled SHOPYY's reliability and security, but also delivered significant cost savings. "The use of Cloudflare products has cut our staffing costs by 60% in operation and maintenance alone," said Chen. "Efficiency and cost-effectiveness are values that Cloudflare has brought to us as a customer, and allows us to provide the same great service to our own customers." 
 
-![SHOPYY logo](https://images.ctfassets.net/slt3lc6tev37/60DhCGHEj6rfjdFzbOHYck/56d1004d0165b56cba08a5719c4829f4/shopyy_new_logo1024x280.png) 
+![SHOPYY logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/60DhCGHEj6rfjdFzbOHYck/56d1004d0165b56cba08a5719c4829f4/shopyy_new_logo1024x280.png) 
 
 Cloudflare makes SHOPYY's ecommerce platform more reliable and secure for users across the globe
 

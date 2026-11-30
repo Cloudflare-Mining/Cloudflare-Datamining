@@ -1,7 +1,7 @@
 ---
 title: Caliente &amp; Cloudflare | Customer Story
 description: Learn how Caliente.mx used Cloudflare to cut latency by 56%, strengthen security, and deliver faster, more reliable betting.
-image: https://images.ctfassets.net/slt3lc6tev37/sOvE1WhMMLneHD2Dku8VL/3f942b314949102c542b19fd3c3635ed/Grupo-Caliente-Logo.png
+image: https://cf-assets.www.cloudflare.com/slt3lc6tev37/sOvE1WhMMLneHD2Dku8VL/3f942b314949102c542b19fd3c3635ed/Grupo-Caliente-Logo.png
 ---
 
 # Caliente
@@ -54,7 +54,7 @@ Looking ahead, Caliente.mx is exploring ways to modernize its infrastructure by 
 
 The partnership with Cloudflare has grown around a shared mission to help build a better, faster, and more secure Internet for millions of users in Mexico. Gross says one of Caliente's biggest advantages is the reliability of a trusted partner like Cloudflare. "A company I trust, that listens, and that innovates together with its customers." As Caliente.mx continues to grow, that combination of serverless scale, consolidated security, and a hands-on partnership positions the company to continue delivering a fast, secure experience for millions of customers across Mexico.
 
-![Caliente logo](https://images.ctfassets.net/slt3lc6tev37/sOvE1WhMMLneHD2Dku8VL/3f942b314949102c542b19fd3c3635ed/Grupo-Caliente-Logo.png) 
+![Caliente logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/sOvE1WhMMLneHD2Dku8VL/3f942b314949102c542b19fd3c3635ed/Grupo-Caliente-Logo.png) 
 
 Mexico's leading online gambling company consolidates security, performance, and developer tools to scale for millions of users.
 

@@ -38,7 +38,7 @@ Having Waiting Room in place was also a cost-saving measure for Ticket Tailor. J
 
 While Cloudflare Waiting Room is currently being used only for COVID-19 vaccination registration via Project Fair Shot, this will not always be the case. Ticket Tailor is looking forward to when it can use the product across its wider customer base for various events. White says, "We will probably use it for everything in the future."
 
-![Ticket Tailor logo](https://images.ctfassets.net/slt3lc6tev37/21D7VdQluaJRAo7MBkheFj/1b9d01781ba518c3b8499b07705e3d63/logo_ticket-tailor.svg) 
+![Ticket Tailor logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/21D7VdQluaJRAo7MBkheFj/1b9d01781ba518c3b8499b07705e3d63/logo_ticket-tailor.svg) 
 
 Ticket Tailor uses Cloudflare Waiting Room to manage high traffic volumes associated with COVID-19 vaccine registration.
 

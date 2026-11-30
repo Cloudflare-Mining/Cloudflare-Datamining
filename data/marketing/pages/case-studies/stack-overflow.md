@@ -58,7 +58,7 @@ Beyond that, the team is investing in more advanced bot categorization technique
 
 With Cloudflare, Stack Overflow now has a way to protect their site from attacks and even profit from the rise in AI bot traffic. Stack Overflow sees Cloudflare as a long-term partner in operating a resilient and efficient platform that's ready for whatever the next phase of the Internet brings.
 
-![Stack Overflow logo](https://images.ctfassets.net/slt3lc6tev37/3aUBcykRSnmX6YeKSMHV4s/1ef020c06d76fba8f3d8d4796a4e532a/Stack_Overflow_Logo_0.svg) 
+![Stack Overflow logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3aUBcykRSnmX6YeKSMHV4s/1ef020c06d76fba8f3d8d4796a4e532a/Stack_Overflow_Logo_0.svg) 
 
 Global developer platform Stack Overflow stops DDoS attacks and launches AI-driven revenue model using the Cloudflare application security and developer platform.
 

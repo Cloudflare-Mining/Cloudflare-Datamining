@@ -50,7 +50,7 @@ By providing many of the backend features that Umbraco Cloud requires, Cloudflar
 
 Jacob Mitgaard-Olesen, CTO at Umbraco, sums up Umbraco's experience with Cloudflare, "Cloudflare offers a wide range of features and services that fit well with what we want to provide with Umbraco Cloud. It benefits Umbraco as a company as well as all our Umbraco Cloud customers because it is secure and fast."
 
-![Umbraco logo](https://images.ctfassets.net/slt3lc6tev37/37XSTw3i7E5lJY2t3OWgS7/ed817f2979097d5b338c49a18a2f1d1e/umbraco.png) 
+![Umbraco logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/37XSTw3i7E5lJY2t3OWgS7/ed817f2979097d5b338c49a18a2f1d1e/umbraco.png) 
 
 Umbraco uses Cloudflare to expand functionality and improve performance for customer sites hosted on Umbraco Cloud.
 

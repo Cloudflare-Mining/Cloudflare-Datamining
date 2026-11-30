@@ -42,7 +42,7 @@ For the department, secure web browsing and DNS filtering protection against cyb
 
 The majority of solutions available on the market would not have guaranteed the same level of security and responsiveness to such a wide variety of threats as Cloudflare Gateway does. Rémy Millescamps explains, "Cloudflare Gateway ensures security for a wide variety of applications used on the school WiFi network, including a wide range of educational software as well as video platforms. We wouldn't be able to operate as securely as we do without Gateway."
 
-![Department of Seine-et-Marne logo](https://images.ctfassets.net/slt3lc6tev37/3JFvDgAb6dZi42u9JyWLOu/2396fd258557b04ad0961bf0e4a657c4/Department_of_Seine-et-Marne.png) 
+![Department of Seine-et-Marne logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3JFvDgAb6dZi42u9JyWLOu/2396fd258557b04ad0961bf0e4a657c4/Department_of_Seine-et-Marne.png) 
 
 Cloudflare Gateway ensures security for a wide variety of applications used by the Department of Seine-et-Marne's WiFi network
 

@@ -53,7 +53,7 @@ Looking forward, CouponBirds aims to integrate additional Cloudflare products in
 
 Barry remarks, "Cloudflare stands out as a global leader in network performance and security services, making our website and app super fast and secure."
 
-![CouponBirds logo](https://images.ctfassets.net/slt3lc6tev37/5O1CtA6t9c26MhsPnMPkMN/ace58fb7626cd74faec01714200e1346/CouponBirds_Logo.jpg) 
+![CouponBirds logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5O1CtA6t9c26MhsPnMPkMN/ace58fb7626cd74faec01714200e1346/CouponBirds_Logo.jpg) 
 
 CouponBirds transitioned from third-party cloud services and self-built protection systems to Cloudflare offering millions of online shoppers a faster and more secure shopping experience.
 

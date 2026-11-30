@@ -50,7 +50,7 @@ Herring reports that the percentage of Captchas that are successfully resolved i
 
 Herring and his team at CCP Games are avid readers of Cloudflare's company blog, and he says they are always on the lookout for additional solutions that would benefit the company. "When our customers think of Cloudflare, they think of your CDN solution, but Cloudflare is so much more than a CDN provider. What Cloudflare is doing for CCP Games is not trivial. There is no way that we could build these solutions in-house, and maintain them, cost-effectively or on the same level of expertise as Cloudflare."
 
-![CCP Games logo](https://images.ctfassets.net/slt3lc6tev37/6Xdh7ZHowgxqLzAAatkClu/8e4bf86f56f83a08860c7f38f42be56e/ccp_logo.png) 
+![CCP Games logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6Xdh7ZHowgxqLzAAatkClu/8e4bf86f56f83a08860c7f38f42be56e/ccp_logo.png) 
 
 CCP Games uses a combination of Cloudflare Magic Transit and Cloudflare Spectrum to mitigate DDoS attacks, and Cloudflare Bot Management to fend off malicious bots.
 

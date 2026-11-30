@@ -60,7 +60,7 @@ Cloudflare has enabled The Hindu Group to address multiple technology and busine
 
 That flexibility will enable The Hindu Group to explore new use cases and find new ways to efficiently deliver robust experiences to millions of readers. "Today we are focused on integrating AI capabilities into the content creation and publishing workflows to further enhance digital experiences while increasing operational efficiency," says Vijayaraghavan. "Cloudflare gives us the technology foundation and the strategic partnership we need to move forward."
 
-![The Hindu Group logo](https://images.ctfassets.net/slt3lc6tev37/7DIzv9owZ2kVr0ryzlqvvS/3ecf31a46c1cf6fb19ebae36aa92a2ca/The-Hindu-Group-logo.png) 
+![The Hindu Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7DIzv9owZ2kVr0ryzlqvvS/3ecf31a46c1cf6fb19ebae36aa92a2ca/The-Hindu-Group-logo.png) 
 
 This leading media organization in India uses Cloudflare to build, deliver, and secure engaging digital experiences for millions of online readers
 

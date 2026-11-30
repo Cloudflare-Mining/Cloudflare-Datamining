@@ -70,7 +70,7 @@ Embracing the challenges of [consolidation](https://www.cloudflare.com/learning/
 
 "As part of our growth, we will continue our strategic planning and alliances with partners like Cloudflare who can guide and assist us, showing us how to extract full value from the services it offers," says Toland. "To us, success means leveraging every Cloudflare feature available." 
 
-![State of Oklahoma OMES logo](https://images.ctfassets.net/slt3lc6tev37/2pQYeTwUKl4hdK9FWYKv7g/9fcf3448ff029ccaa4ccaa2948c4486b/OMES_Logo.png) 
+![State of Oklahoma OMES logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2pQYeTwUKl4hdK9FWYKv7g/9fcf3448ff029ccaa4ccaa2948c4486b/OMES_Logo.png) 
 
 The State of Oklahoma Office of Management and Enterprise Services accelerates whole-of-state security and transformation initiatives with Cloudflare 
 

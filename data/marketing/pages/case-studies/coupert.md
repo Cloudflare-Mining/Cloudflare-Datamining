@@ -8,7 +8,7 @@ image: https://www.cloudflare.com/preview.png
 
 > #### "  Cloudflare is not just a vendor — it is part of our core infrastructure strategy, helping us scale securely and serve users globally with confidence. " 
 
-![Coupert - Meta tags - image](//images.ctfassets.net/slt3lc6tev37/3jQKLr4udWKwxZDk743xZX/d3dd7f10dad859a25f2316c22796f8da/Coupert-meta-tags-image.png)
+![Coupert - Meta tags - image](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3jQKLr4udWKwxZDk743xZX/d3dd7f10dad859a25f2316c22796f8da/Coupert-meta-tags-image.png)
 
 ## **Coupert blocks 3 Million automated attacks monthly and improves site performance**
 
@@ -34,7 +34,7 @@ Cloudflare WAF blocks over 3 million threats each month and has reduced average 
 
 In the next 18 months, Coupert plans to further enhance its security by deploying Cloudflare Zero Trust and to implement key capabilities on Cloudflare Workers. By moving logic-intensive features, such as fraud scoring, to the network edge, the company will optimize response times and enhance its ability to detect fraud in real time. "Cloudflare is not just a vendor — it is part of our core infrastructure strategy, helping us scale securely and serve users globally with confidence," commented Tyric.
 
-![Coupert logo](https://images.ctfassets.net/slt3lc6tev37/226akQIz9AOKB882tuV50A/ad351ce7d275d8ce9b31341a6d5bced0/Coupert-logo.svg) 
+![Coupert logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/226akQIz9AOKB882tuV50A/ad351ce7d275d8ce9b31341a6d5bced0/Coupert-logo.svg) 
 
 Coupert protects the customer experience and merchant relationships by blocking automated attacks and enhancing site performance with help from Cloudflare.
 

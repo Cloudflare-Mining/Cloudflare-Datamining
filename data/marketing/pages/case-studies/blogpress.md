@@ -28,7 +28,7 @@ Dan Baritchi, co-founder and CEO of Blog Press, along with his wife Jennifer, ha
 
 Response Time Improvement:
 
-![Blogpress-Response-Time-Graphic](//images.ctfassets.net/slt3lc6tev37/5emRfgeR9mgSooY48cK4Q6/cc409ca33a36d5d3b2c60fb0f71c0daa/Blogpress-Response-Time-Graphic.png)
+![Blogpress-Response-Time-Graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5emRfgeR9mgSooY48cK4Q6/cc409ca33a36d5d3b2c60fb0f71c0daa/Blogpress-Response-Time-Graphic.png)
 
 "This is where we saw Cloudflare really shine—taking our expensive WordPress pageviews and serving them directly from the Cloudflare regional data centers, without hitting our core servers for every pageview. Cloudflare still allows us the full control of managing all our systems via WordPress with all our custom configurations and optimizations. All plug-n-play. Big win," said Dan.
 
@@ -36,7 +36,7 @@ Over a typical 30 day period, theblogpress.com saw 5.5 million requests to their
 
 "The performance benefits were huge. We saw faster response times for all our visitors," said Dan. "Adding Cloudflare in front of your website is like adding a team of bouncers at your front door to check everyone on the way in, and turn away those people who are visiting you just to cause trouble," said Dan. "Do yourself a favor and try Cloudflare. I'm very glad we did. Even the free version is excellent, so you have no excuse to not try it."
 
-![Blog Press logo](https://images.ctfassets.net/slt3lc6tev37/78EA20eh0sqQOyWMm2M06M/6fc733d1d9a3149548172ff0502996cd/blogpress.png) 
+![Blog Press logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/78EA20eh0sqQOyWMm2M06M/6fc733d1d9a3149548172ff0502996cd/blogpress.png) 
 
 Cloudflare's advanced network helped cut pageview response time cut in half.
 

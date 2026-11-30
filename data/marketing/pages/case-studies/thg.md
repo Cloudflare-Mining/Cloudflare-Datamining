@@ -77,7 +77,7 @@ Describing Cloudflare as a "complete solution rather than a tool that only does 
 
 "When we started our engagement with Cloudflare, we were looking for a partnership that provided value end-to-end, enhancing every aspect of our operations," says Ingersoll. "We made the right choice. Cloudflare has an excellent history of not only promoting technological advances but delivering them. In a year we'll look back and say, 'Wow, I can't believe we ever lived without this.'" 
 
-![THG logo](https://images.ctfassets.net/slt3lc6tev37/41L02Mp1noJ3b0JBGEIuLV/3ad5f942c4b639b37e52a2be14869e4b/thg_logo.png) 
+![THG logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/41L02Mp1noJ3b0JBGEIuLV/3ad5f942c4b639b37e52a2be14869e4b/thg_logo.png) 
 
 Working with Cloudflare, international ecommerce technology group and brand owner THG reduced complexity and improved performance and deployment times for its internal and customer solutions
 

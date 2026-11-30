@@ -60,7 +60,7 @@ Looking ahead, ROIBest aims to deepen the company's collaboration with Cloudflar
 
 "AI is a field full of limitless potential," says Rey. "We look forward to exploring more innovative use cases with Cloudflare to create greater value for developers worldwide."
 
-![ROIBest logo](https://images.ctfassets.net/slt3lc6tev37/IPxnhZehWLFsbkAQZlSTT/99c4ebf4667a0987f071a71572f41675/ROI-Best-Logo.png) 
+![ROIBest logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/IPxnhZehWLFsbkAQZlSTT/99c4ebf4667a0987f071a71572f41675/ROI-Best-Logo.png) 
 
 Using Cloudflare's performance and security tools as well as the Cloudflare developer platform, ROIBest has delivered an exceptional application experience to hundreds of millions of users worldwide.
 

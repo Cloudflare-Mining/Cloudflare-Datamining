@@ -79,7 +79,7 @@ Looking ahead, Canva seeks to expand their use of the Cloudflare platform to sup
 
 "Cloudflare isn't just a vendor — they are a partner in how we solve problems, experiment safely, and move fast at scale," says Yates. "As Cloudflare continues to develop its products, we'll continue to examine each of them, and where it makes sense, we make them a part of the Canva platform."
 
-![Canva logo](https://images.ctfassets.net/slt3lc6tev37/4JYGVJ3E5jvHzfOCgLIDAT/a6de0a77f73c092ee4f4b074c741b07b/Canva-logo.png) 
+![Canva logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4JYGVJ3E5jvHzfOCgLIDAT/a6de0a77f73c092ee4f4b074c741b07b/Canva-logo.png) 
 
 Canva connects employees, protects user assets, and builds industry-leading visual communication and content creation in Cloudflare's connectivity cloud.
 

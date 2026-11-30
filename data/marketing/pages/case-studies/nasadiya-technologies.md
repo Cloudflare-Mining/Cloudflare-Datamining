@@ -64,7 +64,7 @@ Working together, the Nasadiya Technologies engineers have formed a close relati
 
 "Cloudflare is remarkably supportive, and we share a similar mindset — as a partner, they consider our success their own," says Kanekar. "With a single connectivity cloud platform, Cloudflare simplifies security and performance management, providing emerging startups with the time and peace of mind to concentrate on business growth."
 
-![Nasadiya Technologies logo](https://images.ctfassets.net/slt3lc6tev37/4gBR4S9BTjtuEvGU9HFX0B/846595fd8ac8b331cef1d2c10d72016c/Nasadiya_Technologies_Logo.png) 
+![Nasadiya Technologies logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4gBR4S9BTjtuEvGU9HFX0B/846595fd8ac8b331cef1d2c10d72016c/Nasadiya_Technologies_Logo.png) 
 
 Using Cloudflare's connectivity cloud, Nasadiya Technologies delivers content to readers across India and around the world while protecting its online publishing platform, against plagiarism.
 

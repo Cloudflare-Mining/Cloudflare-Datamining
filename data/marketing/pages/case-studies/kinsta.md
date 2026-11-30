@@ -48,7 +48,7 @@ According to Recktenwald, "After making the switch to Cloudflare for DDoS protec
 
 By automating the process of protecting against DDoS, managing SSL certificates, caching content, and hosting static sites, Cloudflare helps Kinsta concentrate on its customers and continue growing. Daniel Pataki, Kinsta's CTO, says, "Everything that we do is focused on building a solution that can scale while providing the level of service that our customers expect. Cloudflare solutions give us that scalability and free up our teams' time and energy to focus on proactive features and solutions."
 
-![Kinsta logo](https://images.ctfassets.net/slt3lc6tev37/1X1A0BFihIS8JMrYHBGmi2/1b831a3b9a0e2f2152da22dcbbb78a93/Kinsta_black.png) 
+![Kinsta logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1X1A0BFihIS8JMrYHBGmi2/1b831a3b9a0e2f2152da22dcbbb78a93/Kinsta_black.png) 
 
 Kinsta uses Cloudflare solutions to prevent DDoS attacks and provide a premium tailored hosting experience
 

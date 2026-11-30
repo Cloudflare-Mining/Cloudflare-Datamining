@@ -36,7 +36,7 @@ Cloudflare has also enabled Naranja to automate IaaS deployment and configuratio
 
 Naranja is also very satisfied with Cloudflare Argo. After using Argo Smart Routing, they saw a 20% to 30% improvement in load times. Currently, Naranja is starting to use Argo Tunnel and is moving more of its on-prem workloads to Cloudflare to obtain greater visibility and enhance the security of its legacy apps. They are also testing using Argo Tunnel as an intermediate connectivity layer with their VPN and WAN to connect their datacenter with their cloud instances, and they are performing testing on planned use cases for Cloudflare Workers, including header manipulation.
 
-![Naranja logo](https://images.ctfassets.net/slt3lc6tev37/5mfVbEkRkksxDUJ3YWOuE9/4485ab235edfd156d208bdb621f72c6f/tarjeta_naranja.png) 
+![Naranja logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5mfVbEkRkksxDUJ3YWOuE9/4485ab235edfd156d208bdb621f72c6f/tarjeta_naranja.png) 
 
 Cloudflare's performance and security solutions enable Naranja to confidently move forward with its digital transformation and cloud migration.
 

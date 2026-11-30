@@ -92,7 +92,7 @@ Over the course of the CDN migration and security upgrade, Cloudflare has become
 
 "Regardless of where I go in my career, Cloudflare will be at the top of the deck when it comes to providing solutions for digital real estate," he added. "With Cloudflare, we get what we asked for, and it costs what we expected. That's the kind of partnership I value."
 
-![FOSSIL logo](https://images.ctfassets.net/slt3lc6tev37/7dH4UkflbiWORXMav8gK1I/3184fadd4d94934a83382702985dc45f/Fossil_Logo.png) 
+![FOSSIL logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7dH4UkflbiWORXMav8gK1I/3184fadd4d94934a83382702985dc45f/Fossil_Logo.png) 
 
 Fossil Group strengthened security, eliminated legacy vendor inefficiencies, and accelerated ecommerce platform performance with Cloudflare
 

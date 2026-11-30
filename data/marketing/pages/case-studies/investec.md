@@ -48,7 +48,7 @@ For Investec, forming relationships that improve both performance and innovation
 
 "Cloudflare mirrored our own vision to create a digital platform that integrated multiple services into a one-stop solution with a great user experience, great security, and great functionality," says Naidoo. "They immediately understood where we wanted to go, and that is why our relationship has prospered. The real benefit of this partnership has come from the people." 
 
-![Investec logo](https://images.ctfassets.net/slt3lc6tev37/5gmj8XeGRwMM303mfaQmjb/0c867bf8af8065f7bbf423336cd95bb6/investec_logo.png) 
+![Investec logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5gmj8XeGRwMM303mfaQmjb/0c867bf8af8065f7bbf423336cd95bb6/investec_logo.png) 
 
 Investec uses the Cloudflare security and developer platform to power and secure its suite of bespoke digital financial solutions
 

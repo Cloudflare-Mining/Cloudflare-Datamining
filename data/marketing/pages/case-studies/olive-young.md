@@ -1,7 +1,7 @@
 ---
 title: Olive Young &amp; Cloudflare | Customer Story
 description: How Olive Young integrated its global retail infrastructure through Cloudflare, implementing AI bot defense and an ultra-low latency network to accelerate the worldwide expansion of K-Beauty from Korea.
-image: https://images.ctfassets.net/slt3lc6tev37/7JwE8CA9ArmutPHVqFeaqm/9bafd8ea83388c5f447f29810021fc72/OliveYoung-Meta.jpg
+image: https://cf-assets.www.cloudflare.com/slt3lc6tev37/7JwE8CA9ArmutPHVqFeaqm/9bafd8ea83388c5f447f29810021fc72/OliveYoung-Meta.jpg
 ---
 
 # Olive Young
@@ -63,7 +63,7 @@ Olive Young is using the launch of its first U.S. offline store (scheduled for M
 
 "Olive Young's future lies in meeting customers worldwide beyond Korea, and Cloudflare is the most reliable partner in resolving complex global network and security issues that come with that journey. Based on the next-generation network architecture we're building together, we will set a new standard for the global retail market," concluded **Taekeun Lee, SRE Engineer at Olive Young**
 
-![Olive Young logo](https://images.ctfassets.net/slt3lc6tev37/62tMdNDOpMJr0RSYUxJIt8/e9cd1beeeb399e706898337547cd1da3/OliveYoung-Logo.png) 
+![Olive Young logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/62tMdNDOpMJr0RSYUxJIt8/e9cd1beeeb399e706898337547cd1da3/OliveYoung-Logo.png) 
 
 Olive Young scaled K-Beauty globally by using Cloudflare to integrate its infrastructure, leveraging AI bot defense and ultra-low latency for a faster, more secure retail experience.
 

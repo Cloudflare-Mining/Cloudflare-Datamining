@@ -48,7 +48,7 @@ The Wikimedia team continues to be impressed with Cloudflare's responsiveness wh
 
 "Cloudflare has reliable infrastructure and an extremely competent and responsive team. They are well-positioned to deflect even the largest of attacks," adds Ingersoll.
 
-![Wikimedia Foundation logo](https://images.ctfassets.net/slt3lc6tev37/7i7wo9ehGsB6Hdg1v6yplL/f3d2c8db7b2aefe9bca16c152f659c91/Wikimedia_Foundation_Logo.png) 
+![Wikimedia Foundation logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7i7wo9ehGsB6Hdg1v6yplL/f3d2c8db7b2aefe9bca16c152f659c91/Wikimedia_Foundation_Logo.png) 
 
 Cloudflare Magic Transit got Wikimedia's network back online after a massive DDoS attack, and it continues to safeguard the security and reliability of their data centers.
 

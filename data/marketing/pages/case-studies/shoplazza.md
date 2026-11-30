@@ -36,7 +36,7 @@ SHOPLAZZA needs not only speed, but also the security of access without affectin
 
 Currently, in addition to CDN and DDoS Protection, SHOPLAZZA also uses a series of Cloudflare products, including Argo, Spectrum, SSL for SaaS Providers, and Cloudflare Workers to achieve agile, 100% secure and low-latency global access while saving costs. In the future, SHOPLAZZA looks forward to maintaining a long-term partnership with Cloudflare to jointly serve global B2C ecommerce.
 
-![SHOPLAZZA logo](https://images.ctfassets.net/slt3lc6tev37/4aZQki67WK4C2No0RXIfmB/87808aa7c3fdbd6020f65bdbbf9179fa/shoplazza.png) 
+![SHOPLAZZA logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4aZQki67WK4C2No0RXIfmB/87808aa7c3fdbd6020f65bdbbf9179fa/shoplazza.png) 
 
 SHOPLAZZA uses Cloudflare network and security solutions to optimize speed, block attacks and provide a better experience for consumers and 360,000+ merchants globally
 

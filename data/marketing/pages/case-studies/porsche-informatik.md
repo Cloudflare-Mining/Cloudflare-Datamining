@@ -89,7 +89,7 @@ Porsche Informatik plans to continue driving innovation toward a holistic online
 
 "Cloudflare is an industry leader in connectivity — it already monitors and secures a very large portion of the world's Internet traffic and few other platforms can make sense of what is happening online on such a grand scale," says Schulmeister. "As we continue to innovate, Cloudflare is uniquely equipped to meet the challenge that AI presents in a way that is secure, scalable, and easily managed from a single access point."
 
-![Porsche Informatik logo](https://images.ctfassets.net/slt3lc6tev37/6tIRWGdanbxYwC3qKrRzi2/83da524691501a73abd23fb4e72c2ee6/POI_Informatik_Logo_800_schwarz_px__2_.png) 
+![Porsche Informatik logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6tIRWGdanbxYwC3qKrRzi2/83da524691501a73abd23fb4e72c2ee6/POI_Informatik_Logo_800_schwarz_px__2_.png) 
 
 Porsche Informatik relies on Cloudflare to manage traffic for its brand and dealer network, protect its websites from the internet, and automate cloud migration tasks
 

@@ -38,7 +38,7 @@ Edgemesh also takes advantage of Cloudflare Load Balancing when testing changes 
 
 Cloudflare solutions enable Edgemesh's software to achieve higher performance and scalability, but Loveless says that is not the only reason they use Cloudflare. "Cloudflare gives us the security and the scale that we need to deliver software to customers around the globe."
 
-![Edgemesh logo](https://images.ctfassets.net/slt3lc6tev37/5oLwgdSkTOHma3fJWKabyN/6b3feae1be257850b485351a380befad/Edgemesh_Logo_-_With_Label.svg) 
+![Edgemesh logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5oLwgdSkTOHma3fJWKabyN/6b3feae1be257850b485351a380befad/Edgemesh_Logo_-_With_Label.svg) 
 
 Edgemesh uses Cloudflare Workers to improve eCommerce performance with advanced client-side solution 
 

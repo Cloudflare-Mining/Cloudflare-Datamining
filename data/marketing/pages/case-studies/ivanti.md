@@ -26,7 +26,7 @@ Ivanti now uses Cloudflare for DNS, Content Delivery, Web Optimization, and Secu
 
 Today, Ivanti uses Cloudflare's WAF (Web Application Firewall) and Rate Limiting to protect their site and keep it up and running for their users. Cloudflare's WAF leverages threat intelligence from millions of Internet properties on the network, ensuring Ivanti is protected from the latest known vulnerabilities and attacks. Additionally, Ariotti articulated "We are using Rate limiting currently to prevent a flood of requests that would result in 4xx or 5xx responses, which would allow an attacker to bypass the cache and potentially overwhelm the origin servers knocking our site offline." As a security software company, Ivanti knows the importance of keeping customer data safe and keeping Internet assets protected. Ariotti explained that "We sell security software, so we know how important a business's reputation is in the security business. Cloudflare takes care of our site security helping keep up our reputation and allowing us to be more productive by focussing our resources on our core business."
 
-![Ivanti  logo](https://images.ctfassets.net/slt3lc6tev37/41vDd87Jv22e2SWo6EMic8/b03c0253b137b82ff0815aeef194cec7/ivanti.svg) 
+![Ivanti  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/41vDd87Jv22e2SWo6EMic8/b03c0253b137b82ff0815aeef194cec7/ivanti.svg) 
 
 Ivanti replaces 5 separate vendors with Cloudflare
 

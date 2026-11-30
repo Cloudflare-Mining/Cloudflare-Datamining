@@ -68,7 +68,7 @@ With Premium Success, MGC has direct access to Cloudflare experts, who help conv
 
 Pleased with both the integration procedure and the results that working with Cloudflare has netted so far, the MGC team is excited about the prospect of using additional services in the future. "Implementing Zero Trust gave us the opportunity to learn about other services Cloudflare offers." says the division manager, explaining that they are particularly interested in paid log management and Data Loss Prevention (DLP) to help strengthen information protection, and are currently looking for ways to efficiently integrate these into their existing frameworks.
 
-![Mitsubishi Gas Chemical logo](https://images.ctfassets.net/slt3lc6tev37/k0UddpOiw9auxxtUuvdpO/183dd653c89cef3a688c13ae0e13582b/Mitsubishi_Gas_Chemical_Logo.png) 
+![Mitsubishi Gas Chemical logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/k0UddpOiw9auxxtUuvdpO/183dd653c89cef3a688c13ae0e13582b/Mitsubishi_Gas_Chemical_Logo.png) 
 
 Mitsubishi Gas Chemical streamlines secure global access with Cloudflare Zero Trust, gaining dedicated egress IPs and simplifying day-to-day operations.
 

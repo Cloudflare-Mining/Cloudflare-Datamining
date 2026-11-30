@@ -64,7 +64,7 @@ For PhonePe, where network and security issues directly affect their customers a
 
 "It is comforting to have Cloudflare to tell us exactly what is happening, why it happened, and how the support team is coming together to fix it," says Engineer. "While no company can guarantee perfection, how they react to problems shows you their true character, and Cloudflare's character is impeccable."
 
-![PhonePe logo](https://images.ctfassets.net/slt3lc6tev37/3Vjcj5r39nYQK9FAZ6tx1i/15048294cd989a6e460a61e56ad73d3e/PhonePe-horizontal-small2.png) 
+![PhonePe logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3Vjcj5r39nYQK9FAZ6tx1i/15048294cd989a6e460a61e56ad73d3e/PhonePe-horizontal-small2.png) 
 
 PhonePe protects over 33 million merchants and provides a frictionless and low-latency customer experience to over 400 million registered users, using Cloudflare.
 

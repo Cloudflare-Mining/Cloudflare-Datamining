@@ -52,7 +52,7 @@ The backbone of Cloudflare application services, the [Web Application Firewall (
 
 Clarke agrees, adding, "Cloudflare and Project Galileo have been so incredibly helpful, at a time we needed it most, providing us with reliable, reputable, and actionable advice we simply did not have access to otherwise. The impact of these attacks could have been far worse without Cloudflare and Project Galileo." 
 
-![UN Women Australia logo](https://images.ctfassets.net/slt3lc6tev37/2t9NMTQcQuozfJoSoH2UO5/1d2872028d269f16f8ad60078d199486/UNWA_Logo_RGB.png) 
+![UN Women Australia logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2t9NMTQcQuozfJoSoH2UO5/1d2872028d269f16f8ad60078d199486/UNWA_Logo_RGB.png) 
 
 UN Women Australia turned to Project Galileo to mitigate malicious bots that threatened its online security. 
 

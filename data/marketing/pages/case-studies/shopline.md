@@ -66,7 +66,7 @@ Summarizing SHOPLINE's three-year engagement with Cloudflare, Wu concludes:
 
 "Since day one, we have received so much assistance and support from Cloudflare. It is a partnership that provides better, safer, and more simplified service for every SHOPLINE user." 
 
-![SHOPLINE logo](https://images.ctfassets.net/slt3lc6tev37/1k7k83tXImtXhR0AieLvJ2/1c36b410809efc67b17b48caaa9fd729/shoplinelogo.png) 
+![SHOPLINE logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1k7k83tXImtXhR0AieLvJ2/1c36b410809efc67b17b48caaa9fd729/shoplinelogo.png) 
 
 International web ecommerce platform SHOPLINE secures merchant websites and ensures peak performance for merchants everywhere using Cloudflare. 
 

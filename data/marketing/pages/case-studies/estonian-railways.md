@@ -80,7 +80,7 @@ He adds, "We need to separate the network paths that employees and partners use 
 
 "Transitioning legacy architecture isn't easy," Tammer concludes. "Each business use case is very nuanced, and it's not one-size-fits-all. However, Cloudflare provides the toolbox we need to modernize our approach."
 
-![Estonian Railways logo](https://images.ctfassets.net/slt3lc6tev37/5g3RFVSGwVYo8xce59SNhL/6e8c6abecb1d0f8bca78d6639a7d6794/estonian.png) 
+![Estonian Railways logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5g3RFVSGwVYo8xce59SNhL/6e8c6abecb1d0f8bca78d6639a7d6794/estonian.png) 
 
 Estonian Railways reduces complexity by modernizing application access and network security with Cloudflare
 

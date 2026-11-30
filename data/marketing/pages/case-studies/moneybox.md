@@ -42,7 +42,7 @@ By leveraging Platform as a Service (PaaS) solutions such as Cloudflare and publ
 
 In addition to enhancing Moneybox's security posture, Cloudflare is a key partner in Moneybox's ambitious plans to continually disrupt the financial services space through non-stop innovation and a fanatical focus on its customers. 
 
-![Moneybox logo](https://images.ctfassets.net/slt3lc6tev37/79jkJrNF7RBF63D3eFegdC/808487a75320126f60901bfa8a92474d/moneybox_logo.png) 
+![Moneybox logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/79jkJrNF7RBF63D3eFegdC/808487a75320126f60901bfa8a92474d/moneybox_logo.png) 
 
 Moneybox shields infrastructure and keeps business moving with Zero Trust solutions from Cloudflare
 

@@ -8,7 +8,7 @@ image: https://www.cloudflare.com/preview.png
 
 > #### "  The continual release of new features which reduce our overall infrastructure, improve the end user experience, and mitigate attacks means that Cloudflare continually exceeds our expectations. " 
 
-![rte-graphic](//images.ctfassets.net/slt3lc6tev37/6brDmf9PlSOKCOCYgWwcGC/6c7fe6c74a0bb271923d6bbfe4eaee1e/rte-graphic.png)
+![rte-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6brDmf9PlSOKCOCYgWwcGC/6c7fe6c74a0bb271923d6bbfe4eaee1e/rte-graphic.png)
 
 [RTE](https://www.rte.ie/) is Ireland's national public-service media organization – on television, radio, online and mobile. Their mission is to deliver the most-trusted, independent, Irish news service, accurate and impartial, for the connected age. They reflect Ireland's cultural and regional diversity and enable public access to major events.
 
@@ -24,7 +24,7 @@ RTÉ ultimately chose to enlist Cloudflare's internet security services. As Kenn
 
 Cloudflare's security is not only easy to use and affordable, but it also fits RTÉ's requirements perfectly. "Having not seen a DDoS since signing up, we are very happy." Kennedy stated, "Knowing that in the event of a DDoS we can rapidly increase the protection level, or change page rules, gives us significant assurance that we can keep our public facing services online no matter what."
 
-![RTE logo](https://images.ctfassets.net/slt3lc6tev37/X7cKK6rSsoIsQCgmYGyYW/53c8643ab6daa2a8b7f1313f4c6c42d6/rte.svg) 
+![RTE logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/X7cKK6rSsoIsQCgmYGyYW/53c8643ab6daa2a8b7f1313f4c6c42d6/rte.svg) 
 
 Cloudflare protects Ireland's most trusted news source from online attacks.
 

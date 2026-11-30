@@ -60,7 +60,7 @@ With smoother deployments and less time spent on maintenance, the studio is focu
 
 Cloudflare's edge network and serverless architecture allow the studio to scale seamlessly as their user base and feature set expand. "This foundation not only supports current growth but also positions us to quickly evolve our platform, introduce new offerings, and confidently enter new markets — ensuring we remain future-ready," says Kane.
 
-![Volcano Studio logo](https://images.ctfassets.net/slt3lc6tev37/10KzhmOLx42ORsw61wGPsT/c494e3ec0535effa39a64ed72f8343d5/Volcano-studio-case-study-logo.png) 
+![Volcano Studio logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/10KzhmOLx42ORsw61wGPsT/c494e3ec0535effa39a64ed72f8343d5/Volcano-studio-case-study-logo.png) 
 
 Volcano Studio builds a blockchain-based gaming experience on the Cloudflare platform, while enhancing security, improving reliability and performance, and controlling costs.
 

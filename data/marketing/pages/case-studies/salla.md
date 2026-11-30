@@ -52,7 +52,7 @@ Salla's partnership with Cloudflare has been transformative, significantly enhan
 
 "Our vision at Salla remains focused on continuous improvement and innovation, with a strong emphasis on security, scalability, and stability to build trust and reliability," Alkhwlani says. "As we scale our business, Cloudflare will continue playing a significant role in providing the support we need to achieve our goals."
 
-![Salla logo](https://images.ctfassets.net/slt3lc6tev37/15wNrpnBUhsUM7FHQUqbsG/e012b923183e62fdf0aa3b4abb6bbe06/sallalogo.png) 
+![Salla logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/15wNrpnBUhsUM7FHQUqbsG/e012b923183e62fdf0aa3b4abb6bbe06/sallalogo.png) 
 
 Discover how Salla enhanced their platform security, improved content delivery, and streamlined operations across the Middle East and Europe with Cloudflare.
 

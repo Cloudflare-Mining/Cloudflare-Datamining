@@ -63,7 +63,7 @@ Moving forward, Bumrungrad plans to use their partnership with Cloudflare to con
 
 "The standard of Cloudflare services is great, and they keep improving," concludes Ua-Anant. "We are looking forward to exploring new Cloudflare offerings that we can use to enhance future application development."
 
-![Bumrungrad International Hospital logo](https://images.ctfassets.net/slt3lc6tev37/4Tbsku4NNv9btQloshwHMx/7a31f641247d64fd9fc514eae5b9371a/bumrungrad_logo.svg) 
+![Bumrungrad International Hospital logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4Tbsku4NNv9btQloshwHMx/7a31f641247d64fd9fc514eae5b9371a/bumrungrad_logo.svg) 
 
 Bumrungrad International hospital uses Cloudflare Application Services, including Waiting Room to ensure their online patient services are secure, performant, and compliant
 

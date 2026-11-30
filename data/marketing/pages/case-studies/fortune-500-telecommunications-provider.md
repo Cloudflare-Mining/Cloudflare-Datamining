@@ -51,7 +51,7 @@ Bringing together security for application and Internet access is an important [
 
 As it continues to shift away from on-premise environments, the company views simplifying security in the cloud with vendors like Cloudflare as essential to long-term excellence in its industry.
 
-![Fortune 500 Telecommunications Provider logo](https://images.ctfassets.net/slt3lc6tev37/7F2dGp27o3jJxNASQb4G34/be39306aa25720ce57c687670215bbb3/Fortune_500_Telecommunications_Provider_resized.png) 
+![Fortune 500 Telecommunications Provider logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7F2dGp27o3jJxNASQb4G34/be39306aa25720ce57c687670215bbb3/Fortune_500_Telecommunications_Provider_resized.png) 
 
 European telecommunications provider secures application and Internet access with Cloudflare Zero Trust to accelerate cloud migration and shed legacy tooling
 

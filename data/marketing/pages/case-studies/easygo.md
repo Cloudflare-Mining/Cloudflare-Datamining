@@ -64,7 +64,7 @@ Easygo and Cloudflare have formed a partnership that extends beyond the traditio
 
 "There is an engineering companionship there. We're doing some really interesting work with the Cloudflare product teams," McKinnon says. "Cloudflare and Easygo are birds of a feather — world-class engineers putting our heads together to achieve great things."
 
-![Easygo logo](https://images.ctfassets.net/slt3lc6tev37/32K0zesbujRxJZIlSmL9Lw/c7a4b6f2a7f05cb57300b73a42b5a05f/easygo-logo.png) 
+![Easygo logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/32K0zesbujRxJZIlSmL9Lw/c7a4b6f2a7f05cb57300b73a42b5a05f/easygo-logo.png) 
 
 Easygo enhances security and empowers rapid global growth across its KICK and Stake platforms with Cloudflare.
 

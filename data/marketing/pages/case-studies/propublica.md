@@ -28,7 +28,7 @@ To implement the Baconator, ProPublica and Happy Cog turned to Cloudflare Worker
 
 In the Baconator, Workers and Workers KV act as a reverse proxy for ProPublica's primary webserver. When a story is created or updated, a new task is added to a queue. When a Queue Worker processes this task, it requests a copy of the page's HTML from the origin server and stores it in Workers KV. When a reader requests a page, they receive the cached copy from Workers KV. If the age of the cached page exceeds a threshold, the cache is still served, but a background queue item is created to refresh the cached page from the origin.
 
-![Baconator](//images.ctfassets.net/slt3lc6tev37/6LzX66vLJmsaOfz0YCIEDD/b2a8cd7675b21fc90421ca203c175018/Screen_Shot_2021-05-19_at_6.13.33_PM.png)
+![Baconator](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6LzX66vLJmsaOfz0YCIEDD/b2a8cd7675b21fc90421ca203c175018/Screen_Shot_2021-05-19_at_6.13.33_PM.png)
 
 This approach provides a number of benefits to ProPublica. One is that user traffic never touches ProPublica's origin servers, but instead interacts with Cloudflare's high-capacity global edge network. This means high traffic volumes have little impact on [site performance](https://www.cloudflare.com/retail/). Since implementing Workers for caching ProPublica's time-to-first-byte (TTFB) is 50% faster than before. 
 
@@ -42,7 +42,7 @@ Weinberg is also happy about the visibility and tooling Workers makes available.
 
 For ProPublica, the accessibility of its website is a primary priority. Using Cloudflare Workers, ProPublica and Happy Cog designed and built a system that promised constant website availability even in the face of sudden traffic surges. According to Sharpe, "With Workers, we now have the guarantee that our origin would be protected from high traffic volumes. Our readers depend on us, and Workers has been the solidly reliable platform we needed to deliver for them." 
 
-![ProPublica logo](https://images.ctfassets.net/slt3lc6tev37/1s9if3EyH8f1ig9BQKy570/193b79acf5f6c0cfb0a9685e023fef7c/logo_propublica.svg) 
+![ProPublica logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1s9if3EyH8f1ig9BQKy570/193b79acf5f6c0cfb0a9685e023fef7c/logo_propublica.svg) 
 
 ProPublica uses Cloudflare Workers for a webpage caching system that helps guarantee availability and avoids cache stampedes
 

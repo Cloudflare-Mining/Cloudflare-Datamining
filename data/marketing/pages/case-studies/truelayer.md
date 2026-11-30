@@ -58,7 +58,7 @@ Explaining TrueLayer's intention to continue development with Cloudflare as a pa
 
 "Like TrueLayer, Cloudflare is very dynamic — they are constantly developing, releasing, and improving their services. They are very modern in their approach to customer support and the way they present information. Cloudflare is also easy to use, has an edge network, and a provider for Terraform — three things every DevOps wants." 
 
-![TrueLayer logo](https://images.ctfassets.net/slt3lc6tev37/3gyuFpouzx2kTp4i35b8b4/93e2cce00fdad2b1020ecdbf41adfb43/truelayer_logo.png) 
+![TrueLayer logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3gyuFpouzx2kTp4i35b8b4/93e2cce00fdad2b1020ecdbf41adfb43/truelayer_logo.png) 
 
 TrueLayer secures open-banking APIs, protects end-user information, and improves access to internal resources with Cloudflare Zero Trust
 

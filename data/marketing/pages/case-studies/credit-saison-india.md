@@ -56,7 +56,7 @@ Ultimately, Credit Saison India's relationship with Cloudflare has helped the gr
 
 "Working with Cloudflare has been a great experience," says Pathi. "The team in India is proactive and customer-focused, always engaging us and bringing new ideas to the table to ensure we're getting the most out of our investment."
 
-![Credit Saison India logo](https://images.ctfassets.net/slt3lc6tev37/uJLCEqmmePZftiGT4vpgy/7d4685f68179c18e6f1fedcf8339b0db/CreditSaisonLogo_Transparent.png) 
+![Credit Saison India logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/uJLCEqmmePZftiGT4vpgy/7d4685f68179c18e6f1fedcf8339b0db/CreditSaisonLogo_Transparent.png) 
 
 Credit Saison India partnered with Cloudflare to scale up their shopfronts, workforce, and customer base without costly infrastructure upgrades.
 

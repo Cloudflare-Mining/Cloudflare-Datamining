@@ -54,7 +54,7 @@ Ueeshop continued looking for ways to grow more efficiency, and they turned to t
 
 Overall, Liu says, "If I were to tell others about my experience, I would say that Cloudflare's products and team are really great. If you need a similar solution, Cloudflare is undoubtedly the best choice."
 
-![Ueeshop logo](https://images.ctfassets.net/slt3lc6tev37/1kIkfECpRaBp3GV5AAl1M0/d9740fa89356703684c9618107529b46/Ueeshop_LOGO_English__绿字白底.jpg) 
+![Ueeshop logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1kIkfECpRaBp3GV5AAl1M0/d9740fa89356703684c9618107529b46/Ueeshop_LOGO_English__绿字白底.jpg) 
 
 With Cloudflare, Ueeshop stops attacks, stays online, and reduces their expenditures to make sure ecommerce businesses built on their platform can serve a global audience.
 

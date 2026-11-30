@@ -46,7 +46,7 @@ Systems Engineer, Auto Trader
 
 Along with the convenience of a cloud-based solution, Auto Trader has seen marked improvements in performance: its previous DNS provider Verisign averaged 20-25ms of latency — with Cloudflare, that's fallen to just 10-13ms — an improvement of 50%.
 
-![DNS Latency - Auto Trader - Lower is Better](//images.ctfassets.net/slt3lc6tev37/1mxAPYfQamD7VBV0ZEaxun/64ba093e164b9402cb57bfd4e9f8bdfa/DNS_Latency_-_Auto_Trader_-_Lower_is_Better.png)
+![DNS Latency - Auto Trader - Lower is Better](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1mxAPYfQamD7VBV0ZEaxun/64ba093e164b9402cb57bfd4e9f8bdfa/DNS_Latency_-_Auto_Trader_-_Lower_is_Better.png)
 
 Security has also been a vital component to Auto Trader's migration, which leverages Cloudflare's WAF — powered by the collective intelligence of millions of Internet properties on Cloudflare's network — to defend against hostile actors.
 
@@ -64,7 +64,7 @@ _---_
 
 _Learn more about [Cloudflare's suite of security and performance products](https://www.cloudflare.com/application-services/products/)._
 
-![Auto Trader UK logo](https://images.ctfassets.net/slt3lc6tev37/DdYpSuD2dQxsitdMpgNUC/4dae62c08653501820891b573dd43b6e/6261c7bb2152499fb8c6006c9b8497c4.jpg) 
+![Auto Trader UK logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/DdYpSuD2dQxsitdMpgNUC/4dae62c08653501820891b573dd43b6e/6261c7bb2152499fb8c6006c9b8497c4.jpg) 
 
 Auto Trader turned to Cloudflare to power its migration from on-prem to the Cloud.
 

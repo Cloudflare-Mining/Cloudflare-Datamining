@@ -44,7 +44,7 @@ The company also receives large volumes of automated bot traffic. Cracked versio
 
 Cloudflare's connectivity cloud provides a range of flexible, integrated services that an organization can quickly roll out, customize, and scale. SYBO has taken advantage of this fact to expand and further optimize its gameplay experiences. According to Duggan, "Cloudflare's connectivity cloud helped us to evolve our business. Switching to Argo Smart Routing saved resources that allowed us to move to R2 and explore new opportunities." SYBO is excited to see how other Cloudflare solutions, such as Waiting Room, could enable the company to host events or campaigns that would have previously been impossible.
 
-![SYBO logo](https://images.ctfassets.net/slt3lc6tev37/6GX9wBo9TOdg0ty8AqIvUd/500b07b8272ded9b5c32f3618b04d506/sybo_logo.png) 
+![SYBO logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6GX9wBo9TOdg0ty8AqIvUd/500b07b8272ded9b5c32f3618b04d506/sybo_logo.png) 
 
 Cloudflare's connectivity cloud optimizes performance for mobile users and enhances the Subway Surfers gameplay experience
 

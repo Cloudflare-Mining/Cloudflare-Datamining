@@ -58,7 +58,7 @@ Moving forward, Hersh would like to expand BridgerPay's use of Workers so that t
 
 Cohen sees BridgerPay's partnership with Cloudflare as integral to BridgerPay's continued growth. "Security keeps many CEOs awake at night, but with Cloudflare in place, I sleep soundly. One of the most important things we can offer to our merchants is the confidence that we have the highest levels of security in place. Cloudflare gives us that confidence, and with it, we can continue scaling."
 
-![BridgerPay logo](https://images.ctfassets.net/slt3lc6tev37/13LSF7fO5TLVWfBh4ofjby/d0d6b9282436579b242e4c8b4f55e6fd/bridgerpay.png) 
+![BridgerPay logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/13LSF7fO5TLVWfBh4ofjby/d0d6b9282436579b242e4c8b4f55e6fd/bridgerpay.png) 
 
 Cloudflare Access allow BridgerPay's global ecommerce merchants to follow a Zero Trust model and securely connect to their online stores
 

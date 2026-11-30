@@ -36,7 +36,7 @@ The last thing Radloff and her teachers needed to worry about was a DDoS attack.
 
 At the time of this interview, Godwin Heights was approaching the one-year anniversary of its last DDoS attack. "Cloudflare Magic Transit has made a huge difference to Godwin Heights Public School District. Last year, I had to sit at my desk and monitor for DDoS attacks. This year, I can focus on other duties because Magic Transit blocks these attacks."
 
-![Godwin Heights Public School District logo](https://images.ctfassets.net/slt3lc6tev37/2uDLXiqjqBCsoDlOmnAcwl/69f273730170bee0dee687e835644e3c/Godwin_Heights_PSD_2.png) 
+![Godwin Heights Public School District logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2uDLXiqjqBCsoDlOmnAcwl/69f273730170bee0dee687e835644e3c/Godwin_Heights_PSD_2.png) 
 
 Cloudflare Magic Transit put a halt to frequent DDoS attacks that were taking Godwin Heights Public School's classrooms offline and consuming student learning time.
 

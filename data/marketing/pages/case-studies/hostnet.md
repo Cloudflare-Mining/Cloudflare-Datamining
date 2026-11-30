@@ -36,7 +36,7 @@ Cloudflare powered sites on Hostnet Brazil enjoy 51% bandwidth savings, decreasi
 
 Linden adds that when a Hostnet client opens an account their content is automatically replicated on the Cloudflare network, improving page load times, security, and search engine (SEO) results.
 
-![Hostnet logo](https://images.ctfassets.net/slt3lc6tev37/2iNgRDVKJu40AIWYcgWAgS/dea269e20b71708b4cee88d30765023b/hostnet.png) 
+![Hostnet logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2iNgRDVKJu40AIWYcgWAgS/dea269e20b71708b4cee88d30765023b/hostnet.png) 
 
 Hostnet selects Cloudflare to bullet-proof its entire infrastructure.
 

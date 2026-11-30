@@ -40,7 +40,7 @@ Cloudflare won in terms of usability as well. Bronnhuber says, "You click on the
 
 KUKA is known for its inventive culture and ability to adapt to market needs. By partnering with Cloudflare, KUKA ensures that its corporate websites are accessible to its customers and are armed with protections against evolving cyber threats. Fürst says, "Cloudflare is in tune with the way we work: agile and outcome-driven. Their solutions and support save valuable time and allow us to put the focus back on really advancing rather than just defending our status quo against attacks."
 
-![KUKA logo](https://images.ctfassets.net/slt3lc6tev37/4U1pgVSfHbRBk6bSVfnJu1/14686b4bc029808ac954bd38b15f3fe8/KUKA_Logo.svg) 
+![KUKA logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4U1pgVSfHbRBk6bSVfnJu1/14686b4bc029808ac954bd38b15f3fe8/KUKA_Logo.svg) 
 
 KUKA relies on Cloudflare solutions to automatically identify and block cyberattacks and improve the performance of its key web properties
 

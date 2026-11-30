@@ -34,7 +34,7 @@ Happn also uses Cloudflare's Web Application Firewall (WAF) to protect their API
 
 Happn also enjoys the benefit of Cloudflare's IPv6 gateway, which ensures Happn is forward compatible with the network and app requirements of the future while maintaining their existing hardware ([as Apple start to transition to IPv6-only network services in iOS 9](https://blog.cloudflare.com/supporting-the-transition-to-ipv6-only-networking-services-for-ios/)). Plus, Happn uses Cloudflare's DNS Analytics to gain deeper insight into their DNS traffic. Falzon noted "We were interested in this feature because I like visibility into critical competencies like DNS. We're very happy with Cloudflare's existing DNS service, and now we have deeper information about DNS request volume and geographies."
 
-![Happn logo](https://images.ctfassets.net/slt3lc6tev37/7vJXeKtd8QsGgmSKOMMomE/cfdff8de1d1869afe844c7252ad9aaf9/happn.png) 
+![Happn logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7vJXeKtd8QsGgmSKOMMomE/cfdff8de1d1869afe844c7252ad9aaf9/happn.png) 
 
 Happn enjoys peace of mind knowing they're safe from online attacks.
 

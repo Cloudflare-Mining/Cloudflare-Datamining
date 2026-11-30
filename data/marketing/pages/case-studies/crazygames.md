@@ -52,7 +52,7 @@ CrazyGames has been a Cloudflare customer for almost 10 years. The relationship 
 
 "Cloudflare is reliable, incredibly easy to set up, and it scales with you however big you can grow," says Mertens. "Anyone who has a small website but they're starting to see traction, I would say use Cloudflare, enable it, and you don't have to think about it for three years. And then if you're really big, Cloudflare is still good."
 
-![CrazyGames logo](https://images.ctfassets.net/slt3lc6tev37/2mkiv03JURdnN8HtkFVqR8/678887e7dc573b46f4cc93fd2673e019/crazygames_logo.png) 
+![CrazyGames logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2mkiv03JURdnN8HtkFVqR8/678887e7dc573b46f4cc93fd2673e019/crazygames_logo.png) 
 
 CrazyGames keeps a global free-to-play gaming platform stable and fast for 50 million monthly users using Cloudflare, mitigating 25 million threats a month with a team of just 50 people.
 

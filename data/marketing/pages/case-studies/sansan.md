@@ -46,7 +46,7 @@ Sansan has received a positive response to the rollout of Cloudflare's applicati
 
 "Sansan currently uses Cloudflare Cache for a few services to improve service levels and reduce costs," says Matsuda. "This has led to a 20% reduction in the load on our origin servers. We intend to take this further to improve service quality and cost efficiency by integrating Cloudflare Workers alongside Cache."
 
-![Sansan logo](https://images.ctfassets.net/slt3lc6tev37/RZeql4RtQNSiF1CN8vnii/0aee60bc8c5ce3c72e611d2d836597f9/Sansan_Logo.jpg) 
+![Sansan logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/RZeql4RtQNSiF1CN8vnii/0aee60bc8c5ce3c72e611d2d836597f9/Sansan_Logo.jpg) 
 
 Sansan transitioned to a single integrated solution with Cloudflare, standardising security measures across the company, streamlining operations, and reducing costs.
 

@@ -22,7 +22,7 @@ In August 2015, Discord came to Cloudflare just as they hit 25,000 concurrent us
 
 By using Cloudflare Discord continually saves hundreds of thousands in hardware and bandwidth costs, while providing their users with higher performance and a more secure and reliable application.
 
-![Discord logo](https://images.ctfassets.net/slt3lc6tev37/6tQS6UCCSAYysuY4OIc8sY/135f2e4fb4f46ba6364a55f09bc135a4/discord.svg) 
+![Discord logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6tQS6UCCSAYysuY4OIc8sY/135f2e4fb4f46ba6364a55f09bc135a4/discord.svg) 
 
 As Discord experiences explosive growth, they're thankful Cloudflare helps keep bandwidth & hardware costs down and web performance high.
 

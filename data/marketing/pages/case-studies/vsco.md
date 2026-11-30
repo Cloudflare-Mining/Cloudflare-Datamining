@@ -8,7 +8,7 @@ image: https://www.cloudflare.com/preview.png
 
 > #### "  Integrating AI with Cloudflare has been central to our recent strategy. We just launched VSCO Canvas, a mood board tool for photographers and visual creators to ideate and collaborate with their clients using generative AI to explore shot ideas in real time. Powered by Workers AI, it delivers a dynamic, creative experience that feels limitless, while remaining secure and easily scalable as traffic changes. " 
 
-![about-vsco-og-image](//images.ctfassets.net/slt3lc6tev37/7ACtqLrH8PYuKuOXAkOgE5/bf445f806cc4dacdc9268fb5b2544a9a/about-vsco-og-image.png)
+![about-vsco-og-image](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7ACtqLrH8PYuKuOXAkOgE5/bf445f806cc4dacdc9268fb5b2544a9a/about-vsco-og-image.png)
 
 ## **VSCO cuts overall cloud costs and delivers more responsive user experiences globally with Cloudflare**
 
@@ -48,7 +48,7 @@ After transitioning to the [Cloudflare CDN](https://www.cloudflare.com/applicati
 
 As VSCO continues to [modernize their architecture](https://www.cloudflare.com/learning/network-layer/how-to-prepare-for-network-modernization-projects/) and bring new capabilities to creators, they plan to embed Cloudflare deeper into their technology roadmap, including expanding their catalogue of Workers AI-based image editing and collaboration tools. For example, The company is also exploring the potential of building and deploying their remote Model Context Protocol (MCP) server on Cloudflare (via the Agents SDK) to accelerate new product experiments and further optimize application performance. In addition, the company is exploring Cloudflare Zero Trust capabilities and Cloudflare Turnstile to strengthen fraud protection across web and mobile. "I would love to have more partnership and development with the Cloudflare platform," says Haire. "Cloudflare wants to work with us, hear our pain points, and help solve them. I'm always looking for opportunities to extend the partnership, work together, and achieve mutual success. For other companies: If secure, high-performance infrastructure matters to your business, take a long, hard look at Cloudflare."
 
-![VSCO logo](https://images.ctfassets.net/slt3lc6tev37/1D5p7Rz0tOVRgCj2hIc6dq/015d66bbbb9ea9a49a93a6d2346af439/Logo.png) 
+![VSCO logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1D5p7Rz0tOVRgCj2hIc6dq/015d66bbbb9ea9a49a93a6d2346af439/Logo.png) 
 
 VSCO delivered more responsive user experiences, consolidated app security, and deployed innovative, real‑time AI image generation workflows with Cloudflare. 
 

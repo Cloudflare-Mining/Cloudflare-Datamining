@@ -80,7 +80,7 @@ These initiatives will allow Anadolu Efes to expand into new markets, support a 
 
 "In today's environment, speed and security must be addressed together," Simge Güngör concludes. "With Cloudflare, we are building a scalable and resilient infrastructure that enables us to grow, adapt, and remain secure as the business evolves."
 
-![Anadolu Efes logo](https://images.ctfassets.net/slt3lc6tev37/4zdp2X5hrK1SCtReVudt4T/556ab298fea755df2b2438bee563d0f1/anadolu_efes.jpg) 
+![Anadolu Efes logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4zdp2X5hrK1SCtReVudt4T/556ab298fea755df2b2438bee563d0f1/anadolu_efes.jpg) 
 
 Anadolu Efes centralises security and networking on Cloudflare to improve speed, resilience, and control.
 

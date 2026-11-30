@@ -28,7 +28,7 @@ Our Access users are located all over the globe. They're all using Access for ou
 
 The security landscape is difficult enough. I think that I feel like I have a fighting chance there with Cloudflare.
 
-![Outdoorsy logo](https://images.ctfassets.net/slt3lc6tev37/3hY3JfhqQYG8LW0IpzPWXl/0af3fd04e6e21ee89618acb0748f14bd/Outdoorsy-Logo__1_.png) 
+![Outdoorsy logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3hY3JfhqQYG8LW0IpzPWXl/0af3fd04e6e21ee89618acb0748f14bd/Outdoorsy-Logo__1_.png) 
 
 Cloudflare improves access to internal tooling and keeps bad actors away for Outdoorsy
 

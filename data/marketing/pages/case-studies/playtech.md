@@ -69,7 +69,7 @@ Edge proximity also played a key role. With most of Playtech's player base now s
 
 As Playtech continues to expand into new markets and explore emerging technologies, the company sees their collaboration with Cloudflare as a strategic partnership. The teams are already experimenting with new features and conducting proof-of-concepts (POCs) to evaluate Cloudflare's evolving platform. With Cloudflare, Playtech is able to scale faster, stay secure, and deliver strong performance without adding complexity.
 
-![Playtech logo](https://images.ctfassets.net/slt3lc6tev37/1CtPd3vxUH78dN4js6TaPS/c30ba85df522a66d2dd26234aaf2aa34/playtech-logo.png) 
+![Playtech logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1CtPd3vxUH78dN4js6TaPS/c30ba85df522a66d2dd26234aaf2aa34/playtech-logo.png) 
 
 How Cloudflare helped Playtech automate DDoS mitigation and cut latency to improve performance, security, and user experience globally.
 

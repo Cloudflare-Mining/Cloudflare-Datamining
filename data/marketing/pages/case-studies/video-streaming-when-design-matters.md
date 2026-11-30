@@ -20,7 +20,7 @@ In addition to providing free podcasts and content on her site to an internation
 
 _Business of Design_ started using Cloudflare in early 2018 after they experienced unusually high volumes of unwanted spam traffic that began to hinder the performance of the site. Cloudflare's DDoS protection was an easy win in helping them manage these types of attacks. As a key element of their "defense in depth" IT security strategy, Cloudflare allows them to identify suspect traffic that originates from certain regions or countries that have been known perpetrators. With the addition of rate limiting, _Business of Design_ is now able to throttle any high volume requests and prevent them from degrading their hosted server infrastructure. 
 
-![](//images.ctfassets.net/slt3lc6tev37/7eqabb706rs26AtixXo38Z/6cba94b5568dd896ad38261037de708f/BODstreamplayerSS01.jpg) 
+![](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7eqabb706rs26AtixXo38Z/6cba94b5568dd896ad38261037de708f/BODstreamplayerSS01.jpg) 
 
 _Business of Design_ features video extensively — posing a challenge for their original infrastructure, which streamed each video directly from the company's servers. As their video catalog and user base grew, subscribers (especially those overseas) were beginning to experience intermittent issues with video quality. Subscriber support requests began to escalate, and the company needed to explore a better way to support their video distribution needs. 
 
@@ -32,7 +32,7 @@ By enabling Stream, _Business of Design_ was immediately able to tap into Cloudf
 
 "We're very happy with Cloudflare, it's an incredible service that is not only cost-effective but helps us keep our site online and keep our subscribers happy" concludes Seldon.
 
-![Design Matters logo](https://images.ctfassets.net/slt3lc6tev37/5Kea5qQsLWk091lpeCm2PD/03ebc94920bfed40b6027d4d754e895d/BusinessofDesignLogo.jpg) 
+![Design Matters logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5Kea5qQsLWk091lpeCm2PD/03ebc94920bfed40b6027d4d754e895d/BusinessofDesignLogo.jpg) 
 
 Kimberly Seldon is a Toronto based interior designer that is well known in the design world.
 

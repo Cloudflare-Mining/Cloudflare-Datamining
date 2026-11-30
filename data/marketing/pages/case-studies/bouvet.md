@@ -68,7 +68,7 @@ Bouvet is also a Cloudflare reseller and Authorized Service Delivery Partner —
 
 "Transparency is the foundation for building trust — Cloudflare is so transparent with every single incident, it was easy to form a partnership," he says. "It has been an excellent collaboration. We will continue to expand our use of Cloudflare services and solutions."
 
-![Bouvet logo](https://images.ctfassets.net/slt3lc6tev37/9LM0GDfbIbaybavpeKZ9w/f3202fba1dcf6213a1c699d3e0dab4ef/bouvet_logo.png) 
+![Bouvet logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/9LM0GDfbIbaybavpeKZ9w/f3202fba1dcf6213a1c699d3e0dab4ef/bouvet_logo.png) 
 
 Cloudflare helps Bouvet protect their online infrastructure and give employees secure work-from-home access to company resources
 

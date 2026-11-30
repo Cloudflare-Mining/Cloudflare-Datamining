@@ -74,7 +74,7 @@ airBaltic also values Cloudflare's pricing model, which stands out in an industr
 
 As airBaltic prepares for a potential IPO in the future, ensuring resilient, scalable, and secure digital operations has never been more important. With Cloudflare's rapid pace of innovation, the airline sees the partnership as long-term, capable of keeping up with its evolving needs. Whether applying custom logic within a modern cloud environment, scaling security measures, or integrating new features, Cloudflare continues to be an essential part of airBaltic's digital transformation.
 
-![airBaltic logo](https://images.ctfassets.net/slt3lc6tev37/2A8zrZPdOMl7A8bcRmcdQM/96548ac1b9c46acf43a164d76c610a09/airbaltic-logo.png) 
+![airBaltic logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2A8zrZPdOMl7A8bcRmcdQM/96548ac1b9c46acf43a164d76c610a09/airbaltic-logo.png) 
 
 How did Latvia's national airline boost digital resilience and performance? By partnering with Cloudflare to mitigate attacks, manage traffic, and scale securely.
 

@@ -58,7 +58,7 @@ After deploying Argo Smart Routing and integrating it with the Cloudflare CDN, B
 
 Mario Perez points to the teamwork between Cloudflare and Bitso as a key element of a successful partnership. "Our local customer success team in Mexico is phenomenal. They've helped us strengthen our security and optimize performance," he said. "I'm enormously grateful. Bitso has ambitious goals, and our partnership with Cloudflare is essential in achieving them."
 
-![Bitso logo](https://images.ctfassets.net/slt3lc6tev37/5f9BiHI1ZI4pGuhVdp45Mp/e662f6fdf42e58cd36688276e394de0d/bitso_logo.png) 
+![Bitso logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5f9BiHI1ZI4pGuhVdp45Mp/e662f6fdf42e58cd36688276e394de0d/bitso_logo.png) 
 
 Bitso uses Cloudflare to improve performance and adopt Zero Trust as the company experiences exponential growth
 

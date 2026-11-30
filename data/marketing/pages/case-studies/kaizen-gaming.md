@@ -87,7 +87,7 @@ They may also add more events in each market, because their infrastructure is no
 
 As Stefanopoulos puts it: "We want to benefit from having Cloudflare infrastructure across the world — which allows us to continue to deploy as close as possible to our customers."
 
-![Kaizen Gaming logo](https://images.ctfassets.net/slt3lc6tev37/2NKJazG9qmcQ5L9M5Ut3Us/4c8a7d4c93090500536edd9df2d71071/kaizen-logo.png) 
+![Kaizen Gaming logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2NKJazG9qmcQ5L9M5Ut3Us/4c8a7d4c93090500536edd9df2d71071/kaizen-logo.png) 
 
 Kaizen Gaming improved the efficiency, scale, and stability of its real-time sports betting platform by leveraging Cloudflare.
 

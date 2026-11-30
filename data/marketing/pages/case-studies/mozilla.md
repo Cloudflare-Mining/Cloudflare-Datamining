@@ -42,7 +42,7 @@ The idea was that Cloudflare would run the server piece of it, and Mozilla would
 
 **Nick Sullivan:**We're really excited to work with an organization like Mozilla that is aligned with the user's interests and in taking the Internet and moving it in a direction that is more private, more secure, and is aligned with what we think the Internet should be.
 
-![Cloudflare + Mozilla: Helping build a better Internet, together logo](https://images.ctfassets.net/slt3lc6tev37/2hcZtLn5jT2weTIEyUh5eo/10181c17c3e7a93fd806c262f979fa98/mozilla-logo-og.png) 
+![Cloudflare + Mozilla: Helping build a better Internet, together logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2hcZtLn5jT2weTIEyUh5eo/10181c17c3e7a93fd806c262f979fa98/mozilla-logo-og.png) 
 
 Learn how Mozilla and Cloudflare are working together to help build a better Internet.
 

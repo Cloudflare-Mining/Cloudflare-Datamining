@@ -54,7 +54,7 @@ Apone notes that the most beneficial aspect of switching to Cloudflare is the pa
 
 That customer-first attitude has made Cloudflare a trusted partner for Genuine Parts Company. "Cloudflare is truly interested in solving our problems. The Cloudflare team has been at our side from the beginning. Regardless of the time of day or night, they've rolled up their sleeves and helped us overcome every issue we've experienced. That's where Cloudflare excels."
 
-![Genuine Parts Company logo](https://images.ctfassets.net/slt3lc6tev37/315wvQPkU3AcEnauttHpg7/ecda8d1d7314284ea83bae496997095e/case_study_logo_GPC.png) 
+![Genuine Parts Company logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/315wvQPkU3AcEnauttHpg7/ecda8d1d7314284ea83bae496997095e/case_study_logo_GPC.png) 
 
 Cloudflare's connectivity cloud protects 900+ GPC websites, giving them complete visibility into threats across their entire digital footprint.
 

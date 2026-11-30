@@ -62,7 +62,7 @@ In addition to continuing to integrate Cloudflare's security solutions organizat
 
 "Workers looks amazing, and there are also a lot of caching and speed tools that we want to implement, like Load Balancing," Borovsky says. "The depth of Cloudflare's offerings is incredible, and Cloudflare is adding new features and tools all the time. Clearly, Cloudflare deeply understands the cyber threat environment and the needs of online businesses."
 
-![eTeacher Group logo](https://images.ctfassets.net/slt3lc6tev37/2NO0WFDZPeWVCTqYm9CFSI/ba4d1a2852e9f146fa447e018c933696/eteacher.png) 
+![eTeacher Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2NO0WFDZPeWVCTqYm9CFSI/ba4d1a2852e9f146fa447e018c933696/eteacher.png) 
 
 eTeacher Group uses Cloudflare to simplify remote access and accelerate its Zero Trust journey.
 

@@ -82,7 +82,7 @@ LunarCrush intends to continue evolving their architecture to take greater advan
 
 "I often go through the Cloudflare developer blog to see what new products are coming out and what state they're in," says Williams. "Based on Cloudflare's reputation and our history of success, if there's something viable in the pipeline, we will adopt it."
 
-![Lunarcrush logo](https://images.ctfassets.net/slt3lc6tev37/BLjIdbCVwr1IkD00l5hEJ/73d0a208a8eedd402454499e261e5573/LunarCrush-case-study-logo.png) 
+![Lunarcrush logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/BLjIdbCVwr1IkD00l5hEJ/73d0a208a8eedd402454499e261e5573/LunarCrush-case-study-logo.png) 
 
 LunarCrush achieves cloud platform independence, scales cloud commuting and real-time analytics globally using Cloudflare connectivity and the developer platform.
 

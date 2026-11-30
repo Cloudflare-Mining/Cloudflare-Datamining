@@ -42,7 +42,7 @@ With Cloudflare Access, Replicated's developers can easily set up multiple envir
 
 "With the help of Cloudflare Access and Argo Tunnel, every development environment has become a collaborative place," Campbell and Miller say. "This is great when two engineers aren't in the same room. Also, we're less attached to our development environments — if my server isn't working properly for unknown reasons, instead of troubleshooting it for hours, I can delete it and get a new clean one."
 
-![How Replicated uses Cloudflare Access to develop remotely logo](https://images.ctfassets.net/slt3lc6tev37/60GlLZVZWHlM0z88ReNAeG/dd6730ea8159ec946b7285516369e195/replicated.png) 
+![How Replicated uses Cloudflare Access to develop remotely logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/60GlLZVZWHlM0z88ReNAeG/dd6730ea8159ec946b7285516369e195/replicated.png) 
 
 With the help of Cloudflare Access and Argo Tunnel, Replicated can move their entire development environment to the cloud.
 

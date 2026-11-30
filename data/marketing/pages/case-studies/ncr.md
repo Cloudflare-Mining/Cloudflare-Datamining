@@ -56,7 +56,7 @@ NCR invented the electronic cash register, the magnetic card stripe and self-che
 
 "Cloudflare was probably one of the easiest decisions we've ever made," said Varnadoe. "Cloudflare has created a lot of value very quickly for our organization." 
 
-![NCR logo](https://images.ctfassets.net/slt3lc6tev37/6KuWjxxUnwYrz1fLvERZ3m/494543b3d1bdae7667819bf1011519b3/NEW.png) 
+![NCR logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6KuWjxxUnwYrz1fLvERZ3m/494543b3d1bdae7667819bf1011519b3/NEW.png) 
 
 Cloudflare empowers NCR to fight sophisticated payment fraud and protect customers across multiple industries
 

@@ -40,7 +40,7 @@ _— Paul Shope_
 
 _Security Engineer, SoFi_
 
-![SoFi  logo](https://images.ctfassets.net/slt3lc6tev37/Io2sEasZz5CNl8YHlzsPf/66edb61eb3632ed0c705a5b6017496a2/Sofi.png) 
+![SoFi  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/Io2sEasZz5CNl8YHlzsPf/66edb61eb3632ed0c705a5b6017496a2/Sofi.png) 
 
 Learn how SoFi blocks malicious traffic attacking its website using Cloudflare
 

@@ -64,7 +64,7 @@ The team is also looking forward to implementing logging and [observability](htt
 
 In the meantime, the Liveblocks team continues to eliminate obstacles for developers to deliver collaborative apps with a serverless architecture. "Many developers have anxieties about the hidden costs of serverless," says Rowny. "Cloudflare eliminates those anxieties. By using Cloudflare, we can maximize the benefits of the serverless approach for organizations and help their developers stay focused on innovation."
 
-![Liveblocks logo](https://images.ctfassets.net/slt3lc6tev37/7mqLo0FhFt39h9sRgvmywC/0de381e6faa8aea663fd36bb988a0096/liveblocks_logo.png) 
+![Liveblocks logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7mqLo0FhFt39h9sRgvmywC/0de381e6faa8aea663fd36bb988a0096/liveblocks_logo.png) 
 
 Liveblocks capitalizes on the Cloudflare Developer Platform to provide developers with pre-built, real-time collaboration features
 

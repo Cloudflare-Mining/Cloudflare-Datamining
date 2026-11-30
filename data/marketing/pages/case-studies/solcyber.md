@@ -38,7 +38,7 @@ Scott McCrady: Cloudflare provides exceptional value to our customers in two dif
 
 Scott McCrady: What I think is important for customers to understand is that in the sea of 3,500 vendors out there, Cloudflare just works. It works great. It's somebody that they can have faith in, you can trust in them that their product's going to do what they say it does. It's easy to install, has great details in the dashboards, and is a great solution. From a prospective partner standpoint, it really matters that one, the technology works, but two, that the vendors themselves understand channels and partnering and Cloudflare understands this in great, great detail. So it doesn't matter whether or not you're a VAR or an MSSP, they understand your business model, and they designed Cloudflare in the commercial models to really support you.
 
-![SolCyber logo](https://images.ctfassets.net/slt3lc6tev37/6hfDePu9avTnTtFO7LsGrE/b1eaa992b1d53f97e776d5001b19b8bd/solcyber-logo-full-color-rgb-2048x424.png) 
+![SolCyber logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6hfDePu9avTnTtFO7LsGrE/b1eaa992b1d53f97e776d5001b19b8bd/solcyber-logo-full-color-rgb-2048x424.png) 
 
 Cloudflare is the primary cloud email security provider for all customers of SolCyber, the modern MSSP for the mid-market.
 

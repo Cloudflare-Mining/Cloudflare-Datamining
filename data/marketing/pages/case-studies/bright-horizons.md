@@ -38,7 +38,7 @@ When the team does need to respond to a potential threat, they've taken advantag
 
 Cloudflare Zero Trust is featured strongly in Bright Horizon's security roadmap. According to Ikbal, "Zero Trust is one of the foundational pillars of our security program. We are looking at Cloudflare's Zero Trust offering to see how we can enhance and optimize that." This next step is intended to enhance his team's core goal to streamline legitimate access to service while blocking attempted attacks.
 
-![Bright Horizons logo](https://images.ctfassets.net/slt3lc6tev37/5gMXtr98u4ZGXMBWmocU2z/3f48870e5f98ab7a3e56eeb793d9512a/Bright_Horizons_Logo_1.png) 
+![Bright Horizons logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5gMXtr98u4ZGXMBWmocU2z/3f48870e5f98ab7a3e56eeb793d9512a/Bright_Horizons_Logo_1.png) 
 
 Cloudflare solutions help Bright Horizons block targeted attacks and enhance security efficiency
 

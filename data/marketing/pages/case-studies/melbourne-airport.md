@@ -58,7 +58,7 @@ Describing his interactions with Cloudflare to secure Melbourne Airport, Tomai r
 
 "It's all about the power of good partnerships — being able to get the best out of people who know how to do things better than you can. Cloudflare is a trusted partner to us now. We will continue to lean on the Cloudflare team for advice and support."
 
-![Melbourne Airport  logo](https://images.ctfassets.net/slt3lc6tev37/44t9aRWNQ9HepEVFJ3TEOU/521661b30c0c770d999a72d7d25dcb03/Melbourne-Airport-Logo.jpg) 
+![Melbourne Airport  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/44t9aRWNQ9HepEVFJ3TEOU/521661b30c0c770d999a72d7d25dcb03/Melbourne-Airport-Logo.jpg) 
 
 Melbourne Airport streamlined their complex cyber security infrastructure and mitigated DDoS threats from potential hacktivists by using Cloudflare to ensure uptime for all traveller services 
 

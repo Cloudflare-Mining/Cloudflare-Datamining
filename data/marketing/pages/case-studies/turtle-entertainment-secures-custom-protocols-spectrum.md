@@ -58,7 +58,7 @@ _TEO uses Cloudflare's suite of performance and security products to ensure 100%
 
 _"As a CIO, it's important for me to get into the trenches with our engineering teams when needed. Cloudflare's products help our teams clear tasks off their boards because they're so easy to use," Ben commented._
 
-![Shields Up: Turtle Entertainment Secures Custom Protocols With Cloudflare logo](https://images.ctfassets.net/slt3lc6tev37/21JGA4zxD17usaVzIkjaEt/c3d7092dee98e05e30480ebc4f3ebe09/ESL-Logo.png) 
+![Shields Up: Turtle Entertainment Secures Custom Protocols With Cloudflare logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/21JGA4zxD17usaVzIkjaEt/c3d7092dee98e05e30480ebc4f3ebe09/ESL-Logo.png) 
 
 Turtle Entertainment Online accelerates performance of its custom protocols with Cloudflare.
 

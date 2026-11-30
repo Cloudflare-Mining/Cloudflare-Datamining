@@ -75,7 +75,7 @@ Looking ahead, Once plans to continue working with Cloudflare to scale platforms
 
 "Cloudflare brings a personal touch to their client relationships that encourages collaboration and innovation, " says de Beer. "Working together, we have built a better product — that's the Cloudflare difference."
 
-![Once  logo](https://images.ctfassets.net/slt3lc6tev37/7wsuOgU9EcU4a5C8VQN4k1/821497ebe932f32519b7dc02efac2a70/once_logo.png) 
+![Once  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7wsuOgU9EcU4a5C8VQN4k1/821497ebe932f32519b7dc02efac2a70/once_logo.png) 
 
 Realtime data specialists Once partner with Cloudflare to secure audience interactions during large-scale international broadcast events like Eurovision.
 

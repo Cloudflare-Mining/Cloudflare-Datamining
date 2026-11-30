@@ -24,7 +24,7 @@ Cloudflare has allowed us to scale globally and to respond to peaks in traffic a
 
 Our favorite thing about Cloudflare is that we can access a global and very performant CDN at a very fair price, especially for us being a small company. And this opens up a lot of possibilities that otherwise we wouldn't be able to achieve.
 
-![DatoCMS logo](https://images.ctfassets.net/slt3lc6tev37/5oydnO94WV1MhuaeTvwxr/70731e4f27f7dd3bf7044997169f55d1/color_full_logo.png) 
+![DatoCMS logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5oydnO94WV1MhuaeTvwxr/70731e4f27f7dd3bf7044997169f55d1/color_full_logo.png) 
 
 DatoCMS is able to reduce maintenance time and provide a better customer experience with Cloudflare
 

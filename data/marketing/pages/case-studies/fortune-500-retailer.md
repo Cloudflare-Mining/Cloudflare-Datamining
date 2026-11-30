@@ -45,7 +45,7 @@ Moreover, the retailer is now positioned to handle multiple queues concurrently 
 
 Participating in a high-profile launch of a new smartphone, gaming console, or other high-demand item is stressful for retailers. However, these launches are an increasingly important part of the retail business. The moment of launch causes an instantaneous traffic spike. It also attracts malicious bots that try to scoop up coveted inventory. Keeping things running smoothly during these stressful events takes planning and foresight. Through its partnership with Cloudflare, this retailer is now able to keep the customer experience from degrading when limited-release items hit the market. The result is happier consumers who become long-term loyal customers.
 
-![Fortune 500 Retailer logo](https://images.ctfassets.net/slt3lc6tev37/8iJv0JsJa3uKXaZyFdQQr/252d0b874c50a9955d944d44f356c47a/Fortune_500_Retailer_Logo.png) 
+![Fortune 500 Retailer logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/8iJv0JsJa3uKXaZyFdQQr/252d0b874c50a9955d944d44f356c47a/Fortune_500_Retailer_Logo.png) 
 
 With Cloudflare Developer Platform, this retail site scales instantly not only for new product launches but also when the Black Friday holiday season starts 
 

@@ -66,7 +66,7 @@ According to Stapley, "Fortunately for us, Cloudflare keeps delivering new featu
 
 Cloudflare continues to innovate and provide key tools that BigScoots customers can leverage to help eliminate inefficiencies and pain points. To name a few, BigScoots manages the integration of WAF, Bot Protection and Sensitive Data Protection log for additional security, and Polish, HTTP/3 and Early Hints for performance - BigScoots expertly delivers the full suite of Cloudflare solutions to their customers.
 
-![BigScoots logo](https://images.ctfassets.net/slt3lc6tev37/3j7Mh9dbCf3tXhR363zwTA/f775751b5c84253f54edca18f96f1d04/Banner_BlueText_WhiteBG.png) 
+![BigScoots logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3j7Mh9dbCf3tXhR363zwTA/f775751b5c84253f54edca18f96f1d04/Banner_BlueText_WhiteBG.png) 
 
 BigScoots and Cloudflare team up to counter 1 Tbps+ DDoS attacks, improve website performance and security, optimize Core web vitals and enhance the customer experience
 

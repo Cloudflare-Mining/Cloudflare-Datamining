@@ -40,7 +40,7 @@ Moreover, Wethenew now has precise analytics on security events that occur on it
 
 As Raux explains, "The speed and ease with which you deploy Cloudflare is a real plus. By working together, we've been able to meet all of our goals and optimize security throughout our organization. We look forward to working with Cloudflare as we continue to grow."
 
-![Wethenew logo](https://images.ctfassets.net/slt3lc6tev37/6QH2NPwEhoPtAj7Zv3pYRL/08fb13b27743cfb5642223cb96367241/wethenewlogo.png) 
+![Wethenew logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6QH2NPwEhoPtAj7Zv3pYRL/08fb13b27743cfb5642223cb96367241/wethenewlogo.png) 
 
 With Cloudflare, ecommerce platform Wethenew is able to protect their site and allow customers to complete purchases seamlessly and securely
 

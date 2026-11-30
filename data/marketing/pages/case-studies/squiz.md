@@ -80,7 +80,7 @@ Looking ahead, Squiz plans to expand its edge capabilities and explore even more
 
 "With Cloudflare in the mix, we are exactly where we want to be — closer and closer to each new development goal," says Pretorius. "It goes beyond the typical client-vendor relationship — we have a really good team supporting us. Day or night, if we need help, Cloudflare answers."
 
-![Squiz logo](https://images.ctfassets.net/slt3lc6tev37/5cXONQXybubtSEEa552Yss/726325fb3d25bb449bf7d99fbc27ac68/Squiz_Logo.svg) 
+![Squiz logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5cXONQXybubtSEEa552Yss/726325fb3d25bb449bf7d99fbc27ac68/Squiz_Logo.svg) 
 
 Squiz secures and simplifies a high-performance enterprise Digital Experience Platform on the Cloudflare edge
 

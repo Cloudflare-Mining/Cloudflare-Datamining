@@ -61,7 +61,7 @@ According to An, "The improvements led to a drop in user access-related voice of
 
 Partnering with Cloudflare and Bespin, the company has created a safer and faster online shopping experience. Looking forward, they plan to continue enhancing security and services, further securing the public platform with defensive AI and using Cloudflare's [Zero Trust Network Access](https://www.cloudflare.com/learning/access-management/what-is-ztna/) and [Security Service Edge (SSE)](https://www.cloudflare.com/sase/) platforms to protect employees, applications, and internal resources in the connectivity cloud.
 
-![Major South Korean ecommerce marketplace logo](https://images.ctfassets.net/slt3lc6tev37/4kL8viFJcLKBCT6f6Ls3F8/ace254e787ecf4d0e1acb48dd4fb9b58/korean-ecommerce-logo.png) 
+![Major South Korean ecommerce marketplace logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4kL8viFJcLKBCT6f6Ls3F8/ace254e787ecf4d0e1acb48dd4fb9b58/korean-ecommerce-logo.png) 
 
 This major South Korean retail ecommerce platform stopped automated attacks, reduced false positives hindering user transactions & improved performance using Cloudflare application security services.
 

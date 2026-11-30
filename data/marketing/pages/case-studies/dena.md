@@ -42,7 +42,7 @@ While DeNA was primarily searching for a solution that could resolve its connect
 
 Expanding internal adoption of Cloudflare Access is a primary IT objective, but the company is also exploring how other Cloudflare solutions can help it to further enable its employees and delight its users. According to Sakai, "Cloudflare frequently adds new features, and there are regular updates. Our partnership with Cloudflare has a promising future."
 
-![DeNA logo](https://images.ctfassets.net/slt3lc6tev37/61U9OTUvOsu90QlwJNFW5I/0f0f8fdf5d9531fff8dfc92a1fa7c74a/DeNA_-_logo.jpg) 
+![DeNA logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/61U9OTUvOsu90QlwJNFW5I/0f0f8fdf5d9531fff8dfc92a1fa7c74a/DeNA_-_logo.jpg) 
 
 Cloudflare Access eliminates network connectivity issues to improve employee productivity and satisfaction
 

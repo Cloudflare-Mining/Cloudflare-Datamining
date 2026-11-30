@@ -44,7 +44,7 @@ Dig is thrilled with their new websites. "Our new sites are very fast, and we ha
 
 Weinberg feels that Cloudflare Workers and Pages lends very well to building web solutions for the restaurant industry. "Restaurants' core focus is making and serving food. They want to concentrate on making good food for their customers, not on their web servers, website, and other technical issues," he says. "They just want to make it as easy as possible for their customers to order food online. Cloudflare Workers and Pages lets us build fast, reliable sites that are very easy for restaurant customers to use."
 
-![Dig logo](https://images.ctfassets.net/slt3lc6tev37/5NW8YHvmfBtlZD9voktwt6/59e178ff6083355da3a416d8975b387b/dig_logo.png) 
+![Dig logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5NW8YHvmfBtlZD9voktwt6/59e178ff6083355da3a416d8975b387b/dig_logo.png) 
 
 Thanks to Cloudflare Workers and Pages, Dig has a fast, reliable, and secure ordering portal.
 

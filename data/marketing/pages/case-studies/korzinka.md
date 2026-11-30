@@ -64,7 +64,7 @@ Using the Cloudflare CDN, Korzinka has already offloaded 86% of its static conte
 
 "We plan to sit down with the Cloudflare team to further optimize our current configurations and explore new use cases," says Alexandr Zorin. "We have barely scratched the surface — we have accomplished maybe 60% of what Cloudflare can help us achieve."
 
-![Korzinka logo](https://images.ctfassets.net/slt3lc6tev37/3BUYUutGQlPUeQTJnIsda2/7cb2fc3a14c269d359693fd902775bdf/add_horiz_logoblock.png) 
+![Korzinka logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3BUYUutGQlPUeQTJnIsda2/7cb2fc3a14c269d359693fd902775bdf/add_horiz_logoblock.png) 
 
 Korzinka, Uzbekistan's largest supermarket chain, uses Cloudflare to secure its online applications against malicious bot attacks while protecting employees from phishing attempts.
 

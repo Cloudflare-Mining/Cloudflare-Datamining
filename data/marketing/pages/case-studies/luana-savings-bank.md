@@ -72,7 +72,7 @@ Luana will continue to maintain a majority of its infrastructure on-premise, but
 
 "RBI is an effective technology that just needs to get in the right hands," Langhus said. "Cloudflare has lowered the bar to entry, and I hope more people will recognize the benefits and not be afraid to just get in there and use it."
 
-![Luana Savings Bank logo](https://images.ctfassets.net/slt3lc6tev37/6F7gwlMkFfDaHxt85BA7PS/838bf8efe264a9a7c71bffc07d754624/luana_logo.png) 
+![Luana Savings Bank logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6F7gwlMkFfDaHxt85BA7PS/838bf8efe264a9a7c71bffc07d754624/luana_logo.png) 
 
 Cloudflare Browser Isolation reduces risk and unlocks operational efficiency for bank's lean IT and security team
 

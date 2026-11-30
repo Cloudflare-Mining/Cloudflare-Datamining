@@ -60,7 +60,7 @@ Having never worked with Cloudflare solutions before, but with plenty of experie
 
 "Cloudflare efficiently delivers a complex Zero Trust security solution that is easy to use and reliable as clockwork," Jaiswal adds. "It is cheaper, works out of the box, and integrates seamlessly with our existing cloud environment and infrastructure."
 
-![Carousell logo](https://images.ctfassets.net/slt3lc6tev37/1hQjSlGRDu6YkGEy66YasS/0d375cbb9c879727123eeb77eba4c35a/carousell-twitter-og.png) 
+![Carousell logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1hQjSlGRDu6YkGEy66YasS/0d375cbb9c879727123eeb77eba4c35a/carousell-twitter-og.png) 
 
 Cloudflare Zero Trust solutions provide Carousell employees with secure access to internal domains, websites, and IT infrastructure
 

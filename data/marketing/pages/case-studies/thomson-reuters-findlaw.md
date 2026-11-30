@@ -44,7 +44,7 @@ _With customers like Thomson Reuters FindLaw and millions of other Internet prop
 
 _Cloudflare: Helping build a better Internet._
 
-![FindLaw by Thomson Reuters logo](https://images.ctfassets.net/slt3lc6tev37/6pYaFVsktWO7X2GuWkZsNT/e7520e20cf919820e88d45c986ed0dab/findlaw_logo_5.png) 
+![FindLaw by Thomson Reuters logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6pYaFVsktWO7X2GuWkZsNT/e7520e20cf919820e88d45c986ed0dab/findlaw_logo_5.png) 
 
 FindLaw — a Thomson Reuters company — uses Cloudflare to accelerate and secure thousands of customer sites.
 

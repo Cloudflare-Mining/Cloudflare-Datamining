@@ -29,7 +29,7 @@ image: https://www.cloudflare.com/preview.png
 
 **Jesus:** In just one month, we have detected and stopped more than 20,000 security-related events, from events caused by bots to possible attacks that attempted to target resources within Telefónica's portals but now they could be monitored and could be fixed and solved thanks to the use of Cloudflare.
 
-![Telefónica Tech logo](https://images.ctfassets.net/slt3lc6tev37/1rJGxo4Il37iwrnEJsa70l/4cca2a606e32be9210b269ef03df31a2/TEF_TECH-LOGO_CMYK_HOR_POS_TRANSPARENTE.png) 
+![Telefónica Tech logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1rJGxo4Il37iwrnEJsa70l/4cca2a606e32be9210b269ef03df31a2/TEF_TECH-LOGO_CMYK_HOR_POS_TRANSPARENTE.png) 
 
 Cloudflare provides Telefónica Tech with enhanced security and speed
 

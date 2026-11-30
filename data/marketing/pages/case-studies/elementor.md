@@ -66,7 +66,7 @@ Elementor is exploring new applications of Cloudflare's solutions, including exp
 
 According to Elenberg, "We look at Cloudflare as a reliable, innovative partner that enables us to offer a solid, performant, and secure solution to our customers."
 
-![Elementor logo](https://images.ctfassets.net/slt3lc6tev37/erC6Pke2VhKLJt5nMbA5E/5199fd8801c7d99c8f89cc36583a2c86/Elementor-logo-full-black.png) 
+![Elementor logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/erC6Pke2VhKLJt5nMbA5E/5199fd8801c7d99c8f89cc36583a2c86/Elementor-logo-full-black.png) 
 
 Cloudflare's connectivity cloud protects hosted sites against cyberattacks, enhances page speed and availability, and reduces manual DevOps management.
 

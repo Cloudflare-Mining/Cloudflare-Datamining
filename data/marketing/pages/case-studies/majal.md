@@ -28,7 +28,7 @@ In the midst of these attacks, a supporter encouraged Al Shafei to contact Cloud
 
 "That fixed it," Al Shafei says. "After we moved onto Cloudflare, our site reliability was restored. Without Galileo, we'd have to invest a lot of money into getting the same kind of protection. We're a non-profit with very limited resources and we need to invest them wisely. For us to be able to get this level of protection from Cloudflare for free — it's a huge help."
 
-![Majal logo](https://images.ctfassets.net/slt3lc6tev37/4FrrITMkTzprTrfYnxB3tP/f65351f3aa882f67d5f2dbaf8f6d50fd/majal_color.png) 
+![Majal logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4FrrITMkTzprTrfYnxB3tP/f65351f3aa882f67d5f2dbaf8f6d50fd/majal_color.png) 
 
 Majal's network of websites offer a rare outlet for self-expression to those who need it most. Learn how they protect their sites with Project Galileo.
 

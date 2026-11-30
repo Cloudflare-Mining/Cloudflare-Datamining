@@ -42,7 +42,7 @@ _Today, Zerodha uses Cloudflare's web application firewall (WAF) and advanced DD
 
 _"Our previous CDN had Points of Presence (PoPs) across Asia, but not in India. Cloudflare has tons of PoPs here and that immediately made a huge difference. CDN performance jumped by at least 100%. We saw latency improvements in many states across the country and have saved about 80% of our bandwidth from heavy caching," he said. "Cloudflare is beautifully built. It's completely technical and developer friendly, which makes it is a powerful engine for our business."_ 
 
-![Zerodha logo](https://images.ctfassets.net/slt3lc6tev37/3OPzG3YcLyMwseSFKiMGQL/597b212fbb3e3a406f3bf7c6b1e938b4/zerodha-twitter-og.png) 
+![Zerodha logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3OPzG3YcLyMwseSFKiMGQL/597b212fbb3e3a406f3bf7c6b1e938b4/zerodha-twitter-og.png) 
 
 Zerodha embraces Cloudflare's developer-friendly platform to ensure security, performance — and financial compliance.
 

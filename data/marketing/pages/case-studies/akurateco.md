@@ -51,7 +51,7 @@ According to Volodymyr, today, speed and security are the keys to success, and C
 
 As the Akurateco team looks ahead, they continue to explore new ways to extend their infrastructure and view Cloudflare as a strategic partner in that growth.
 
-![Akurateco logo](https://images.ctfassets.net/slt3lc6tev37/TWGCJWi0YnxiaMML0qFtW/2069f113163c0917c36bc0cabd372568/akurateco-logo.png) 
+![Akurateco logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/TWGCJWi0YnxiaMML0qFtW/2069f113163c0917c36bc0cabd372568/akurateco-logo.png) 
 
 With Cloudflare, Akurateco significantly enhances its white-label payment orchestration platform's security and reduces latency by 35%.
 

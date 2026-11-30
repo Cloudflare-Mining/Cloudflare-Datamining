@@ -56,7 +56,7 @@ _— Dr. Isabel Wolters_
 
 _Chief Technology Officer, Handelsblatt Media Group_ 
 
-![Handelsblatt Media Group logo](https://images.ctfassets.net/slt3lc6tev37/69YiAkovVtqcEmoshoJ1M1/21dd8685fbf0a7ea94ac99c68c2a391e/handelsblatt_media_group_logo.png) 
+![Handelsblatt Media Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/69YiAkovVtqcEmoshoJ1M1/21dd8685fbf0a7ea94ac99c68c2a391e/handelsblatt_media_group_logo.png) 
 
 Handelsblatt uses Cloudflare to streamline its migration from on-premises infrastructure to the cloud.
 

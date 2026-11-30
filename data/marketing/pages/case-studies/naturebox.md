@@ -30,7 +30,7 @@ _If we didn't have Cloudflare we'd probably be having to do this directly in the
 
 _If you had to compare Cloudflare to a Naturebox Snack, what would it be? Cloudflare to a snack...it would be the White Cheddar and Caramel Popcorn. Because you get a couple different flavors and it also tastes good."_
 
-![NatureBox  logo](https://images.ctfassets.net/slt3lc6tev37/7a9JJdzgOsAGsA2cCmgmsS/8fd5eeb0a92196b19ca9c6922fd432aa/naturebox.svg) 
+![NatureBox  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7a9JJdzgOsAGsA2cCmgmsS/8fd5eeb0a92196b19ca9c6922fd432aa/naturebox.svg) 
 
 NatureBox reduces load times and protects sensitive payment information with Cloudflare.
 

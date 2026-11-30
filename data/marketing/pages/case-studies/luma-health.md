@@ -20,7 +20,7 @@ We were able to fine-tune the number of concurrent users within the Luma patient
 
 The result? Over 1.5 million vaccines have been scheduled via Luma Health, and we're not done yet. We continue to work closely with our health systems and our clinic partners to help address vaccine hesitancy, ensure vaccine access to all Americans and to help all of us charter the way out of the pandemic. 
 
-![Luma Health  logo](https://images.ctfassets.net/slt3lc6tev37/4I7pcXKuFXsu6C8B0jWoQM/79b522a8ce45af4f551792f6e6ae7176/logo_lumahealth.svg) 
+![Luma Health  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4I7pcXKuFXsu6C8B0jWoQM/79b522a8ce45af4f551792f6e6ae7176/logo_lumahealth.svg) 
 
 With the help of Project Fair Shot and Cloudflare Waiting Room, Luma Health was able to partner with Cook County, IL to lead vaccination efforts for millions in the Chicago area. 
 

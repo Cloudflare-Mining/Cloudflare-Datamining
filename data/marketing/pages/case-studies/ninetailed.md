@@ -48,7 +48,7 @@ After successfully testing the solution, Ninetailed replaced their entire networ
 
 Ninetailed chose Cloudflare over other serverless and data storage offerings because of the unique capabilities that Cloudflare offers. According to Braunreuther, "I couldn't find another system in the market that can offer this low of latency. Where Durable Objects really shines is linking data near the edge. I personally don't know another service that can provide that." Ninetailed remains on the cutting edge of the Cloudflare Network, testing new features as they come out to determine if they offer opportunities to improve the experience for Ninetailed's users and their customers.
 
-![Ninetailed logo](https://images.ctfassets.net/slt3lc6tev37/3okxvbgnM8AaK867rChXuK/d089418b344d5e4d9bba5ac10cc00274/NinetailedLogoPositive_2x.png) 
+![Ninetailed logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3okxvbgnM8AaK867rChXuK/d089418b344d5e4d9bba5ac10cc00274/NinetailedLogoPositive_2x.png) 
 
 Ninetailed uses Cloudflare Workers and Durable Objects to enable webpage personalization and experimentation at the network edge
 

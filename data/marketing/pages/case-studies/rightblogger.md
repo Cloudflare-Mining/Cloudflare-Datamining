@@ -66,7 +66,7 @@ The team will likely also extend their use of [Cloudflare Argo Smart Routing](ht
 
 As the company continues to grow, the RightBlogger team can keep building on the strong foundation that Cloudflare provides. "With Cloudflare's business plan, we know we can scale our company while delivering outstanding experiences for users," says Robinson. "I'm happy we implemented as many Cloudflare tools as possible from early on."
 
-![RightBlogger logo](https://images.ctfassets.net/slt3lc6tev37/7AM8KghV907pysvPaHACf7/32283b68601d2623b5ed4f6c1d3e7b42/rightblogger-social-icon-gradient-svg.svg) 
+![RightBlogger logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7AM8KghV907pysvPaHACf7/32283b68601d2623b5ed4f6c1d3e7b42/rightblogger-social-icon-gradient-svg.svg) 
 
 RightBlogger delivers strong performance for global users and protects AI-powered content tools
 

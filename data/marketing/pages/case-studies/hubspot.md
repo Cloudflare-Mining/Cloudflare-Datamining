@@ -34,7 +34,7 @@ While the Cloudflare SSL offering was the key driver for HubSpot, Cloudflare was
 
 Cloudflare's Argo Smart Routing was added to improve response times for HubSpot customer sites across Cloudflare's global network, beyond what could be delivered with basic CDN caching. "When we added Argo, we observed a 35% performance improvement" said Munz. "We've been very pleased with the partnership we've built with Cloudflare" said Munz. "As HubSpot grows and evolves, we plan on expanding our use of Cloudflare to other areas at HubSpot. We are very happy with them as a trusted partner."
 
-![HubSpot logo](https://images.ctfassets.net/slt3lc6tev37/261DBsPGjOW8cYeI6qYcIe/8aa67a0429f7ef967c1c5389a2d6daeb/hubspot.svg.png) 
+![HubSpot logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/261DBsPGjOW8cYeI6qYcIe/8aa67a0429f7ef967c1c5389a2d6daeb/hubspot.svg.png) 
 
 HubSpot is the industry leader in SaaS products for inbound sales and marketing, helping businesses optimize customer acquisition and engagement.
 

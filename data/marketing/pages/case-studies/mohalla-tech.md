@@ -80,7 +80,7 @@ Looking ahead, ShareChat is exploring the use of Cloudflare Workers to improve p
 
 "Some companies will always just be vendors, but others become partners focused on shared successes rather than individual wins. Cloudflare has proven to be an exceptional partner," says Ketan. "We are very thankful to have Cloudflare supporting us and enabling us with the technology we need to succeed."
 
-![Mohalla Tech logo](https://images.ctfassets.net/slt3lc6tev37/1fd6i9AdYCvUtJVXxGxepX/868370a682ca4a79e8870a7e558e81bb/Sharechat-logo.png) 
+![Mohalla Tech logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1fd6i9AdYCvUtJVXxGxepX/868370a682ca4a79e8870a7e558e81bb/Sharechat-logo.png) 
 
 Mohalla Tech protects 325 million Sharechat and Moj users with Cloudflare
 

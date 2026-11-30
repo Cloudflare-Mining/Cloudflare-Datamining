@@ -54,7 +54,7 @@ GMO Internet Group is an organization that provides top-notch customer service t
 
 Based on positive outcomes, GMO Internet Group plans to onboard more Cloudflare solutions, enhancing its current DDoS protection with Cloudflare [Magic Transit](https://www.cloudflare.com/network-services/products/magic-transit/) and securing employees and internal resources with the Cloudflare [Zero Trust and the SASE and SSE Platform](https://www.cloudflare.com/sase/). 
 
-![GMO Internet Group logo](https://images.ctfassets.net/slt3lc6tev37/2HDncsuvErVqeHoOcuogLT/4e238064cce0336fea8b7ea5a99cb987/gmo_og.jpg) 
+![GMO Internet Group logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2HDncsuvErVqeHoOcuogLT/4e238064cce0336fea8b7ea5a99cb987/gmo_og.jpg) 
 
 GMO Internet Group turned to Cloudflare with DDoS and Bot access protection to improve public website security 
 

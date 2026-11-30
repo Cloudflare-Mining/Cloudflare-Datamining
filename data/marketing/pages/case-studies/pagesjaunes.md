@@ -52,7 +52,7 @@ In the future, Troquet hopes to intensify the collaboration with Cloudflare, in 
 
 Despite the health crisis in 2020, Troquet remained positive. "We have managed to provide localized and personalized online directories of regions and cities to facilitate the emergence of Click&Collect at a local level. Cloudflare has allowed us to quickly deploy the new digital directories and thus support local merchants."
 
-![PagesJaunes logo](https://images.ctfassets.net/slt3lc6tev37/EJMgeJ9Ov48gqrURuAnfX/96888e97af5ea56c852b4695f815de7b/pages_juanes_logop.png) 
+![PagesJaunes logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/EJMgeJ9Ov48gqrURuAnfX/96888e97af5ea56c852b4695f815de7b/pages_juanes_logop.png) 
 
 Cloudflare helps PagesJaunes facilitate its digitalization process and offer its users improved protection and ease of access
 

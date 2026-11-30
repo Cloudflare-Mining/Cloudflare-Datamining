@@ -48,7 +48,7 @@ Biznet Gio has found their collaboration with Cloudflare to be extremely fruitfu
 
 The Cloudflare onboarding process and customer support teams have enhanced their experience as well. "We have had a thoroughly positive experience, starting from onboarding," says Sutandar. "Their business and technical teams have always been there for us. Cloudflare's customer success managers proactively suggest improvements to our Magic Transit and WAF implementations."
 
-![Biznet Gio logo](https://images.ctfassets.net/slt3lc6tev37/4MJAcE5qmRkAtiV2I9yF9f/807452e34c8dfb955d4d036074c8ec0f/BiznetGio_Logo.jpg) 
+![Biznet Gio logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4MJAcE5qmRkAtiV2I9yF9f/807452e34c8dfb955d4d036074c8ec0f/BiznetGio_Logo.jpg) 
 
 Facing large, sophisticated DDoS attacks, Biznet Gio turned to Cloudflare Magic Transit in order to mitigate malicious traffic without impacting legitimate users.
 

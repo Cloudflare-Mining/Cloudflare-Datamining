@@ -44,7 +44,7 @@ In addition to Access and the Cloudflare WAF, INSEAD is also in the process of i
 
 "Everything has gone smoothly," adds Papadopoulos. "Cloudflare's solutions are easy to deploy, they're user-friendly, and they immediately show value. Getting developers to buy into a security product can be tricky. Developers tend to view a new security solution as something that's going to add to their workload, but they had no resistance or complaints about Cloudflare. Access and Cloudflare WAF have made their jobs easier."
 
-![INSEAD  logo](https://images.ctfassets.net/slt3lc6tev37/3zk3b3jImMS4O5B5f590Z4/1cbd461f60b6a0220f5a2202d7c36e02/INSEAD_digital_logo.png) 
+![INSEAD  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3zk3b3jImMS4O5B5f590Z4/1cbd461f60b6a0220f5a2202d7c36e02/INSEAD_digital_logo.png) 
 
 Cloudflare's WAF and Cloudflare Access enable INSEAD to block malicious threats and other cyberattacks, as well as secure and simplify remote access to employee-facing sites and apps.
 

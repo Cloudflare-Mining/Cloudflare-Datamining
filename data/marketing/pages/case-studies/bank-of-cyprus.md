@@ -65,7 +65,7 @@ As the bank continues to reassess its overall security architecture and prepare 
 
 As the regulatory landscape tightens and digital expectations rise, Bank of Cyprus's investment in automation, security, and performance has positioned it to meet future challenges with confidence, and with the right partners at its side. With Parsectix's expertise and Cloudflare's technology, Bank of Cyprus has built a foundation for long-term resilience.
 
-![Bank of Cyprus logo](https://images.ctfassets.net/slt3lc6tev37/4U322IodEWDlMjXcH5WTmM/527c46a7374f3ac76a255237388d35f4/Bank-of-Cyprus-Logo-Website-800.webp) 
+![Bank of Cyprus logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4U322IodEWDlMjXcH5WTmM/527c46a7374f3ac76a255237388d35f4/Bank-of-Cyprus-Logo-Website-800.webp) 
 
 How one of Cyprus's largest banks eliminates delays in responding to cyberattacks and keeps critical services online at all times.
 

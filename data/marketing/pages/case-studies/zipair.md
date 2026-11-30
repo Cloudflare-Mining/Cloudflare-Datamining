@@ -36,7 +36,7 @@ Five years after its first flight, the company now operates eight Boeing 787 air
 
 In the near term, the IT team will implement more granular rate-limiting rules to reduce bot traffic further. The team is also preparing to introduce Cloudflare Waiting Room to handle concentrated access during sales events, and to evaluate Cloudflare Zero Trust to protect developer devices and prevent unauthorized access to internal assets.
 
-![ZIPAIR logo](https://images.ctfassets.net/slt3lc6tev37/KOMwffCaWuw89qgfrLcgm/168b98f611dd417722a1605949d83ec0/Case_study_-_Logo_-_ZIPAIR.png) 
+![ZIPAIR logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/KOMwffCaWuw89qgfrLcgm/168b98f611dd417722a1605949d83ec0/Case_study_-_Logo_-_ZIPAIR.png) 
 
 Cloudflare enables ZIPAIR to block bots, safeguard ticketing systems, and maintain stable bookings during peak periods.
 

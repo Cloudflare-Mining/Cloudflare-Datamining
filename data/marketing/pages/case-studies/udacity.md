@@ -10,7 +10,7 @@ image: https://www.cloudflare.com/preview.png
 
 Udacity leverages Cloudflare's China Network to make their online classroom lightning fast.
 
-![udacity-graphic](//images.ctfassets.net/slt3lc6tev37/2pG8YLxPZGagGmgQkSc24c/f4d0c67c35fd0b8c0776052f3f3305c4/udacity-graphic.svg)
+![udacity-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2pG8YLxPZGagGmgQkSc24c/f4d0c67c35fd0b8c0776052f3f3305c4/udacity-graphic.svg)
 
 [Udacity](https://www.udacity.com/) is an online education company focussed on making entry-level tech jobs more accessible through "Nanodegree" educational programs. Students from hundreds of different countries have gone through Udacity's programs, and some have been hired by top tech companies including Google, Amazon, and Facebook.
 
@@ -28,7 +28,7 @@ Beyond a global, scalable network, Udacity required control. Through Cloudflare 
 
 Bauer's final remark: "I couldn't be happier as an engineer to work with Cloudflare."
 
-![Udacity logo](https://images.ctfassets.net/slt3lc6tev37/ipOrzIMzluAs24MsmmOgy/9c34844a151c475a63bab212f9151604/udacity.png) 
+![Udacity logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/ipOrzIMzluAs24MsmmOgy/9c34844a151c475a63bab212f9151604/udacity.png) 
 
 Udacity leverages Cloudflare's China Network to make their online classroom lightning fast.
 

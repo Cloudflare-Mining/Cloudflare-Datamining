@@ -84,7 +84,7 @@ Aligned with their workload automation and AI-readiness initiatives, Intility is
 
 "If Intility is the digital foundation that supports the cloud, the network, and the workplace for our customers, Cloudflare is part of the base that makes that foundation faster and safer," says Ranberg. "Investing in Cloudflare has improved platform performance, lowered incident volumes, and reduced our mean time to repair/mean time to maintenance."
 
-![Intility logo](https://images.ctfassets.net/slt3lc6tev37/4zpRz4MGbigyzNhxcU2U0A/01148843b0eac3f6b99a21c77d2eca49/intility_logo.png) 
+![Intility logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4zpRz4MGbigyzNhxcU2U0A/01148843b0eac3f6b99a21c77d2eca49/intility_logo.png) 
 
 Intility consolidated internal and external security for its digital infrastructure onto Cloudflare, improving security and reducing multi-vendor complexity in the connectivity cloud
 

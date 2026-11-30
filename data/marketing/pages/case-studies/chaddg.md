@@ -18,11 +18,11 @@ Chadd G Creative is a full-service creative agency, based in Los Angeles, Califo
 
 "Cloudflare was highly recommended to us by our new server administrator, so it was the first vendor we looked at actually" Gorney related. Now Cloudflare's best-in-class DDoS mitigation blocks every attack aimed at the agency's customer sites. Cloudflare's DDoS mitigation works by distributing traffic across data centers in %{DataCenterCount}+ cities that comprise the network. With %{NetworkCapacity} capacity Cloudflare's DDoS mitigation can withstand the largest attacks seen to date, ensuring that Chadd G Creative sites are always protected and online.
 
-![network-capacity](//images.ctfassets.net/slt3lc6tev37/MEEokwMWU862yuiKCeWIs/efeec1d53f8aadc92bcc851149be345a/network-capacity-01.svg)
+![network-capacity](https://cf-assets.www.cloudflare.com/slt3lc6tev37/MEEokwMWU862yuiKCeWIs/efeec1d53f8aadc92bcc851149be345a/network-capacity-01.svg)
 
 Furthermore, by switching to Cloudflare, Chadd G Creative continued pursuing "the fastest sites possible" for their customers, with Cloudflare's managed DNS and CDN services. Cloudflare runs the largest, fastest managed DNS service in the world, making the DNS lookups for Chadd G Creative customers lightning-fast. Plus, Cloudflare makes DNS easy: "another major benefit to me is managing all of my clients DNS from one location. Having 55 Godaddy accounts would have been a nightmare to deal with," said Gorney. In addition to the improved DNS performance, Cloudflare's CDN is now caching and serving Chadd G Creative's customer content from globally distributed data centers. This distribution of content serves to minimize geographic latency to the agency's customers' end users, meaning a faster, more enjoyable experience. Plus, by serving content directly from the cache, Cloudflare's CDN dramatically reduces bandwidth costs. Gorney concluded, "with Cloudflare our sites take less than a second to load and our bandwidth costs are significantly reduced."
 
-![Chadd G Creative logo](https://images.ctfassets.net/slt3lc6tev37/gxFnx4P9gOckKOSsyygOA/f34df609abf536c74d6a0ed2ed5a79a9/chaddg.png) 
+![Chadd G Creative logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/gxFnx4P9gOckKOSsyygOA/f34df609abf536c74d6a0ed2ed5a79a9/chaddg.png) 
 
 This Los Angeles based creative agency uses Cloudflare to protect customers' websites and eCommerce stores.
 

@@ -74,7 +74,7 @@ In addition to Cloudflare's rich, integrated security and the strength of its Ze
 
 "Whenever anything comes up, the Cloudflare team is on it immediately to help us determine a solution — the response is always positive," says Marashlian. "Cloudflare is the ideal security partner for a cyber security company on the compliance vertical — it provides excellent support and works like a charm allowing us to always put our best foot forward." 
 
-![Drata logo](https://images.ctfassets.net/slt3lc6tev37/1KoCoJYDzJUAW3keT0JFCs/39e9c3e4577e92d383132cd6e0c61760/Drata_Logo_Wordmark_Black.png) 
+![Drata logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1KoCoJYDzJUAW3keT0JFCs/39e9c3e4577e92d383132cd6e0c61760/Drata_Logo_Wordmark_Black.png) 
 
 Drata, a continuous security and compliance automation platform, chose Cloudflare Zero Trust and application services to secure its infrastructure and thwart persistent online attacks
 

@@ -50,7 +50,7 @@ Plehal reports that his team was thrilled when he demonstrated Cloudflare's dash
 
 [Improving page load times is always](https://www.cloudflare.com/retail/) a focus for retailers like evo, which uses many media- and image-rich pages. Argo Smart Routing, which finds the fastest network paths for traffic, has significantly improved evo's page load times. "There's a direct correlation between site speed and conversions, so speed is the same as money for us," Plehal says. "Argo Smart Routing has improved our page load times by nearly 40%."
 
-![evo  logo](https://images.ctfassets.net/slt3lc6tev37/3IP6Rj5CgJwaCeAuEk8zeT/2ebe1e656711c5b00d1646c58c586f80/evo_logo.png) 
+![evo  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3IP6Rj5CgJwaCeAuEk8zeT/2ebe1e656711c5b00d1646c58c586f80/evo_logo.png) 
 
 evo secures its site against DDoS and malicious requests, and reduces complexity by consolidating performance, security, and serverless solutions with a single vendor, Cloudflare.
 

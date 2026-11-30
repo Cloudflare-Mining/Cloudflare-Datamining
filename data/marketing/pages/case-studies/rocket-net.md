@@ -62,7 +62,7 @@ The Rocket.net team plans to build on their momentum by capitalizing on Cloudfla
 
 At the same time, the Cloudflare Developer Platform will enable the company to construct new offerings that help attract and retain customers. "We're doubling down on Cloudflare," says Gabler. "By building with Cloudflare Workers, we can create innovative offerings that keep our company ahead of the pack in this competitive field."
 
-![Rocket.net logo](https://images.ctfassets.net/slt3lc6tev37/7IVO89riWhloLPFEayW3Si/1179c3096c9825d3fc368661705c8d5b/Rocket-Logo.png) 
+![Rocket.net logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7IVO89riWhloLPFEayW3Si/1179c3096c9825d3fc368661705c8d5b/Rocket-Logo.png) 
 
 This leading provider of fast and secure hosting for WordPress sites delivers responsive, low-latency experiences while accelerating innovation.
 

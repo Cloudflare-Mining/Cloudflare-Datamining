@@ -58,7 +58,7 @@ Using Workers, PropertyGuru deploys custom code that runs at the network edge an
 
 PropertyGuru plans to expand its partnership with Cloudflare as the company grows. "Cloudflare offers an excellent suite of performance and security solutions that work very well, are easy to manage, and are backed up by excellent support," Pereira notes. "We wouldn't hesitate to deploy more Cloudflare products as needed."
 
-![PropertyGuru logo](https://images.ctfassets.net/slt3lc6tev37/5dBq6OGLa6cQhSYko5iOdh/8c7f08c6a9857900248f07f0f4805c86/PropertyGuru-Logo-1-1.png) 
+![PropertyGuru logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5dBq6OGLa6cQhSYko5iOdh/8c7f08c6a9857900248f07f0f4805c86/PropertyGuru-Logo-1-1.png) 
 
 PropertyGuru uses Cloudflare to greatly reduce malicious bot traffic and minimize latency on image-heavy pages
 

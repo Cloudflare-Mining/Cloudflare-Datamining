@@ -50,7 +50,7 @@ With little to no tuning required, organizations like Tavria V can achieve great
 
 In general, Yaroschuk concludes, "Thanks to Cloudflare, Tavria V was able to fully secure corporate email in the shortest possible time."
 
-![Tavria V logo](https://images.ctfassets.net/slt3lc6tev37/69EP58C48qV2EwxOfz5eYs/414384472f72dcb027afc5a6193152e7/tavria_v_logo.png) 
+![Tavria V logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/69EP58C48qV2EwxOfz5eYs/414384472f72dcb027afc5a6193152e7/tavria_v_logo.png) 
 
 Retail leader Tavria V eliminates phishing threats and reduces IT management workloads with Cloudflare Email Security
 

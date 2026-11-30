@@ -50,7 +50,7 @@ Giunta's only regret is that Home Chef didn't expand its partnership with Cloudf
 
 Giunta raves about his experience with Home Chef's Cloudflare representatives. "While some other vendors push me to buy products Home Chef doesn't need, just to meet their sales quota, Cloudflare always introduces me to solutions that would benefit Home Chef," he says. "Our Cloudflare account team is fantastic. I'm accustomed to dealing with aggressive salespeople. I've never felt that way with Cloudflare."
 
-![Home Chef logo](https://images.ctfassets.net/slt3lc6tev37/4DIIKzTOk8iHUatgIipL1R/848aa9169570c9a640c893568522ff0f/homechef_logo.png) 
+![Home Chef logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4DIIKzTOk8iHUatgIipL1R/848aa9169570c9a640c893568522ff0f/homechef_logo.png) 
 
 Home Chef leverages Cloudflare Bot Management to protect its website from credential-stuffing bots.
 

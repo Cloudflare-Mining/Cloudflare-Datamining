@@ -36,7 +36,7 @@ FanHero has used Waiting Room for dozens of events and has already seen the bene
 
 Waiting Room gives FanHero confidence that they can provide a positive experience for viewers and meet contractual obligations. According to Farias, "Our SLA is not in hours, it's in minutes. Downtime is catastrophic, not just from a reputation standpoint but also from a monetary standpoint. It is even worse from a user experience standpoint. Cloudflare Waiting Room helps us to avoid catastrophe and ensures that we don't lose multi-million dollar contracts."
 
-![FanHero logo](https://images.ctfassets.net/slt3lc6tev37/kKkQvQAc8dvBblPqG5Yad/baaaaefff6ff12916a09ffa4e4ea279f/FAnhero_Logo_Black.svg) 
+![FanHero logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/kKkQvQAc8dvBblPqG5Yad/baaaaefff6ff12916a09ffa4e4ea279f/FAnhero_Logo_Black.svg) 
 
 FanHero protects their site and vendors with Cloudflare Waiting Room, ensuring a positive user experience for extremely popular online events
 

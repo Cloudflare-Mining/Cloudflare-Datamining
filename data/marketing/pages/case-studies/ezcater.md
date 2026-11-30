@@ -58,7 +58,7 @@ Thanks to Cloudflare's security products protecting its marketplace from cyber a
 
 "If ezCater didn't have Cloudflare, we'd have a very bad day," Sherman says. "We don't have time to become global security experts. With Cloudflare on our side, we can focus on what we're great at: food for work."
 
-![ezCater logo](https://images.ctfassets.net/slt3lc6tev37/Bc4GQQf2SENIUULFDtBT6/371e3ab3604ac88c727a03e1c553ae3a/Logo_01.png) 
+![ezCater logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/Bc4GQQf2SENIUULFDtBT6/371e3ab3604ac88c727a03e1c553ae3a/Logo_01.png) 
 
 ezCater partners with Cloudflare for Zero Trust remote access and malicious bot defense.
 

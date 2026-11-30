@@ -68,7 +68,7 @@ Conrad wants to become Europe's leading sourcing platform for technical supplies
 
 "Cloudflare are reliable both in terms of the security they provide and the instant availability of their support. I can rely on that — I don't need to check to be sure the system is working."
 
-![Conrad Electronic logo](https://images.ctfassets.net/slt3lc6tev37/5ZUyBqXSUMwtyH6WxUxa1T/1263acfbc4cd0a308e973eccdcbed8ef/Conrad_Electronic_logo.svg) 
+![Conrad Electronic logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5ZUyBqXSUMwtyH6WxUxa1T/1263acfbc4cd0a308e973eccdcbed8ef/Conrad_Electronic_logo.svg) 
 
 As online business becomes more important for Conrad Electronic, they use Cloudflare to streamline development, protect ecommerce websites against sophisticated bot attacks, and simplify user access
 

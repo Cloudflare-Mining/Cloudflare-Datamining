@@ -43,7 +43,7 @@ Phishing and spoofing are two areas where Kiavi's sees a big improvement in Clou
 
 Prior to Cloudflare Cloud Email Security, even with Google's G Suite Spam and Phishing rules, far too many phishing attempts made it to user inboxes. Now, thanks to Cloudflare's effectiveness, phishing concerns have eased dramatically. "We rolled it out with virtually no trouble, and it's now stable and effective, requiring little to no attention," Donovan notes.
 
-![Kiavi logo](https://images.ctfassets.net/slt3lc6tev37/3slm8YbW0vM6xVxVO8WMdv/c3769b595486e6a0e7c35742a3ecdf80/KIAVI_Logo_Seafoam_Green-Gray_RGB_Fnl.jpg) 
+![Kiavi logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3slm8YbW0vM6xVxVO8WMdv/c3769b595486e6a0e7c35742a3ecdf80/KIAVI_Logo_Seafoam_Green-Gray_RGB_Fnl.jpg) 
 
 Kiavi (formerly LendingHome), a financial services technology company, deploys Cloudflare to complement Google Workspace phishing protection, and to block business email compromise attacks
 

@@ -62,7 +62,7 @@ For the future, Otrium plans to continue their security modernization, increase 
 
 "As we continue to grow, Otrium will leverage Cloudflare further to keep our cloud infrastructure safe and secure," Sikma concludes. 
 
-![Otrium logo](https://images.ctfassets.net/slt3lc6tev37/601bzUxril9LI8uxMOOeiH/36ad832daf1080d8140a245d3831560d/Copy_of_Otrium_logo.png) 
+![Otrium logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/601bzUxril9LI8uxMOOeiH/36ad832daf1080d8140a245d3831560d/Copy_of_Otrium_logo.png) 
 
 Purpose-led end-of-season fashion platform Otrium shields its internal infrastructure and optimizes its customer experience with Cloudflare Workers, Zero Trust, and performance enhancements
 

@@ -51,7 +51,7 @@ Voisin explains that Cloudflare has been instrumental in improving Doctolib's da
 
 To read more about how Cloudflare helps Doctolib beyond data security and compliance, please read this [Medium article](https://medium.com/doctolib/why-does-doctolib-use-cloudflare-7bc44440d749) in their own words about our application services. 
 
-![Doctolib logo](https://images.ctfassets.net/slt3lc6tev37/1WVNgmOmCAMaCg9bGAuuM5/4bf95c426f5e0c90d66222195c86057b/doctolib-logo.png) 
+![Doctolib logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1WVNgmOmCAMaCg9bGAuuM5/4bf95c426f5e0c90d66222195c86057b/doctolib-logo.png) 
 
 Cloudflare Access and DLS help to ensure patient and employee data privacy and security while helping address regulatory compliance
 

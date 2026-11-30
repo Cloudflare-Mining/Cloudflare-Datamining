@@ -62,7 +62,7 @@ The security team at CERT Estonia is realistic about the future. Cyber threats a
 
 With Cloudflare, however, Estonia's Information System Authority is fully prepared for vulnerability exploits (like those directed at the Log4j logging application), the growing number of DDoS attacks, phishing attacks, and other threats. Moreover, team members are confident that the partnership with Cloudflare will empower them to stay ahead of criminal groups and individual attackers who target Estonian citizens, businesses, and government agencies. 
 
-![Republic of Estonia Information Security Authority  logo](https://images.ctfassets.net/slt3lc6tev37/63TvWRoN676ufx12pGuadR/ae4409cab73362febeac76e67bd15bc2/CERT_logo.png) 
+![Republic of Estonia Information Security Authority  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/63TvWRoN676ufx12pGuadR/ae4409cab73362febeac76e67bd15bc2/CERT_logo.png) 
 
 Estonia's cyber security team leverages sophisticated security solutions from Cloudflare to protect web services, applications, and network infrastructure
 

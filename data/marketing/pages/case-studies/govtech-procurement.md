@@ -64,7 +64,7 @@ Since onboarding with Cloudflare, the infrastructure and security team at GovTec
 
 "Working with Cloudflare has been a great experience," he says. "During the implementation, everything went seamlessly and since then Cloudflare has responded immediately to every request or incident report." 
 
-![GovTech Procurement logo](https://images.ctfassets.net/slt3lc6tev37/7L7ZxgmiTdP6I025uWvRub/a486b604806d4c0740ff3b17277b3b67/Govtech_Logo.png) 
+![GovTech Procurement logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7L7ZxgmiTdP6I025uWvRub/a486b604806d4c0740ff3b17277b3b67/Govtech_Logo.png) 
 
 Partnering with Cloudflare, GovTech Procurement strengthens data protection, enhances infrastructure performance, and ensures consistent uptime for Indonesia's national digital procurement platform
 

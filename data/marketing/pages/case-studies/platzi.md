@@ -76,7 +76,7 @@ Just like the Platzi students who are pursuing new ideas and topics, the Platzi 
 
 Looking ahead, the Platzi team knows that they can work together with Cloudflare to deliver the most engaging experiences for students. "We are always eager to try the latest offerings, and the Cloudflare team is very responsive when we have feedback or requests," says Parra. "With Cloudflare, it is a true collaboration that ultimately benefits millions of students."
 
-![Platzi logo](https://images.ctfassets.net/slt3lc6tev37/3xJnDZG3yw1qQ1WL2sLCKN/8f5c756dd9e327afa91243fb5a8298eb/logo-platzi.svg) 
+![Platzi logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3xJnDZG3yw1qQ1WL2sLCKN/8f5c756dd9e327afa91243fb5a8298eb/logo-platzi.svg) 
 
 Platzi accelerates development while protecting apps and resources with Cloudflare
 

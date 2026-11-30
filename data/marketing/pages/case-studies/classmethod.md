@@ -44,7 +44,7 @@ Now that Classmethod has [secured remote access](https://www.cloudflare.com/lear
 
 "Cloudflare Zero Trust is recommended as a service for companies that have a lot of remote workers, or companies where employees use their personal computers externally while on the go," Mr. Ueki said. "Even when you set up a new office, your initial and operating costs could potentially be lower because you can provide an inexpensive private networking environment without the need to install costly leased lines. When we were setting up a new office in South Korea, we were able to get the network access ready early on by using Cloudflare Zero Trust. This would have been much more difficult with any other solution." 
 
-![Classmethod logo](https://images.ctfassets.net/slt3lc6tev37/58UPCOo3GF4Nt0C4sbRteZ/12fad23f5bfa88a3a1f6a1e8822b32d3/logo_black_cmyk_1200.jpg) 
+![Classmethod logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/58UPCOo3GF4Nt0C4sbRteZ/12fad23f5bfa88a3a1f6a1e8822b32d3/logo_black_cmyk_1200.jpg) 
 
 Cloudflare helps Classmethod secure application and Internet access from a single platform
 

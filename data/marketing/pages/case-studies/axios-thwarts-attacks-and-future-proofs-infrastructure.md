@@ -50,7 +50,7 @@ Axios engineers use Cloudflare Workers to deliver ESI (Edge-Side-Includes) funct
 
 "Thanks to the availability of some of Cloudflare's off-the-shelf examples and libraries, our engineers can produce very capable proof-of-concepts in a relatively short time," Szmajda explains. "Now, we can build functions that are more understandable and maintainable over time." 
 
-![Axios logo](https://images.ctfassets.net/slt3lc6tev37/4JKMdVVzNFkhE3fd4FiPOL/b322e6e99ab9b3fbe5ffd0100e2d7b47/Axios-twitter-og.png) 
+![Axios logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4JKMdVVzNFkhE3fd4FiPOL/b322e6e99ab9b3fbe5ffd0100e2d7b47/Axios-twitter-og.png) 
 
 Learn how Axios thwarts attacks and future-proofs its infrastructure with Cloudflare
 

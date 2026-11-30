@@ -50,7 +50,7 @@ By the team's assessment, the partnership with Cloudflare has already had a meas
 
 The Leroy Merlin team is confident that they can continue to improve their level of cyber security maturity with Cloudflare. "As we expand our digital platform, we have to keep strengthening cyber security," says Tanaka. "Cloudflare gives us a strong foundation for moving forward as a business."
 
-![Leroy Merlin logo](https://images.ctfassets.net/slt3lc6tev37/2mI4t8ZTtSvxGIQFHSqXEY/eb26a38a489695cca3be8aad98a6ba88/Leroy_Merlin_Logo.png) 
+![Leroy Merlin logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2mI4t8ZTtSvxGIQFHSqXEY/eb26a38a489695cca3be8aad98a6ba88/Leroy_Merlin_Logo.png) 
 
 Global home-improvement retailer Leroy Merlin blocks millions of attacks per month and saves R$1 million with Cloudflare
 

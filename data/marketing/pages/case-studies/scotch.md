@@ -10,7 +10,7 @@ image: https://www.cloudflare.com/preview.png
 
 Scotch uses Cloudflare to make their application faster and more secure.
 
-![scotch-graphic](//images.ctfassets.net/slt3lc6tev37/25c4YXS1bKQoEISIYi04cA/f60998b99ef0314762bc6d80fe2f77f3/scotch-graphic.svg)
+![scotch-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/25c4YXS1bKQoEISIYi04cA/f60998b99ef0314762bc6d80fe2f77f3/scotch-graphic.svg)
 
 [Scotch](https://scotch.io/) is a web application that teaches computer programming with real-world examples. They strive to offer top shelf learning through informative tutorials explaining the code and the choices behind it all.
 
@@ -26,7 +26,7 @@ Scotch now uses Cloudflare's CDN to improve site performance, load balancing to 
 
 Additionally, when Scotch began accepting payments, Cloudflare made payment processing compliance and implementing the necessary site security easy. "Having HTTPS and [SSL certificates](https://www.cloudflare.com/application-services/products/ssl/) is important for any site selling things online for both the site and its users. Thanks to Cloudflare, that was all set up in minutes."
 
-![Scotch logo](https://images.ctfassets.net/slt3lc6tev37/6eVMuWnfRmsYYMgaIig0O4/bf288a87528bf9e02a989e0c42fa3452/scotch.png) 
+![Scotch logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6eVMuWnfRmsYYMgaIig0O4/bf288a87528bf9e02a989e0c42fa3452/scotch.png) 
 
 Scotch uses Cloudflare to make their education platform faster and more secure.
 

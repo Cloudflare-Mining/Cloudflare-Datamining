@@ -41,11 +41,11 @@ According to Laferriere, phishing attacks tend to increase following heavy marke
 
 The Cloudflare email security console offers a variety of views that give Tamr's security team rich visibility into the volume and nature of ongoing threats. The "malicious threat types" view provides a breakdown of the type of threats involved and the percentage each one represents. Consequently, Tamr security people can identify their greatest areas of risk and make employees aware of the threats they need to recognize and avoid.
 
-![TAMR - Dashboard](//images.ctfassets.net/slt3lc6tev37/3retArDNcBo2ctHfBNN2w8/b395f8d2dcf9bee2adc0247a0ef9dc32/TAMR_-_Dashboard.png)
+![TAMR - Dashboard](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3retArDNcBo2ctHfBNN2w8/b395f8d2dcf9bee2adc0247a0ef9dc32/TAMR_-_Dashboard.png)
 
 The "total detections" view provides visibility into the total number of email messages processed, along with insight into the percentage of malicious versus suspicious versus spam verdicts, as well as other characteristics. This information apprises the security team of the overall threat picture at any point in time.
 
-![TAMR Dashboard 2](//images.ctfassets.net/slt3lc6tev37/5xXy8QB0UuOauTaKuId4Yr/f3beedc2bd7bcfc13101527a50a8ef5a/TAMR_Dashboard_2.png)
+![TAMR Dashboard 2](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5xXy8QB0UuOauTaKuId4Yr/f3beedc2bd7bcfc13101527a50a8ef5a/TAMR_Dashboard_2.png)
 
 Additional views include "threat origins," which shows geographic locations where threats are generated. This information enables the security team to track concentrations of attacks from various parts of the world. 
 
@@ -57,7 +57,7 @@ Tamr has been using Cloudflare services like the Web Application Firewall (WAF) 
 
 "We are confident that the front door is guarded and that even when new threats emerge, Cloudflare will be ahead of the game in terms of security and its software. We have a significant amount of trust in Cloudflare as a partner," Laferriere concludes.
 
-![Tamr logo](https://images.ctfassets.net/slt3lc6tev37/4vbKe4GQAT2vJgAal6OG3o/1cf868dc5e52ba72c1bd2e5f480ac6ed/tamr_logo.svg) 
+![Tamr logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4vbKe4GQAT2vJgAal6OG3o/1cf868dc5e52ba72c1bd2e5f480ac6ed/tamr_logo.svg) 
 
 Tamr preemptively blocks phishing, business email compromise attacks, malware-less fraud, and other email-borne threats with Cloudflare
 

@@ -72,7 +72,7 @@ What sets Cloudflare apart for Gusto is not just the technology but the partners
 
 "We wanted more than just a product — we wanted a partner who truly cared and was motivated to help us succeed. From day one, Cloudflare didn't just deliver a service; they showed real commitment to solving problems alongside us," says Kitamura. "That kind of collaboration is rare — and incredibly valuable."
 
-![Gusto logo](https://images.ctfassets.net/dzlvafdwdttg/1jzZ7mD168RiQ7J3bxYTxv/80710328be459666347b2d32bfc93b0f/Gusto_Logo.png) 
+![Gusto logo](https://cf-assets.www.cloudflare.com/dzlvafdwdttg/1jzZ7mD168RiQ7J3bxYTxv/80710328be459666347b2d32bfc93b0f/Gusto_Logo.png) 
 
 Gusto improved remote access reliability, enhanced vendor relationships and upgraded their support levels by switching to Cloudflare.
 

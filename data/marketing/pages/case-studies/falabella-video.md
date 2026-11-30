@@ -36,7 +36,7 @@ Santiago: Cloudflare, for me, is the perfect example of how to deliver value to 
 
 _With customers like Falabella -- and over %{GlobalWebsiteCountWords} million other domains that trust Cloudflare with their security and performance -- we're making the Internet fast, secure, and reliable for everyone. Cloudflare: Helping build a better Internet._
 
-![Falabella logo](https://images.ctfassets.net/slt3lc6tev37/4IFfEajBmUHhMcMztkLEle/d6ad98650ed6d0898668920514bc077f/Falabella.svg) 
+![Falabella logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4IFfEajBmUHhMcMztkLEle/d6ad98650ed6d0898668920514bc077f/Falabella.svg) 
 
 Learn how Cloudflare is helping this retail giant transform its successful legacy business for the digital age.
 

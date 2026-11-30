@@ -62,7 +62,7 @@ LendingTree uses [Cloudflare TLS certificates](https://www.cloudflare.com/applic
 
 Turner says that the savings LendingTree reaps from Cloudflare more than pays for the cost of Cloudflare's services. "By enabling us to deliver our products fast, securely, and reliably, Cloudflare provides us with security at the speed of business," he says.
 
-![LendingTree  logo](https://images.ctfassets.net/slt3lc6tev37/pkscEDGNH7a7H1kOB4K1m/c538b968dd198b14ca32335a0c301b40/logo_lending-tree_color_32px-wrapper.svg) 
+![LendingTree  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/pkscEDGNH7a7H1kOB4K1m/c538b968dd198b14ca32335a0c301b40/logo_lending-tree_color_32px-wrapper.svg) 
 
 Cloudflare helped LendingTree save over $250,000 in just 5 months and reduced Bot attacks by over 70%
 

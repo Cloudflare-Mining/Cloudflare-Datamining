@@ -38,7 +38,7 @@ As an ecommerce site in the beauty sector, Marlo Beauty's website is image-heavy
 
 For Marlo Beauty, the intuitive nature of the Cloudflare Dashboard enables them to quickly make changes that benefit both the business and its customers. According to Korstanje, "When your customer success and UX managers are able to tell your technical team the Cloudflare features or configurations they need to enhance the user experience, that's pretty powerful."
 
-![Marlo Beauty logo](https://images.ctfassets.net/slt3lc6tev37/wcM5hVEjGpa6tpdFB7qCy/086417f8d3c1f490d46e4c2d63091c5b/Marlo-beauty-case-study-logo.svg) 
+![Marlo Beauty logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/wcM5hVEjGpa6tpdFB7qCy/086417f8d3c1f490d46e4c2d63091c5b/Marlo-beauty-case-study-logo.svg) 
 
 Blocking automated attacks and optimizing images with the Cloudflare Business Plan enhances Marlo Beauty's site performance
 

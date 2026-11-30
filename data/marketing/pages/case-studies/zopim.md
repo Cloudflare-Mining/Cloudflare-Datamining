@@ -32,7 +32,7 @@ As a service provider, Zopim understands the importance of ease of setup. Qing s
 
 Zopim also believes in effective and affordable solutions. "With Cloudflare, we saved thousands of dollars a month on bandwidth and received faster loading. This ties back to our own philosophy of making products easy, accessible and affordable and Cloudflare wins on every single criteria, hands down," said Qing.
 
-![Zopim  logo](https://images.ctfassets.net/slt3lc6tev37/10DiK0QgZEsuw6gmewaakC/c9c1488156c97970b7fc950e4aaefb03/zopim.svg) 
+![Zopim  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/10DiK0QgZEsuw6gmewaakC/c9c1488156c97970b7fc950e4aaefb03/zopim.svg) 
 
 Cloudflare accelerated the byte load and reduced the widget loading time by at least 50%.
 

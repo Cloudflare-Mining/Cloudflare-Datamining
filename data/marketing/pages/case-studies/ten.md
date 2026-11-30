@@ -58,7 +58,7 @@ Now that TeN has completed their Cloudflare migration, the team is interested in
 
 Hiroiku Inoue, Head of LandingHub / Executive Officer shares, as the TeN team moves forward, they know they can count on the Cloudflare partnership. "Despite the complexities of being a global team that transcends borders, they responded flexibly to our business requests, which has been super helpful. Cloudflare is the perfect partner for us, combining reliability, efficiency, and flexibility, and we're truly excited about building on this partnership going forward.".
 
-![TeN logo](https://images.ctfassets.net/slt3lc6tev37/4v32Eo0RpWeHTBghqCaJsN/33767832869a4000f3d067ddebef5629/TeN_Meta.png) 
+![TeN logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/4v32Eo0RpWeHTBghqCaJsN/33767832869a4000f3d067ddebef5629/TeN_Meta.png) 
 
 TeN migrated to Cloudflare to enhance security, speed development and reduce costs for the company's LandingHub service, which delivers their customer's online contents efficiently
 

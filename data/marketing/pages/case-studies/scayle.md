@@ -44,7 +44,7 @@ When customers respond to a campaign and discover that the inventory is sold out
 
 As SCAYLE continues as an innovation leader in the commerce technology space, Cloudflare will be there to deliver solutions to protect the company from emerging cyber threats. This allows SCAYLE to focus on their mission of empowering brands and retailers to transform their online presence and creatively serve a global clientele.
 
-![SCAYLE  logo](https://images.ctfassets.net/slt3lc6tev37/3m5eMN4ZAijEKomIwnKvEZ/c8f4b52ae9904edc3d07d45aee4c28e4/SCAYLE.png) 
+![SCAYLE  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3m5eMN4ZAijEKomIwnKvEZ/c8f4b52ae9904edc3d07d45aee4c28e4/SCAYLE.png) 
 
 SCAYLE protects online fashion retailers against ecommerce attacks with Cloudflare
 

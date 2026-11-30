@@ -86,7 +86,7 @@ Throughout the years tackling various use cases with Cloudflare, Tang has had a 
 
 "Cloudflare has supported us every step of the way. From our account managers and customer success agents to Cloudflare technical support, somebody is always on hand to help us achieve our business goals." 
 
-![Delivery Hero logo](https://images.ctfassets.net/slt3lc6tev37/7dreyVsx0FLF3WjCQvWrVT/a9bb912272cd7f8bc9a294f768befde6/delivery-logo-horizontal-1.png) 
+![Delivery Hero logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7dreyVsx0FLF3WjCQvWrVT/a9bb912272cd7f8bc9a294f768befde6/delivery-logo-horizontal-1.png) 
 
 Using Cloudflare as a single network entry point for its global operations, Delivery Hero reduced complexity, enhanced global network performance, and secured its international workforce and websites
 

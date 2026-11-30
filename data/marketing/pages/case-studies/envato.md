@@ -80,7 +80,7 @@ Moving forward, Envato plans to further improve their security posture using Clo
 
 "Expanding with Cloudflare just makes sense," Simpson says "Cloudflare takes care of the complex and tedious stuff required to secure and run our web applications and lets us focus on what we really care about — delivering better products and experiences to our customers."
 
-![Envato logo](https://images.ctfassets.net/slt3lc6tev37/1edWjBY56stWP6igtK8hqQ/b287889d70f52ee81dd9daed9a09db05/envato-master-dark_1.svg) 
+![Envato logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1edWjBY56stWP6igtK8hqQ/b287889d70f52ee81dd9daed9a09db05/envato-master-dark_1.svg) 
 
 Cloudflare Zero Trust and Application Security help Envato eliminate downtime and secure employee access to company tools 
 

@@ -64,7 +64,7 @@ For Stax, Cloudflare support has been as significant as the functionality improv
 
 "A key benefit of choosing Cloudflare is how quickly issues get fixed. Even with obscure problems specific to our deployment, Cloudflare provides the right people for the right outcome," says Ridgewell. "I can't speak highly enough about the partnership." 
 
-![Stax logo](https://images.ctfassets.net/slt3lc6tev37/2pJfZHngNFYrvnMbjUnLyh/a53aa61ac4add0c955af4c64bb68ef6f/stax_logo.webp) 
+![Stax logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2pJfZHngNFYrvnMbjUnLyh/a53aa61ac4add0c955af4c64bb68ef6f/stax_logo.webp) 
 
 Stax improved regulatory compliance, protected client information, and provided their developers with secure, highly available access to company tools. 
 

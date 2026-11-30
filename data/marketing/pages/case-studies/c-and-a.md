@@ -70,7 +70,7 @@ By providing faster page loading, significantly faster content delivery, and exc
 
 "Our partnership with Cloudflare is more than just the provider and the customer," says Fuchs. "We are doing things together, and we plan to continue this way as our whole online shop will need Cloudflare in the future." 
 
-![C&A  logo](https://images.ctfassets.net/slt3lc6tev37/2SDBUxQsmiPzvLW4TiVlT8/d799547693df27847253e536b478925f/CA_logo_PNG4.png) 
+![C&A  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2SDBUxQsmiPzvLW4TiVlT8/d799547693df27847253e536b478925f/CA_logo_PNG4.png) 
 
 C&A leverages Cloudflare's developer platform to handle 10x traffic increases during sales and holiday events
 

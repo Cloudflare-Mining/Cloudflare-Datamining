@@ -44,7 +44,7 @@ CDS also deployed Cloudflare Tunnel to further optimize performance on the platf
 
 Cloudflare is integral to the success of this UK government platform. As a solution of national importance the platform is required to deliver consistent, secure, high-performance to users.
 
-![UK Government Agency logo](https://images.ctfassets.net/slt3lc6tev37/1gwg79TxkjYZwqGtl4ihTS/77e4445a334a8a04808268cb39e307ce/BDES-3301-Blinded-Case-Study-Logo-Creation-Final.png) 
+![UK Government Agency logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1gwg79TxkjYZwqGtl4ihTS/77e4445a334a8a04808268cb39e307ce/BDES-3301-Blinded-Case-Study-Logo-Creation-Final.png) 
 
 CDS partners with Cloudflare to ensure the security and performance of a solution for the UK Government
 

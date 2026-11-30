@@ -72,7 +72,7 @@ Hack The Box plans to keep expanding its use of the [Cloudflare Developer Platfo
 
 "As traffic, users, and workloads grow globally, Cloudflare will remain a core foundation for delivering secure, reliable, and high-performance experiences at scale," says Thiseas. "Cloudflare wants to work with us, hears our pain points, and helps solve them. I am always looking for opportunities to extend the partnership and achieve mutual success."
 
-![Hack The Box logo](https://images.ctfassets.net/slt3lc6tev37/3oWMko8boDq7nnGBF7UfBs/d199bb16612c96b281f4aca5521b3375/hack_the_box_logo.png) 
+![Hack The Box logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3oWMko8boDq7nnGBF7UfBs/d199bb16612c96b281f4aca5521b3375/hack_the_box_logo.png) 
 
 Hack The Box secures a global cybersecurity training platform with Cloudflare, stopping 13.37 million threats monthly while scaling to 4 million users.
 

@@ -60,7 +60,7 @@ The PayNet team also appreciates the ease of having an integrated set of securit
 
 These added services and [Zero Trust solutions](https://www.cloudflare.com/sase/use-cases/) further secure PayNet's infrastructure, which provides an added layer of security for their customers who rely on PayNet every day. 
 
-![PayNet logo](https://images.ctfassets.net/slt3lc6tev37/1DRSSzXgWdXwgdvCLbzBSu/bf737fc8a183b2a57e5db260511b1c4b/paynet_logo.png) 
+![PayNet logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1DRSSzXgWdXwgdvCLbzBSu/bf737fc8a183b2a57e5db260511b1c4b/paynet_logo.png) 
 
 Cloudflare solutions enable PayNet to easily and securely adopt a secure, resilient modern cloud computing model
 

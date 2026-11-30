@@ -54,7 +54,7 @@ Davis can see SIXT is getting great value from Cloudflare, and he plans to use C
 
 Klaus Kolitz, Chief Technology Officer at Sixt adds, "With Cloudflare we have confidence that we have the tools we need to ensure a safe and fast online experience for our customers, while providing our teams a flexible and secure way to build and deploy applications."
 
-![SIXT logo](https://images.ctfassets.net/slt3lc6tev37/6RHs99pcEFudUGal6170nd/832ede109615f8de354d602de2ad41ed/Sixt_Logo_basis_pos_HKS7.png) 
+![SIXT logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6RHs99pcEFudUGal6170nd/832ede109615f8de354d602de2ad41ed/Sixt_Logo_basis_pos_HKS7.png) 
 
 SIXT partners with Cloudflare to halt daily bot attacks that degrade website and app performance
 

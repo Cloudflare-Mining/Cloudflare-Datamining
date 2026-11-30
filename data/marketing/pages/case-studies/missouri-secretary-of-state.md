@@ -24,7 +24,7 @@ The Web Application Firewall (WAF) analytics gave the Missouri SOS team visibili
 
 When looking at security for state and local governments, Mahaney and Doss note that LEA offices that provide voting information might not always have the resources or expertise to know how to block threats in real-time or expand network or server capacity in the event of high volumes of unexpected network traffic. The addition of tools such as Cloudflare and the Athenian Project could be a quick way for them to add this level of defense. "Security is like an onion. Every layer of security that you add protects against various layers of attack or exposure," said Mahaney. "We were able to add layers to our security defenses with Cloudflare. The more layers you add, the more difficult it is for attackers to succeed in making voters question the trust of the democratic process that we work to protect every day." 
 
-![Missouri Secretary of State logo](https://images.ctfassets.net/slt3lc6tev37/2UG0D0yOwR3WfSDi5WJZIy/37a6ad8cf361bf873ca2585c2c8876bf/Missouri_SOS.png) 
+![Missouri Secretary of State logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2UG0D0yOwR3WfSDi5WJZIy/37a6ad8cf361bf873ca2585c2c8876bf/Missouri_SOS.png) 
 
 Missouri Secretary of State and Athenian Project
 

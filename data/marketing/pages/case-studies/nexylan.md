@@ -48,7 +48,7 @@ Allart asserts that Magic Transit provides an important additional layer of reas
 
 He says, "What we find at Cloudflare is what we want to provide as a service provider to our customers. We both want customers to choose us because we are experts at what we do and want to be partners in our customers' journey to success."
 
-![Nexylan logo](https://images.ctfassets.net/slt3lc6tev37/rXbwx5fcdzWnq1FWDS407/205cd3ba1fa8f4373cf8b04463e54c6f/Logo_officiel_degrade__.svg) 
+![Nexylan logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/rXbwx5fcdzWnq1FWDS407/205cd3ba1fa8f4373cf8b04463e54c6f/Logo_officiel_degrade__.svg) 
 
 Nexylan protects major French brands' websites against DDoS attacks with Cloudflare Magic Transit and Firewall
 

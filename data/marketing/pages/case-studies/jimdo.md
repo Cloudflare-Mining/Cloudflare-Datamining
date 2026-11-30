@@ -50,7 +50,7 @@ Today, Jimdo is continuing to explore more use cases on the Cloudflare developme
 
 Jimdo is reaping the benefits of consolidating multiple services. "With Cloudflare, I can have the benefit of working with a single vendor that has a good vision and strategy for moving forward," says Furlan. "Ultimately, working with Cloudflare enables us to stay focused on our core business, which is delivering critical services that support millions of websites."
 
-![Jimdo logo](https://images.ctfassets.net/slt3lc6tev37/1hZVFUMsqFCeTLlKODfHkX/56ef1199cd5ba939748682994fc5c881/jimdo_logo.png) 
+![Jimdo logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1hZVFUMsqFCeTLlKODfHkX/56ef1199cd5ba939748682994fc5c881/jimdo_logo.png) 
 
 Jimdo relies on Cloudflare to automatically stop DDoS attacks and simplify the management of tens of millions of websites
 

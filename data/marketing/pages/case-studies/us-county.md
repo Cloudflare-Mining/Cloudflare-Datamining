@@ -8,7 +8,7 @@ image: https://www.cloudflare.com/preview.png
 
 > #### "  Cloudflare helped me solve the technical problem, implement a solution on a Friday night before a long weekend, and said we could worry about the money next week. As someone who was at maximum frustration that was music to my ears. " 
 
-![public-sector-graphic](//images.ctfassets.net/slt3lc6tev37/25KBuPOS7W68CcAik0Sm8O/ce1ddd8f286cc8c13c9f71902e17bc37/public-sector-graphic.svg)
+![public-sector-graphic](https://cf-assets.www.cloudflare.com/slt3lc6tev37/25KBuPOS7W68CcAik0Sm8O/ce1ddd8f286cc8c13c9f71902e17bc37/public-sector-graphic.svg)
 
 This affluent and well-educated county is home to over 300,000 citizens. "We have citizens who expect quite a bit of their government," related the county's deputy CIO, "which creates both a challenge and an opportunity to deliver the best technology and services for our citizens. People come to our website for all sorts of things ranging from reporting illegal signs, to contacting the County Executive, to paying water bills. The government is always on in some capacity; we manage 24/7 IT services as well as normal, everyday citizen functions."
 
@@ -20,7 +20,7 @@ This affluent and well-educated county is home to over 300,000 citizens. "We hav
 
 "Folks in our office had heard of Cloudflare's Web Security," the deputy CIO noted, "so when the discussion in the office began to be about 'finding a vendor like Cloudflare' they were the first vendor we turned to. We came to Cloudflare and they worked closely with us to get our system behind them without having the money part of things figured out. When you're sitting there and your system is offline from a DDoS attack, no one cares that you have to go through a whole government RFP and buying process, they just want the site online. Cloudflare helped me solve the technical problem, implement a solution on a Friday night before a long weekend, and said we could worry about the money next week. As someone who was at maximum frustration that was music to my ears."
 
-![US County  logo](https://images.ctfassets.net/slt3lc6tev37/1eUD6xgj58Qasi8aSKeEM0/26e127ed61cda4e9ba797cf8d11c283e/public-sector.svg) 
+![US County  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/1eUD6xgj58Qasi8aSKeEM0/26e127ed61cda4e9ba797cf8d11c283e/public-sector.svg) 
 
 This US county needed a helping hand when their website was knocked offline and defaced.
 

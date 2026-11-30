@@ -28,7 +28,7 @@ Uniswap works in a way so we never have custody over people's funds, they always
 
 I'm excited about sort of the products that you all are building. I feel like having IPFS Gateway support running through Ethereum nodes, like to me that's exciting because even though I like being in sort of a hip, cutting edge area, I also care about reliable products and products that people can use and sometimes for that you need large organizations like Cloudflare with a great track record of keeping stuff running and the lights on. And so I'm excited that companies like Cloudflare are sort of entering this domain to partner with smaller companies like us. 
 
-![Uniswap logo](https://images.ctfassets.net/slt3lc6tev37/5mz2EfL3v0L1Qg9mHClnzI/2c7bc2eb012c2f785947c443a270b0a0/uniswap_logo.png) 
+![Uniswap logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/5mz2EfL3v0L1Qg9mHClnzI/2c7bc2eb012c2f785947c443a270b0a0/uniswap_logo.png) 
 
 Uniswap Lab uses Cloudflare IPFS Gateway to securely serve their users
 

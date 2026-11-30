@@ -64,7 +64,7 @@ To further improve performance, important API endpoints are implemented using Cl
 
 Workers is also part of Flo's continuous improvement strategy. The company performs an estimated 400 A/B tests per quarter to test potential enhancements to their app and the user experience. With Workers, Flo can check to see if a particular API request is part of an active experiment, and whether or not it is returned to the user with a latency of less than 200 ms.
 
-![Flo Health logo](https://images.ctfassets.net/slt3lc6tev37/6WJwkmFXP9H7GdqlL3wVGM/74b4cbe488b8b0a8ee1b0810b95d6a80/Flo_Health_Logo.png) 
+![Flo Health logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/6WJwkmFXP9H7GdqlL3wVGM/74b4cbe488b8b0a8ee1b0810b95d6a80/Flo_Health_Logo.png) 
 
 Flo Health secures personal data of a global user base with help from Cloudflare
 

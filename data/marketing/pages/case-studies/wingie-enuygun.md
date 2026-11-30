@@ -54,7 +54,7 @@ The transition to Cloudflare has significantly improved Wingie Enuygun's securit
 
 "Cloudflare remains the most reliable solution in our experience. We haven't seen a better solution from any other providers," says Tutuncu. This sentiment underscores the exceptional performance and reliability Cloudflare has provided, supporting Wingie Enuygun's mission to provide top-tier services at the lowest possible cost. As Wingie Enuygun continues to expand, Cloudflare remains a crucial partner in their ongoing digital journey, ensuring their platform remains robust and efficient, as they focus on scaling their footprint to new markets around the world. 
 
-![Wingie Enuygun logo](https://images.ctfassets.net/slt3lc6tev37/2DxWspRyGRXCFr4kTsNh7G/77dc92f5a8c91f50050364ddb288375c/Enuygun-logo-case-study.png) 
+![Wingie Enuygun logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2DxWspRyGRXCFr4kTsNh7G/77dc92f5a8c91f50050364ddb288375c/Enuygun-logo-case-study.png) 
 
 Wingie Enuygun improves their websites security and efficiency, eliminating security incidents and accelerating task completion.
 

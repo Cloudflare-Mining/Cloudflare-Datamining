@@ -28,7 +28,7 @@ While Sony Music Group (Japan) is solidifying these operations, they have been c
 
 Having access to a global network is becoming more and more important as the world changes. For example, Sony Music Group (Japan) is working on initiatives like going paperless and facilitating remote work. Cloudflare will be an indispensable partner for these kinds of initiatives.
 
-![Sony Music Group \(Japan\)  logo](https://images.ctfassets.net/slt3lc6tev37/7F8N6MgTMrUMiT3hufTeNM/21455453a9fd2f80cd1adbb04a573f76/Sony_Music_Social_Logo.png) 
+![Sony Music Group \(Japan\)  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7F8N6MgTMrUMiT3hufTeNM/21455453a9fd2f80cd1adbb04a573f76/Sony_Music_Social_Logo.png) 
 
 Best-in-class cloud security and analytics at a cost-effective price
 

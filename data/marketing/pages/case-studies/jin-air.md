@@ -50,7 +50,7 @@ Caching content in the connectivity cloud, Jin Air also optimized its ability to
 
 Based on its experience working with Cloudflare and Megazone to secure its web applications and accelerate ticket purchases for its customers abroad, Jin Air has plans to extend the partnership. The airline is currently exploring additional services in Cloudflare's connectivity cloud, specifically the[ Cloudflare Zero Trust services](https://www.cloudflare.com/enterprise/) that could dynamically connect its international workforces to company resources using identity-based security controls. 
 
-![Jin Air logo](https://images.ctfassets.net/slt3lc6tev37/L9CWvjudGUjvpn3koRN3f/93d91082aac7978eab8fc2a8c767e3ef/Jin_Air_logo.png) 
+![Jin Air logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/L9CWvjudGUjvpn3koRN3f/93d91082aac7978eab8fc2a8c767e3ef/Jin_Air_logo.png) 
 
 Jin Air secures its web application and enhances the performance of its online customer experience around the world. 
 

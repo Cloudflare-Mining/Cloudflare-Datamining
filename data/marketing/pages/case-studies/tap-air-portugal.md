@@ -1,7 +1,7 @@
 ---
 title: TAP Air Portugal &amp; Cloudflare | Customer Story
 description: TAP Air Portugal gains operational agility by adopting Cloudflare cybersecurity.
-image: https://images.ctfassets.net/slt3lc6tev37/30uSTBvFacBQClE0Dr5E89/b92a0163f53fe0dd955950bf9f1c2e1d/tap_meta_image.png
+image: https://cf-assets.www.cloudflare.com/slt3lc6tev37/30uSTBvFacBQClE0Dr5E89/b92a0163f53fe0dd955950bf9f1c2e1d/tap_meta_image.png
 ---
 
 # TAP Air Portugal
@@ -48,7 +48,7 @@ Looking ahead, the team continues to invest and plans to find new ways to mainta
 
 "Cloudflare provides the agility we require to support a fast-moving e-commerce business. We now have the autonomy to protect our own infrastructure," Carrilho says.
 
-![TAP Air Portugal logo](https://images.ctfassets.net/slt3lc6tev37/2mhFhTALgwfhv1CH6G1J0v/2f8efd687136266d4d2ca2b691f8b225/TAP-Portugal-Logo.png) 
+![TAP Air Portugal logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2mhFhTALgwfhv1CH6G1J0v/2f8efd687136266d4d2ca2b691f8b225/TAP-Portugal-Logo.png) 
 
 TAP Air Portugal gains operational agility by adopting Cloudflare cybersecurity.
 

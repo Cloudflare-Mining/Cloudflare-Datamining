@@ -43,7 +43,7 @@ From Omni Intelligent Services' recommendation to the initial contact with Cloud
 
 Ensuring a seamless transition, Cloudflare supported all phases of the engagement, providing guidance and support by responding to inquiries, addressing concerns, and tailoring services to meet specific needs. As a trusted partner strongly committed to client success, Cloudflare continues to provide proactive, ongoing support, responding swiftly to each new incident.
 
-![Leading Taiwanese Media Company logo](https://images.ctfassets.net/slt3lc6tev37/2Ih2o396Ux24KqBwrV50Li/0e142975787a485f99758d72d47d4a09/Leading_Taiwanese_media_company.png) 
+![Leading Taiwanese Media Company logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2Ih2o396Ux24KqBwrV50Li/0e142975787a485f99758d72d47d4a09/Leading_Taiwanese_media_company.png) 
 
 When this leading Taiwanese media outlet encountered malicious bot attacks that threatened to disrupt its services and compromise user safety, it turned to Cloudflare.
 

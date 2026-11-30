@@ -28,7 +28,7 @@ Finally, Temple and Webster wanted to achieve the global standard for informatio
 
 "With all the activity in the Australian cyber security space over the last 12 months, it was time to take a more mature, compliant approach to securing the business," says Henriques. "The incumbent solution provided adequate functionality, but we knew it could not stand up over time. As our headcount and our applications grew, we needed to take better control."
 
-![TPW Social Image](//images.ctfassets.net/slt3lc6tev37/7KIjoAobUIRxJEWE5T8Vmd/260bc331a4c77201634fd08bc50f9eec/TPW_Social_2.jpeg)
+![TPW Social Image](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7KIjoAobUIRxJEWE5T8Vmd/260bc331a4c77201634fd08bc50f9eec/TPW_Social_2.jpeg)
 
 ### **Solution: Out with the old — optimising performance, stopping bots, and maximising resources**
 
@@ -68,7 +68,7 @@ Going forward, Temple & Webster will continue to modernise security for their hy
 
 "Cloudflare builds great products," says Henriques "But, it is the support, collaboration, and deep understanding from Cloudflare's people that make things happen in hours or days rather than months."
 
-![Temple & Webster logo](https://images.ctfassets.net/slt3lc6tev37/71GnnGJB7IiPJqsrFpOrXu/7786cd455613dabe3c0d0b070ff96252/Temple-Webster-Logo-small.png) 
+![Temple & Webster logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/71GnnGJB7IiPJqsrFpOrXu/7786cd455613dabe3c0d0b070ff96252/Temple-Webster-Logo-small.png) 
 
 Temple & Webster has deployed Cloudflare to replace legacy performance and security solutions, secure employee access and accelerate regulatory compliance.
 

@@ -72,7 +72,7 @@ Driven in part by unmatched Cloudflare performance and support throughout Mexico
 
 "We want Cloudflare to secure all our internal systems," says Gross. "Speaking Spanish with our local and US-based Cloudflare teams makes it much easier for us to pass information back and forth. That strong commitment to working in Mexico is one of the reasons we are always looking for new ways to improve using Cloudflare tools."
 
-![Caliente.mx  logo](https://images.ctfassets.net/slt3lc6tev37/QmsoOXym9FfT8yZcpGjT9/5cd887b501969c9f37a7efc8170853df/Grupo_Caliente_Logo.png) 
+![Caliente.mx  logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/QmsoOXym9FfT8yZcpGjT9/5cd887b501969c9f37a7efc8170853df/Grupo_Caliente_Logo.png) 
 
 Consolidating applications with Cloudflare, Mexico online gaming and live sports betting platform, Caliente.mx enhanced security, improved performance and scalability, and streamlined user experience
 

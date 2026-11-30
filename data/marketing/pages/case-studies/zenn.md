@@ -56,7 +56,7 @@ The Classmethod team can now better maintain reliable, responsive user experienc
 
 Given their role in supporting Zenn — a platform for sharing technical information — it's no surprise that the Classmethod team appreciates the strong documentation from Cloudflare. "Cloudflare regularly updates their comprehensive documentation, which is incredibly helpful. It goes beyond standard manuals and procedures by including security insights and industry trends," says Wada. "The documentation makes things easier for developers and is very useful when explaining key concepts to decision-makers."
 
-![Zenn logo](https://images.ctfassets.net/slt3lc6tev37/2qN3yC1Fs80d1GfkKle6qZ/632c6cf1123224dd66358fee6ab51a12/Zenn-logo.png) 
+![Zenn logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2qN3yC1Fs80d1GfkKle6qZ/632c6cf1123224dd66358fee6ab51a12/Zenn-logo.png) 
 
 Classmethod protects the Japanese information-sharing platform Zenn from a surge in DDoS attacks while maintaining reliable user experiences and cutting costs
 
