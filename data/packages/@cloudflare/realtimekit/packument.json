@@ -3,7 +3,7 @@
 	"dist-tags": {
 		"agent": "1.1.7-agent.1",
 		"latest": "2.1.0",
-		"staging": "2.2.0-staging.11"
+		"staging": "2.2.0-staging.14"
 	},
 	"versions": {
 		"0.0.0": {
@@ -8842,11 +8842,134 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCqFYczxh1o4uFHDnJTqaX9ZxR318ztefMKZ4/0HVvByAIhAPDNZTS4N8ZZWhBxiGcmQparmCVVLyO4EtEifGCPY+Go"
+						"sig": "MEYCIQCqFYczxh1o4uFHDnJTqaX9ZxR318ztefMKZ4/0HVvByAIhAPDNZTS4N8ZZWhBxiGcmQparmCVVLyO4EtEifGCPY+Go",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 5528537
+			}
+		},
+		"2.2.0-staging.12": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.0-staging.12",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "^2.11.0",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-callstats": "10.0.0",
+				"@cloudflare/realtimekit-sockrates": "0.2.0",
+				"@cloudflare/realtimekit-proto-entities": "2.116.0"
+			},
+			"dist": {
+				"shasum": "42c1eff32d250711a0149f6283913286e4dc64a1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.0-staging.12.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-cRMueJZsy8xv5ljdBmUfwnmKcMp3GfFhhMZ1/BWMTovSMqtphVxZdjB/1mJIb2qxzaM/tbbadTNcsTttJ4q/cg==",
+				"signatures": [
+					{
+						"sig": "MEUCIQD83AopM67y/NIdwoAGfnvegzgS2FT6IQULDmXOVM/+VwIgK4QSezGnqFxiasGCB3i2qbAhn1XmsZ4b+G8E3GgWkHM=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIQC0eyriEq8JN3K8XpdsPYTpOj6BQOjy89iT34oVD6Sn8gIgEmbT1lmNVbi7dnKI5JEEM7kblByKYXl7N7YS/qeUwNw=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"unpackedSize": 5529688
+			}
+		},
+		"2.2.0-staging.13": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.0-staging.13",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "^2.11.0",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-callstats": "10.0.0",
+				"@cloudflare/realtimekit-sockrates": "0.2.0",
+				"@cloudflare/realtimekit-proto-entities": "2.116.0"
+			},
+			"dist": {
+				"shasum": "741f43b863649476914e689626f7b914d5f3ce56",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.0-staging.13.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-pYhZ7uIOXyfjZlB/MBeevwCjy/KTTU/PUFG0uxERZ4wYgq8m32FYPzagaYiZqY90IJBP1XRYQd0ooTceiMWtDA==",
+				"signatures": [
+					{
+						"sig": "MEQCIFlUKnkKrRJRLOgcvZVzynWema7P4jGvq0SK09FREOVwAiA5UFM45CI0P8RgvYr2FWRZPb/pBwgjeneBV+BDEyGmUA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIQCjbXPsJ8QPFPl7AtOF5TebEy4iPG8GfZ1lnUeE+FoKGQIgXR/Jkx/YcuNWJYnx3HevrHWGqj7fP959ZaDtDJE/7bE=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"unpackedSize": 5533714
+			}
+		},
+		"2.2.0-staging.14": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.0-staging.14",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "^2.11.0",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-callstats": "10.0.0",
+				"@cloudflare/realtimekit-sockrates": "0.2.0",
+				"@cloudflare/realtimekit-proto-entities": "2.116.0"
+			},
+			"dist": {
+				"shasum": "ad98b2b52b0fadf3c9c403f02217cc14dc27968b",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.0-staging.14.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-9RR8JhTME97pJxLUPFRz6YZG0ojnfAJVQnl4eb4JL5yT5M0wqxSmFu528E+HFp/puszndo67uYVRfOvGATxxYA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDSvvm2+YOGaCC3ZJi5xCkT0r5i6W/aI+sMfcDJfWL70wIgKZSnq6hnsqWTN9AxjAA99wy/qwPkfLqBl/xwVnRi9VQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIBVtmF0JuQygFpnwsBa5d8U1G9Iw3FL/2iopODOqJGzSAiBtDtK2W9ZxbF7Qj88vDWlbnscbudj/6nsE+RE/yIdWZA=="
+					}
+				],
+				"unpackedSize": 5534131
 			}
 		}
 	}
