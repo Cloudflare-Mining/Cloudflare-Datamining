@@ -3,43 +3,39 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Location: Sydney<br></strong></p>
-<hr>
-<h3>About the Role</h3>
-<p>The Cloudflare APAC sales organisation operates as one integrated revenue system. Account Executives, Customer Engineers, Partner Account Managers, Business Development Representatives, Customer Experience Managers, Professional Services and Revenue Operations work as a continuous engine — winning, deploying, adopting, expanding, and scaling platform commitments across the full customer lifecycle.</p>
-<p>The system is supported by an AI-embedded operating model. The work itself, however, remains human. The role of every seller at Cloudflare is to bring critical thinking, judgment, and trust to customer relationships and outcomes.</p>
-<p>Our Enterprise team specifically helps marquee Australian corporations solve complex technical challenges while protecting their critical digital infrastructure, customer data, and online experiences.</p>
-<p>As a Senior Enterprise Account Executive, you will lead Cloudflare’s strategic engagement for a portfolio of premier NSW-headquartered enterprise accounts across Financial Services, Healthcare, Media, and Digital Tech leaders. In this role, you will drive adoption of the Cloudflare platform across Security, Performance, Zero Trust, and AI infrastructure, positioning Cloudflare as a foundational pillar for digital transformation and enterprise resilience.</p>
+<p><strong>Available locations: </strong>Lisbon, Portugal<strong>&nbsp;</strong></p>
+<p><strong>Role Summary</strong></p>
+<p>The Cloudflare CI team is reimagining continuous integration for the age of AI agents writing software. As AI dramatically increases the volume and velocity of code being produced, traditional CI has become the primary bottleneck to shipping safely. We are building the primitives on top of Cloudflare's Developer Platform that both Cloudflare and external platforms can use to build next-generation CI systems. In this role, you will partner closely with engineers across Cloudflare's Developer Platform and internal infrastructure teams to design, build, and operate high-throughput, low-latency, and rock-solid CI infrastructure from the ground up. We are looking for deeply technical systems builders who actively use AI coding agents in their own work, have felt the pain points of existing CI firsthand, and are excited to rethink software verification from first principles.</p>
+<p>This role may require flexibility to be on-call outside of standard working hours to address technical issues as needed.</p>
 <p><strong>Responsibilities</strong></p>
 <ul>
-	<li><strong>Strategic Relationship Management: </strong>Build and nurture deep, executive-level relationships across target named accounts, navigating complex organizational structures to establish trusted advisor status with C-suite and technology leaders</li>
-	<li><strong>Territory Leadership:</strong> Formulate and lead the engagement strategy across your assigned NSW enterprise portfolio, driving adoption of Cloudflare’s core solutions across Cloud SaaS, Zero Trust, Network Security, and AI enablement.</li>
-	<li><strong>Partner Ecosystem Engagement:</strong> Collaborate with strategic channel partners, Global Systems Integrators (GSIs), and cloud ecosystem partners to extend Cloudflare’s reach, influence, and co-selling impact within target accounts.</li>
-	<li><strong>Business Development &amp; Execution: </strong>Proactively identify and qualify high-impact enterprise opportunities, leveraging AI-assisted research and cross-functional teams to drive multi-million-dollar transformational outcomes.</li>
-	<li><strong>Account Strategy &amp; Operational Rigor: </strong>Execute comprehensive multi-year account plans while maintaining high standards in forecasting accuracy, pipeline hygiene, and deal qualification.</li>
-	<li><strong>Full Lifecycle Collaboration:</strong> Partner with Customer Engineers, Customer Success, and Professional Services to ensure successful deployment, value realization, and platform expansion through to renewal.</li>
-	<li><strong>Knowledge Leadership:</strong> Share industry insights, competitive intelligence, and enterprise deal strategies across the ANZ team, actively mentoring peers to elevate collective performance.</li>
+	<li>Design, build, and operate core distributed primitives such as execution orchestration, isolation, scheduling, caching, and artifact handling, that enable teams and platforms to build fast, reliable CI systems on Cloudflare's Developer Platform.</li>
+	<li>Rethink build, test, and verification pipelines from first principles for a world where AI agents and engineers generate unprecedented volumes of code, optimizing for rapid feedback loops, high concurrency, and strong safety guarantees.</li>
+	<li>Identify and eliminate systemic bottlenecks across the software delivery lifecycle so code can be validated and shipped faster, more safely, and more predictably than ever before.</li>
+	<li>Collaborate closely with internal Cloudflare engineering teams and early platform adopters to dogfood our primitives, gather feedback, and turn real-world pain points into clean, composable abstractions.</li>
+	<li>Lead technical design discussions, author clear architecture documents, and uphold a high engineering bar across reliability, observability, security, and maintainability.</li>
+	<li>Partner across runtime, storage, and Developer Platform teams (including Workers, Durable Objects, Workflows, and Containers) to deeply integrate our systems and help shape the underlying platform roadmap.</li>
 </ul>
-<p><strong>Desirable Skills, Knowledge, and Experience</strong></p>
+<p><strong>Requirements</strong></p>
+<p><strong>Must-Have Skills</strong></p>
 <ul>
-	<li>Proven track record of meeting and exceeding complex B2B enterprise software or SaaS sales quotas in high-growth technology environment</li>
-	<li>Deep understanding of the NSW enterprise market, with experience navigating complex commercial procurement, legal, and risk governance processes.</li>
-	<li>Demonstrated ability to build executive relationships (CIO, CISO, CTO, Head of Infrastructure) and close multi-year enterprise agreements.</li>
-	<li>Strong technical aptitude with the ability to translate complex cloud, network, Zero Trust, SASE, and AI infrastructure concepts into strategic business outcomes for senior leadership.</li>
-	<li>High proficiency in leveraging modern sales tools and AI-assisted workflows to accelerate pipeline generation, deal strategy, and account research.</li>
-	<li>Alignment with Cloudflare’s core values: Principled, Curious, and Transparent</li>
-	<li>Existing network and familiarity within target accounts across Financial Services, Media, Healthcare, or Technology (e.g., ANZ Bank, Bendigo and Adelaide Bank, BUPA, REA Group, Tabcorp, Xero).</li>
-	<li>Demonstrated success co-selling with major GSIs, regional consultancies, and cloud ecosystem vendors in ANZ.</li>
-	<li>Bachelor's degree in business, technology, or a related field, or equivalent practical experience.</li>
+	<li>3+ years of software engineering experience building and maintaining production systems, distributed infrastructure, developer tooling, or cloud platforms.</li>
+	<li>Strong proficiency in Typescript and deep experience writing, evolving, and maintaining complex codebases over time.</li>
+	<li>Extensive hands-on experience with CI/CD systems and build/test infrastructure, along with a sharp understanding of the bottlenecks such as latency, flakiness, scaling limits, and feedback loops that hold back modern engineering teams.</li>
+	<li>Active, day-to-day experience using AI coding agents to write and ship software, paired with practical conviction about how CI and verification workflows need to evolve for agent-driven development.</li>
+	<li>Solid fundamentals in distributed systems, systems performance, debugging, and operating reliable, high-scale production services.</li>
+	<li>Clear written and verbal communication skills, with the autonomy and pragmatism to navigate ambiguous problem spaces and ship iteratively.</li>
 </ul>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
-<div id="te-floating-button-container"></div>
+<p><strong>Nice-to-Have Skills</strong></p>
+<ul>
+	<li>Prior experience building or operating CI/CD engines, build systems (e.g., Bazel, Nix, Buildkite, GitHub Actions internals), sandboxed execution environments, or developer platforms.</li>
+	<li>Familiarity with Cloudflare's Developer Platform (Workers, Durable Objects, Workflows, Containers, R2) or edge/serverless compute architectures.</li>
+	<li>A track record of technical writing, open-source contributions, or side projects in developer tools, build infrastructure, or AI-assisted software engineering.</li>
+</ul>
+<p data-path-to-node="1"><strong data-path-to-node="1" data-index-in-node="0">Compensation</strong></p>
+<p>For Portugal based hires: Estimated annual salary is between €54,000 - 75,000.</p>
+<p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Equity</strong></p>
+<p data-path-to-node="6,0,0">This role is eligible to participate in Cloudflare's equity plan.</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
