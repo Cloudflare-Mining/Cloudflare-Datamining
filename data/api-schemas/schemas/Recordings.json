@@ -3329,7 +3329,7 @@
 	"PUT /accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}": {
 		"operationId": "pause_resume_stop_recording",
 		"summary": "Pause/Resume/Stop recording",
-		"description": "Pause/Resume/Stop a given recording ID.\n\n**Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.",
+		"description": "Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.",
 		"parameters": [
 			{
 				"name": "account_id",

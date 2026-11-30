@@ -897,7 +897,8 @@
 								"description": "URL the webhook will send events to",
 								"type": "string",
 								"format": "uri",
-								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e"
+								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e",
+								"x-auditable": false
 							}
 						}
 					}
@@ -1191,7 +1192,8 @@
 								"description": "URL this webhook will send events to",
 								"type": "string",
 								"format": "uri",
-								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e"
+								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e",
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -1492,7 +1494,8 @@
 								"description": "URL this webhook will send events to",
 								"type": "string",
 								"format": "uri",
-								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e"
+								"example": "https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e",
+								"x-auditable": false
 							}
 						},
 						"required": [
