@@ -3,14 +3,12 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<h2>Available Locations</h2>
-<ul>
-	<li>Dallas, Texas</li>
-</ul>
-<h2>About the Role</h2>
-<p>We are seeking an exceptionally accomplished and visionary Senior Majors Account Executive to join our Enterprise/Field Sales team. In this expert-level role, you will be the driving force behind Cloudflare's most strategic customer engagements, leading the charge in securing and expanding critical platform sales within focused accounts. The ideal candidate possesses unparalleled sales leadership, a profound grasp of enterprise architecture across all four pillars (business, data, applications, technology), and the ability to articulate how Cloudflare seamlessly integrates into modern cloud operating models.</p>
-<p>As a Senior Majors Account Executive, you will demonstrate the highest level of sales proficiency, ensuring highly accurate forecasting, strategic pipeline management, and consistently exceeding attainment targets. You will be a recognized subject matter expert, providing in-depth education to customers and partners alike on Cloudflare’s extensive product ecosystem and its place within the broader security landscape. This role demands the ability to apply executive sponsorship programs, actively engaging with CIOs, CISOs, and CTOs, and leading virtual teams that include VPs and SVPs to navigate and close complex, transformative opportunities. You will shape our customers' digital transformation journeys, identifying opportunities within broader market trends and positioning Cloudflare as their indispensable strategic partner.</p>
-<h2>Responsibilities</h2>
+<h3><strong>Available Location: Candidates must be currently located and actively working in either Miami, FL or Atlanta, GA<br></strong></h3>
+<hr>
+<h3><strong>About the Role</strong></h3>
+<p>We are seeking an exceptionally accomplished and visionary Senior Named Account Executive to join our Enterprise/Field Sales team. In this expert-level role, you will be the driving force behind Cloudflare's most strategic customer engagements, leading the charge in securing and expanding critical platform sales within focused accounts. The ideal candidate possesses unparalleled sales leadership, a profound grasp of enterprise architecture across all four pillars (business, data, applications, technology), and the ability to articulate how Cloudflare seamlessly integrates into modern cloud operating models.</p>
+<p>As a Senior Named Account Executive, you will demonstrate the highest level of sales proficiency, ensuring highly accurate forecasting, strategic pipeline management, and consistently exceeding attainment targets. You will be a recognized subject matter expert, providing in-depth education to customers and partners alike on Cloudflare’s extensive product ecosystem and its place within the broader security landscape. This role demands the ability to apply executive sponsorship programs, actively engaging with CIOs, CISOs, and CTOs, and leading virtual teams that include VPs and SVPs to navigate and close complex, transformative opportunities. You will shape our customers' digital transformation journeys, identifying opportunities within broader market trends and positioning Cloudflare as their indispensable strategic partner.</p>
+<h3><strong>What You'll Do</strong></h3>
 <ul>
 	<li>Executive-Level Strategic Revenue Leadership: Own and execute the most critical territory and account plans, consistently exceeding multi-million dollar sales targets and annual quotas by architecting and closing large-scale platform sales within highly focused, strategic accounts.</li>
 	<li>Precision Forecasting &amp; Pipeline Mastery: Lead with unparalleled accuracy in forecasting and demonstrate complete mastery of proactive pipeline management. Provide visionary insights and strategic guidance that shapes the direction of the sales organization.</li>
@@ -24,9 +22,9 @@
 	<li>Company-Wide Innovation &amp; Problem Solving: Consistently and proactively address internal and external needs, driving urgency across the department and company to offer solutions that optimize efficiency. Constructively and humbly challenge the status quo to drive positive change and innovation company-wide, leveraging new insights for continuous iteration.</li>
 	<li>Inclusive Leadership &amp; Future-Proofing: Serve as an exemplary leader, consistently bringing in diverse perspectives to not only address today's needs but also anticipate and solve future problems, contributing significantly to the greater good of Cloudflare.</li>
 </ul>
-<h2>Desirable Skills, Knowledge, and Experience</h2>
+<h3><strong>Examples of Desirable Skills, Knowledge, and Experience</strong></h3>
 <ul>
-	<li>10+ years of expert-level experience selling complex, multi-million dollar technology solutions in a B2B enterprise model, with an irrefutable track record of consistently exceeding quota and closing transformative platform deals.</li>
+	<li>5+ years of expert-level experience selling complex, multi-million dollar technology solutions in a B2B enterprise model, with an irrefutable track record of consistently exceeding quota and closing transformative platform deals.</li>
 	<li>Unparalleled in-depth knowledge of Cloudflare's entire product suite and the broader security landscape, coupled with the ability to educate both customers and partners at an expert level.</li>
 	<li>Mastery in understanding Customer Enterprise Architecture (Business, Data, Applications, Technology) and adept at mapping Cloudflare solutions to complex business models and modern cloud operating environments.</li>
 	<li>Proven ability to apply and manage executive sponsorship programs, with extensive experience engaging directly and influencing CIOs, CISOs, and CTOs.</li>
@@ -40,35 +38,11 @@
 	<li>Bachelor's degree required, with an MBA or advanced technical degree highly preferred.</li>
 	<li>Ability to travel extensively as required to engage with key customers, executive leadership, and internal teams.</li>
 </ul>
-<h2>Compensation</h2>
-<p>Compensation may be adjusted depending on work location.</p>
-<h3>Equity</h3>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<h3>Benefits</h3>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<h3>Health &amp; Welfare Benefits</h3>
-<ul>
-	<li>Medical/Rx Insurance</li>
-	<li>Dental Insurance</li>
-	<li>Vision Insurance</li>
-	<li>Flexible Spending Accounts</li>
-	<li>Commuter Spending Accounts</li>
-	<li>Fertility &amp; Family Forming Benefits</li>
-	<li>On-demand mental health support and Employee Assistance Program</li>
-	<li>Global Travel Medical Insurance</li>
-</ul>
-<h3>Financial Benefits</h3>
-<ul>
-	<li>Short and Long Term Disability Insurance</li>
-	<li>Life &amp; Accident Insurance</li>
-	<li>401(k) Retirement Savings Plan</li>
-	<li>Employee Stock Participation Plan</li>
-</ul>
-<h3>Time Off</h3>
-<ul>
-	<li>Flexible paid time off covering vacation and sick leave</li>
-	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
-</ul>
+<p>&nbsp;</p>
+<div id="te-floating-button-container"></div>
+<div id="te-floating-button-container"></div>
+<div id="te-floating-button-container"></div>
+<div id="te-floating-button-container"></div>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

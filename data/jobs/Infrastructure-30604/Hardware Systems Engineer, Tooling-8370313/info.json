@@ -26,7 +26,9 @@
 			"name": "Job Posting Location",
 			"value": [
 				"Austin, TX",
-				"Lisbon, Portugal"
+				"Lisbon, Portugal",
+				"London, UK",
+				"New York, NY"
 			],
 			"value_type": "multi_select"
 		},
@@ -40,7 +42,7 @@
 		}
 	],
 	"id": 8370313,
-	"updated_at": "2026-11-18T12:27:48-05:00",
+	"updated_at": "2026-12-01T17:24:32-05:00",
 	"requisition_id": null,
 	"title": "Hardware Systems Engineer, Tooling",
 	"company_name": "Cloudflare",
@@ -60,6 +62,20 @@
 			"id": 19983,
 			"name": "Austin, TX",
 			"location": "Austin, TX, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 19988,
+			"name": "London, United Kingdom",
+			"location": "London, United Kingdom",
+			"child_ids": [],
+			"parent_id": 74843
+		},
+		{
+			"id": 19990,
+			"name": "New York, NY",
+			"location": "New York, New York, United States",
 			"child_ids": [],
 			"parent_id": 48752
 		},
