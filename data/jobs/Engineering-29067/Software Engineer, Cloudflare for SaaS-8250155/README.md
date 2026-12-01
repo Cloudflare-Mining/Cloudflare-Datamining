@@ -3,37 +3,41 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p>Cloudflare is building a new public Certificate Authority for the Internet. We are looking for a senior technical architect to help define the systems, protocols, and security architecture behind it.</p>
-<p>This role spans applied cryptography, Web PKI, distributed systems, security engineering, compliance, and Internet standards. It will help Cloudflare build a CA that operates safely at Internet scale while establishing a credible path from today's X.509 ecosystem toward post-quantum authentication using Merkle Tree Certificates (MTCs).</p>
-<h2>Mission</h2>
-<p>Define and guide the end-to-end architecture of Cloudflare's public Certificate Authority: a high-assurance, highly available system capable of issuing conventional publicly trusted certificates at Cloudflare scale while supporting Merkle Tree Certificates (MTCs) and the evolution toward a post-quantum Web PKI.</p>
-<p>You will help determine not only how the CA is implemented, but also its trust boundaries, key hierarchy, issuance architecture, auditability, failure modes, incident response mechanisms, and long-term cryptographic evolution.</p>
-<h2>Key Responsibilities</h2>
+<p><strong>Available Location:&nbsp; </strong>Austin</p>
+<p><strong>Job Title: </strong>Software Engineer, Cloudflare for SaaS</p>
+<p><strong>Role Summary</strong></p>
+<p>Cloudflare for SaaS lets SaaS providers offer their services on domains branded for each customer, rather than on the provider's own domain. The product powers customer domains and automates the complex work behind onboarding domains, validating ownership, issuing and renewing certificates, and safely deploying configuration across Cloudflare's global network.</p>
+<p>The team builds the APIs and control-plane systems used by some of the world's largest platforms. We are evolving these systems to support tens of millions of customer domains, faster and more reliable APIs, simpler configuration at scale, and more Cloudflare products for each customer domain. This work combines customer-facing product development with challenging problems in distributed systems, data modeling, state consistency, observability, and operational reliability.</p>
+<p>Cloudflare is looking for a Software Engineer to design, build, and operate the services behind Cloudflare for SaaS. You will work primarily on backend services and RESTful APIs in Go and other languages, modernize legacy control-plane workflows, and improve the reliability and scalability of production systems. You will collaborate with product managers and engineers across Cloudflare, write clear technical specifications, review code, instrument services, and help diagnose and resolve operational issues.</p>
+<p><strong>What You'll Do</strong></p>
 <ul>
-	<li>Define and maintain the end-to-end technical architecture of Cloudflare's public CA across certificate issuance, key management, transparency, revocation, renewal, and relying-party integration.</li>
-	<li>Design root and intermediate CA trust hierarchies, signing systems, HSM integration, key ceremonies, key rotation, backup, recovery, migration, and key-compromise response.</li>
-	<li>Architect secure, resilient, and highly available issuance services capable of operating at Internet scale and across multiple geographic and failure domains.</li>
-	<li>Design certificate lifecycle systems around ACME, domain and IP validation, CAA, Certificate Transparency, pre-issuance linting, revocation, renewal, and large-scale certificate replacement.</li>
-	<li>Integrate Cloudflare’s MTC infrastructure, including CA logs, landmarks,, cosigning or mirroring, and interactions with relying parties.</li>
-	<li>Develop practical architectures for coexistence and migration between classical X.509 certificates and post-quantum authentication mechanisms.</li>
-	<li>Define trust boundaries, security properties, and threat models covering key compromise, unauthorized issuance, software supply-chain compromise, operator error, malicious insiders, infrastructure failure, split views, and cryptographic migration.</li>
-	<li>Design systems that make CA behavior observable and independently verifiable through transparency mechanisms, reproducible builds, cryptographic attestations, public operational telemetry, tamper-evident evidence, and audit controls.</li>
-	<li>Design failure containment and recovery mechanisms that support safe certificate replacement, revocation, key rotation, and incident response without creating avoidable Internet availability failures.</li>
-	<li>Translate CA/Browser Forum requirements, browser and operating-system root-program policies, audit criteria, and certification requirements into concrete technical and operational controls.</li>
-	<li>Review protocols, architecture, and implementations with an adversarial mindset, identifying assumptions and failure modes that do not hold at Internet scale.</li>
-	<li>Work closely with Cloudflare's cryptography, TLS, security, networking, infrastructure, compliance, product, and operations teams.</li>
-	<li>Provide architectural direction, design review, and technical mentorship to engineers implementing and operating the CA platform.</li>
-	<li>Represent Cloudflare in relevant standards and industry work, collaborating with browser vendors, root programs, researchers, auditors, CA operators, and the wider Web PKI community.</li>
+	<li>Design, build, and operate reliable backend services and APIs for managing customer domains and their configuration.</li>
+	<li>Evolve the control plane to support tens of millions of customer domains without sacrificing correctness, availability, or API performance.</li>
+	<li>Improve certificate and domain lifecycle workflows, including onboarding, validation, renewal, migration, and safe deletion.</li>
+	<li>Model ownership and shared state carefully so changes remain consistent across distributed services and configuration stores.</li>
+	<li>Build useful observability, alerts, and operational procedures, and participate in debugging and incident response.</li>
+	<li>Collaborate across engineering and product teams, document designs and tradeoffs, and review the work of fellow engineers.</li>
 </ul>
-<h2>What You'll Bring</h2>
+<p><strong>Role Requirements (Must-Have Skills)</strong></p>
 <ul>
-	<li>Substantial experience designing or operating security-critical systems, with deep expertise in at least one of: public Certificate Authorities, Web PKI, applied cryptography, TLS and Internet security protocols, Certificate Transparency, hardware-backed key management, or large-scale distributed security systems.</li>
-	<li>Strong knowledge of certificate trust chains, issuance and validation, revocation, key lifecycle management, and the security and availability implications of CA design decisions.</li>
-	<li>Experience defining system trust boundaries, threat models, security invariants, and failure-handling strategies.</li>
-	<li>Ability to reason about systems in which a subtle architectural or operational mistake can affect a significant fraction of the Internet.</li>
-	<li>Experience leading architecture across multiple engineering teams without relying solely on organizational authority.</li>
-	<li>Strong written and verbal communication, including the ability to explain cryptographic and architectural tradeoffs to engineers, auditors, standards participants, and senior stakeholders.</li>
-	<li>Comfort operating with substantial autonomy in an evolving technical and policy environment.</li>
+	<li>3+ years of professional experience building backend systems at a technology company.</li>
+	<li>Experience writing production-quality code in Go or another language, with a willingness to learn Go.</li>
+	<li>Experience designing, building, and operating distributed systems or high-scale services.</li>
+	<li>Strong debugging and troubleshooting skills across applications, data stores, and production environments.</li>
+	<li>Proficiency with modern Unix/Linux development and runtime environments.</li>
+	<li>A track record of delivering well-tested, reliable code and taking ownership of it in production.</li>
+	<li>Clear written and verbal communication, including the ability to explain technical decisions and tradeoffs.</li>
+</ul>
+<p><strong>Desirable Skills, Knowledge, and Experience</strong></p>
+<ul>
+	<li>Experience designing and evolving RESTful APIs used by external customers.</li>
+	<li>Working knowledge of SQL and relational databases such as PostgreSQL, including schema and query design.</li>
+	<li>Understanding of distributed-systems concerns such as consistency, caching, concurrency, and failure recovery.</li>
+	<li>Experience modernizing legacy systems or migrating workflows to a service-oriented architecture.</li>
+	<li>Experience with observability tools and practices, including metrics, logs, tracing, alerting, and SLOs.</li>
+	<li>Familiarity with PKI/TLS, certificate lifecycle management, ACME, DNS, or domain validation.</li>
+	<li>Experience with message queues, Kubernetes, or globally distributed configuration systems.</li>
+	<li>Interest in building intuitive product experiences for customers managing large fleets of domains.</li>
 </ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>

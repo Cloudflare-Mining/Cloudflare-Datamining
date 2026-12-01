@@ -44,7 +44,7 @@
 	<li>For New York based hires: Estimated annual salary of $185,000 - $254,000</li>
 	<li>For Washington based hires: Estimated annual salary of $185,000 - $254,000</li>
 	<li>For Washington DC based hires: Estimated annual salary of $185,000 - $254,000</li>
-	<li>For Canada based hires: Estimated annual salary of $150,000 - $206,000</li>
+	<li>For Canada based hires: Estimated annual salary of $150,000 - $206,000 (CAD)</li>
 </ul>
 <h3>Applications will be accepted until December 25, 2026.</h3>
 <h3>Equity</h3>
