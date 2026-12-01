@@ -38,7 +38,7 @@ OpenClassrooms has automated the process of creating access policies for new app
 
 "We have really developed a trusting relationship with Cloudflare over the years, especially on security issues. We have always had access to experts in the latest technologies, who really seek to help us by always putting themselves in our shoes to better understand our problems. As a customer, a supplier who is that attentive to our needs is absolutely invaluable," said Jonathan Lefèbvre.
 
-![OpenClassrooms logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/3aBOeMPh10c6LPm5WFGCnQ/abe4b1d0a86f4648a50582918f32bda6/openclassrooms-logo-vector.png) 
+![OpenClassrooms logo](https://images.ctfassets.net/slt3lc6tev37/3aBOeMPh10c6LPm5WFGCnQ/abe4b1d0a86f4648a50582918f32bda6/openclassrooms-logo-vector.png) 
 
 Elearning platform OpenClassrooms uses Cloudflare Zero Trust and Application Solutions to protect infrastructure and maintain performance
 

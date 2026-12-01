@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 1, 2026 [<h2>Post-quantum cryptography is still safe</h2>](https://blog.cloudflare.com/pq-is-still-safe/)
+
+Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are still safe. Here's what the research shows.
+
+![JP Aumasson](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QHZ1S9AX4A8FRG0N86PCP9.01M8QHZ20N06CKEKCV6PA2CS6E.png&w=64&h=64&f=webp&fit=cover&position=center)![Mari Galicer](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW481GPW34N2TYBX476WQC8S.png&w=64&h=64&f=webp&fit=cover&position=center)![Christopher Patton](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW471WT491ZC11M0S5HA34X3.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Bas Westerbaan](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46N3BWJ6WS6790KRRJ4RWD.png&w=64&h=64&f=webp&fit=cover&position=center)
+
+[JP Aumasson](https://blog.cloudflare.com/author/jp-aumasson/),  [Mari Galicer](https://blog.cloudflare.com/author/mari/),  [Christopher Patton](https://blog.cloudflare.com/author/christopher-patton/), and  [Bas Westerbaan](https://blog.cloudflare.com/author/bas/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QJ2BNEMDMP808PM28XP20T.01M8QJ2BY9QBVTW97FQN9CP9NG.webp&w=2400&h=1350&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/pq-is-still-safe/)
+
 November 25, 2026 [<h2>Introducing Search for Agents</h2>](https://blog.cloudflare.com/search-for-agents/)
 
 Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.
@@ -22,8 +32,6 @@ Flip one toggle to make your site searchable by AI agents — complete with auto
 ![Celso Martinho](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW45K1GG0634XMEFX9CSSGM2.png&w=64&h=64&f=webp&fit=cover&position=center)![Gabriel Massadas](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW48ZJT71CZ6R57ZBVBWK0TT.jpeg&w=64&h=64&f=webp&fit=cover&position=center)![Nelson Duarte](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49P72CGQX08FQC903Q0E4F.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Celso Martinho](https://blog.cloudflare.com/author/celso/),  [Gabriel Massadas](https://blog.cloudflare.com/author/gabriel-massadas/), and  [Nelson Duarte](https://blog.cloudflare.com/author/nelson-duarte/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M87EH6J3AHBJGMX9NR8JGR2V.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/search-for-agents/)
 
 November 23, 2026 [<h2>Probing DNS at Cloudflare</h2>](https://blog.cloudflare.com/probing-dns-at-cloudflare/)
 
@@ -160,14 +168,6 @@ Zero Wire on Cloudflare Radar pairs plain-language briefings with global attack 
 ![Daniele Molteni](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW464793D50Z8QJQK451PK2A.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Celso Martinho](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW45K1GG0634XMEFX9CSSGM2.png&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Daniele Molteni](https://blog.cloudflare.com/author/daniele/) and  [Celso Martinho](https://blog.cloudflare.com/author/celso/)
-
-November 2, 2026 [<h2>How we halved DNS build delay and cut memory use by 85%</h2>](https://blog.cloudflare.com/dns-targeted-zone-builds/)
-
-Zone setting changes used to rebuild entire DNS zones, even ones with tens of millions of records. Here is how we built a planner that picks the smallest safe build, cutting full builds by 40%, peak memory by 85%, and halving build delay.
-
-![Alex Fattouche](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW48H0J66VY9AP4Y8GXCS4RZ.png&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Alex Fattouche](https://blog.cloudflare.com/author/alex-fattouche/)
 
 Load more
 

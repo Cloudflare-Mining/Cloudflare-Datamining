@@ -56,7 +56,7 @@ Legato checks in regularly with their customers and shares Cloudflare reports th
 
 "Since working with Cloudflare," says Greulich, "Legato has seen a significant drop in phishing email incidents, with little to no impact on email productivity and minimal false positives. This service is just extremely effective at stopping phishing. We don't use or recommend products we don't believe in — so our recommendation of Cloudflare for our own customers underscores our belief in this service, based on its performance in our company."
 
-![Legato Security logo](https://cf-assets.www.cloudflare.com/slt3lc6tev37/547fm6pDZMf8jN4U28yfYt/e9b81591f6f763bb4098f0304e58b820/Legato-security-logo.png) 
+![Legato Security logo](https://images.ctfassets.net/slt3lc6tev37/547fm6pDZMf8jN4U28yfYt/e9b81591f6f763bb4098f0304e58b820/Legato-security-logo.png) 
 
 An innovator in Managed Security Services dramatically reduces the risk of cyber breaches from Microsoft Office 365 and Gmail vulnerabilities, by implementing powerful anti-phishing technology.
 
