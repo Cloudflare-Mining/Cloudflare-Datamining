@@ -75,7 +75,8 @@
 				"schema": {
 					"description": "Number of results per page.",
 					"type": "integer",
-					"default": 25
+					"default": 25,
+					"minimum": 1
 				}
 			},
 			{

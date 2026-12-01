@@ -323,7 +323,8 @@
 					"description": "Number of results per page.",
 					"type": "integer",
 					"default": 100,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			}
 		],

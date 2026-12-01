@@ -42,7 +42,8 @@
 				"description": "Current page.",
 				"schema": {
 					"type": "integer",
-					"default": 1
+					"default": 1,
+					"minimum": 1
 				}
 			},
 			{
@@ -50,7 +51,9 @@
 				"in": "query",
 				"description": "Items per-page.",
 				"schema": {
-					"type": "integer"
+					"type": "integer",
+					"default": 10,
+					"minimum": 1
 				}
 			}
 		],

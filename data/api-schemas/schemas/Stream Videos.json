@@ -468,6 +468,11 @@
 														"maxLength": 64,
 														"x-auditable": true
 													},
+													"customerCode": {
+														"description": "The account's unique customer code.",
+														"type": "string",
+														"example": "3rq1kvg6vb54mjjs"
+													},
 													"duration": {
 														"description": "The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.",
 														"type": "number",
@@ -1118,6 +1123,11 @@
 													"example": "creator-id_abcde12345",
 													"maxLength": 64,
 													"x-auditable": true
+												},
+												"customerCode": {
+													"description": "The account's unique customer code.",
+													"type": "string",
+													"example": "3rq1kvg6vb54mjjs"
 												},
 												"duration": {
 													"description": "The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.",
@@ -2578,6 +2588,11 @@
 													"maxLength": 64,
 													"x-auditable": true
 												},
+												"customerCode": {
+													"description": "The account's unique customer code.",
+													"type": "string",
+													"example": "3rq1kvg6vb54mjjs"
+												},
 												"duration": {
 													"description": "The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.",
 													"type": "number",
@@ -3715,6 +3730,11 @@
 													"example": "creator-id_abcde12345",
 													"maxLength": 64,
 													"x-auditable": true
+												},
+												"customerCode": {
+													"description": "The account's unique customer code.",
+													"type": "string",
+													"example": "3rq1kvg6vb54mjjs"
 												},
 												"duration": {
 													"description": "The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.",

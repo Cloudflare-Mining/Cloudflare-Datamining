@@ -617,7 +617,8 @@
 					"description": "Number of results per page.",
 					"type": "integer",
 					"default": 50,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			}
 		],
@@ -1691,7 +1692,8 @@
 					"description": "Number of results per page.",
 					"type": "integer",
 					"default": 50,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			}
 		],

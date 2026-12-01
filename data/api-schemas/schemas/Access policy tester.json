@@ -379,10 +379,12 @@
 			{
 				"name": "per_page",
 				"in": "query",
+				"description": "Number of results per page.",
 				"schema": {
 					"type": "integer",
 					"default": 25,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			},
 			{

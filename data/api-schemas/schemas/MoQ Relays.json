@@ -1324,6 +1324,7 @@
 																					"description": "The signed JWT. Present ONLY in create / auto-create responses (shown\nonce); never returned by list, never stored.\n",
 																					"type": "string",
 																					"example": "eyJhbGciOiJFZDI1NTE5...",
+																					"x-auditable": false,
 																					"x-forge-sensitive": true,
 																					"x-sensitive": true
 																				}
@@ -1749,6 +1750,7 @@
 																					"description": "The signed JWT. Present ONLY in create / auto-create responses (shown\nonce); never returned by list, never stored.\n",
 																					"type": "string",
 																					"example": "eyJhbGciOiJFZDI1NTE5...",
+																					"x-auditable": false,
 																					"x-forge-sensitive": true,
 																					"x-sensitive": true
 																				}
@@ -2240,6 +2242,7 @@
 																					"description": "The signed JWT. Present ONLY in create / auto-create responses (shown\nonce); never returned by list, never stored.\n",
 																					"type": "string",
 																					"example": "eyJhbGciOiJFZDI1NTE5...",
+																					"x-auditable": false,
 																					"x-forge-sensitive": true,
 																					"x-sensitive": true
 																				}

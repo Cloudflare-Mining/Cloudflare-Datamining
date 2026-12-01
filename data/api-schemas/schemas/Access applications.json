@@ -22,7 +22,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -315,7 +315,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -700,7 +700,8 @@
 					"description": "Number of results per page.",
 					"type": "integer",
 					"default": 1000,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			}
 		],
@@ -954,7 +955,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The public hostname and optional path to secure.",
+																							"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -1563,7 +1564,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -8741,7 +8742,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -12505,7 +12506,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -33011,7 +33012,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -36688,7 +36689,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -40214,7 +40215,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -43766,7 +43767,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -44011,7 +44012,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -44620,7 +44621,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -51798,7 +51799,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -55562,7 +55563,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -76068,7 +76069,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -79745,7 +79746,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -83271,7 +83272,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -86822,7 +86823,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -87283,7 +87284,8 @@
 					"description": "Number of results per page.",
 					"type": "integer",
 					"default": 1000,
-					"maximum": 1000
+					"maximum": 1000,
+					"minimum": 1
 				}
 			}
 		],
@@ -87537,7 +87539,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The public hostname and optional path to secure.",
+																							"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -88146,7 +88148,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -95324,7 +95326,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -99088,7 +99090,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -119594,7 +119596,7 @@
 																									"x-auditable": true
 																								},
 																								"uri": {
-																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																									"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																									"type": "string",
 																									"x-auditable": true
 																								}
@@ -123271,7 +123273,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -126797,7 +126799,7 @@
 																							"x-auditable": true
 																						},
 																						"uri": {
-																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																							"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																							"type": "string",
 																							"x-auditable": true
 																						}
@@ -130355,7 +130357,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -130599,7 +130601,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -131208,7 +131210,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -138386,7 +138388,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -142150,7 +142152,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -162656,7 +162658,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -166333,7 +166335,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -169859,7 +169861,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -173412,7 +173414,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -173829,7 +173831,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -174157,7 +174159,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -174569,7 +174571,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The public hostname and optional path to secure.",
+																	"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -175126,7 +175128,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -183082,7 +183084,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -187235,7 +187237,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -208024,7 +208026,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -211693,7 +211695,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -215211,7 +215213,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -218858,7 +218860,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The public hostname and optional path to secure.",
+																								"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -219467,7 +219469,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -226645,7 +226647,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -230409,7 +230411,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -250915,7 +250917,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -254592,7 +254594,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -258118,7 +258120,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -261626,7 +261628,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -262235,7 +262237,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -269413,7 +269415,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -273177,7 +273179,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -293683,7 +293685,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -297360,7 +297362,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -300886,7 +300888,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -304437,7 +304439,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -304720,7 +304722,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The public hostname and optional path to secure.",
+																	"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -305277,7 +305279,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -313233,7 +313235,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -317386,7 +317388,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -338175,7 +338177,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -341844,7 +341846,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -345362,7 +345364,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -349009,7 +349011,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The public hostname and optional path to secure.",
+																								"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -349618,7 +349620,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -356796,7 +356798,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -360560,7 +360562,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -381066,7 +381068,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -384743,7 +384745,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -388269,7 +388271,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -391777,7 +391779,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -392386,7 +392388,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -399564,7 +399566,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -403328,7 +403330,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -423834,7 +423836,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -427511,7 +427513,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -431037,7 +431039,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -434583,7 +434585,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -434814,7 +434816,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -434914,7 +434916,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The public hostname and optional path to secure.",
+																	"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -435471,7 +435473,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -443427,7 +443429,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -447580,7 +447582,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -468369,7 +468371,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -472038,7 +472040,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -475556,7 +475558,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -479203,7 +479205,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The public hostname and optional path to secure.",
+																								"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -479812,7 +479814,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -486990,7 +486992,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -490754,7 +490756,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -511260,7 +511262,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -514937,7 +514939,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -518463,7 +518465,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -521971,7 +521973,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -522580,7 +522582,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -529758,7 +529760,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -533522,7 +533524,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -554028,7 +554030,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -557705,7 +557707,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -561231,7 +561233,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -564782,7 +564784,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -565108,7 +565110,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
@@ -565207,7 +565209,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The public hostname and optional path to secure.",
+																	"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -565764,7 +565766,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -573720,7 +573722,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -577873,7 +577875,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -598662,7 +598664,7 @@
 																			"x-auditable": true
 																		},
 																		"uri": {
-																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																			"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																			"type": "string",
 																			"x-auditable": true
 																		}
@@ -602331,7 +602333,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -605849,7 +605851,7 @@
 																	"x-auditable": true
 																},
 																"uri": {
-																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																	"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																	"type": "string",
 																	"x-auditable": true
 																}
@@ -609496,7 +609498,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The public hostname and optional path to secure.",
+																								"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -610105,7 +610107,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -617283,7 +617285,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -621047,7 +621049,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -641553,7 +641555,7 @@
 																										"x-auditable": true
 																									},
 																									"uri": {
-																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																										"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																										"type": "string",
 																										"x-auditable": true
 																									}
@@ -645230,7 +645232,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -648756,7 +648758,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -652264,7 +652266,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The public hostname and optional path to secure.",
+																						"description": "The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -652873,7 +652875,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -660051,7 +660053,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -663815,7 +663817,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -684321,7 +684323,7 @@
 																								"x-auditable": true
 																							},
 																							"uri": {
-																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																								"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																								"type": "string",
 																								"x-auditable": true
 																							}
@@ -687998,7 +688000,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -691524,7 +691526,7 @@
 																						"x-auditable": true
 																					},
 																					"uri": {
-																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+																						"description": "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
 																						"type": "string",
 																						"x-auditable": true
 																					}
@@ -695070,7 +695072,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"oneOf": [
+					"anyOf": [
 						{
 							"description": "Identifier.",
 							"type": "string",
