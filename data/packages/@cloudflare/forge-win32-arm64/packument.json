@@ -2,7 +2,7 @@
 	"name": "@cloudflare/forge-win32-arm64",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.3.0"
+		"latest": "0.4.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -84,8 +84,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQD5L4c84JaRHeTUcgPj/yqRQKMRA6U6/kC/jB3TilRh/AIhAKQois7cB9KeR1c1DeBLKLKeufNhO5J53gicGabLHF7+"
+						"sig": "MEYCIQD5L4c84JaRHeTUcgPj/yqRQKMRA6U6/kC/jB3TilRh/AIhAKQois7cB9KeR1c1DeBLKLKeufNhO5J53gicGabLHF7+",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -95,6 +95,33 @@
 					}
 				},
 				"unpackedSize": 9154493
+			}
+		},
+		"0.4.0": {
+			"name": "@cloudflare/forge-win32-arm64",
+			"version": "0.4.0",
+			"dist": {
+				"shasum": "ce608aa8c3b17e02710161746c2282df370dab21",
+				"tarball": "https://registry.npmjs.org/@cloudflare/forge-win32-arm64/-/forge-win32-arm64-0.4.0.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-QEsSNg8jccGlLranE3Fx88NbsXHBRI6DeJjhH4bKUpAAXBp2XyrHWs+vuxy9AlK2HtnxVdl2MH+Z5n6h8fYzHg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCwDVI/I2OcvXt5c152F6fKoO40rXzERD3oamY5X6ogjwIhAMCXU3g1ZCbJDWI+OIcSF8L/HcaOgImy5H3z6/gLQnec",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCID31dLYuhNBKYZfg2kW6pfluqoZUBieoS89WguMFwKO4AiEArtXIDTyfsgVehMq8MRZ0rAD9UNjixOjOcUyDrsmlz9M="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fforge-win32-arm64@0.4.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 11133885
 			}
 		}
 	}

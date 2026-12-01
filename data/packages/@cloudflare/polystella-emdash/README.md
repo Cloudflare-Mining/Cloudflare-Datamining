@@ -122,7 +122,7 @@ concurrent save by another Administrator is rejected instead of overwritten.
 
 The panel translates selected `string`, `text`, Portable Text, `blocks` and repeater fields in an
 existing target-locale draft. The private route rereads the source values
-through its `content:read` capability. On EmDash 1.6 and later, the panel puts
+through its `content:read` capability. The panel puts
 the translation into the open form through `editorDraft`, keeping other unsaved
 changes, and the editor is asked to review it. A patch is refused if a selected
 field changed during translation, and nothing is sent from a read-only editor. The
@@ -257,10 +257,23 @@ the client types and use the request-bound factory:
 const t = await Astro.locals.buildCatalogTranslator(locale);
 ```
 
-## EmDash Limitations
+## API and MCP
 
-- Before EmDash 1.6, the panel saves the translation and reloads, so unsaved
-  changes are lost.
-- Before EmDash 1.5, the PolyStella section shows on every collection. On
-  collections not enabled in plugin settings, the panel says so and links
-  Administrators to Settings, on the Collections tab.
+AI agents can drive batch translation, catalog export and collection policy
+through EmDash's MCP server, and CI or services through REST, a typed client
+and OpenAPI:
+
+```ts
+import { createPolystellaClient } from "@cloudflare/polystella-emdash/api";
+
+const polystella = createPolystellaClient({ baseUrl: "https://example.com", token });
+await polystella.startBatchJob({ collection: "posts", locales: ["fr-FR"] });
+```
+
+The MCP tools create missing translations as drafts. Publishing and updating
+existing translations need an administrator to allow them in **Translation
+settings** and a confirmation from the agent. The OpenAPI 3.1 document is at
+`@cloudflare/polystella-emdash/openapi.json` and at
+`GET /_emdash/api/plugins/polystella/openapi`. See the
+[full guide](https://github.com/cloudflare/polystella/blob/main/docs/src/content/docs/emdash/api-and-mcp.md).
+An agent skill ships at `dist/skills/polystella-emdash-agent/SKILL.md`.

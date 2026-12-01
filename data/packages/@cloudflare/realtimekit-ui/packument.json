@@ -2,7 +2,7 @@
 	"name": "@cloudflare/realtimekit-ui",
 	"dist-tags": {
 		"latest": "2.1.0",
-		"staging": "2.2.0-staging.7"
+		"staging": "2.2.0-staging.10"
 	},
 	"versions": {
 		"0.0.0": {
@@ -3694,8 +3694,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDXapIbyEahLBf4GS5reoxv9ArDNoqQuOzzilb+6xPbaAIhAIvQ6QN6AL72bBKzd52BWBG92fQ8mTXDLLfy4m+xkV+H"
+						"sig": "MEYCIQDXapIbyEahLBf4GS5reoxv9ArDNoqQuOzzilb+6xPbaAIhAIvQ6QN6AL72bBKzd52BWBG92fQ8mTXDLLfy4m+xkV+H",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3705,6 +3705,108 @@
 					}
 				},
 				"unpackedSize": 29787493
+			}
+		},
+		"2.2.0-staging.8": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.0-staging.8",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"hls.js": "^1.5.17",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "e397ad650d39c22815a8cdd2094be45253dd25ec",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.0-staging.8.tgz",
+				"fileCount": 1269,
+				"integrity": "sha512-sx0xkIuTpkuoK7T/uEyeGe6IRz/kR7RAxxeneEu/Iw5FjaMFoA3tfGeFXwa8PfTRDrizgfx3I3zO1/pb8l54/Q==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDNGgCXr2QOlIM6H45UBP+VTs3A2/lsLpHOZbtqMBhfiQIgNX/zPQsQTehA/G2eXVxBr2t7KoY63B/JPqfWxLCml14=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIDguNJUO1dPcPEQuBuIck6pRV7Sqjcjm9CI9bh3lgfPQAiEAp4LPCEboGi6yvdWW6+Iv1DZFlnbpoKYu7phy5lOIPzw=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.0-staging.8",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29789744
+			}
+		},
+		"2.2.0-staging.9": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.0-staging.9",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"hls.js": "^1.5.17",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "7ecff74d542b483de06ea6bc39d3f85f8ed08b98",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.0-staging.9.tgz",
+				"fileCount": 1269,
+				"integrity": "sha512-mMyCCeM4eFczeAx9zU3GHv+snfggvcYMdrbXqKWoRcz7lM+1Nd6YZhtfuKpa7PdEo521vH5meA3HeSMYSC22rA==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCEIpMunfnNsElvK56wmt3voxB74rW5FavNanMVn3SLNQIhAItDmS6LDC9jI0mlt50lPlUEbYVNPFOYX1Mj8th/3La7",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIGT9p0IgQV9DhLnFvc0N7zmEdJb16nBWh3zhZwqjU6OLAiEAnwyYJYlMUtd57d8gWf0JXsuPSW9lqWMfE1BCiKMZqa0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.0-staging.9",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29804192
+			}
+		},
+		"2.2.0-staging.10": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.0-staging.10",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"hls.js": "^1.5.17",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "133e9cfa8e0578bf775cfbd6f8e962fe4f65390d",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.0-staging.10.tgz",
+				"fileCount": 1269,
+				"integrity": "sha512-O3o0ifxEW25s+hs7SNBf26mInxRHi7tg49rZPrCBNnCCBq8O7MgZ3U+ZDNveL/mOgiMOMoCx5mfTLzZ2rnfHOA==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDGnuIYc3dSlQ+HplKHoaM313vtWz61StfksE4qmUDrBQIhAKsiYsSp1+4DrTBxTNkvr6xwDOLnUQlJ05EMgZU8ESno",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCUC0YZXwablRGI3uhStt7fm8GwzdTW1pBohkBa2c+ZMQIhAIB/P6GkutRyLl//ZJYph3Mt8kQMwQWTj4M/zE0FUf2A"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.0-staging.10",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29806921
 			}
 		}
 	}

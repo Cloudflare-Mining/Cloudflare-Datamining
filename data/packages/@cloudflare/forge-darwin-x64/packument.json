@@ -2,7 +2,7 @@
 	"name": "@cloudflare/forge-darwin-x64",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.3.0"
+		"latest": "0.4.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -84,8 +84,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIHCZu5h0yMpTkHtG+pAz0FEEprVSfhIdEH8JzgGDeYuqAiEAkc+24tw63tXKoqbUU6wdmWqOLbdBXAVHDhMN92W05ts="
+						"sig": "MEUCIHCZu5h0yMpTkHtG+pAz0FEEprVSfhIdEH8JzgGDeYuqAiEAkc+24tw63tXKoqbUU6wdmWqOLbdBXAVHDhMN92W05ts=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -95,6 +95,33 @@
 					}
 				},
 				"unpackedSize": 12489172
+			}
+		},
+		"0.4.0": {
+			"name": "@cloudflare/forge-darwin-x64",
+			"version": "0.4.0",
+			"dist": {
+				"shasum": "f90766af1f8bf0db1109d81c7329f6faf0796cc3",
+				"tarball": "https://registry.npmjs.org/@cloudflare/forge-darwin-x64/-/forge-darwin-x64-0.4.0.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-TBA6N4KobNizhdLbC3sXuMdM1RMn43WW6mjX47z2BEkFFT6vPpkw9JBCavwKyv0Oo1e12M5pBl/XEBikpNY7Mg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCU/tNiuvfozIudihHm2xkr7mUiaXBKFLTZDCSHbksOyAIhAJRCGXEJ8nGrtGMRo+ZvyzQATnXkk8qXiIW+yfJHU7Go",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIAWbFPhaCo+rnGfub1AALwHsXrKD/0RnW7UEVULSX49tAiA3IKgDuC3F9i0N4IsvAr3D5qBnp/B5vvsEKdq7lQPTMw=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fforge-darwin-x64@0.4.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 14755572
 			}
 		}
 	}

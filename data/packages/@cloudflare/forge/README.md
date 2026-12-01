@@ -70,7 +70,7 @@ cat openapi.json | npx forge normalize -
 Without `--write` it changes nothing and prints one document to standard
 output, so several files need `--write` or `--check`. A file with nothing to
 rewrite is left as it is, a link is followed and stays a link, and a read-only
-file is left as it is, with an error. `-v` says how many times each key was
+file is left as it is, with an error. `--log-level info` says how many times each key was
 rewritten. Documents have to be JSON: YAML is not supported yet.
 
 By default every compatibility source is normalized. Use `--from cloudflare`,
@@ -143,6 +143,30 @@ Methods come in the order of their groups, depth first from the root, and by
 name within a group. `availability` is `null` when the operation does not say.
 A document forge cannot read, such as one with two methods of the same name in
 a group, is an error, as it is for generating an SDK.
+
+## Applying overlays
+
+`forge openapi overlay` applies one or more OpenAPI Overlay documents (1.0, 1.1,
+or 1.2) to an OpenAPI spec and prints the merged document to standard output, or
+writes it to a file with `--out`.
+
+```sh
+# Overlay's `extends` names the spec.
+npx forge openapi overlay overlay.yaml
+
+# Apply one or more overlays to a spec in order.
+npx forge openapi overlay openapi.json a.yaml b.yaml
+
+# Write the merged document to a file (atomic in-place if it names the spec).
+npx forge openapi overlay openapi.json overlay.yaml --out merged.json
+
+# Pipe the merged spec into `forge generate`.
+npx forge openapi overlay overlay.yaml | npx forge generate - --target ts --out sdk
+npx forge openapi overlay openapi.json a.yaml b.yaml | npx forge generate - --target ts --out sdk
+```
+
+See [`docs/openapi/overlay.md`](https://github.com/cloudflare/forge/blob/main/docs/openapi/overlay.md)
+for version dispatch, security profile, `$ref` rebasing, and logging (`--log-level`).
 
 ## Plugins
 
@@ -418,7 +442,7 @@ or list it in `package.json`. A path or URL to the tarball both work:
 
 ## Releasing
 
-To cut a release to npmjs.com:
+The `forge@<version>` tag publishes the same version to npmjs.com and crates.io. To cut a release:
 
 1. Land a PR to `main` that bumps `Cargo.toml` `version` and syncs it with `node packages/forge/scripts/version.mjs`.
 2. After it merges, create and push a signed tag:
@@ -428,7 +452,9 @@ git tag -s forge@0.2.0 -m 'forge 0.2.0'
 git push origin forge@0.2.0
 ```
 
-`.github/workflows/publish-forge.yml` builds all six binaries, packs the six `@cloudflare/forge-<os>-<cpu>` packages and `@cloudflare/forge`, and publishes the platform packages first followed by `@cloudflare/forge` to npmjs.com with provenance.
+`.github/workflows/publish-forge.yml` builds all six binaries, packs the six `@cloudflare/forge-<os>-<cpu>` packages and `@cloudflare/forge`, and publishes the platform packages first followed by `@cloudflare/forge` to npmjs.com with provenance. Once npm succeeds, it publishes the Rust library and CLI as `cloudflare-forge` on crates.io. Both registries use OIDC trusted publishing, with no long-lived release token in GitHub.
+
+The first crates.io release needs a one-time bootstrap because crates.io can register a trusted publisher only after the package exists. A release owner publishes that first version with a short-lived token, adds the Cloudflare release team as an owner, configures this repository's `publish-forge.yml` workflow as the trusted publisher without a GitHub environment, enables Trusted Publishing Only mode, and revokes the bootstrap token. Later releases run only through the tagged workflow, matching the npm trusted-publisher setup.
 
 To build and pack locally from the root of the forge repository, with [just](https://just.systems) installed:
 
