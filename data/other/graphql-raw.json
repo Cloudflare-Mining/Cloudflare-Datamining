@@ -560611,6 +560611,22 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "HTTP status code returned by the OHTTP gateway to the relay, 0 when no gateway response was received",
+							"isDeprecated": false,
+							"name": "gatewayStatusCode",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint16",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "Proxy-level error classification, empty when no proxy-level error occurred",
 							"isDeprecated": false,
 							"name": "proxyStatus",
@@ -561439,6 +561455,102 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "gatewayStatusCode",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "gatewayStatusCode_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "proxyStatus",
 							"type": {
 								"kind": "SCALAR",
@@ -561858,6 +561970,18 @@
 							"description": "endpoint descending",
 							"isDeprecated": false,
 							"name": "endpoint_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "gatewayStatusCode ascending",
+							"isDeprecated": false,
+							"name": "gatewayStatusCode_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "gatewayStatusCode descending",
+							"isDeprecated": false,
+							"name": "gatewayStatusCode_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -951890,6 +952014,22 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "HTTP status returned by Cloudflare to the client. Zero when no edge response is available.",
+							"isDeprecated": false,
+							"name": "edgeResponseStatus",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint16",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "The Turnstile ephemeral device ID associated with the event. Returns an empty string if not present.",
 							"isDeprecated": false,
 							"name": "ephemeralId",
@@ -954016,6 +954156,102 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "edgeResponseStatus",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "edgeResponseStatus_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "ephemeralId",
 							"type": {
 								"kind": "SCALAR",
@@ -955677,6 +955913,18 @@
 							"description": "deviceType descending",
 							"isDeprecated": false,
 							"name": "deviceType_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "edgeResponseStatus ascending",
+							"isDeprecated": false,
+							"name": "edgeResponseStatus_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "edgeResponseStatus descending",
+							"isDeprecated": false,
+							"name": "edgeResponseStatus_DESC"
 						},
 						{
 							"deprecationReason": null,

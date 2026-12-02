@@ -10552,6 +10552,7 @@
 		"datetimeHour": "Request timestamp truncated to the hour",
 		"datetimeMinute": "Request timestamp truncated to the minute",
 		"endpoint": "The endpoint that generated traffic",
+		"gatewayStatusCode": "HTTP status code returned by the OHTTP gateway to the relay, 0 when no gateway response was received",
 		"proxyStatus": "Proxy-level error classification, empty when no proxy-level error occurred",
 		"relayStatusCode": "HTTP status code returned by the relay",
 		"requestDurationBucketMs": "Lower bound in milliseconds of the request duration bucket (0, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000), where request duration is the relay-side time from the start of request handling until the response is fully sent to the client; -1 when no duration was recorded"
@@ -18233,6 +18234,7 @@
 		"deviceBrowser": "Device browser name.",
 		"deviceOS": "Device OS name.",
 		"deviceType": "The type of device associated with the event. Possible values are Mobile, Desktop, Tablet, Bot, Other, Unknown.",
+		"edgeResponseStatus": "HTTP status returned by Cloudflare to the client. Zero when no edge response is available.",
 		"ephemeralId": "The Turnstile ephemeral device ID associated with the event. Returns an empty string if not present.",
 		"eventSource": "Event ingestion source. Possible values are cdn or api.",
 		"eventTimestamp": "When the event happened.",
