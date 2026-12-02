@@ -42,6 +42,27 @@
 			]
 		}
 	],
+	"AI Gateway": [
+		{
+			"display_name": "AI Gateway Policy Alert",
+			"type": "ai_gateway_policy_alert",
+			"description": "Notifies when spend under an AI Gateway policy reaches one of its alert percentages.",
+			"filter_options": [
+				{
+					"Key": "gateway_id",
+					"ComparisonOperator": "==",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "aig_policy_id",
+					"ComparisonOperator": "==",
+					"Range": "0-n",
+					"AvailableValues": null
+				}
+			]
+		}
+	],
 	"Billing": [
 		{
 			"display_name": "Billing Budget Alert",
@@ -51,7 +72,7 @@
 				{
 					"Key": "total_spend_dollars",
 					"ComparisonOperator": ">=",
-					"Range": "1-1",
+					"Range": "1-n",
 					"AvailableValues": null
 				}
 			]
