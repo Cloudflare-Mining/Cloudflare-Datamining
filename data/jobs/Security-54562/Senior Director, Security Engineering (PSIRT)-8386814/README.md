@@ -3,58 +3,74 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Job Title:&nbsp;</strong>Data Center Strategy - Edge</p>
-<p><strong>Available Locations:&nbsp;</strong>San Francisco, Austin, Seattle, or New York</p>
-<h3>About the Role</h3>
-<p>We are seeking a new Data Center Strategy team member to improve the quality and unit cost and grow the size and number of our colocation sites/PoPs, and help us understand where on the map Cloudflare’s infrastructure needs to go next.&nbsp; You possess a broad set of contacts across the data center industry and are able to navigate local and international businesses in various markets to drive the best possible deal parameters.&nbsp; You will unlock efficiency within our vendor partner portfolio by understanding how to structure contracts to follow demand, keeping abreast of unique market dynamics and insights that help us negotiate, and managing vendor partner relationships to know where to invest and partner further with existing or new partners.&nbsp; We are looking for someone who excels at progressing many projects in parallel, managing dynamic day to day priorities with many stakeholders, and has experience implementing and refining sourcing best practices in a high growth environment.&nbsp; Getting stuff done is a must!</p>
-<p>The Data Center Strategy team is part of Cloudflare’s global Infrastructure strategy team. The infrastructure strategy team grows and manages Cloudflare’s global data center/PoP footprint, enabling Cloudflare’s tremendous growth with compute, network, and data center infrastructure, utilizing an extensive range of global partner vendors.&nbsp;</p>
-<h3>What You'll Do:</h3>
+<p><strong>Available Locations: </strong>Austin, TX; San Francisco, CA; New York City</p>
+<p><strong>About the role</strong></p>
+<p>Cloudflare's PSIRT owns the company's response when a vulnerability in our products or platform is reported, discovered, or actively exploited. As Senior Director, Security Engineering (PSIRT), you will set the strategic direction for this program, lead a team of security engineers and analysts, and build the automation that lets Cloudflare respond faster than attackers can move.</p>
+<p>This role spans product security incident response, SDLC governance, and software supply chain integrity. You will be accountable for the full vulnerability-handling lifecycle from intake through coordinated disclosure, for cross-functional alignment across engineering, product, legal, and cloud infrastructure, and for the technical depth to understand how Cloudflare's products are built and shipped.</p>
+<h4><strong>What you'll do</strong></h4>
+<p><em>PSIRT Program Leadership</em></p>
 <ul>
-	<li>Define regional vendor strategy for data centers</li>
-	<li>Own deals end to end involving new and existing data center vendors and sites to support Cloudflare’s infrastructure growth including planning, RFP, commercial negotiation and execution</li>
-	<li>Work cross-functionally with legal, operations, capacity planning, network strategy and security teams to understand requirements and project timelines</li>
-	<li>Establish and conduct scheduled QBR and other vendor management activities with top category partners</li>
-	<li>Represent Cloudflare credibly to external partner C-level senior management and at public conferences/events</li>
-	<li>Expert point of contact for internal business customers &amp; external colocation partner vendors as needed</li>
-	<li>Contribute information to annual data center budget for effective tracking and benchmarking of infrastructure costs</li>
-	<li>Review colocation spend &amp; invoices for management approval&nbsp;</li>
-	<li>Other duties as assigned</li>
+	<li>Set the PSIRT strategic roadmap, own execution against it, and lead the program across all Cloudflare product lines, including its operating model, escalation protocols, and incident response playbooks.</li>
+	<li>Act as senior incident lead on critical and high-profile product vulnerabilities, including zero-days and industry-wide issues, and make decisive calls under pressure.</li>
+	<li>Own the full vulnerability-handling lifecycle: triage, severity assessment, remediation coordination, coordinated disclosure, CVE assignment, and security advisory publication.</li>
+	<li>Run coordinated disclosure with researchers and industry partners, own Cloudflare's CVE Numbering Authority (CNA) processes, and manage the bug bounty program.</li>
+	<li>Track and report KPIs to security and executive leadership, and lead post-incident reviews that feed lessons back into the Secure Development Lifecycle.</li>
 </ul>
-<h3>Must Have Skills:</h3>
+<p><em>Vulnerability Management Program Strategy</em></p>
 <ul>
-	<li>10+ years in planning and managing data center footprints within a fast moving enterprise technology organization or cloud services, software or colocation company</li>
-	<li>Ability to multi-task and manage complex projects across multiple teams and geographies within set deadlines</li>
-	<li>Ability to navigate, solve problems and answer questions with minimal supervision</li>
-	<li>Relationship management experience and excellent communication skills</li>
-	<li>Demonstrated experience in commercial negotiation&nbsp;</li>
-	<li>Experience with rack, site power and white space planning (data center sales engineering) a plus</li>
-	<li>Experience with or understanding of network concepts a plus</li>
-	<li>Experience in budget planning, financial analysis, or other analytical role a plus</li>
-	<li>Experience with Jira a plus</li>
-	<li>Multilingual and/or experience living/working/conducting business in another country a plus</li>
-	<li>Bachelor's degree or equivalent experience required</li>
+	<li>Define the enterprise vulnerability prioritization framework, including risk-based SLA tiers, severity classification, and escalation and acceptance criteria.</li>
+	<li>Ensure the vulnerability management program meets SOC 2, FedRAMP, and PCI DSS requirements, partnering with GRC to provide audit-ready evidence of program effectiveness.</li>
+	<li>Own the enterprise scanning program strategy, covering tool selection, vendor relationships, and coverage across infrastructure, containers, cloud, endpoints, and applications.</li>
 </ul>
-<h3>Nice-to-Have SKills:</h3>
+<p><em>Product Security Engineering</em></p>
 <ul>
-	<li>Sale-leaseback, JV, or PPA / power-procurement work</li>
-	<li>Existing relationships with developers, wholesale operators, brokers, or utilities</li>
-	<li>High-density / liquid-cooling site constraints</li>
-	<li>Network (fiber diversity, latency, MMR)</li>
-	<li>Government incentives or economic-development agreements</li>
-	<li>Another language</li>
+	<li>Partner with engineering leaders to embed security controls throughout the SDLC, covering SBOM generation, SCA scanning, secrets detection, and automated gates in CI/CD pipelines.</li>
+	<li>Engage directly with product codebases and delivery pipelines to give engineering teams specific, actionable remediation guidance.</li>
+	<li>Own Cloudflare's software supply chain security strategy, including SBOM governance, dependency risk management, and third-party component verification, and lead the response to supply chain security events.</li>
 </ul>
-<h3>Compensation</h3>
+<p><em>AI-Driven Automation</em></p>
+<ul>
+	<li>Scale PSIRT with automation and AI, covering agentic triage, variant analysis, automated finding validation, and fix verification tooling.</li>
+	<li>Direct the development of AI-powered workflows across the vulnerability management lifecycle and define governance frameworks for responsible use, covering model risk and auditability of findings.</li>
+</ul>
+<p><em>Team Development and Cross-Functional Leadership</em></p>
+<ul>
+	<li>Recruit, develop, and retain a high-performing PSIRT team, and build strong working relationships across Cyber Defense, Security Operations, Legal, and product engineering.</li>
+	<li>Represent Cloudflare in industry forums, with security researchers and peer PSIRTs, and with customers when a vulnerability matters to their business.</li>
+</ul>
+<h4><strong>Desirable Skills, Knowledge, and Experience:</strong></h4>
+<ul>
+	<li>A deep combined background in software engineering and security engineering, with a demonstrated understanding of how code is built, tested, and shipped at scale.</li>
+	<li>Extensive experience performing threat modeling and architectural risk assessment across cloud-native, container-based, and SaaS platforms.</li>
+	<li>A strong track record implementing and maturing Secure Development Lifecycles, including automated security gates, SBOM generation, SCA scanning, and secrets detection in CI/CD pipelines.</li>
+	<li>Proven leadership experience in product security incident response (PSIRT), including managing high-severity vulnerability incidents from triage through public disclosure.</li>
+	<li>Demonstrated experience managing the full CVE lifecycle, from initial researcher report through coordinated disclosure, patch development, NVD submission, and patch verification.</li>
+	<li>Proven experience running a bug bounty program and managing relationships with the external security research community.</li>
+	<li>Strong technical depth in web application, identity, and cloud vulnerabilities, with the ability to assess exploitability and customer impact independently.</li>
+	<li>Working knowledge of coordinated disclosure standards, including the FIRST PSIRT Services Framework, and familiarity with CVE, CVSS, and EPSS.</li>
+	<li>Exceptional ability to communicate vulnerability risk to engineers, executives, and customers, including in high-pressure situations.</li>
+</ul>
+<p><em>AI and Automation</em></p>
+<ul>
+	<li>Demonstrated experience directing AI-powered or automated security workflows, such as agentic triage, variant analysis, or detection at scale, with a practical understanding of responsible AI use, including auditability and model risk.</li>
+</ul>
+<p><em>Leadership and Certifications</em></p>
+<ul>
+	<li>Proven track record leading geographically distributed security teams, with a commitment to inclusive, high-performance culture.</li>
+	<li>Relevant certifications such as CISSP, GIAC GREM/GCFA, CSSLP, or AWS/GCP security specialties are highly desirable.</li>
+	<li>Availability for off-hours incident response escalation as needed.</li>
+</ul>
+<p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li>For Bay Area based hires: Estimated annual salary of $166,000 - $271,000</li>
-	<li><span data-sheets-root="1">For New York based hires: Estimated annual salary of $158,000 - $257,000&nbsp;</span></li>
-	<li><span data-sheets-root="1">For Seattle based hires: Estimated annual Salary of $158,000 - $257,000&nbsp;</span></li>
+	<li><span data-sheets-root="1">For Bay Area (CA) based hires: Estimated annual salary of $350,000 - $481,000</span></li>
+	<li><span data-sheets-root="1">For New York City based hires: Estimated annual salary of $334,000 - $460,000</span></li>
 </ul>
-<h3>Equity</h3>
+<p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<h3>Benefits</h3>
+<p><strong>Benefits</strong></p>
 <p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<h3>Health &amp; Welfare Benefits</h3>
+<p><strong>Health &amp; Welfare Benefits</strong></p>
 <ul>
 	<li>Medical/Rx Insurance</li>
 	<li>Dental Insurance</li>
@@ -65,14 +81,14 @@
 	<li>On-demand mental health support and Employee Assistance Program</li>
 	<li>Global Travel Medical Insurance</li>
 </ul>
-<h3>Financial Benefits</h3>
+<p><strong>Financial Benefits</strong></p>
 <ul>
 	<li>Short and Long Term Disability Insurance</li>
 	<li>Life &amp; Accident Insurance</li>
 	<li>401(k) Retirement Savings Plan</li>
 	<li>Employee Stock Participation Plan</li>
 </ul>
-<h3>Time Off</h3>
+<p><strong>Time Off</strong></p>
 <ul>
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>

@@ -50,7 +50,7 @@
 </ul>
 <p><strong>Compensation</strong><br>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li>For <strong>Colorado</strong> based hires: Estimated annual salary of $156,000 - $195,000</li>
+	<li>For <strong>Colorado/Atlanta</strong> based hires: Estimated annual salary of $156,000 - $195,000</li>
 	<li>For <strong>San Francisco / Bay Area </strong>based hires: Estimated annual salary of $179,000 - $224,000</li>
 	<li>For <strong>New York City/Seattle </strong>based hires: Estimated annual salary of $172,000 - $215,000</li>
 	<li>For <strong>Lisbon</strong> based hires: Estimated annual salary of €68,000 to €85,000</li>

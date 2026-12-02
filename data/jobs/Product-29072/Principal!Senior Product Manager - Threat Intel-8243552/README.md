@@ -3,7 +3,7 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Locations: Austin (Hybrid)&nbsp;</strong></p>
+<p><strong>Locations: Austin, Atlanta, Denver, SF, NYC, Seattle (Hybrid)&nbsp;</strong></p>
 <h3>About the Role</h3>
 <p>As a Product Manager at Cloudflare, you will be responsible for building products that improve the way that the Internet works. Product Managers at Cloudflare shape high-level product goals but also get our hands dirty. On an average day, you might pitch a concept to senior leadership, collaborate with marketing, work with designers to conduct user research, prototype a new feature, iterate on a spec, analyze usage data, and pair with an engineer on implementation.</p>
 <p>We are seeking a strategic and technical Senior Product Manager to lead the vision, strategy, and evolution of our Threat Intelligence portfolio. Your mission is to ensure Cloudflare’s security products and customers can identify, understand, and respond to emerging threats earlier and with greater confidence. You will own the end-to-end roadmap for the platforms, data, and workflows that transform Cloudflare’s unique network signals and security research into timely, actionable intelligence, balancing speed and coverage with accuracy, context, and low false-positive rates.</p>
@@ -28,6 +28,11 @@
 </ul>
 <div>
 	<p><strong>Compensation</strong><br>Compensation may be adjusted depending on work location.</p>
+	<ul>
+		<li>For <strong>Colorado</strong> based hires: Estimated annual salary of $156,000 - $235,000</li>
+		<li>For <strong>San Francisco / Bay Area </strong>based hires: Estimated annual salary of $179,000 - $272,000</li>
+		<li>For <strong>New York City/Seattle </strong>based hires: Estimated annual salary of $172,000 - $259,000</li>
+	</ul>
 	<p><strong>Equity</strong><br>This role is eligible to participate in Cloudflare’s equity plan.</p>
 	<p><strong>Benefits</strong><br>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
 	<p><strong>Health &amp; Welfare Benefits</strong></p>
