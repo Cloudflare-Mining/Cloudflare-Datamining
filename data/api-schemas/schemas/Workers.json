@@ -7150,7 +7150,8 @@
 												"value": {
 													"description": "Value made available to the build. Maximum length is 5000 characters.",
 													"type": "string",
-													"maxLength": 5000
+													"maxLength": 5000,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -7235,7 +7236,8 @@
 												"value": {
 													"description": "Value made available to the build. Maximum length is 5000 characters.",
 													"type": "string",
-													"maxLength": 5000
+													"maxLength": 5000,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -7978,7 +7980,8 @@
 												"value": {
 													"description": "Value made available to the build. Maximum length is 5000 characters.",
 													"type": "string",
-													"maxLength": 5000
+													"maxLength": 5000,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -8532,10 +8535,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.previews",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "builds.previews",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"workers-ci.write"
 		]
@@ -12866,7 +12869,8 @@
 													"description": "Value made available to the build. Maximum length is 5000 characters.",
 													"type": "string",
 													"example": "production",
-													"maxLength": 5000
+													"maxLength": 5000,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -12970,7 +12974,8 @@
 													"description": "Value made available to the build. Maximum length is 5000 characters.",
 													"type": "string",
 													"example": "production",
-													"maxLength": 5000
+													"maxLength": 5000,
+													"x-auditable": false
 												}
 											},
 											"required": [

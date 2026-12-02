@@ -637,6 +637,7 @@
 							"secret": {
 								"description": "Provider API key to store in the Secrets Store configured on the gateway.",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -1131,6 +1132,7 @@
 							"secret": {
 								"description": "Provider API key to store in the Secrets Store configured on the gateway.",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}

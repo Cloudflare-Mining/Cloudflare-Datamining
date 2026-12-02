@@ -751,6 +751,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -772,6 +773,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -799,6 +801,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -826,6 +829,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -863,6 +867,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -876,6 +881,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1183,6 +1189,7 @@
 														"description": "The URL an output uses to restream.",
 														"type": "string",
 														"example": "rtmp://a.rtmp.youtube.com/live2",
+														"x-auditable": false,
 														"x-forge-sensitive": true,
 														"x-sensitive": true
 													}
@@ -1705,6 +1712,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1726,6 +1734,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1753,6 +1762,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1780,6 +1790,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1817,6 +1828,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1830,6 +1842,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2254,6 +2267,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2275,6 +2289,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2302,6 +2317,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2329,6 +2345,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2366,6 +2383,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2379,6 +2397,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2798,6 +2817,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2819,6 +2839,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2846,6 +2867,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2873,6 +2895,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2910,6 +2933,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -2923,6 +2947,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3124,6 +3149,7 @@
 								"description": "The URL an output uses to restream.",
 								"type": "string",
 								"example": "rtmp://a.rtmp.youtube.com/live2",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -3260,6 +3286,7 @@
 													"description": "The URL an output uses to restream.",
 													"type": "string",
 													"example": "rtmp://a.rtmp.youtube.com/live2",
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												}
@@ -3676,6 +3703,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3697,6 +3725,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3724,6 +3753,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3751,6 +3781,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3788,6 +3819,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3801,6 +3833,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4318,6 +4351,7 @@
 															"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4339,6 +4373,7 @@
 															"description": "The URL used to play live video over RTMPS.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4366,6 +4401,7 @@
 															"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "srt://live.cloudflare.com:778",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4393,6 +4429,7 @@
 															"description": "The URL used to play live video over SRT.",
 															"type": "string",
 															"example": "rtmps://live.cloudflare.com:443/live/",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4430,6 +4467,7 @@
 															"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4443,6 +4481,7 @@
 															"description": "The URL used to play live video over WebRTC.",
 															"type": "string",
 															"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4782,6 +4821,7 @@
 													"description": "The URL an output uses to restream.",
 													"type": "string",
 													"example": "rtmp://a.rtmp.youtube.com/live2",
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												}

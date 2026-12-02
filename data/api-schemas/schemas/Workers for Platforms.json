@@ -5819,6 +5819,7 @@
 																"type": "string",
 																"example": "My secret.",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -6113,6 +6114,7 @@
 																"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																"type": "string",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -6120,6 +6122,7 @@
 																"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																"type": "object",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -6557,24 +6560,11 @@
 			"200": {
 				"description": "Get script content.",
 				"content": {
-					"application/javascript": {
+					"*/*": {
 						"schema": {
-							"description": "The script of a Worker in service worker syntax.",
+							"description": "The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.",
 							"type": "string",
-							"example": "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))"
-						}
-					},
-					"multipart/form-data": {
-						"schema": {
-							"description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.",
-							"type": "object",
-							"example": {
-								"worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};\n"
-							},
-							"additionalProperties": {
-								"format": "binary",
-								"type": "string"
-							}
+							"format": "binary"
 						}
 					}
 				}
@@ -6898,6 +6888,7 @@
 																"type": "string",
 																"example": "My secret.",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -6940,6 +6931,7 @@
 																"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																"type": "string",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -6947,6 +6939,7 @@
 																"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																"type": "object",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -7345,6 +7338,7 @@
 															"type": "string",
 															"example": "My secret.",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -7387,6 +7381,7 @@
 															"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 															"type": "string",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -7394,6 +7389,7 @@
 															"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 															"type": "object",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -8675,6 +8671,7 @@
 																				"type": "string",
 																				"example": "My secret.",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -8969,6 +8966,7 @@
 																				"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																				"type": "string",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -8976,6 +8974,7 @@
 																				"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																				"type": "object",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -10126,6 +10125,7 @@
 																				"type": "string",
 																				"example": "My secret.",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -10420,6 +10420,7 @@
 																				"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																				"type": "string",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -10427,6 +10428,7 @@
 																				"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																				"type": "object",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -12914,6 +12916,7 @@
 															"type": "string",
 															"example": "My secret.",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -12956,6 +12959,7 @@
 															"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 															"type": "string",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -12963,6 +12967,7 @@
 															"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 															"type": "object",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -13062,6 +13067,7 @@
 															"type": "string",
 															"example": "My secret.",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -13104,6 +13110,7 @@
 															"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 															"type": "string",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -13111,6 +13118,7 @@
 															"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 															"type": "object",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -13296,6 +13304,7 @@
 																"type": "string",
 																"example": "My secret.",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -13338,6 +13347,7 @@
 																"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																"type": "string",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -13345,6 +13355,7 @@
 																"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																"type": "object",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -14647,6 +14658,7 @@
 																	"type": "string",
 																	"example": "My secret.",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -14941,6 +14953,7 @@
 																	"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																	"type": "string",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -14948,6 +14961,7 @@
 																	"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																	"type": "object",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -16098,6 +16112,7 @@
 																	"type": "string",
 																	"example": "My secret.",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -16392,6 +16407,7 @@
 																	"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																	"type": "string",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -16399,6 +16415,7 @@
 																	"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																	"type": "object",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																},
@@ -19000,6 +19017,7 @@
 																				"type": "string",
 																				"example": "My secret.",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -19294,6 +19312,7 @@
 																				"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																				"type": "string",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -19301,6 +19320,7 @@
 																				"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																				"type": "object",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -20451,6 +20471,7 @@
 																				"type": "string",
 																				"example": "My secret.",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -20745,6 +20766,7 @@
 																				"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 																				"type": "string",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -20752,6 +20774,7 @@
 																				"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 																				"type": "object",
 																				"writeOnly": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			},
@@ -23538,6 +23561,7 @@
 												"jwt": {
 													"description": "A JWT to use as authentication for uploading assets.",
 													"type": "string",
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												}
@@ -24218,6 +24242,7 @@
 											"jwt": {
 												"description": "Token provided upon successful upload of all files from a registered manifest.",
 												"type": "string",
+												"x-auditable": false,
 												"x-forge-sensitive": true,
 												"x-sensitive": true
 											}
@@ -25149,6 +25174,7 @@
 															"type": "string",
 															"example": "My secret.",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -25443,6 +25469,7 @@
 															"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 															"type": "string",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -25450,6 +25477,7 @@
 															"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 															"type": "object",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -29846,6 +29874,7 @@
 										"type": "string",
 										"example": "My secret.",
 										"writeOnly": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -29888,6 +29917,7 @@
 										"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 										"type": "string",
 										"writeOnly": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -29895,6 +29925,7 @@
 										"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 										"type": "object",
 										"writeOnly": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -30065,6 +30096,7 @@
 															"type": "string",
 															"example": "My secret.",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -30107,6 +30139,7 @@
 															"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 															"type": "string",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},
@@ -30114,6 +30147,7 @@
 															"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 															"type": "object",
 															"writeOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														},

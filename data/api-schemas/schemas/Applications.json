@@ -1760,6 +1760,11 @@
 																"description": "A unique identifier for the user's account.",
 																"type": "string"
 															},
+															"active_rollout_id": {
+																"description": "An identifier for a specific rollout within an application.",
+																"type": "string",
+																"x-auditable": true
+															},
 															"configuration": {
 																"description": "Application-wide settings for a Durable Object-managed application.",
 																"type": "object",
@@ -1784,6 +1789,107 @@
 																			],
 																			"x-auditable": false
 																		}
+																	},
+																	"command": {
+																		"description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+																		"type": "array",
+																		"items": {
+																			"type": "string"
+																		},
+																		"example": [
+																			"myapp",
+																			"--default-option"
+																		]
+																	},
+																	"disk": {
+																		"description": "Default disk allocation. Cannot be combined with instance_type.",
+																		"type": "object",
+																		"properties": {
+																			"size_mb": {
+																				"type": "integer",
+																				"minimum": 2000
+																			}
+																		},
+																		"required": [
+																			"size_mb"
+																		]
+																	},
+																	"entrypoint": {
+																		"description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+																		"type": "array",
+																		"items": {
+																			"type": "string"
+																		},
+																		"example": [
+																			"/bin/bash"
+																		]
+																	},
+																	"environment_variables": {
+																		"description": "Container environment variables. Start options override matching application variable names.",
+																		"type": "array",
+																		"items": {
+																			"description": "An environment variable with a value set.",
+																			"type": "object",
+																			"properties": {
+																				"name": {
+																					"description": "An environment variable name.",
+																					"type": "string"
+																				},
+																				"value": {
+																					"description": "An environment variable value.",
+																					"type": "string",
+																					"x-auditable": false
+																				}
+																			},
+																			"required": [
+																				"name",
+																				"value"
+																			]
+																		}
+																	},
+																	"image": {
+																		"description": "Default image for a container started without an explicit image or guest snapshot.",
+																		"allOf": [
+																			{
+																				"description": "Image url.",
+																				"type": "string"
+																			}
+																		]
+																	},
+																	"instance_type": {
+																		"description": "Default resource allocation for a container started without an explicit instance.",
+																		"allOf": [
+																			{
+																				"description": "The instance type configures vCPU, memory, and disk.\n\n- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk\n- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk\n- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk\n- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk\n- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk\n- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk\n",
+																				"type": "string",
+																				"example": "lite",
+																				"default": "lite",
+																				"anyOf": [
+																					{
+																						"enum": [
+																							"lite",
+																							"basic",
+																							"standard-1",
+																							"standard-2",
+																							"standard-3",
+																							"standard-4"
+																						],
+																						"type": "string"
+																					}
+																				]
+																			}
+																		]
+																	},
+																	"memory_mib": {
+																		"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+																		"type": "integer",
+																		"minimum": 256
+																	},
+																	"vcpu": {
+																		"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+																		"type": "number",
+																		"format": "float",
+																		"minimum": 0.0625
 																	},
 																	"wrangler_ssh": {
 																		"description": "Configuration properties for connecting with SSH to a container using Wrangler.",
@@ -1918,6 +2024,10 @@
 																"description": "UTC timestamp string in ISO 8601 format.",
 																"type": "string",
 																"example": "2021-04-01T12:32:41.488Z"
+															},
+															"version": {
+																"description": "The latest application configuration version.",
+																"type": "integer"
 															}
 														},
 														"required": [
@@ -2815,6 +2925,11 @@
 															"description": "A unique identifier for the user's account.",
 															"type": "string"
 														},
+														"active_rollout_id": {
+															"description": "An identifier for a specific rollout within an application.",
+															"type": "string",
+															"x-auditable": true
+														},
 														"configuration": {
 															"description": "Application-wide settings for a Durable Object-managed application.",
 															"type": "object",
@@ -2839,6 +2954,107 @@
 																		],
 																		"x-auditable": false
 																	}
+																},
+																"command": {
+																	"description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"myapp",
+																		"--default-option"
+																	]
+																},
+																"disk": {
+																	"description": "Default disk allocation. Cannot be combined with instance_type.",
+																	"type": "object",
+																	"properties": {
+																		"size_mb": {
+																			"type": "integer",
+																			"minimum": 2000
+																		}
+																	},
+																	"required": [
+																		"size_mb"
+																	]
+																},
+																"entrypoint": {
+																	"description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"/bin/bash"
+																	]
+																},
+																"environment_variables": {
+																	"description": "Container environment variables. Start options override matching application variable names.",
+																	"type": "array",
+																	"items": {
+																		"description": "An environment variable with a value set.",
+																		"type": "object",
+																		"properties": {
+																			"name": {
+																				"description": "An environment variable name.",
+																				"type": "string"
+																			},
+																			"value": {
+																				"description": "An environment variable value.",
+																				"type": "string",
+																				"x-auditable": false
+																			}
+																		},
+																		"required": [
+																			"name",
+																			"value"
+																		]
+																	}
+																},
+																"image": {
+																	"description": "Default image for a container started without an explicit image or guest snapshot.",
+																	"allOf": [
+																		{
+																			"description": "Image url.",
+																			"type": "string"
+																		}
+																	]
+																},
+																"instance_type": {
+																	"description": "Default resource allocation for a container started without an explicit instance.",
+																	"allOf": [
+																		{
+																			"description": "The instance type configures vCPU, memory, and disk.\n\n- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk\n- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk\n- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk\n- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk\n- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk\n- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk\n",
+																			"type": "string",
+																			"example": "lite",
+																			"default": "lite",
+																			"anyOf": [
+																				{
+																					"enum": [
+																						"lite",
+																						"basic",
+																						"standard-1",
+																						"standard-2",
+																						"standard-3",
+																						"standard-4"
+																					],
+																					"type": "string"
+																				}
+																			]
+																		}
+																	]
+																},
+																"memory_mib": {
+																	"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+																	"type": "integer",
+																	"minimum": 256
+																},
+																"vcpu": {
+																	"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+																	"type": "number",
+																	"format": "float",
+																	"minimum": 0.0625
 																},
 																"wrangler_ssh": {
 																	"description": "Configuration properties for connecting with SSH to a container using Wrangler.",
@@ -2973,6 +3189,10 @@
 															"description": "UTC timestamp string in ISO 8601 format.",
 															"type": "string",
 															"example": "2021-04-01T12:32:41.488Z"
+														},
+														"version": {
+															"description": "The latest application configuration version.",
+															"type": "integer"
 														}
 													},
 													"required": [
@@ -3356,7 +3576,7 @@
 	"GET /accounts/{account_id}/containers/applications/{application_id}/versions": {
 		"operationId": "listApplicationVersions",
 		"summary": "List all application versions",
-		"description": "Returns all versions for a scheduler-backed application with\n`scheduling_policy: \"default\"`. Versions and rollouts do not apply to\napplications with `scheduling_policy: \"durable_object\"`.\n",
+		"description": "Returns configuration history for applications with `scheduling_policy: \"default\"`\nand for Durable Object applications with versioning enabled.\n",
 		"parameters": [
 			{
 				"name": "application_id",
@@ -8108,6 +8328,11 @@
 															"description": "A unique identifier for the user's account.",
 															"type": "string"
 														},
+														"active_rollout_id": {
+															"description": "An identifier for a specific rollout within an application.",
+															"type": "string",
+															"x-auditable": true
+														},
 														"configuration": {
 															"description": "Application-wide settings for a Durable Object-managed application.",
 															"type": "object",
@@ -8132,6 +8357,107 @@
 																		],
 																		"x-auditable": false
 																	}
+																},
+																"command": {
+																	"description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"myapp",
+																		"--default-option"
+																	]
+																},
+																"disk": {
+																	"description": "Default disk allocation. Cannot be combined with instance_type.",
+																	"type": "object",
+																	"properties": {
+																		"size_mb": {
+																			"type": "integer",
+																			"minimum": 2000
+																		}
+																	},
+																	"required": [
+																		"size_mb"
+																	]
+																},
+																"entrypoint": {
+																	"description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"/bin/bash"
+																	]
+																},
+																"environment_variables": {
+																	"description": "Container environment variables. Start options override matching application variable names.",
+																	"type": "array",
+																	"items": {
+																		"description": "An environment variable with a value set.",
+																		"type": "object",
+																		"properties": {
+																			"name": {
+																				"description": "An environment variable name.",
+																				"type": "string"
+																			},
+																			"value": {
+																				"description": "An environment variable value.",
+																				"type": "string",
+																				"x-auditable": false
+																			}
+																		},
+																		"required": [
+																			"name",
+																			"value"
+																		]
+																	}
+																},
+																"image": {
+																	"description": "Default image for a container started without an explicit image or guest snapshot.",
+																	"allOf": [
+																		{
+																			"description": "Image url.",
+																			"type": "string"
+																		}
+																	]
+																},
+																"instance_type": {
+																	"description": "Default resource allocation for a container started without an explicit instance.",
+																	"allOf": [
+																		{
+																			"description": "The instance type configures vCPU, memory, and disk.\n\n- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk\n- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk\n- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk\n- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk\n- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk\n- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk\n",
+																			"type": "string",
+																			"example": "lite",
+																			"default": "lite",
+																			"anyOf": [
+																				{
+																					"enum": [
+																						"lite",
+																						"basic",
+																						"standard-1",
+																						"standard-2",
+																						"standard-3",
+																						"standard-4"
+																					],
+																					"type": "string"
+																				}
+																			]
+																		}
+																	]
+																},
+																"memory_mib": {
+																	"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+																	"type": "integer",
+																	"minimum": 256
+																},
+																"vcpu": {
+																	"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+																	"type": "number",
+																	"format": "float",
+																	"minimum": 0.0625
 																},
 																"wrangler_ssh": {
 																	"description": "Configuration properties for connecting with SSH to a container using Wrangler.",
@@ -8266,6 +8592,10 @@
 															"description": "UTC timestamp string in ISO 8601 format.",
 															"type": "string",
 															"example": "2021-04-01T12:32:41.488Z"
+														},
+														"version": {
+															"description": "The latest application configuration version.",
+															"type": "integer"
 														}
 													},
 													"required": [
@@ -9889,6 +10219,107 @@
 															"x-auditable": false
 														}
 													},
+													"command": {
+														"description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"example": [
+															"myapp",
+															"--default-option"
+														]
+													},
+													"disk": {
+														"description": "Default disk allocation. Cannot be combined with instance_type.",
+														"type": "object",
+														"properties": {
+															"size_mb": {
+																"type": "integer",
+																"minimum": 2000
+															}
+														},
+														"required": [
+															"size_mb"
+														]
+													},
+													"entrypoint": {
+														"description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"example": [
+															"/bin/bash"
+														]
+													},
+													"environment_variables": {
+														"description": "Container environment variables. Start options override matching application variable names.",
+														"type": "array",
+														"items": {
+															"description": "An environment variable with a value set.",
+															"type": "object",
+															"properties": {
+																"name": {
+																	"description": "An environment variable name.",
+																	"type": "string"
+																},
+																"value": {
+																	"description": "An environment variable value.",
+																	"type": "string",
+																	"x-auditable": false
+																}
+															},
+															"required": [
+																"name",
+																"value"
+															]
+														}
+													},
+													"image": {
+														"description": "Default image for a container started without an explicit image or guest snapshot.",
+														"allOf": [
+															{
+																"description": "Image url.",
+																"type": "string"
+															}
+														]
+													},
+													"instance_type": {
+														"description": "Default resource allocation for a container started without an explicit instance.",
+														"allOf": [
+															{
+																"description": "The instance type configures vCPU, memory, and disk.\n\n- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk\n- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk\n- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk\n- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk\n- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk\n- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk\n",
+																"type": "string",
+																"example": "lite",
+																"default": "lite",
+																"anyOf": [
+																	{
+																		"enum": [
+																			"lite",
+																			"basic",
+																			"standard-1",
+																			"standard-2",
+																			"standard-3",
+																			"standard-4"
+																		],
+																		"type": "string"
+																	}
+																]
+															}
+														]
+													},
+													"memory_mib": {
+														"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+														"type": "integer",
+														"minimum": 256
+													},
+													"vcpu": {
+														"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+														"type": "number",
+														"format": "float",
+														"minimum": 0.0625
+													},
 													"wrangler_ssh": {
 														"description": "Configuration properties for connecting with SSH to a container using Wrangler.",
 														"type": "object",
@@ -10504,6 +10935,11 @@
 															"description": "A unique identifier for the user's account.",
 															"type": "string"
 														},
+														"active_rollout_id": {
+															"description": "An identifier for a specific rollout within an application.",
+															"type": "string",
+															"x-auditable": true
+														},
 														"configuration": {
 															"description": "Application-wide settings for a Durable Object-managed application.",
 															"type": "object",
@@ -10528,6 +10964,107 @@
 																		],
 																		"x-auditable": false
 																	}
+																},
+																"command": {
+																	"description": "The command that runs when the container starts, passed to the entrypoint.\nYou can override this at run-time. If you override only the command,\nit gets passed to the default entrypoint specified in the image.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"myapp",
+																		"--default-option"
+																	]
+																},
+																"disk": {
+																	"description": "Default disk allocation. Cannot be combined with instance_type.",
+																	"type": "object",
+																	"properties": {
+																		"size_mb": {
+																			"type": "integer",
+																			"minimum": 2000
+																		}
+																	},
+																	"required": [
+																		"size_mb"
+																	]
+																},
+																"entrypoint": {
+																	"description": "The entry point for the container, specifying the executable to run when the container starts.\nYou can override this at run-time. If you do, the default command from the image is ignored.\nSpecify both entrypoint and command at run-time to completely replace the image defaults.\n",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	},
+																	"example": [
+																		"/bin/bash"
+																	]
+																},
+																"environment_variables": {
+																	"description": "Container environment variables. Start options override matching application variable names.",
+																	"type": "array",
+																	"items": {
+																		"description": "An environment variable with a value set.",
+																		"type": "object",
+																		"properties": {
+																			"name": {
+																				"description": "An environment variable name.",
+																				"type": "string"
+																			},
+																			"value": {
+																				"description": "An environment variable value.",
+																				"type": "string",
+																				"x-auditable": false
+																			}
+																		},
+																		"required": [
+																			"name",
+																			"value"
+																		]
+																	}
+																},
+																"image": {
+																	"description": "Default image for a container started without an explicit image or guest snapshot.",
+																	"allOf": [
+																		{
+																			"description": "Image url.",
+																			"type": "string"
+																		}
+																	]
+																},
+																"instance_type": {
+																	"description": "Default resource allocation for a container started without an explicit instance.",
+																	"allOf": [
+																		{
+																			"description": "The instance type configures vCPU, memory, and disk.\n\n- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk\n- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk\n- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk\n- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk\n- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk\n- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk\n",
+																			"type": "string",
+																			"example": "lite",
+																			"default": "lite",
+																			"anyOf": [
+																				{
+																					"enum": [
+																						"lite",
+																						"basic",
+																						"standard-1",
+																						"standard-2",
+																						"standard-3",
+																						"standard-4"
+																					],
+																					"type": "string"
+																				}
+																			]
+																		}
+																	]
+																},
+																"memory_mib": {
+																	"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+																	"type": "integer",
+																	"minimum": 256
+																},
+																"vcpu": {
+																	"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+																	"type": "number",
+																	"format": "float",
+																	"minimum": 0.0625
 																},
 																"wrangler_ssh": {
 																	"description": "Configuration properties for connecting with SSH to a container using Wrangler.",
@@ -10662,6 +11199,10 @@
 															"description": "UTC timestamp string in ISO 8601 format.",
 															"type": "string",
 															"example": "2021-04-01T12:32:41.488Z"
+														},
+														"version": {
+															"description": "The latest application configuration version.",
+															"type": "integer"
 														}
 													},
 													"required": [

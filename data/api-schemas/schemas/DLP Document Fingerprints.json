@@ -1543,7 +1543,8 @@
 						"properties": {
 							"file": {
 								"type": "string",
-								"format": "binary"
+								"format": "binary",
+								"x-auditable": false
 							}
 						},
 						"required": [

@@ -1071,7 +1071,8 @@
 							},
 							"captcha_challenge_jwt": {
 								"description": "Captcha challenge JWT issued during onboarding.",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"cf_turnstile_response": {
 								"description": "Cloudflare Turnstile response.",
@@ -1600,7 +1601,8 @@
 							},
 							"captcha_challenge_jwt": {
 								"description": "Captcha challenge JWT issued during onboarding.",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"cf_turnstile_response": {
 								"description": "Cloudflare Turnstile response.",

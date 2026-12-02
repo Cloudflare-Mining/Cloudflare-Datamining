@@ -22667,7 +22667,8 @@
 					"client_secret": {
 						"description": "Client secret used to complete payment authentication.",
 						"type": "string",
-						"nullable": true
+						"nullable": true,
+						"x-auditable": false
 					},
 					"last4": {
 						"description": "Last 4 digits of card.",
@@ -24755,7 +24756,8 @@
 							},
 							"client_secret": {
 								"description": "Client secret used to complete card authentication.",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"setup_intent_id": {
 								"description": "Card setup identifier to send back as `setup_intent_id` once authenticated.",
@@ -30676,7 +30678,8 @@
 					},
 					"captcha_challenge_jwt": {
 						"description": "Captcha challenge JWT issued during onboarding.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"cf_turnstile_response": {
 						"description": "Cloudflare Turnstile response.",
@@ -31033,7 +31036,8 @@
 								"properties": {
 									"client_secret": {
 										"description": "The Stripe client secret for frontend payment confirmation.",
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								}
 							}
@@ -31280,7 +31284,8 @@
 								"properties": {
 									"client_secret": {
 										"description": "The Stripe client secret for frontend payment method collection.",
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"intent_type": {
 										"description": "The type of Stripe intent created.",
@@ -33685,6 +33690,9 @@
 							"jsd_api_results_enabled": {
 								"$ref": "#/components/schemas/bot-management_jsd_api_results_enabled"
 							},
+							"site_insights_sharing_enabled": {
+								"$ref": "#/components/schemas/bot-management_site_insights_sharing_enabled"
+							},
 							"using_latest_model": {
 								"$ref": "#/components/schemas/bot-management_using_latest_model"
 							}
@@ -34214,6 +34222,13 @@
 				"description": "Indicates that the zone's verified bot requests are being blocked.",
 				"type": "string",
 				"title": "sbfm_verified_bots",
+				"x-auditable": true,
+				"x-stainless-terraform-configurability": "computed_optional"
+			},
+			"bot-management_site_insights_sharing_enabled": {
+				"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
+				"type": "boolean",
+				"example": true,
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed_optional"
 			},
@@ -36038,7 +36053,8 @@
 					},
 					"build_token_secret": {
 						"type": "string",
-						"example": "super-secret-token"
+						"example": "super-secret-token",
+						"x-auditable": false
 					},
 					"cloudflare_token_id": {
 						"$ref": "#/components/schemas/builds_cloudflare_token_id"
@@ -36394,7 +36410,8 @@
 							"description": "Value made available to the build. Maximum length is 5000 characters.",
 							"type": "string",
 							"example": "production",
-							"maxLength": 5000
+							"maxLength": 5000,
+							"x-auditable": false
 						}
 					},
 					"required": [
@@ -36773,7 +36790,8 @@
 								"value": {
 									"description": "Value made available to the build. Maximum length is 5000 characters.",
 									"type": "string",
-									"maxLength": 5000
+									"maxLength": 5000,
+									"x-auditable": false
 								}
 							},
 							"required": [
@@ -40687,6 +40705,9 @@
 					"account_id": {
 						"$ref": "#/components/schemas/cc_AccountID"
 					},
+					"active_rollout_id": {
+						"$ref": "#/components/schemas/cc_RolloutID"
+					},
 					"configuration": {
 						"$ref": "#/components/schemas/cc_DurableObjectApplicationConfiguration"
 					},
@@ -40716,6 +40737,10 @@
 					},
 					"updated_at": {
 						"$ref": "#/components/schemas/cc_ISO8601Timestamp"
+					},
+					"version": {
+						"description": "The latest application configuration version.",
+						"type": "integer"
 					}
 				},
 				"required": [
@@ -40737,6 +40762,59 @@
 						"items": {
 							"$ref": "#/components/schemas/cc_UserSSHPublicKey"
 						}
+					},
+					"command": {
+						"$ref": "#/components/schemas/cc_Command"
+					},
+					"disk": {
+						"description": "Default disk allocation. Cannot be combined with instance_type.",
+						"type": "object",
+						"properties": {
+							"size_mb": {
+								"type": "integer",
+								"minimum": 2000
+							}
+						},
+						"required": [
+							"size_mb"
+						]
+					},
+					"entrypoint": {
+						"$ref": "#/components/schemas/cc_Entrypoint"
+					},
+					"environment_variables": {
+						"description": "Container environment variables. Start options override matching application variable names.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/cc_EnvironmentVariable"
+						}
+					},
+					"image": {
+						"description": "Default image for a container started without an explicit image or guest snapshot.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/cc_Image"
+							}
+						]
+					},
+					"instance_type": {
+						"description": "Default resource allocation for a container started without an explicit instance.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/cc_InstanceType"
+							}
+						]
+					},
+					"memory_mib": {
+						"description": "Default memory allocation, in MiB. Cannot be combined with instance_type.",
+						"type": "integer",
+						"minimum": 256
+					},
+					"vcpu": {
+						"description": "Default vCPU allocation. Cannot be combined with instance_type.",
+						"type": "number",
+						"format": "float",
+						"minimum": 0.0625
 					},
 					"wrangler_ssh": {
 						"$ref": "#/components/schemas/cc_WranglerSSHConfig"
@@ -59709,7 +59787,8 @@
 					"secret": {
 						"description": "The secret to use for Exact Data Match datasets.\n\nThis is not present in Custom Wordlists.",
 						"type": "string",
-						"format": "password"
+						"format": "password",
+						"x-auditable": false
 					},
 					"version": {
 						"description": "The version to use when uploading the dataset.",
@@ -59748,7 +59827,8 @@
 					},
 					"secret": {
 						"type": "string",
-						"format": "password"
+						"format": "password",
+						"x-auditable": false
 					},
 					"version": {
 						"type": "integer",
@@ -80356,6 +80436,64 @@
 				},
 				"title": "mTLS"
 			},
+			"hyperdrive_hyperdrive-mtls-certificate-binding": {
+				"type": "object",
+				"properties": {
+					"enabled": {
+						"description": "Set to true to enable the certificate for Hyperdrive, or false to disable it.",
+						"type": "boolean",
+						"example": true,
+						"x-auditable": true
+					},
+					"mtls_certificate_id": {
+						"description": "Specifies the ID of the uploaded mTLS client or CA certificate.",
+						"type": "string",
+						"format": "uuid",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"x-auditable": true
+					}
+				},
+				"required": [
+					"mtls_certificate_id",
+					"enabled"
+				]
+			},
+			"hyperdrive_hyperdrive-mtls-certificate-binding-response": {
+				"type": "object",
+				"properties": {
+					"binding_status": {
+						"description": "Defines the deployment status of the certificate for Hyperdrive.",
+						"type": "string",
+						"example": "pending_deployment",
+						"enum": [
+							"active",
+							"inactive",
+							"pending_deployment",
+							"pending_deletion",
+							"deleted"
+						],
+						"x-auditable": true
+					},
+					"id": {
+						"description": "Defines the ID of the certificate.",
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"readOnly": true,
+						"x-auditable": true
+					},
+					"mtls_certificate_id": {
+						"description": "Defines the ID of the certificate.",
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"x-auditable": true
+					}
+				},
+				"required": [
+					"id",
+					"mtls_certificate_id",
+					"binding_status"
+				]
+			},
 			"hyperdrive_hyperdrive-name": {
 				"description": "The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API.",
 				"type": "string",
@@ -85436,7 +85574,7 @@
 				"type": "string",
 				"example": "Oix0bbNaT8Rge9PuyxUBrjI6zrgnsyJ5=",
 				"readOnly": true,
-				"x-auditable": true
+				"x-auditable": false
 			},
 			"images_image_keys": {
 				"type": "object",
@@ -86055,7 +86193,8 @@
 					"secret": {
 						"description": "Storage credentials for accessing the bucket.",
 						"type": "object",
-						"writeOnly": true
+						"writeOnly": true,
+						"x-auditable": false
 					},
 					"vendor": {
 						"$ref": "#/components/schemas/images_sourcingkit_vendor"
@@ -86440,7 +86579,8 @@
 					"secret": {
 						"description": "Storage credentials for accessing the bucket. Shape depends on vendor.",
 						"type": "object",
-						"writeOnly": true
+						"writeOnly": true,
+						"x-auditable": false
 					},
 					"vendor": {
 						"$ref": "#/components/schemas/images_sourcingkit_vendor"
@@ -89283,6 +89423,18 @@
 					"result"
 				]
 			},
+			"lists_async-operation": {
+				"description": "Identifies the asynchronous operation started by a list items request.",
+				"type": "object",
+				"properties": {
+					"operation_id": {
+						"$ref": "#/components/schemas/lists_operation_id"
+					}
+				},
+				"required": [
+					"operation_id"
+				]
+			},
 			"lists_bulk-operation-response-single": {
 				"allOf": [
 					{
@@ -89394,6 +89546,24 @@
 				"example": "2020-01-01T08:00:00Z",
 				"readOnly": true,
 				"x-auditable": true
+			},
+			"lists_cursors": {
+				"description": "Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.",
+				"type": "object",
+				"properties": {
+					"after": {
+						"description": "The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.",
+						"type": "string",
+						"example": "yyy",
+						"x-auditable": true
+					},
+					"before": {
+						"description": "The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.",
+						"type": "string",
+						"example": "xxx",
+						"x-auditable": true
+					}
+				}
 			},
 			"lists_description": {
 				"description": "An informative summary of the list.",
@@ -89581,19 +89751,7 @@
 								"type": "object",
 								"properties": {
 									"cursors": {
-										"type": "object",
-										"properties": {
-											"after": {
-												"type": "string",
-												"example": "yyy",
-												"x-auditable": true
-											},
-											"before": {
-												"type": "string",
-												"example": "xxx",
-												"x-auditable": true
-											}
-										}
+										"$ref": "#/components/schemas/lists_cursors"
 									}
 								}
 							}
@@ -89850,15 +90008,7 @@
 					{
 						"properties": {
 							"result": {
-								"type": "object",
-								"properties": {
-									"operation_id": {
-										"$ref": "#/components/schemas/lists_operation_id"
-									}
-								},
-								"required": [
-									"operation_id"
-								]
+								"$ref": "#/components/schemas/lists_async-operation"
 							}
 						},
 						"type": "object"
@@ -111049,6 +111199,7 @@
 						"type": "string",
 						"example": "021e1057c18547eca7b79f2516f06o7x",
 						"nullable": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -112612,6 +112763,7 @@
 					"jwt": {
 						"description": "Short-lived JWT used to authenticate Pages Direct Upload asset operations.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -112633,7 +112785,8 @@
 					},
 					"value": {
 						"description": "Environment variable value.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					}
 				},
 				"example": {
@@ -112849,6 +113002,7 @@
 					"value": {
 						"description": "Secret value.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -119821,6 +119975,7 @@
 						"description": "Provides the Cloudflare API token for accessing R2.",
 						"type": "string",
 						"example": "your-cloudflare-api-token-here",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -147969,6 +148124,7 @@
 				"description": "The RTMPS URL you provide to the broadcaster, which they stream live video to.",
 				"type": "string",
 				"example": "rtmps://live.cloudflare.com:443/live/",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148005,6 +148161,7 @@
 				"description": "The SRT URL you provide to the broadcaster, which they stream live video to.",
 				"type": "string",
 				"example": "srt://live.cloudflare.com:778",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148021,6 +148178,7 @@
 				"description": "The WebRTC URL you provide to the broadcaster, which they stream live video to.",
 				"type": "string",
 				"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148654,6 +148812,7 @@
 				"description": "The URL an output uses to restream.",
 				"type": "string",
 				"example": "rtmp://a.rtmp.youtube.com/live2",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148733,6 +148892,7 @@
 				"description": "The URL used to play live video over RTMPS.",
 				"type": "string",
 				"example": "rtmps://live.cloudflare.com:443/live/",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148769,6 +148929,7 @@
 				"description": "The URL used to play live video over SRT.",
 				"type": "string",
 				"example": "rtmps://live.cloudflare.com:443/live/",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -148785,6 +148946,7 @@
 				"description": "The URL used to play live video over WebRTC.",
 				"type": "string",
 				"example": "https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -170456,6 +170618,7 @@
 							"jwt": {
 								"description": "Token provided upon successful upload of all files from a registered manifest.",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -171378,6 +171541,7 @@
 					"jwt": {
 						"description": "Token provided upon successful upload of all files from a registered manifest.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -171459,6 +171623,7 @@
 					"jwt": {
 						"description": "Token provided upon successful upload of all files from a registered manifest.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -172464,6 +172629,7 @@
 						"description": "Base64-encoded key data. Required if `format` is \"raw\", \"pkcs8\", or \"spki\".",
 						"type": "string",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
@@ -172471,6 +172637,7 @@
 						"description": "Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is \"jwk\".",
 						"type": "object",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
@@ -172528,6 +172695,7 @@
 						"type": "string",
 						"example": "My secret.",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
@@ -173026,6 +173194,7 @@
 									"jwt": {
 										"description": "A \"completion\" JWT which can be redeemed when creating a Worker version.",
 										"type": "string",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -173105,6 +173274,7 @@
 									"jwt": {
 										"description": "A JWT to use as authentication for uploading assets.",
 										"type": "string",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -237799,6 +237969,7 @@
 														"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 														"type": "string",
 														"maxLength": 8192,
+														"x-auditable": false,
 														"x-forge-sensitive": true,
 														"x-sensitive": true
 													},
@@ -237977,6 +238148,7 @@
 										"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 										"type": "string",
 										"maxLength": 8192,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -238041,6 +238213,7 @@
 													"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 													"type": "string",
 													"maxLength": 8192,
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												},
@@ -238259,6 +238432,7 @@
 													"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 													"type": "string",
 													"maxLength": 8192,
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												},
@@ -238451,6 +238625,7 @@
 													"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 													"type": "string",
 													"maxLength": 8192,
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												},
@@ -238637,6 +238812,7 @@
 										"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 										"type": "string",
 										"maxLength": 8192,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -238699,6 +238875,7 @@
 													"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 													"type": "string",
 													"maxLength": 8192,
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												},
@@ -249664,6 +249841,7 @@
 									"secret": {
 										"description": "Provider API key to store in the Secrets Store configured on the gateway.",
 										"type": "string",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -250277,6 +250455,7 @@
 									"secret": {
 										"description": "Provider API key to store in the Secrets Store configured on the gateway.",
 										"type": "string",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -341718,10 +341897,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "builds.deploy-hooks",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "builds.deploy-hooks",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-oauth-scopes": [
 					"workers-ci.write"
 				]
@@ -342365,10 +342544,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "builds.previews",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "builds.previews",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"workers-ci.write"
 				]
@@ -407648,7 +407827,7 @@
 			"get": {
 				"operationId": "listApplicationVersions",
 				"summary": "List all application versions",
-				"description": "Returns all versions for a scheduler-backed application with\n`scheduling_policy: \"default\"`. Versions and rollouts do not apply to\napplications with `scheduling_policy: \"durable_object\"`.\n",
+				"description": "Returns configuration history for applications with `scheduling_policy: \"default\"`\nand for Durable Object applications with versioning enabled.\n",
 				"parameters": [
 					{
 						"name": "application_id",
@@ -435033,7 +435212,8 @@
 						"application/octet-stream": {
 							"schema": {
 								"type": "string",
-								"format": "binary"
+								"format": "binary",
+								"x-auditable": false
 							}
 						}
 					}
@@ -435256,7 +435436,8 @@
 						"application/octet-stream": {
 							"schema": {
 								"type": "string",
-								"format": "binary"
+								"format": "binary",
+								"x-auditable": false
 							}
 						}
 					}
@@ -435746,7 +435927,8 @@
 								"properties": {
 									"file": {
 										"type": "string",
-										"format": "binary"
+										"format": "binary",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -467102,6 +467284,94 @@
 				"x-forge-method-name": "create-database-signature",
 				"x-forge-oauth-scopes": [
 					"hyperdrive-planetscale.setup"
+				]
+			}
+		},
+		"/accounts/{account_id}/hyperdrive/mtls/bind": {
+			"post": {
+				"operationId": "bind-hyperdrive-mtls-certificate",
+				"summary": "Bind mTLS Certificate",
+				"description": "Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The Cloudflare account ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/hyperdrive_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/hyperdrive_hyperdrive-mtls-certificate-binding"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Bind mTLS Certificate Response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/hyperdrive_api-response-single"
+										},
+										{
+											"properties": {
+												"result": {
+													"$ref": "#/components/schemas/hyperdrive_hyperdrive-mtls-certificate-binding-response"
+												}
+											},
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Bind mTLS Certificate Failure Response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/hyperdrive_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Hyperdrive"
+				],
+				"x-api-token-group": [
+					"Account: SSL and Certificates Read",
+					"Account: SSL and Certificates Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "hyperdrive.mtls",
+				"x-fern-sdk-method-name": "bind",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "hyperdrive.mtls",
+				"x-forge-method-name": "bind",
+				"x-forge-oauth-scopes": [
+					"account-ssl-and-certificates.read",
+					"account-ssl-and-certificates.write"
 				]
 			}
 		},
@@ -503123,16 +503393,21 @@
 						"schema": {
 							"description": "Page number of results to return.",
 							"type": "integer",
-							"example": 1
+							"example": 1,
+							"default": 1,
+							"minimum": 1
 						}
 					},
 					{
 						"name": "per_page",
 						"in": "query",
 						"schema": {
-							"description": "Number of results to return per page.",
+							"description": "Number of results to return per page (maximum 10).",
 							"type": "integer",
-							"example": 10
+							"example": 10,
+							"default": 10,
+							"maximum": 10,
+							"minimum": 1
 						}
 					}
 				],
@@ -503266,6 +503541,7 @@
 												"type": "string",
 												"example": "021e1057c18547eca7b79f2516f06o7x",
 												"nullable": true,
+												"x-auditable": false,
 												"x-forge-sensitive": true,
 												"x-sensitive": true
 											}
@@ -503734,6 +504010,7 @@
 												"type": "string",
 												"example": "021e1057c18547eca7b79f2516f06o7x",
 												"nullable": true,
+												"x-auditable": false,
 												"x-forge-sensitive": true,
 												"x-sensitive": true
 											}
@@ -504168,12 +504445,14 @@
 									"_worker.bundle": {
 										"description": "Worker bundle file in multipart/form-data format. Mutually exclusive with `_worker.js`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\nMaximum size: 25 MiB.\n",
 										"type": "string",
-										"format": "binary"
+										"format": "binary",
+										"x-auditable": false
 									},
 									"_worker.js": {
 										"description": "Worker JavaScript file. Mutually exclusive with `_worker.bundle`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\n",
 										"type": "string",
-										"format": "binary"
+										"format": "binary",
+										"x-auditable": false
 									},
 									"branch": {
 										"description": "Git branch to deploy. Uses the branch's `HEAD`; defaults to the project's production branch.",
@@ -513216,6 +513495,26 @@
 									},
 									"queue_name": {
 										"$ref": "#/components/schemas/mq_queue-name"
+									},
+									"settings": {
+										"description": "Optional delivery and message retention settings for the new queue.",
+										"type": "object",
+										"properties": {
+											"delivery_delay": {
+												"description": "Number of seconds to delay delivery of all messages to consumers.",
+												"type": "integer",
+												"example": 5,
+												"maximum": 86400,
+												"minimum": 0
+											},
+											"message_retention_period": {
+												"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+												"type": "integer",
+												"example": 3600,
+												"maximum": 1209600,
+												"minimum": 60
+											}
+										}
 									}
 								},
 								"required": [
@@ -576953,24 +577252,11 @@
 					"200": {
 						"description": "Get script content.",
 						"content": {
-							"application/javascript": {
+							"*/*": {
 								"schema": {
-									"description": "The script of a Worker in service worker syntax.",
+									"description": "The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.",
 									"type": "string",
-									"example": "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))"
-								}
-							},
-							"multipart/form-data": {
-								"schema": {
-									"description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.",
-									"type": "object",
-									"example": {
-										"worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};\n"
-									},
-									"additionalProperties": {
-										"format": "binary",
-										"type": "string"
-									}
+									"format": "binary"
 								}
 							}
 						}
@@ -598784,24 +599070,11 @@
 					"200": {
 						"description": "Fetch script content.",
 						"content": {
-							"application/javascript": {
+							"*/*": {
 								"schema": {
-									"description": "The script of a Worker in service worker syntax.",
+									"description": "The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.",
 									"type": "string",
-									"example": "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))"
-								}
-							},
-							"multipart/form-data": {
-								"schema": {
-									"description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.",
-									"type": "object",
-									"example": {
-										"worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};\n"
-									},
-									"additionalProperties": {
-										"format": "binary",
-										"type": "string"
-									}
+									"format": "binary"
 								}
 							}
 						}
@@ -601624,24 +601897,11 @@
 					"200": {
 						"description": "Get script content.",
 						"content": {
-							"application/javascript": {
+							"*/*": {
 								"schema": {
-									"description": "The script of a Worker in service worker syntax.",
+									"description": "The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.",
 									"type": "string",
-									"example": "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))"
-								}
-							},
-							"multipart/form-data": {
-								"schema": {
-									"description": "The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.",
-									"type": "object",
-									"example": {
-										"worker.js": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};\n"
-									},
-									"additionalProperties": {
-										"format": "binary",
-										"type": "string"
-									}
+									"format": "binary"
 								}
 							}
 						}
@@ -796664,6 +796924,7 @@
 																					"triggers": {
 																						"type": "array",
 																						"items": {
+																							"additionalProperties": true,
 																							"type": "object"
 																						},
 																						"minItems": 1
@@ -796686,6 +796947,7 @@
 																					"triggers": {
 																						"type": "array",
 																						"items": {
+																							"additionalProperties": true,
 																							"type": "object"
 																						},
 																						"minItems": 1
@@ -796961,6 +797223,7 @@
 																		"triggers": {
 																			"type": "array",
 																			"items": {
+																				"additionalProperties": true,
 																				"type": "object"
 																			},
 																			"minItems": 1
@@ -796983,6 +797246,7 @@
 																		"triggers": {
 																			"type": "array",
 																			"items": {
+																				"additionalProperties": true,
 																				"type": "object"
 																			},
 																			"minItems": 1
@@ -797198,6 +797462,7 @@
 																					"triggers": {
 																						"type": "array",
 																						"items": {
+																							"additionalProperties": true,
 																							"type": "object"
 																						},
 																						"minItems": 1
@@ -797220,6 +797485,7 @@
 																					"triggers": {
 																						"type": "array",
 																						"items": {
+																							"additionalProperties": true,
 																							"type": "object"
 																						},
 																						"minItems": 1

@@ -5888,6 +5888,26 @@
 								"type": "string",
 								"example": "example-queue",
 								"x-auditable": true
+							},
+							"settings": {
+								"description": "Optional delivery and message retention settings for the new queue.",
+								"type": "object",
+								"properties": {
+									"delivery_delay": {
+										"description": "Number of seconds to delay delivery of all messages to consumers.",
+										"type": "integer",
+										"example": 5,
+										"maximum": 86400,
+										"minimum": 0
+									},
+									"message_retention_period": {
+										"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+										"type": "integer",
+										"example": 3600,
+										"maximum": 1209600,
+										"minimum": 60
+									}
+								}
 							}
 						},
 						"required": [

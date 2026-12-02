@@ -442,6 +442,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -538,6 +539,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -639,7 +641,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -666,6 +669,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -1263,7 +1267,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -1290,6 +1295,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -1737,7 +1743,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -1764,6 +1771,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -2142,6 +2150,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -2243,7 +2252,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -2270,6 +2280,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -3045,16 +3056,21 @@
 				"schema": {
 					"description": "Page number of results to return.",
 					"type": "integer",
-					"example": 1
+					"example": 1,
+					"default": 1,
+					"minimum": 1
 				}
 			},
 			{
 				"name": "per_page",
 				"in": "query",
 				"schema": {
-					"description": "Number of results to return per page.",
+					"description": "Number of results to return per page (maximum 10).",
 					"type": "integer",
-					"example": 10
+					"example": 10,
+					"default": 10,
+					"maximum": 10,
+					"minimum": 1
 				}
 			}
 		],
@@ -3238,6 +3254,7 @@
 																"type": "string",
 																"example": "021e1057c18547eca7b79f2516f06o7x",
 																"nullable": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															}
@@ -3334,6 +3351,7 @@
 																				"type": "string",
 																				"example": "021e1057c18547eca7b79f2516f06o7x",
 																				"nullable": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			}
@@ -3435,7 +3453,8 @@
 																						},
 																						"value": {
 																							"description": "Environment variable value.",
-																							"type": "string"
+																							"type": "string",
+																							"x-auditable": false
 																						}
 																					},
 																					"example": {
@@ -3462,6 +3481,7 @@
 																						"value": {
 																							"description": "Secret value.",
 																							"type": "string",
+																							"x-auditable": false,
 																							"x-forge-sensitive": true,
 																							"x-sensitive": true
 																						}
@@ -4059,7 +4079,8 @@
 																								},
 																								"value": {
 																									"description": "Environment variable value.",
-																									"type": "string"
+																									"type": "string",
+																									"x-auditable": false
 																								}
 																							},
 																							"example": {
@@ -4086,6 +4107,7 @@
 																								"value": {
 																									"description": "Secret value.",
 																									"type": "string",
+																									"x-auditable": false,
 																									"x-forge-sensitive": true,
 																									"x-sensitive": true
 																								}
@@ -4533,7 +4555,8 @@
 																								},
 																								"value": {
 																									"description": "Environment variable value.",
-																									"type": "string"
+																									"type": "string",
+																									"x-auditable": false
 																								}
 																							},
 																							"example": {
@@ -4560,6 +4583,7 @@
 																								"value": {
 																									"description": "Secret value.",
 																									"type": "string",
+																									"x-auditable": false,
 																									"x-forge-sensitive": true,
 																									"x-sensitive": true
 																								}
@@ -4938,6 +4962,7 @@
 																				"type": "string",
 																				"example": "021e1057c18547eca7b79f2516f06o7x",
 																				"nullable": true,
+																				"x-auditable": false,
 																				"x-forge-sensitive": true,
 																				"x-sensitive": true
 																			}
@@ -5039,7 +5064,8 @@
 																						},
 																						"value": {
 																							"description": "Environment variable value.",
-																							"type": "string"
+																							"type": "string",
+																							"x-auditable": false
 																						}
 																					},
 																					"example": {
@@ -5066,6 +5092,7 @@
 																						"value": {
 																							"description": "Secret value.",
 																							"type": "string",
+																							"x-auditable": false,
 																							"x-forge-sensitive": true,
 																							"x-sensitive": true
 																						}
@@ -5991,6 +6018,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -6087,6 +6115,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -6188,7 +6217,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -6215,6 +6245,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -6812,7 +6843,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -6839,6 +6871,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -7286,7 +7319,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -7313,6 +7347,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -7691,6 +7726,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -7792,7 +7828,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -7819,6 +7856,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -8702,6 +8740,7 @@
 												"jwt": {
 													"description": "Short-lived JWT used to authenticate Pages Direct Upload asset operations.",
 													"type": "string",
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												}
@@ -8939,6 +8978,7 @@
 										"type": "string",
 										"example": "021e1057c18547eca7b79f2516f06o7x",
 										"nullable": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -9123,7 +9163,8 @@
 																		},
 																		"value": {
 																			"description": "Environment variable value.",
-																			"type": "string"
+																			"type": "string",
+																			"x-auditable": false
 																		}
 																	},
 																	"example": {
@@ -9150,6 +9191,7 @@
 																		"value": {
 																			"description": "Secret value.",
 																			"type": "string",
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -9601,7 +9643,8 @@
 																		},
 																		"value": {
 																			"description": "Environment variable value.",
-																			"type": "string"
+																			"type": "string",
+																			"x-auditable": false
 																		}
 																	},
 																	"example": {
@@ -9628,6 +9671,7 @@
 																		"value": {
 																			"description": "Secret value.",
 																			"type": "string",
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -10195,6 +10239,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -10291,6 +10336,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -10392,7 +10438,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -10419,6 +10466,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -11016,7 +11064,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -11043,6 +11092,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -11490,7 +11540,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -11517,6 +11568,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -11895,6 +11947,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -11996,7 +12049,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -12023,6 +12077,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -12840,6 +12895,7 @@
 										"type": "string",
 										"example": "021e1057c18547eca7b79f2516f06o7x",
 										"nullable": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -13024,7 +13080,8 @@
 																		},
 																		"value": {
 																			"description": "Environment variable value.",
-																			"type": "string"
+																			"type": "string",
+																			"x-auditable": false
 																		}
 																	},
 																	"example": {
@@ -13051,6 +13108,7 @@
 																		"value": {
 																			"description": "Secret value.",
 																			"type": "string",
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -13502,7 +13560,8 @@
 																		},
 																		"value": {
 																			"description": "Environment variable value.",
-																			"type": "string"
+																			"type": "string",
+																			"x-auditable": false
 																		}
 																	},
 																	"example": {
@@ -13529,6 +13588,7 @@
 																		"value": {
 																			"description": "Secret value.",
 																			"type": "string",
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -14080,6 +14140,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -14176,6 +14237,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -14277,7 +14339,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -14304,6 +14367,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -14901,7 +14965,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -14928,6 +14993,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -15375,7 +15441,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -15402,6 +15469,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -15780,6 +15848,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -15881,7 +15950,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -15908,6 +15978,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -16970,6 +17041,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -17066,6 +17138,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -17167,7 +17240,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -17194,6 +17268,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}
@@ -17791,7 +17866,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -17818,6 +17894,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -18265,7 +18342,8 @@
 																							},
 																							"value": {
 																								"description": "Environment variable value.",
-																								"type": "string"
+																								"type": "string",
+																								"x-auditable": false
 																							}
 																						},
 																						"example": {
@@ -18292,6 +18370,7 @@
 																							"value": {
 																								"description": "Secret value.",
 																								"type": "string",
+																								"x-auditable": false,
 																								"x-forge-sensitive": true,
 																								"x-sensitive": true
 																							}
@@ -18670,6 +18749,7 @@
 																			"type": "string",
 																			"example": "021e1057c18547eca7b79f2516f06o7x",
 																			"nullable": true,
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -18771,7 +18851,8 @@
 																					},
 																					"value": {
 																						"description": "Environment variable value.",
-																						"type": "string"
+																						"type": "string",
+																						"x-auditable": false
 																					}
 																				},
 																				"example": {
@@ -18798,6 +18879,7 @@
 																					"value": {
 																						"description": "Secret value.",
 																						"type": "string",
+																						"x-auditable": false,
 																						"x-forge-sensitive": true,
 																						"x-sensitive": true
 																					}

@@ -588,7 +588,8 @@
 							},
 							"build_token_secret": {
 								"type": "string",
-								"example": "super-secret-token"
+								"example": "super-secret-token",
+								"x-auditable": false
 							},
 							"cloudflare_token_id": {
 								"type": "string",

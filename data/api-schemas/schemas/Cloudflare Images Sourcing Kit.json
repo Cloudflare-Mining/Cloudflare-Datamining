@@ -6208,7 +6208,8 @@
 							"secret": {
 								"description": "Storage credentials for accessing the bucket. Shape depends on vendor.",
 								"type": "object",
-								"writeOnly": true
+								"writeOnly": true,
+								"x-auditable": false
 							},
 							"vendor": {
 								"description": "The cloud storage vendor of the source bucket.",
@@ -6728,7 +6729,8 @@
 							"secret": {
 								"description": "Storage credentials for accessing the bucket.",
 								"type": "object",
-								"writeOnly": true
+								"writeOnly": true,
+								"x-auditable": false
 							},
 							"vendor": {
 								"description": "The cloud storage vendor of the source bucket.",

@@ -852,6 +852,7 @@
 																"type": "string",
 																"example": "021e1057c18547eca7b79f2516f06o7x",
 																"nullable": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															}
@@ -953,7 +954,8 @@
 																		},
 																		"value": {
 																			"description": "Environment variable value.",
-																			"type": "string"
+																			"type": "string",
+																			"x-auditable": false
 																		}
 																	},
 																	"example": {
@@ -980,6 +982,7 @@
 																		"value": {
 																			"description": "Secret value.",
 																			"type": "string",
+																			"x-auditable": false,
 																			"x-forge-sensitive": true,
 																			"x-sensitive": true
 																		}
@@ -1736,6 +1739,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -1837,7 +1841,8 @@
 																	},
 																	"value": {
 																		"description": "Environment variable value.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"example": {
@@ -1864,6 +1869,7 @@
 																	"value": {
 																		"description": "Secret value.",
 																		"type": "string",
+																		"x-auditable": false,
 																		"x-forge-sensitive": true,
 																		"x-sensitive": true
 																	}
@@ -2955,12 +2961,14 @@
 							"_worker.bundle": {
 								"description": "Worker bundle file in multipart/form-data format. Mutually exclusive with `_worker.js`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\nMaximum size: 25 MiB.\n",
 								"type": "string",
-								"format": "binary"
+								"format": "binary",
+								"x-auditable": false
 							},
 							"_worker.js": {
 								"description": "Worker JavaScript file. Mutually exclusive with `_worker.bundle`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\n",
 								"type": "string",
-								"format": "binary"
+								"format": "binary",
+								"x-auditable": false
 							},
 							"branch": {
 								"description": "Git branch to deploy. Uses the branch's `HEAD`; defaults to the project's production branch.",
@@ -3162,6 +3170,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3263,7 +3272,8 @@
 																	},
 																	"value": {
 																		"description": "Environment variable value.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"example": {
@@ -3290,6 +3300,7 @@
 																	"value": {
 																		"description": "Secret value.",
 																		"type": "string",
+																		"x-auditable": false,
 																		"x-forge-sensitive": true,
 																		"x-sensitive": true
 																	}
@@ -4041,6 +4052,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -4142,7 +4154,8 @@
 																	},
 																	"value": {
 																		"description": "Environment variable value.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"example": {
@@ -4169,6 +4182,7 @@
 																	"value": {
 																		"description": "Secret value.",
 																		"type": "string",
+																		"x-auditable": false,
 																		"x-forge-sensitive": true,
 																		"x-sensitive": true
 																	}
@@ -4920,6 +4934,7 @@
 															"type": "string",
 															"example": "021e1057c18547eca7b79f2516f06o7x",
 															"nullable": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -5021,7 +5036,8 @@
 																	},
 																	"value": {
 																		"description": "Environment variable value.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"example": {
@@ -5048,6 +5064,7 @@
 																	"value": {
 																		"description": "Secret value.",
 																		"type": "string",
+																		"x-auditable": false,
 																		"x-forge-sensitive": true,
 																		"x-sensitive": true
 																	}

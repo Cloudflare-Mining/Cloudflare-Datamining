@@ -1548,7 +1548,8 @@
 											"properties": {
 												"client_secret": {
 													"description": "The Stripe client secret for frontend payment method collection.",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												"intent_type": {
 													"description": "The type of Stripe intent created.",
@@ -1812,7 +1813,8 @@
 											"properties": {
 												"client_secret": {
 													"description": "The Stripe client secret for frontend payment confirmation.",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										}
@@ -2093,7 +2095,8 @@
 											"properties": {
 												"client_secret": {
 													"description": "The Stripe client secret for frontend payment confirmation.",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										}

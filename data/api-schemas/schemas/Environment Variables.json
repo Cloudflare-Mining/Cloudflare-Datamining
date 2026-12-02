@@ -605,7 +605,8 @@
 									"description": "Value made available to the build. Maximum length is 5000 characters.",
 									"type": "string",
 									"example": "production",
-									"maxLength": 5000
+									"maxLength": 5000,
+									"x-auditable": false
 								}
 							},
 							"required": [

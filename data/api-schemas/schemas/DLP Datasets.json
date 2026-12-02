@@ -1250,7 +1250,8 @@
 												"secret": {
 													"description": "The secret to use for Exact Data Match datasets.\n\nThis is not present in Custom Wordlists.",
 													"type": "string",
-													"format": "password"
+													"format": "password",
+													"x-auditable": false
 												},
 												"version": {
 													"description": "The version to use when uploading the dataset.",
@@ -1583,7 +1584,8 @@
 												},
 												"secret": {
 													"type": "string",
-													"format": "password"
+													"format": "password",
+													"x-auditable": false
 												},
 												"version": {
 													"type": "integer",
@@ -1782,7 +1784,8 @@
 				"application/octet-stream": {
 					"schema": {
 						"type": "string",
-						"format": "binary"
+						"format": "binary",
+						"x-auditable": false
 					}
 				}
 			}
@@ -2584,7 +2587,8 @@
 				"application/octet-stream": {
 					"schema": {
 						"type": "string",
-						"format": "binary"
+						"format": "binary",
+						"x-auditable": false
 					}
 				}
 			}

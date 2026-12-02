@@ -1487,6 +1487,7 @@
 										"description": "Provides the Cloudflare API token for accessing R2.",
 										"type": "string",
 										"example": "your-cloudflare-api-token-here",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}

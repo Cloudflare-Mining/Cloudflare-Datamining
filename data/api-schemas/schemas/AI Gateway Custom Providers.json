@@ -58,6 +58,7 @@
 											"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 											"type": "string",
 											"maxLength": 8192,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										},
@@ -284,6 +285,7 @@
 												"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 												"type": "string",
 												"maxLength": 8192,
+												"x-auditable": false,
 												"x-forge-sensitive": true,
 												"x-sensitive": true
 											},
@@ -480,6 +482,7 @@
 											"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 											"type": "string",
 											"maxLength": 8192,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										},
@@ -666,6 +669,7 @@
 								"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 								"type": "string",
 								"maxLength": 8192,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -728,6 +732,7 @@
 											"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 											"type": "string",
 											"maxLength": 8192,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										},
@@ -968,6 +973,7 @@
 								"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 								"type": "string",
 								"maxLength": 8192,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -1032,6 +1038,7 @@
 											"description": "JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.",
 											"type": "string",
 											"maxLength": 8192,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										},

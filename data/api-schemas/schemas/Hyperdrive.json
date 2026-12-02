@@ -4668,6 +4668,293 @@
 			"hyperdrive-planetscale.setup"
 		]
 	},
+	"POST /accounts/{account_id}/hyperdrive/mtls/bind": {
+		"operationId": "bind-hyperdrive-mtls-certificate",
+		"summary": "Bind mTLS Certificate",
+		"description": "Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Define configurations using a unique string identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"readOnly": true,
+					"x-auditable": true
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"enabled": {
+								"description": "Set to true to enable the certificate for Hyperdrive, or false to disable it.",
+								"type": "boolean",
+								"example": true,
+								"x-auditable": true
+							},
+							"mtls_certificate_id": {
+								"description": "Specifies the ID of the uploaded mTLS client or CA certificate.",
+								"type": "string",
+								"format": "uuid",
+								"example": "00000000-0000-0000-0000-000000000000",
+								"x-auditable": true
+							}
+						},
+						"required": [
+							"mtls_certificate_id",
+							"enabled"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Bind mTLS Certificate Response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Return the status of the API call success.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages",
+												"result"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"binding_status": {
+													"description": "Defines the deployment status of the certificate for Hyperdrive.",
+													"type": "string",
+													"example": "pending_deployment",
+													"enum": [
+														"active",
+														"inactive",
+														"pending_deployment",
+														"pending_deletion",
+														"deleted"
+													],
+													"x-auditable": true
+												},
+												"id": {
+													"description": "Defines the ID of the certificate.",
+													"type": "string",
+													"example": "00000000-0000-0000-0000-000000000000",
+													"readOnly": true,
+													"x-auditable": true
+												},
+												"mtls_certificate_id": {
+													"description": "Defines the ID of the certificate.",
+													"type": "string",
+													"example": "00000000-0000-0000-0000-000000000000",
+													"x-auditable": true
+												}
+											},
+											"required": [
+												"id",
+												"mtls_certificate_id",
+												"binding_status"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Bind mTLS Certificate Failure Response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Return the status of the API call success.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Hyperdrive"
+		],
+		"x-api-token-group": [
+			"Account: SSL and Certificates Read",
+			"Account: SSL and Certificates Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "hyperdrive.mtls",
+		"x-fern-sdk-method-name": "bind",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "hyperdrive.mtls",
+		"x-forge-method-name": "bind",
+		"x-forge-oauth-scopes": [
+			"account-ssl-and-certificates.read",
+			"account-ssl-and-certificates.write"
+		]
+	},
 	"PUT /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}": {
 		"operationId": "update-hyperdrive",
 		"summary": "Replace Hyperdrive",

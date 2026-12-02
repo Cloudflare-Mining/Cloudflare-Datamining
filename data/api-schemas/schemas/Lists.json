@@ -344,6 +344,7 @@
 								{
 									"properties": {
 										"result": {
+											"description": "Identifies the asynchronous operation started by a list items request.",
 											"type": "object",
 											"properties": {
 												"operation_id": {
@@ -1607,14 +1608,17 @@
 											"type": "object",
 											"properties": {
 												"cursors": {
+													"description": "Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.",
 													"type": "object",
 													"properties": {
 														"after": {
+															"description": "The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.",
 															"type": "string",
 															"example": "yyy",
 															"x-auditable": true
 														},
 														"before": {
+															"description": "The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.",
 															"type": "string",
 															"example": "xxx",
 															"x-auditable": true
@@ -3352,6 +3356,7 @@
 								{
 									"properties": {
 										"result": {
+											"description": "Identifies the asynchronous operation started by a list items request.",
 											"type": "object",
 											"properties": {
 												"operation_id": {
@@ -4138,6 +4143,7 @@
 								{
 									"properties": {
 										"result": {
+											"description": "Identifies the asynchronous operation started by a list items request.",
 											"type": "object",
 											"properties": {
 												"operation_id": {
