@@ -360,7 +360,7 @@
 	"dns.zone_conversion.to_full.confirm_records.description": "Verify that DNS records below are configured correctly. These records take effect in Cloudflare after you update your nameservers.",
 	"dns.zone_conversion.to_full.confirm_records.error": "We could not upload the BIND file. Try again or add your records manually.",
 	"dns.zone_conversion.to_full.confirm_records.table.title": "Add more DNS records for %{zoneName}",
-	"dns.zone_conversion.to_full.confirm_records.table.description": "Proxy traffic for A, AAAA, and CNAME records by clicking the cloud icon.",
+	"dns.zone_conversion.to_full.confirm_records.table.description": "To proxy traffic for an A, AAAA, or CNAME record, edit the record and turn on Proxy status.",
 	"dns.zone_conversion.to_full.confirm_records.table.note": "**Note:** Records with no cloud icon use DNS resolution but cannot be proxied.",
 	"dns.zone_conversion.to_full.confirm_records.proxied.description": "Proxied: Accelerates and protects traffic",
 	"dns.zone_conversion.to_full.confirm_records.dns_only.description": "DNS resolution only: Bypasses Cloudflare",
