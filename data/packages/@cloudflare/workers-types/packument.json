@@ -3,7 +3,7 @@
 	"dist-tags": {
 		"alpha": "0.20240712.0",
 		"beta": "0.20250124.2",
-		"latest": "5.20261129.1"
+		"latest": "5.20261201.1"
 	},
 	"versions": {
 		"1.0.0": {
@@ -12819,12 +12819,39 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCUzoeE3LApgttxBoJgdRPZpfuGtzz5409muM9YgyuIwwIhAPEZWx+WiKYkLn5S5kpSSh3YZOJzndLHT3kkUR6ge5yy"
+						"sig": "MEYCIQCUzoeE3LApgttxBoJgdRPZpfuGtzz5409muM9YgyuIwwIhAPEZWx+WiKYkLn5S5kpSSh3YZOJzndLHT3kkUR6ge5yy",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-types@5.20261129.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 2639072
+			}
+		},
+		"5.20261201.1": {
+			"name": "@cloudflare/workers-types",
+			"version": "5.20261201.1",
+			"dist": {
+				"shasum": "144a12d64424b05db2bcbcc4796317d0f259df5c",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261201.1.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-L34Vr3QDacBmZY9nVxyqU/dj6XNgl/c+MduZDcxlwE9f4qH7uifcyIfDHmdekn6XFL0VMzpj6Z7QVnuFZ30pug==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDS6Lj/FFt+uwY2mgeSQQWC5R0yk/rlaOQ1N/HuG9NYcgIhAIAQxZHHb5K+hH9Z0v+CoEBMO4Jsl9cE0yvWRCo8/GNk",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIHhg5O0NRz+86xMAD124yvIepjJ9+F+PY1Dub5COVpgUAiEA92hhpVQrlVR2brz/VKfCNW/y3PWGv7eG3LY4iApgpD4="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-types@5.20261201.1",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}

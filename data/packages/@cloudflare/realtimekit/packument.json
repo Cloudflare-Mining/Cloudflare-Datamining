@@ -3,7 +3,7 @@
 	"dist-tags": {
 		"agent": "1.1.7-agent.1",
 		"latest": "2.1.0",
-		"staging": "2.2.0-staging.14"
+		"staging": "2.2.0-staging.15"
 	},
 	"versions": {
 		"0.0.0": {
@@ -8965,11 +8965,52 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIBVtmF0JuQygFpnwsBa5d8U1G9Iw3FL/2iopODOqJGzSAiBtDtK2W9ZxbF7Qj88vDWlbnscbudj/6nsE+RE/yIdWZA=="
+						"sig": "MEQCIBVtmF0JuQygFpnwsBa5d8U1G9Iw3FL/2iopODOqJGzSAiBtDtK2W9ZxbF7Qj88vDWlbnscbudj/6nsE+RE/yIdWZA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 5534131
+			}
+		},
+		"2.2.0-staging.15": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.0-staging.15",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "^2.11.0",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-callstats": "10.0.0",
+				"@cloudflare/realtimekit-sockrates": "0.2.0",
+				"@cloudflare/realtimekit-proto-entities": "2.116.0"
+			},
+			"dist": {
+				"shasum": "1a98732f9dd10b3d0997a1d441977ca1520586cd",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.0-staging.15.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-S3W3c6AcgRISRVIwPc9VPtqVEjvt6Vi/ili0kvsWl9OdCjBxN9dWCdFAl5NvfdtTc1YFIYxRN87G5SRiogHPOg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCjilyPjUFbQiwRwHom0l7+7Pcp/ZK9UMcxZRbek6fmSgIhAO75aZP2vzmSMDy9Epv9pLPLGy/kwDwyWcZoxwubW1Wj",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIB0hwYsrtF0nkwOcWZqHPt3Em6m+yHd4p9jM1w9eOdr5AiEA4aNUdh8m/c9USiSiD49iyT2GmwYOdlfIGLi36F7a3/c="
+					}
+				],
+				"unpackedSize": 5534367
 			}
 		}
 	}

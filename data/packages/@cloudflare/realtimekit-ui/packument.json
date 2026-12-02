@@ -2,7 +2,7 @@
 	"name": "@cloudflare/realtimekit-ui",
 	"dist-tags": {
 		"latest": "2.1.0",
-		"staging": "2.2.0-staging.10"
+		"staging": "2.2.0-staging.12"
 	},
 	"versions": {
 		"0.0.0": {
@@ -3796,8 +3796,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCUC0YZXwablRGI3uhStt7fm8GwzdTW1pBohkBa2c+ZMQIhAIB/P6GkutRyLl//ZJYph3Mt8kQMwQWTj4M/zE0FUf2A"
+						"sig": "MEYCIQCUC0YZXwablRGI3uhStt7fm8GwzdTW1pBohkBa2c+ZMQIhAIB/P6GkutRyLl//ZJYph3Mt8kQMwQWTj4M/zE0FUf2A",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3807,6 +3807,74 @@
 					}
 				},
 				"unpackedSize": 29806921
+			}
+		},
+		"2.2.0-staging.11": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.0-staging.11",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"hls.js": "^1.5.17",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "1ddb8cba9641bf47ac53b664fd240b5d90416e82",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.0-staging.11.tgz",
+				"fileCount": 1269,
+				"integrity": "sha512-64majM5ZjRv3u13QHMXkwyhsDBqWGNSU0As8YoSXJLHTUgzUVl65V9kOj+cYBULx+Lyb8zTjMI/3qZ18DzmNAg==",
+				"signatures": [
+					{
+						"sig": "MEUCIHxy5cfcbJ0QjtgHxtNcF+tqmjvBVVKIQxZx6ybtIp++AiEAz8QhhVUY3YKwWTgCiyK1qQFUTkU/x4UEoOR/ANdl/yE=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCICp/SRYecv+rbhbGZDLu+SLl1jzLY0PzFh5R3tDnt/GkAiEAh9yHDLqDZZ7AFDPxU4haqpm7pbSp7PSES5q9WLSFkhQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.0-staging.11",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29808821
+			}
+		},
+		"2.2.0-staging.12": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.0-staging.12",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"hls.js": "^1.5.17",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "31e14bae61b71f000d5348e7f17029f98227dbcf",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.0-staging.12.tgz",
+				"fileCount": 1269,
+				"integrity": "sha512-VTQI0FkTgKSw2gUb1TWD7mSrWvu1uUysmlOGhwNq+91RtizH40DYVvva/vo/T9GcqlXLRK6gW5z991yeLgoxrg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQC7rNquy0wp4MRaEzWi/tuiAf0OxJiKL/prI8lxnAhrGAIhAPS4dh+uIYDLTervC8eeUwasD6pI0CbxjTlUVoNNpMwO",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDQipSWdLjqLaNCnMJ+RdtxSayrf3A5xYZYYXBfIYOhMAIgMaWXETfKJJDPSQIRKBwu7nx9ob439ZUQd/jHlN60Rnk="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.0-staging.12",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29913292
 			}
 		}
 	}
