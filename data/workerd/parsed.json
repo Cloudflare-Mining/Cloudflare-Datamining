@@ -8615,6 +8615,31 @@
 					"name": "otlp",
 					"annotations": {},
 					"type": "workerd/server/workerd.capnp:ServiceDesignator"
+				},
+				{
+					"name": "exportLogs",
+					"annotations": {},
+					"type": "Bool"
+				},
+				{
+					"name": "protocol",
+					"annotations": {},
+					"type": "workerd/server/workerd.capnp:TracingOptions.Protocol"
+				},
+				{
+					"name": "sampleRatio",
+					"annotations": {},
+					"type": "Float64"
+				},
+				{
+					"name": "otlpPath",
+					"annotations": {},
+					"type": "Text"
+				},
+				{
+					"name": "batchDelay",
+					"annotations": {},
+					"type": "UInt32"
 				}
 			]
 		},
@@ -9858,6 +9883,19 @@
 				},
 				{
 					"name": "startTls",
+					"annotations": {}
+				}
+			]
+		},
+		{
+			"name": "workerd/server/workerd.capnp:TracingOptions.Protocol",
+			"enumerants": [
+				{
+					"name": "httpProtobuf",
+					"annotations": {}
+				},
+				{
+					"name": "httpJson",
 					"annotations": {}
 				}
 			]
