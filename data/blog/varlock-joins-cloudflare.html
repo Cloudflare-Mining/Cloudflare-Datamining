@@ -1,0 +1,50 @@
+<p>Can you keep a secret? <a href="https://varlock.dev"><u>Varlock</u></a>, the open-source toolkit for managing environment variables and secrets,&nbsp;is joining Cloudflare.&nbsp;But don’t worry, Varlock will remain actively developed, open source (MIT), and vendor-neutral for everyone.</p>
+<p>Secrets management underpins almost every application,&nbsp;yet most projects lack a single source of truth and rely on bespoke logic to load and validate configuration.&nbsp;Coding agents turned this fragile chore into an immediate security risk. Together, we are investing in an open standard for environment configuration and bringing Varlock’s first-principles approach to <a href="https://developers.cloudflare.com/secrets-store"><u>Cloudflare Secrets Store</u></a>&nbsp;and the rest of Cloudflare's Developer Platform.</p>
+<h2>Why environment variables needed a schema</h2>
+<p>To figure out which environment variables an application needs, you usually piece together clues from a stale <code>.env.example</code>&nbsp;file, a README, custom validation code, and comments scattered across the repository. Sensitive API keys sit in plaintext <code>.env</code>&nbsp;files on developer laptops, move over chat messages, and end up copied into multiple dashboards. Rotating a key becomes a chore teams put off until something leaks.</p>
+<p>Varlock replaces <code>.env.example</code>&nbsp;with a <code>.env.schema</code>&nbsp;file that you commit to Git. It uses JSDoc-style decorator comments (such as <code># @required</code>) to declare types and rules, and a new function syntax to securely load secrets from external vaults or encrypted local files:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94"># @plugin(@varlock/1password-plugin)</span></span>
+<span class="line"><span class="sk-6a737d-8b8b8b94"># ---</span></span>
+<span class="line"><span class="sk-6a737d-8b8b8b94"># @type=url</span></span>
+<span class="line"><span class="sk-24292e-fff">API_URL</span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-032f62-99ffe4">https://api.example.com</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-6a737d-8b8b8b94"># @required @sensitive @type=string(startsWith=sk_)</span></span>
+<span class="line"><span class="sk-6a737d-8b8b8b94"># @docs(https://docs.stripe.com/keys)</span></span>
+<span class="line"><span class="sk-24292e-fff">STRIPE_SECRET_KEY</span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-032f62-99ffe4">op</span><span class="sk-24292e-fff">(</span><span class="sk-6f42c1-ffc799">"op://prod/stripe/secret-key"</span><span class="sk-24292e-fff">)</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<script type="module">
+	globalThis.process ??= {}, globalThis.process.env ??= {}, document.querySelectorAll(`[data-code-copy]`).forEach(e => {
+		let t = e.closest(`.emdash-code`)?.querySelector(`pre code`);
+		if (!t) return;
+		let n = e.dataset.copyLabel ?? ``,
+			r = e.dataset.copiedLabel ?? ``,
+			i = null;
+		e.addEventListener(`click`, () => {
+			navigator.clipboard.writeText(t.textContent ?? ``).then(() => {
+				e.setAttribute(`data-copied`, ``), e.setAttribute(`aria-label`, r), i && clearTimeout(i), i = setTimeout(() => {
+					e.removeAttribute(`data-copied`), e.setAttribute(`aria-label`, n), i = null
+				}, 1500)
+			}).catch(e => {
+				console.warn(`code-copy: clipboard write failed`, e)
+			})
+		})
+	});
+</script>
+<p>This new schema layer adds a ton of value: validation, type safety, secure declarative loading, and most importantly — a single source of truth. It adds many additional security guardrails, and gives your agents a safe way to interact with your environment variables without leaking values. All of this is great for humans (especially teams) and their agents.</p>
+<h2>What this means for Varlock</h2>
+<p>Varlock isn't going anywhere. With the recent acquisitions of <a href="https://blog.cloudflare.com/astro-joins-cloudflare"><u>Astro</u></a>&nbsp;and <a href="https://blog.cloudflare.com/voidzero-joins-cloudflare"><u>VoidZero</u></a>&nbsp;(the team behind Vite, Oxc, and more), Cloudflare has a proven track record of supporting open source dev tools for the common good and staying neutral. Varlock will remain open source (MIT license) and is committed to being a flexible open toolkit, with first-party plugins for the most popular secret vaults and frameworks.</p>
+<p>Much of the Varlock roadmap will not change. Better agentic workflows, deeper language support outside of JavaScript, better native encryption utilities, and <a href="https://getsops.io"><u>SOPS</u></a>-style&nbsp;team vaults without any external backend are all in the works.</p>
+<p>But the effort that would have gone into a hosted Varlock solution (which was obviously going to be built on Cloudflare!) will now be redirected into <a href="https://developers.cloudflare.com/secrets-store"><u>Cloudflare Secrets Store</u></a>&nbsp;and improving config and secret handling across Cloudflare's platform. We have big plans in store, and can't wait to get them shipped.</p>
+<p>We also want <code>.env.schema</code>&nbsp;and the @env-spec syntax to outgrow Varlock itself. We want to push this as an open standard to be integrated into a wide range of technologies. This will require help from outside Cloudflare, so if you are interested, please <a href="https://varlock.dev/contact"><u>get in touch</u></a>!</p>
+<h2>Secrets in the age of AI</h2>
+<p>While these problems are not new, the rise of agents and AI-powered development has amplified them to the point they cannot be ignored. We are dealing with more code and more secrets than ever before. Using AI introduces whole new classes of exploits, like prompt injection, while also accelerating the pace of traditional vulnerabilities and supply chain attacks. At the same time, a new wave of builders using AI tools is encountering API keys for the first time.</p>
+<p>This means that secrets management, identity, and access all need to be rethought entirely for this new agentic era. Credential brokering, OpenID Connect (OIDC) and bot identity, better machine flows for issuing and rotating secrets, more guardrails and stronger boundaries, and human-in-the-loop approvals are just some of the things we're working on.</p>
+<p>We may eventually get away from most long-lived secrets altogether. But it's a long, bumpy road ahead, and our aim is to help us get there smoothly.</p>
+<h2>What's next?</h2>
+<p>Huge thanks to everyone who has used Varlock and contributed by filing issues and opening pull requests on <a href="https://github.varlock.dev"><u>GitHub</u></a>. Please keep them coming! If you haven’t tried Varlock yet, check out the <a href="https://varlock.dev/integrations/cloudflare"><u>Cloudflare Workers integration guide</u></a>, or just point your agent at <a href="https://varlock.dev"><u>our docs</u></a>&nbsp;to get started.</p>
+<p>We have much more coming, both for the Varlock open source project, and for the <a href="https://developers.cloudflare.com/secrets-store"><u>Cloudflare Secrets Store</u></a>, in the coming months. For the latest updates, follow <a href="https://x.com/theozero"><u>@theozero</u></a>&nbsp;(me), as well as <a href="https://x.com/CloudflareDev"><u>@cloudflaredev</u></a>&nbsp;and&nbsp;<a href="https://x.com/varlockdev"><u>@varlockdev</u></a>&nbsp;on X, and hop into the <a href="https://chat.varlock.dev"><u>Varlock Discord</u></a>.</p>
