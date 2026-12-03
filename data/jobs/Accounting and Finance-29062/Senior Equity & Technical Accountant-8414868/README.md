@@ -3,7 +3,8 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Austin, TX</strong></p>
+<p><strong><strong data-path-to-node="0" data-index-in-node="0">Application Deadline:</strong> March 3, 2027</strong></p>
+<p><strong>Available Locations: Austin, TX, San Francisco, CA, Denver, CO, Seattle, WA</strong></p>
 <p><strong>Role Summary</strong></p>
 <p>The Senior Equity and Technical Accountant's primary responsibility is helping to ensure the company's equity programs and technical accounting activities are accurate and in compliance with U.S. GAAP and company policies. The role involves evaluating complex transactions, assessing applicable accounting guidance, and collaborating with cross-functional partners to operationalize those transactions end to end. In addition, this position drives financial and regulatory reporting processes, supports external audits and internal controls, and leverages AI tools to automate and streamline accounting workflows. The ideal candidate is a detail-oriented high performer who brings strong technical judgment and manages multiple priorities under tight deadlines while maintaining high precision.</p>
 <p><strong>Role Responsibilities</strong></p>
@@ -37,7 +38,18 @@
 </ul>
 <p>&nbsp;</p>
 <p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
+<p data-path-to-node="2,0,0">Compensation may be adjusted depending on work location.</p>
+<ul>
+	<li>
+		<p data-path-to-node="2,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $131,000 - $180,000.</p>
+	</li>
+	<li>
+		<p data-path-to-node="2,2,0">For Seattle based hires: Estimated annual salary of $126,000 - $173,000.</p>
+	</li>
+	<li>
+		<p data-path-to-node="2,3,0">For Denver based hires: Estimated annual salary of $114,000 - $157,000.</p>
+	</li>
+</ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p><strong>Benefits</strong></p>

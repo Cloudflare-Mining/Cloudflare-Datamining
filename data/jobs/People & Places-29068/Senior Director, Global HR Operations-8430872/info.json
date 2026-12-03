@@ -25,7 +25,10 @@
 			"id": 8654220,
 			"name": "Job Posting Location",
 			"value": [
-				"Austin, TX"
+				"Austin, TX",
+				"London, UK",
+				"New York, NY",
+				"San Francisco, CA"
 			],
 			"value_type": "multi_select"
 		},
@@ -39,7 +42,7 @@
 		}
 	],
 	"id": 8430872,
-	"updated_at": "2026-12-02T11:41:58-05:00",
+	"updated_at": "2026-12-03T12:11:41-05:00",
 	"requisition_id": null,
 	"title": "Senior Director, Global HR Operations",
 	"company_name": "Cloudflare",
@@ -59,6 +62,27 @@
 			"id": 19983,
 			"name": "Austin, TX",
 			"location": "Austin, TX, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 19988,
+			"name": "London, United Kingdom",
+			"location": "London, United Kingdom",
+			"child_ids": [],
+			"parent_id": 74843
+		},
+		{
+			"id": 19990,
+			"name": "New York, NY",
+			"location": "New York, New York, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 19991,
+			"name": "San Francisco, CA",
+			"location": "San Francisco, CA, United States",
 			"child_ids": [],
 			"parent_id": 48752
 		}

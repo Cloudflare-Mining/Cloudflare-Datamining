@@ -3,46 +3,42 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Lisbon&nbsp;</strong></p>
-<p><strong>About the role</strong></p>
-<h4>Help shape how developers work in the AI era</h4>
-<p>You will build tools that help developers and AI agents write, test and ship software on Cloudflare’s Developer Platform. Our work spans Browser Run infrastructure, testing and CI services, cdnjs, and new products that help agents retain context and coordinate their work.&nbsp;</p>
-<p>As part of Emerging Technologies &amp; Incubation (ETI), you’ll work in a small engineering team and collaborate with platform teams across Cloudflare. You’ll take features from prototype to production, help decide what to build next, move between products. AI tooling keeps changing, and you’ll help decide what’s worth adopting.</p>
-<h4><strong>What you'll do</strong></h4>
+<h3><strong>Available Locations: Austin, TX or London, UK (Hybrid)</strong></h3>
+<h3 id="SeniorSoftwareEngineerCockroachDB-AbouttheDepartment"><strong>About the Department</strong></h3>
+<p>Cloudflare’s Developer Platform gives developers everything they need to build full-stack applications on our global network: compute with Workers, and storage with Durable Objects, R2, Workers KV and more. Our storage products are among the fastest-growing parts of the platform. They all rest on shared infrastructure that has to be correct, durable and fast at a scale few organizations ever reach. Cloudflare’s edge and network make it possible to solve problems at massive scale and efficiency which would be impossible for almost any other organization.</p>
+<h3 id="SeniorSoftwareEngineerCockroachDB-Whatyou'lldo"><strong>What you'll do</strong></h3>
+<p>The CockroachDB team runs one of the largest CockroachDB deployments in the world. It is the database underneath the most significant storage products on Cloudflare's Developer Platform:</p>
 <ul>
-	<li>Build and ship features end to end, from APIs and persistent state to tests and production monitoring.</li>
-	<li>Develop testing and CI services that run builds, execute browser tests, and help engineers investigate failures.</li>
-	<li>Build tools that help AI agents retain useful context, coordinate with engineers and other agents, and take actions safely.</li>
-	<li>Contribute to Browser Run infrastructure.</li>
-	<li>Own production quality, investigate failures, handle retries and recovery, improve alerts, dashboards, and service-level objectives.</li>
-	<li>Maintain cdnjs, working with its JavaScript community on GitHub and improving a service used at global scale.</li>
+	<li>Every Durable Object depends on it to know where it lives and when its alarms fire.</li>
+	<li>The metadata for every object stored in R2 lives in it.</li>
+	<li>Workers KV uses CockroachDB for its top storage tier.</li>
 </ul>
-<h4>Must-Have Skills</h4>
+<p>Our fleet spans well over a thousand nodes in more than 80 data centers across multiple continents. Single tables hold tens of billions of rows, and every cluster is held to high availability targets. When this database is slow, applications across the Developer Platform are slow. When it is unavailable, so are they.</p>
+<p>We maintain our own fork of CockroachDB, so we fix, tune and extend the database ourselves instead of waiting on upstream. You will work with a top-notch engineering team to keep the fleet reliable, push its performance further and build the features our storage products need next. You will own your code from inception to release, at every layer from the storage engine to the tooling that operates the fleet.</p>
+<p>On any given day, you might:</p>
 <ul>
-	<li>Strong TypeScript skills. You can build maintainable software, write meaningful tests, and explain your implementation choices.</li>
-	<li>Solid web fundamentals. You understand HTTP, APIs, caching, and how web applications behave in production.</li>
-	<li>Strong debugging skills. You can investigate a failure using source code, logs, and metrics, then check that your fix addresses the cause.</li>
-	<li>Clear, direct communication. You give and receive feedback, share what you learn, and adapt your approach when requirements or evidence change.</li>
-	<li>Practical use of AI tools. You use AI assistants in your engineering work and can discuss where they help, where they fail, and how you verify their output.</li>
+	<li>Write a design document for bringing a new region online.</li>
+	<li>Profile and remove a bottleneck in the Raft log write path.</li>
+	<li>Backport a fix into the Pebble storage engine.</li>
+	<li>Build tooling that safely rolls a change across hundreds of nodes.</li>
+	<li>Track down why a range won't stay replicated.</li>
 </ul>
-<h4>Nice-to-Have Skills</h4>
+<p>You will work primarily in Go, alongside C++, Rust and Bazel.</p>
+<h3 id="SeniorSoftwareEngineerCockroachDB-Examplesofdesirableskills,knowledgeandexperience"><strong>Examples of desirable skills, knowledge and experience</strong></h3>
 <ul>
-	<li>Rust, WebAssembly, or systems programming. Willingness to learn is just as important.</li>
-	<li>Cloudflare Workers, Durable Objects, R2, workerd.</li>
-	<li>Model Context Protocol (MCP), agent tooling.</li>
-	<li>Browser automation with Chrome DevTools Protocol, Puppeteer, or Playwright.</li>
-	<li>CI/CD systems, CDNs, or open-source maintenance.</li>
-	<li>You treat a noisy alert as a bug, not as background noise.</li>
+	<li>5+ years experience working with distributed systems or developing on cloud platforms.</li>
+	<li>Experience managing high volume software applications.</li>
+	<li>Solid understanding of computer science fundamentals including data structures, algorithms, and object-oriented or functional design.</li>
+	<li>Knowledge of at least one modern strongly-typed programming language such as Go, Java, C#, Rust, or C++.</li>
 </ul>
-<p>&nbsp;</p>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
+<h3 id="SeniorSoftwareEngineerCockroachDB-BonusPoints"><strong>Bonus Points</strong></h3>
 <ul>
-	<li><span data-sheets-root="1">For Lisbon based hires: Estimated annual salary of €54,000 - €75,000</span></li>
+	<li>Previous experience working on database internals, such as storage engines (LSM trees like Pebble or RocksDB), query planning and execution, transaction processing, or replication.</li>
+	<li>Experience operating, tuning, or contributing to CockroachDB, Spanner, FoundationDB, TiDB, YugabyteDB, or a similar distributed SQL database in production.</li>
+	<li>Deep understanding of distributed systems concepts such as consensus (Raft, Paxos), MVCC, clock synchronization, partitioning and rebalancing, failure detection, and consistency models.</li>
+	<li>Experience writing high-performance Go: profiling with pprof, reducing allocations and GC pressure, designing concurrent code that scales across many cores, and understanding the Go runtime and scheduler.</li>
+	<li>Experience debugging, optimizing and identifying failure modes in a large-scale Linux-based distributed system.</li>
 </ul>
-<p><strong>Equity</strong></p>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

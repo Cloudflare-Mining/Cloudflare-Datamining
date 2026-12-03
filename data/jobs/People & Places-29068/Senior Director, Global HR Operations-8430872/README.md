@@ -4,7 +4,12 @@
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
 <p><strong>Available Locations:&nbsp;</strong></p>
-<p style="padding-left: 40px;"><strong>Austin, TX</strong></p>
+<ul>
+	<li><strong>Austin, TX</strong></li>
+	<li><strong>San Francisco, CA</strong></li>
+	<li><strong>New York, NY</strong></li>
+	<li><strong>London, UK</strong></li>
+</ul>
 <p><strong>About the Role</strong></p>
 <p>Cloudflare is seeking an innovative, collaborative and deep process-oriented leader to oversee and drive the company’s Human Resource Operations organization. As the Company aims to scale from $3B toward $5 billion in annual revenue and from 5,000 to 10,000+ employees, the Senior Director of Global People Operations will be joining at an exciting time.</p>
 <p>Our focus is finding the best people to work at Cloudflare and enabling them to do their best work. As we continue to grow and scale our HR Operations and deploy AI solutions, we are looking for a proven leader who is naturally curious about what we do, driven to help our People Operations team thrive, and relentless in pursuit of a world class employee experience.&nbsp;</p>
@@ -36,10 +41,46 @@
 	<li>Demonstrated ability to build relationships and influence senior leadership</li>
 	<li>Hands-on technical experience configuring ticketing systems such as Zendesk, and in configuring business process in Workday</li>
 	<li>Hands on experience leveraging AI tools to build solutions of People/HR operations</li>
-	<li>Excellent skills in project management and capacity modelling.</li>
+	<li>Excellent skills in project management and capacity modeling.</li>
 	<li>Advanced degree in Business, HR, Finance, Operations, or equivalent experience</li>
 </ul>
-<p>&nbsp;</p>
+<p><strong>Compensation</strong></p>
+<p>Compensation may be adjusted depending on work location.</p>
+<ul>
+	<li>
+		<p data-path-to-node="2,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $276,000 - $380,000</p>
+	</li>
+	<li>
+		<p data-path-to-node="2,2,0">For NYC Area based hires: Estimated annual salary of $264,000 - $363,000</p>
+	</li>
+</ul>
+<p><strong>Equity</strong></p>
+<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
+<p><strong>Benefits</strong></p>
+<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
+<p><strong>Health &amp; Welfare Benefits</strong></p>
+<ul>
+	<li>Medical/Rx Insurance</li>
+	<li>Dental Insurance</li>
+	<li>Vision Insurance</li>
+	<li>Flexible Spending Accounts</li>
+	<li>Commuter Spending Accounts</li>
+	<li>Fertility &amp; Family Forming Benefits</li>
+	<li>On-demand mental health support and Employee Assistance Program</li>
+	<li>Global Travel Medical Insurance</li>
+</ul>
+<p><strong>Financial Benefits</strong></p>
+<ul>
+	<li>Short and Long Term Disability Insurance</li>
+	<li>Life &amp; Accident Insurance</li>
+	<li>401(k) Retirement Savings Plan</li>
+	<li>Employee Stock Participation Plan</li>
+</ul>
+<p><strong>Time Off</strong></p>
+<ul>
+	<li>Flexible paid time off covering vacation and sick leave</li>
+	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
+</ul>
 <p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>

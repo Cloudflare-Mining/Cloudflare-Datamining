@@ -26,7 +26,9 @@
 			"name": "Job Posting Location",
 			"value": [
 				"Austin, TX",
+				"New York, NY",
 				"San Francisco, CA",
+				"Seattle, WA",
 				"Washington DC, US"
 			],
 			"value_type": "multi_select"
@@ -41,7 +43,7 @@
 		}
 	],
 	"id": 8212088,
-	"updated_at": "2026-11-09T19:03:42-05:00",
+	"updated_at": "2026-12-03T15:13:20-05:00",
 	"requisition_id": null,
 	"title": "VP, Global Head of Trust & Safety",
 	"company_name": "Cloudflare",
@@ -65,6 +67,13 @@
 			"parent_id": 48752
 		},
 		{
+			"id": 19990,
+			"name": "New York, NY",
+			"location": "New York, New York, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
 			"id": 19991,
 			"name": "San Francisco, CA",
 			"location": "San Francisco, CA, United States",
@@ -75,6 +84,13 @@
 			"id": 19994,
 			"name": "Washington, DC",
 			"location": "Washington, DC, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 72960,
+			"name": "Seattle, WA",
+			"location": null,
 			"child_ids": [],
 			"parent_id": 48752
 		}

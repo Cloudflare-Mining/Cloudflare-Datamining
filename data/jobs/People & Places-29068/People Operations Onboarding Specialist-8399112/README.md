@@ -7,6 +7,7 @@
 <ul>
 	<li><strong>Austin, TX</strong></li>
 	<li><strong>London, UK</strong></li>
+	<li><strong>San Francisco, CA</strong></li>
 </ul>
 <p><strong>Work arrangement:</strong> Hybrid&nbsp;</p>
 <p><strong>Engagement:</strong> 9 month contract</p>
@@ -54,6 +55,13 @@
 </ul>
 <p><span style="font-size: 10pt;"><strong>Schedule</strong></span></p>
 <p>The Austin role works core hours in the Central time zone and partners with a Specialist in London. Some flexibility is needed to cover orientation sessions and handoffs across regions. London only: This role may occasionally support coverage for APJC, which may require some early or late hours.</p>
+<p><span style="font-size: 10pt;"><strong>Compensation</strong></span></p>
+<p><span style="font-size: 10pt;">Compensation may be adjusted depending on work location.</span></p>
+<ul>
+	<li>
+		<p data-path-to-node="2,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $87,000 - $120,000</p>
+	</li>
+</ul>
 <p><span style="font-size: 10pt;"><strong>Benefits</strong></span></p>
 <ul>
 	<li>For US: Full time contractors are eligible for Medical insurance only after 90 days of employment</li>

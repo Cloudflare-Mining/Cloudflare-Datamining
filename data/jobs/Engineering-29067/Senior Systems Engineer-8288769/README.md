@@ -5,9 +5,10 @@
 </div>
 <h3>Available Locations</h3>
 <ul>
-	<li>Austin, US</li>
+	<li>San Francisco</li>
 </ul>
 <p>&nbsp;</p>
+<p><strong>Position Title:</strong> Senior Systems Engineer</p>
 <p><strong>Role Summary</strong></p>
 <p>Work on our edge CDN proxy services and products focussing on our customer speed improvement products, our caching systems and our connectivity to customer origins. Work hands on and in a leadership role for small groups of engineers, building products and operating services to make Cloudflare the fastest place in the world to serve content from.</p>
 <p><strong>Role Requirements (Must-Have Skills)</strong></p>

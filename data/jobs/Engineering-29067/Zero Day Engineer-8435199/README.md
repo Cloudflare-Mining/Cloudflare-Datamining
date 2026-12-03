@@ -3,120 +3,165 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Locations: Austin, London, Lisbon, SF, NYC, and Seattle</strong></p>
-<p><strong>About the Role</strong></p>
-<p>Cloudflare's billing platform is a critical part of how customers buy, adopt, and expand across Cloudflare's products. It sits at the intersection of product monetization, customer experience, financial correctness, revenue operations, and enterprise trust.</p>
-<p>We are hiring a Senior Director, Engineering to lead the engineering organization responsible for Cloudflare's billing platform and adjacent quote-to-cash systems. This leader will own the technical strategy, organizational design, execution model, and operational health of the systems that support usage-based billing, subscriptions, invoicing, payments, entitlements, tax, revenue data, customer account lifecycle, and financial reconciliation.</p>
-<p>This is a senior director-level role for someone who has led managers before and can scale a multi-team platform organization where correctness, reliability, auditability, and customer trust are mandatory. The right leader will combine strong engineering judgment, manager-of-managers leadership, and executive-level partnership across Product, Finance, Revenue Operations, Legal, Sales, Support, and external platform vendors.</p>
-<p><strong>What You'll Do</strong></p>
+<h3>Hiring Locations: Austin, TX, Denver, CO, New York, NY, San Francisco, CA</h3>
+<h3>Cloudflare is hiring Zero Day Engineers to turn newly disclosed vulnerabilities into verified remediation and build the systems that make that response faster and more reliable.</h3>
+<p>On the Zero Day Engineering team, you will investigate vulnerabilities, validate findings, develop mitigations and patches, and carry changes through deployment and verification. <strong>This is an engineering role:</strong> you will write code, investigate unfamiliar systems, and build novel solutions for customers.</p>
+<p>You will also build and operate the team’s response platform: disclosure intake, provenance, exposure analysis, and AI-assisted workflows.</p>
+<p>We are building a team with complementary strengths. You should bring depth in a relevant area, strong software engineering skills, and the curiosity to work across boundaries.</p>
+<p>What you’ll do</p>
+<h3>Investigate and remediate vulnerabilities</h3>
 <ul>
 	<li>
-		<p>Own the multi-year engineering strategy, investment plan, and execution roadmap for Cloudflare's billing platform and quote-to-cash integrations.</p>
+		<p>Analyze public advisories, private disclosures, patches, and exploit reports to understand affected components and exploitation requirements.</p>
 	</li>
 	<li>
-		<p>Lead and develop a distributed organization of engineering managers, senior technical leaders, and product engineering teams.</p>
+		<p>Reproduce and validate vulnerabilities in isolated environments, distinguishing a component match from actual exploitability.</p>
 	</li>
 	<li>
-		<p>Build the next layer of leadership by coaching managers, strengthening technical leadership, and improving planning, accountability, and execution predictability.</p>
+		<p>Identify affected services and systems, documenting evidence, uncertainty, and gaps in coverage.</p>
 	</li>
 	<li>
-		<p>Drive platform architecture that improves correctness, scalability, reliability, auditability, and speed of product launch.</p>
+		<p>Develop mitigations, dependency updates, patches, backports, or configuration changes appropriate to the problem.</p>
 	</li>
 	<li>
-		<p>Build systems that support usage-based billing, subscriptions, enterprise contracts, self-serve purchasing, partner and reseller motions, invoicing, payments, credits, refunds, adjustments, entitlements, tax, and customer lifecycle changes.</p>
+		<p>Build regression tests and carry changes through review, staged rollout, rollback planning, and production verification.</p>
 	</li>
 	<li>
-		<p>Strengthen financial data integrity across billing, payments, revenue recognition, ERP, CRM, data warehouse, tax, and reporting systems.</p>
-	</li>
-	<li>
-		<p>Improve reconciliation, observability, alerting, SLOs, incident response, and operational controls for billing-critical services.</p>
-	</li>
-	<li>
-		<p>Partner with Product, Finance, Revenue Operations, Accounting, Tax, Legal, Sales, and Support to turn ambiguous business requirements into durable engineering systems.</p>
-	</li>
-	<li>
-		<p>Make pragmatic build, buy, and integrate decisions across billing, payment processing, tax, ERP, CRM, entitlement, and revenue platforms.</p>
-	</li>
-	<li>
-		<p>Represent billing engineering in executive forums with clear tradeoffs, delivery status, risks, and investment recommendations.</p>
+		<p>Work cross functionally in escalations, supporting investigation and verification that remediation addresses more than the initial disclosure.</p>
 	</li>
 </ul>
-<p><strong>Desirable Skills, Knowledge, and Experience</strong></p>
+<h3>Construct Novel Solutions</h3>
 <ul>
 	<li>
-		<p>15+ years of software engineering experience, including 7+ years leading engineering teams and 3+ years directly managing engineering managers.</p>
+		<p>Connect CI/CD-generated Software Bills of Materials (SBOMs), build attestations, source revisions, and immutable artifact identities.</p>
 	</li>
 	<li>
-		<p>Experience leading billing, payments, fintech, financial platforms, commerce platforms, quote-to-cash systems, or other systems where correctness and auditability are mandatory.</p>
+		<p>Build and operate ingestion, validation, storage, and query services for software composition and provenance.</p>
 	</li>
 	<li>
-		<p>Strong technical judgment in distributed systems, SaaS platforms, service-oriented architectures, APIs, data pipelines, and cloud-native infrastructure.</p>
+		<p>Connect artifact records to deployment inventory so the team can answer: <strong>What contains this component, where is it running, and what still needs fixing?</strong></p>
 	</li>
 	<li>
-		<p>Proven ability to define and execute a multi-year platform strategy across multiple teams, business functions, and executive stakeholders.</p>
+		<p>Improve visibility into transitive dependencies, images, vendored code, runtimes, and trust stores.</p>
 	</li>
 	<li>
-		<p>Experience with usage-based billing, subscription billing, metering, invoicing, payments, credits, refunds, disputes, taxation, entitlement management, revenue data, or reconciliation.</p>
-	</li>
-	<li>
-		<p>Familiarity with platforms such as Stripe or other payment processors, Salesforce or other CRM systems, ERP systems, tax engines, revenue recognition systems, data warehouses, and BI/reporting tools.</p>
-	</li>
-	<li>
-		<p>Track record improving operational excellence for critical systems through SLOs, observability, incident response, change control, migrations, reconciliation, and customer-impact reduction.</p>
-	</li>
-	<li>
-		<p>Ability to translate complex technical, financial, and organizational tradeoffs into clear decisions for executive, finance, product, and engineering audiences.</p>
-	</li>
-	<li>
-		<p>Experience recruiting, coaching, and retaining strong engineering managers and senior technical leaders.</p>
-	</li>
-	<li>
-		<p>High standards for engineering quality, accountability, documentation, customer empathy, and cross-functional follow-through.</p>
-	</li>
-	<li>
-		<p>Practical AI fluency: uses AI tools to accelerate engineering work, improve operating leverage, and raise the team's quality bar without weakening ownership or judgment.</p>
+		<p>Treat missing or stale evidence as an unknown not as proof that a system is unaffected.</p>
 	</li>
 </ul>
-<p><strong>Bonus Points</strong></p>
+<h3>Engineer reliable, AI-assisted response</h3>
 <ul>
 	<li>
-		<p>Experience modernizing or replacing legacy billing, payments, ERP, CRM, tax, entitlement, or revenue systems in a public company or high-growth SaaS business.</p>
+		<p>Build disclosure-intake integrations, durable work queues, and workflows that preserve confidentiality and access boundaries.</p>
 	</li>
 	<li>
-		<p>Experience supporting enterprise contracts, reseller or partner billing, marketplace billing, multi-currency billing, global taxation, or public-sector billing requirements.</p>
+		<p>Develop bounded agent tools for research, evidence collection, exposure queries, and remediation support.</p>
 	</li>
 	<li>
-		<p>Experience with internet-scale SaaS, developer platforms, cloud infrastructure, security products, or consumption-based monetization.</p>
+		<p>Use deterministic checks and tests for package identity, version matching, and deployment verification.</p>
 	</li>
 	<li>
-		<p>Experience building platforms that support product-led growth and enterprise sales motions at the same time.</p>
+		<p>Evaluate agent outputs against historical cases, track missed exposure, and defend workflows against untrusted inputs.</p>
 	</li>
 	<li>
-		<p>Experience leading financial-systems organizations through scale, transformation, and cross-functional operating model changes.</p>
-	</li>
-	<li>
-		<p>Experience with financial controls, SOC 2, PCI, privacy, fraud prevention, audit support, or regulated financial workflows.</p>
-	</li>
-	<li>
-		<p>Experience leading large data migrations or phased platform transformations without interrupting revenue operations or customer billing.</p>
-	</li>
-	<li>
-		<p>Strong product sense around pricing flexibility, customer transparency, billing explainability, and self-service administration.</p>
+		<p>Operate what you build, including monitoring, failure recovery, documentation, and improvements based on real response work.</p>
 	</li>
 </ul>
+<h3>Improve the response, not just the tooling</h3>
+<ul>
+	<li>
+		<p>Backtest recent escalations to determine whether the team would have found exposure sooner, patched faster, and improved time to mitigate.</p>
+	</li>
+	<li>
+		<p>Write clear technical updates, handoffs, and retrospective findings.</p>
+	</li>
+	<li>
+		<p>Turn recurring manual work into reusable capabilities while preserving human review and safe-change controls.</p>
+	</li>
+	<li>
+		<p>Participate in the team’s response rotation and collaborate with specialists when additional expertise or approval is required.</p>
+	</li>
+</ul>
+<p>What you’ll bring</p>
+<ul>
+	<li>
+		<p>Experience building, debugging, and operating production software or infrastructure.</p>
+	</li>
+	<li>
+		<p>Strong programming skills in one or more languages relevant to systems and automation, such as Go, Python, Rust, or C/C++.</p>
+	</li>
+	<li>
+		<p>Technical depth in at least one relevant area: Linux and operating systems, application security, vulnerability research and remediation, CI/CD and software supply chains, distributed systems, or production reliability.</p>
+	</li>
+	<li>
+		<p>The ability to read unfamiliar code, investigate dependencies, form testable hypotheses, and develop a working fix.</p>
+	</li>
+	<li>
+		<p>Practical experience with testing, code review, deployment automation, observability, and rollback.</p>
+	</li>
+	<li>
+		<p>Sound judgment under uncertainty: knowing what the evidence establishes, what remains unknown, and when to escalate.</p>
+	</li>
+	<li>
+		<p>Clear written communication and a collaborative approach to work that crosses team boundaries.</p>
+	</li>
+	<li>
+		<p>Respect for sensitive disclosures, least-privilege access, and accountable use of automation.</p>
+	</li>
+</ul>
+<p>Experience that would be especially useful</p>
+<ul>
+	<li>
+		<p>SBOM formats such as SPDX or CycloneDX, package identities, signed attestations, or provenance systems such as GUAC.</p>
+	</li>
+	<li>
+		<p>Linux kernel fixes, backports, container images, language runtimes, or certificate trust stores.</p>
+	</li>
+	<li>
+		<p>Exploit reproduction, WAF protections, host forensics, or vulnerability-response operations.</p>
+	</li>
+	<li>
+		<p>Building reliable queues, ingestion pipelines, graph-backed services, or deployment inventories.</p>
+	</li>
+	<li>
+		<p>Developing AI-assisted engineering tools with evaluation, permission controls, and human approval gates.</p>
+	</li>
+	<li>
+		<p>Contributing fixes upstream or handling embargoed security issues.</p>
+	</li>
+</ul>
+<p>What success looks like</p>
+<ul>
+	<li>
+		<p>The team can quickly identify affected deployments with evidence and explicit coverage limits.</p>
+	</li>
+	<li>
+		<p>You deliver tested fixes through verified remediation, not just recommendations.</p>
+	</li>
+	<li>
+		<p>Response requires fewer ad hoc interruptions to other engineering teams.</p>
+	</li>
+	<li>
+		<p>The systems you build remain reliable during urgent events.</p>
+	</li>
+	<li>
+		<p>Automation measurably improves response without weakening confidentiality, judgment, or production safety.</p>
+	</li>
+</ul>
+<p>&nbsp;</p>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li><span data-sheets-root="1">For Seattle/NYC/California based hires - Estimated annual salary of: $273,000 - $341,000</span></li>
-	<li><span data-sheets-root="1">For SF/Bay Area based hires - Estimated annual salary of: $286,000 - $258,000</span></li>
-	<li><span data-sheets-root="1">For Lisbon based hires - Estimated annual salary of: €146,000 - €183,000&nbsp;</span></li>
+	<li><span data-sheets-root="1">For San Francisco Bay Area based hires: Estimated annual salary of $157,000 - $216,000</span></li>
+	<li><span data-sheets-root="1">For New York City based hires: Estimated annual salary of $150,000 - $206,000</span></li>
+	<li><span data-sheets-root="1">For Denver &amp; Austin based hires: Estimated annual salary of $136,000 - $187,000</span></li>
 </ul>
-<p><strong>Equity</strong></p>
+<p>Applications will be accepted until February 20, 2027.</p>
+<h3>Equity</h3>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p><strong>Benefits</strong></p>
+<h3>Benefits</h3>
 <p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p><strong>Health &amp; Welfare Benefits</strong></p>
-<ul>
+<p>Health &amp; Welfare Benefits</p>
+<ul type="disc">
 	<li>Medical/Rx Insurance</li>
 	<li>Dental Insurance</li>
 	<li>Vision Insurance</li>
@@ -126,15 +171,15 @@
 	<li>On-demand mental health support and Employee Assistance Program</li>
 	<li>Global Travel Medical Insurance</li>
 </ul>
-<p><strong>Financial Benefits</strong></p>
-<ul>
+<p>Financial Benefits</p>
+<ul type="disc">
 	<li>Short and Long Term Disability Insurance</li>
 	<li>Life &amp; Accident Insurance</li>
 	<li>401(k) Retirement Savings Plan</li>
 	<li>Employee Stock Participation Plan</li>
 </ul>
-<p><strong>Time Off</strong></p>
-<ul>
+<p>Time Off</p>
+<ul type="circle">
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
 </ul>

@@ -8,6 +8,8 @@
 	<li><strong>Austin, TX</strong></li>
 	<li><strong>San Franciso, CA</strong></li>
 	<li><strong>Washington, D.C.</strong></li>
+	<li><strong>Seattle, WA</strong></li>
+	<li><strong>New York, NY</strong></li>
 </ul>
 <p><strong>About the role</strong></p>
 <p>Cloudflare is looking for a highly experienced and visionary new leader of its Global Trust and Safety team. In pursuit of its goal to “help build a better Internet,” Cloudflare operates one of the world’s largest and most important cloud networks. Maintaining the high level of trust between the Company and our customers, partners, and the larger Cloudflare community is critical. Our Trust and Safety team operates in a dynamic environment to implement policies that further this trust, responding to legal requests for information about our customers and use of our network, assisting Cloudflare employees implementing security and compliance programs, and supporting our customers, their users, and complaining parties to address claims of abuse.&nbsp;</p>
@@ -54,7 +56,7 @@
 		<p data-path-to-node="1,2,0">For San Francisco Bay Area based hires: Estimated annual salary of $325,000 - $447,000.</p>
 	</li>
 	<li>
-		<p data-path-to-node="1,3,0">For Washington D.C. based hires: Estimated annual salary of $311,000 - $427,000.</p>
+		<p data-path-to-node="1,3,0">For Washington D.C., New York City, and Seattle, WA based hires: Estimated annual salary of $311,000 - $427,000.</p>
 	</li>
 </ul>
 <p><strong>Equity</strong></p>
