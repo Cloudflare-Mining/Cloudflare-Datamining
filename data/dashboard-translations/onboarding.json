@@ -324,6 +324,9 @@
 	"onboarding.dns_file_upload.drag": "or drag it here",
 	"onboarding.dns_file_upload.status.parsing": "Parsing DNS file",
 	"onboarding.dns_file_upload.status.failed": "We were unable to successfully import your domain's DNS records.",
+	"onboarding.dns_file_upload.status.unconfirmed": "We couldn't confirm the result of the DNS import.",
+	"onboarding.dns_file_upload.status.partial": "The DNS import completed with warnings.",
+	"onboarding.dns_file_upload.review_before_retry": "Review your DNS records before uploading another file.",
 	"onboarding.dns_file_upload.failed.actions": "Select another file or <0>change your DNS setup method</0>.",
 	"onboarding.dns_file_upload.failed.see_more": "See more",
 	"onboarding.dns_file_upload.failed.hide": "Hide",
@@ -597,5 +600,14 @@
 	"onboarding.proxy_warning.modal.title": "%{zoneName} is not fully protected",
 	"onboarding.proxy_warning.modal.description": "All of your DNS records are set to a proxy status of <0>DNS only</0>. Update one or more records to <1>proxied</1> to benefit from DDoS protection, security rules, caching, and more.",
 	"onboarding.proxy_warning.modal.later": "I'll do this later",
-	"onboarding.proxy_warning.modal.go_back": "Go back"
+	"onboarding.proxy_warning.modal.go_back": "Go back",
+	"apps.durable_objects": "Durable Objects",
+	"apps.durable_objects.description": "Build stateful edge applications, such as chat rooms, shopping carts, or whiteboards, with a strongly consistent data store.",
+	"apps.pages": "Pages",
+	"apps.pages.description": "Create websites or full-stack applications that are instantly deployed to the Cloudflare global network.",
+	"apps.workers": "Workers",
+	"apps.workers.description": "Deploy serverless code instantly across the globe with exceptional performance and reliability at scale.",
+	"apps.workers_kv": "Workers KV",
+	"apps.workers_kv.description": "Build highly dynamic APIs and sites which respond as quickly as a cached static file would with our key-value store.",
+	"common.error": "Error"
 }

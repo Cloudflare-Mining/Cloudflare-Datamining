@@ -71,6 +71,7 @@
 	"internal-dns.internal_zones.configure_reference_description": "Reference a zone as a back up for this zone. This will help when a request to this zone cannot find a record.",
 	"internal-dns.internal_zones.link_views": "Link views to %{zoneName}",
 	"internal-dns.internal_zones.link_views_breadcrumb": "Linked views for %{zoneName}",
+	"internal-dns.internal_zones.link_views_unavailable_selection": "Discarded %{smart_count} pending view change because the view is no longer available. |||| Discarded %{smart_count} pending view changes because those views are no longer available.",
 	"internal-dns.internal_zones.linked_views_tooltip": "Views that contain this zone. Views are referenced by your resolver policies, which control internal DNS resolution.",
 	"internal-dns.internal_zones.reference_zone_documentation": "Reference zones documentation",
 	"internal-dns.internal_zones.table_empty": "No internal zones found",
