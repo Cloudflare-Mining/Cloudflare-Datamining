@@ -1,0 +1,2345 @@
+{
+	"DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
+		"operationId": "aig-config-delete-policy",
+		"summary": "Delete a policy",
+		"description": "Deletes a policy from a gateway.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "The policy ID.",
+				"required": true,
+				"schema": {
+					"description": "The policy ID.",
+					"type": "string",
+					"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns the id of the deleted policy",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The deleted policy.",
+									"type": "object",
+									"properties": {
+										"id": {
+											"description": "The ID of the deleted policy.",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		],
+		"x-forge-require-confirmation": "This permanently deletes the policy. Requests it matched stop being limited or blocked by it. This action cannot be undone."
+	},
+	"GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies": {
+		"operationId": "aig-config-list-policies",
+		"summary": "List policies",
+		"description": "Lists the policies on a gateway, oldest first.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"description": "The page to return, from 1.",
+				"schema": {
+					"description": "The page to return, from 1.",
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "How many policies to return per page.",
+				"schema": {
+					"description": "How many policies to return per page.",
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "List of policies",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The policies.",
+									"type": "array",
+									"items": {
+										"properties": {
+											"action": {
+												"description": "What the policy does to matching requests.",
+												"oneOf": [
+													{
+														"additionalProperties": false,
+														"properties": {
+															"type": {
+																"description": "Allow matching requests with no limit.",
+																"type": "string",
+																"enum": [
+																	"no-limit"
+																]
+															}
+														},
+														"required": [
+															"type"
+														],
+														"type": "object"
+													},
+													{
+														"additionalProperties": false,
+														"properties": {
+															"except": {
+																"description": "When true, block requests that do not match `resource` instead.",
+																"type": "boolean"
+															},
+															"type": {
+																"description": "Block matching requests.",
+																"type": "string",
+																"enum": [
+																	"block"
+																]
+															}
+														},
+														"required": [
+															"type"
+														],
+														"type": "object"
+													},
+													{
+														"additionalProperties": false,
+														"properties": {
+															"alerts": {
+																"description": "Up to 5 alerts. Only for `named-interval`.",
+																"type": "array",
+																"items": {
+																	"additionalProperties": false,
+																	"properties": {
+																		"percentage": {
+																			"description": "The share of the limit, in whole percent, at which to alert.",
+																			"type": "integer",
+																			"maximum": 100,
+																			"minimum": 1
+																		}
+																	},
+																	"required": [
+																		"percentage"
+																	],
+																	"type": "object"
+																},
+																"maxItems": 5
+															},
+															"amount": {
+																"description": "The spend limit in USD.",
+																"type": "number",
+																"exclusiveMinimum": true,
+																"minimum": 0
+															},
+															"period": {
+																"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+																"type": "string",
+																"enum": [
+																	"monthly",
+																	"weekly",
+																	"daily",
+																	"hourly"
+																]
+															},
+															"technique": {
+																"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+																"type": "string",
+																"enum": [
+																	"fixed",
+																	"sliding",
+																	"named-interval"
+																]
+															},
+															"type": {
+																"description": "Limit spend over a time window or a calendar period.",
+																"type": "string",
+																"enum": [
+																	"limit"
+																]
+															},
+															"window": {
+																"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+																"type": "integer",
+																"exclusiveMinimum": true,
+																"minimum": 0
+															}
+														},
+														"required": [
+															"type",
+															"amount",
+															"technique"
+														],
+														"type": "object"
+													}
+												]
+											},
+											"actor": {
+												"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+												"type": "string"
+											},
+											"condition": {
+												"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+												"type": "string"
+											},
+											"created_at": {
+												"description": "When the policy was created.",
+												"type": "string",
+												"format": "date-time",
+												"readOnly": true
+											},
+											"enabled": {
+												"description": "Whether the policy applies to requests.",
+												"type": "boolean"
+											},
+											"id": {
+												"description": "The policy ID.",
+												"type": "string",
+												"format": "uuid"
+											},
+											"modified_at": {
+												"description": "When the policy was last changed.",
+												"type": "string",
+												"format": "date-time",
+												"readOnly": true
+											},
+											"name": {
+												"description": "A label for the policy.",
+												"type": "string"
+											},
+											"resource": {
+												"description": "The requests the policy applies to. Omit both fields to match every request.",
+												"type": "object",
+												"additionalProperties": false,
+												"properties": {
+													"models": {
+														"description": "The models to match. Omit to match every model.",
+														"type": "array",
+														"items": {
+															"description": "A model. `*` and `?` match within one path segment.",
+															"type": "string"
+														},
+														"minItems": 1
+													},
+													"providers": {
+														"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+														"type": "array",
+														"items": {
+															"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+															"type": "string"
+														},
+														"minItems": 1
+													}
+												}
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"actor",
+											"resource",
+											"condition",
+											"action",
+											"enabled",
+											"created_at",
+											"modified_at"
+										],
+										"type": "object"
+									}
+								},
+								"result_info": {
+									"description": "Pagination details.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "How many policies this page has.",
+											"type": "integer"
+										},
+										"page": {
+											"description": "The current page.",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "The most policies a page can hold.",
+											"type": "integer"
+										},
+										"total_count": {
+											"description": "How many policies the gateway has.",
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "How many pages there are.",
+											"type": "integer"
+										}
+									},
+									"required": [
+										"page",
+										"per_page",
+										"count",
+										"total_count",
+										"total_pages"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Input Validation Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7001
+											},
+											"message": {
+												"type": "string",
+												"example": "Input Validation Error"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"example": "body",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message",
+											"path"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Gateway Metadata Read",
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write",
+			"AI Gateway Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"aig.metadata_read",
+			"aig.read",
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	},
+	"GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
+		"operationId": "aig-config-get-policy",
+		"summary": "Get a policy",
+		"description": "Retrieves a policy on a gateway.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "The policy ID.",
+				"required": true,
+				"schema": {
+					"description": "The policy ID.",
+					"type": "string",
+					"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns the policy",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The policy.",
+									"type": "object",
+									"properties": {
+										"action": {
+											"description": "What the policy does to matching requests.",
+											"oneOf": [
+												{
+													"additionalProperties": false,
+													"properties": {
+														"type": {
+															"description": "Allow matching requests with no limit.",
+															"type": "string",
+															"enum": [
+																"no-limit"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"except": {
+															"description": "When true, block requests that do not match `resource` instead.",
+															"type": "boolean"
+														},
+														"type": {
+															"description": "Block matching requests.",
+															"type": "string",
+															"enum": [
+																"block"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"alerts": {
+															"description": "Up to 5 alerts. Only for `named-interval`.",
+															"type": "array",
+															"items": {
+																"additionalProperties": false,
+																"properties": {
+																	"percentage": {
+																		"description": "The share of the limit, in whole percent, at which to alert.",
+																		"type": "integer",
+																		"maximum": 100,
+																		"minimum": 1
+																	}
+																},
+																"required": [
+																	"percentage"
+																],
+																"type": "object"
+															},
+															"maxItems": 5
+														},
+														"amount": {
+															"description": "The spend limit in USD.",
+															"type": "number",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														},
+														"period": {
+															"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+															"type": "string",
+															"enum": [
+																"monthly",
+																"weekly",
+																"daily",
+																"hourly"
+															]
+														},
+														"technique": {
+															"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+															"type": "string",
+															"enum": [
+																"fixed",
+																"sliding",
+																"named-interval"
+															]
+														},
+														"type": {
+															"description": "Limit spend over a time window or a calendar period.",
+															"type": "string",
+															"enum": [
+																"limit"
+															]
+														},
+														"window": {
+															"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+															"type": "integer",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"type",
+														"amount",
+														"technique"
+													],
+													"type": "object"
+												}
+											]
+										},
+										"actor": {
+											"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+											"type": "string"
+										},
+										"condition": {
+											"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+											"type": "string"
+										},
+										"created_at": {
+											"description": "When the policy was created.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"enabled": {
+											"description": "Whether the policy applies to requests.",
+											"type": "boolean"
+										},
+										"id": {
+											"description": "The policy ID.",
+											"type": "string",
+											"format": "uuid"
+										},
+										"modified_at": {
+											"description": "When the policy was last changed.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"name": {
+											"description": "A label for the policy.",
+											"type": "string"
+										},
+										"resource": {
+											"description": "The requests the policy applies to. Omit both fields to match every request.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"models": {
+													"description": "The models to match. Omit to match every model.",
+													"type": "array",
+													"items": {
+														"description": "A model. `*` and `?` match within one path segment.",
+														"type": "string"
+													},
+													"minItems": 1
+												},
+												"providers": {
+													"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+													"type": "array",
+													"items": {
+														"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+														"type": "string"
+													},
+													"minItems": 1
+												}
+											}
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"actor",
+										"resource",
+										"condition",
+										"action",
+										"enabled",
+										"created_at",
+										"modified_at"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Gateway Metadata Read",
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write",
+			"AI Gateway Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"aig.metadata_read",
+			"aig.read",
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	},
+	"GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage": {
+		"operationId": "aig-config-get-policy-usage",
+		"summary": "Get policy usage",
+		"description": "Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "The policy ID.",
+				"required": true,
+				"schema": {
+					"description": "The policy ID.",
+					"type": "string",
+					"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+				}
+			},
+			{
+				"name": "start",
+				"in": "query",
+				"description": "The start of the range. The operation describes the default.",
+				"schema": {
+					"description": "The start of the range. The operation describes the default.",
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "end",
+				"in": "query",
+				"description": "The end of the range. Defaults to now.",
+				"schema": {
+					"description": "The end of the range. Defaults to now.",
+					"type": "string",
+					"format": "date-time"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns the policy's usage",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The policy's usage.",
+									"type": "object",
+									"properties": {
+										"end": {
+											"description": "The end of the range used.",
+											"type": "string",
+											"format": "date-time"
+										},
+										"start": {
+											"description": "The start of the range used.",
+											"type": "string",
+											"format": "date-time"
+										},
+										"total_cost": {
+											"description": "The total spend in USD.",
+											"type": "number"
+										},
+										"total_requests": {
+											"description": "The total requests matched.",
+											"type": "integer"
+										},
+										"usage_by_dimension": {
+											"description": "Usage per value, keyed by each dimension in the policy's actor.",
+											"type": "object",
+											"additionalProperties": {
+												"items": {
+													"properties": {
+														"cost": {
+															"description": "The spend in USD for this value.",
+															"type": "number"
+														},
+														"requests": {
+															"description": "The requests matched for this value.",
+															"type": "integer"
+														},
+														"value": {
+															"description": "A value of the actor's dimension.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"value",
+														"cost",
+														"requests"
+													],
+													"type": "object"
+												},
+												"type": "array"
+											}
+										}
+									},
+									"required": [
+										"usage_by_dimension",
+										"total_cost",
+										"total_requests",
+										"start",
+										"end"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Input Validation Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7001
+											},
+											"message": {
+												"type": "string",
+												"example": "Input Validation Error"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"example": "body",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message",
+											"path"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Policy usage is not available in this environment.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7026
+											},
+											"message": {
+												"type": "string",
+												"example": "Policy usage is not available in this environment."
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Gateway Metadata Read",
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write",
+			"AI Gateway Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies.usage",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies.usage",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"aig.metadata_read",
+			"aig.read",
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	},
+	"PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
+		"operationId": "aig-config-edit-policy",
+		"summary": "Edit a policy",
+		"description": "Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "The policy ID.",
+				"required": true,
+				"schema": {
+					"description": "The policy ID.",
+					"type": "string",
+					"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"action": {
+								"description": "What the policy does to matching requests.",
+								"oneOf": [
+									{
+										"additionalProperties": false,
+										"properties": {
+											"type": {
+												"description": "Allow matching requests with no limit.",
+												"type": "string",
+												"enum": [
+													"no-limit"
+												]
+											}
+										},
+										"required": [
+											"type"
+										],
+										"type": "object"
+									},
+									{
+										"additionalProperties": false,
+										"properties": {
+											"except": {
+												"description": "When true, block requests that do not match `resource` instead.",
+												"type": "boolean"
+											},
+											"type": {
+												"description": "Block matching requests.",
+												"type": "string",
+												"enum": [
+													"block"
+												]
+											}
+										},
+										"required": [
+											"type"
+										],
+										"type": "object"
+									},
+									{
+										"additionalProperties": false,
+										"properties": {
+											"alerts": {
+												"description": "Up to 5 alerts. Only for `named-interval`.",
+												"type": "array",
+												"items": {
+													"additionalProperties": false,
+													"properties": {
+														"percentage": {
+															"description": "The share of the limit, in whole percent, at which to alert.",
+															"type": "integer",
+															"maximum": 100,
+															"minimum": 1
+														}
+													},
+													"required": [
+														"percentage"
+													],
+													"type": "object"
+												},
+												"maxItems": 5
+											},
+											"amount": {
+												"description": "The spend limit in USD.",
+												"type": "number",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											},
+											"period": {
+												"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+												"type": "string",
+												"enum": [
+													"monthly",
+													"weekly",
+													"daily",
+													"hourly"
+												]
+											},
+											"technique": {
+												"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+												"type": "string",
+												"enum": [
+													"fixed",
+													"sliding",
+													"named-interval"
+												]
+											},
+											"type": {
+												"description": "Limit spend over a time window or a calendar period.",
+												"type": "string",
+												"enum": [
+													"limit"
+												]
+											},
+											"window": {
+												"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+												"type": "integer",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											}
+										},
+										"required": [
+											"type",
+											"amount",
+											"technique"
+										],
+										"type": "object"
+									}
+								]
+							},
+							"actor": {
+								"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+								"type": "string"
+							},
+							"condition": {
+								"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+								"type": "string"
+							},
+							"enabled": {
+								"description": "Whether the policy applies to requests.",
+								"type": "boolean"
+							},
+							"name": {
+								"description": "A label for the policy.",
+								"type": "string"
+							},
+							"resource": {
+								"description": "The requests the policy applies to. Omit both fields to match every request.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"models": {
+										"description": "The models to match. Omit to match every model.",
+										"type": "array",
+										"items": {
+											"description": "A model. `*` and `?` match within one path segment.",
+											"type": "string"
+										},
+										"minItems": 1
+									},
+									"providers": {
+										"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+										"type": "array",
+										"items": {
+											"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+											"type": "string"
+										},
+										"minItems": 1
+									}
+								}
+							}
+						},
+						"additionalProperties": false,
+						"minProperties": 1
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Returns the edited policy",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The policy.",
+									"type": "object",
+									"properties": {
+										"action": {
+											"description": "What the policy does to matching requests.",
+											"oneOf": [
+												{
+													"additionalProperties": false,
+													"properties": {
+														"type": {
+															"description": "Allow matching requests with no limit.",
+															"type": "string",
+															"enum": [
+																"no-limit"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"except": {
+															"description": "When true, block requests that do not match `resource` instead.",
+															"type": "boolean"
+														},
+														"type": {
+															"description": "Block matching requests.",
+															"type": "string",
+															"enum": [
+																"block"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"alerts": {
+															"description": "Up to 5 alerts. Only for `named-interval`.",
+															"type": "array",
+															"items": {
+																"additionalProperties": false,
+																"properties": {
+																	"percentage": {
+																		"description": "The share of the limit, in whole percent, at which to alert.",
+																		"type": "integer",
+																		"maximum": 100,
+																		"minimum": 1
+																	}
+																},
+																"required": [
+																	"percentage"
+																],
+																"type": "object"
+															},
+															"maxItems": 5
+														},
+														"amount": {
+															"description": "The spend limit in USD.",
+															"type": "number",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														},
+														"period": {
+															"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+															"type": "string",
+															"enum": [
+																"monthly",
+																"weekly",
+																"daily",
+																"hourly"
+															]
+														},
+														"technique": {
+															"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+															"type": "string",
+															"enum": [
+																"fixed",
+																"sliding",
+																"named-interval"
+															]
+														},
+														"type": {
+															"description": "Limit spend over a time window or a calendar period.",
+															"type": "string",
+															"enum": [
+																"limit"
+															]
+														},
+														"window": {
+															"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+															"type": "integer",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"type",
+														"amount",
+														"technique"
+													],
+													"type": "object"
+												}
+											]
+										},
+										"actor": {
+											"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+											"type": "string"
+										},
+										"condition": {
+											"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+											"type": "string"
+										},
+										"created_at": {
+											"description": "When the policy was created.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"enabled": {
+											"description": "Whether the policy applies to requests.",
+											"type": "boolean"
+										},
+										"id": {
+											"description": "The policy ID.",
+											"type": "string",
+											"format": "uuid"
+										},
+										"modified_at": {
+											"description": "When the policy was last changed.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"name": {
+											"description": "A label for the policy.",
+											"type": "string"
+										},
+										"resource": {
+											"description": "The requests the policy applies to. Omit both fields to match every request.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"models": {
+													"description": "The models to match. Omit to match every model.",
+													"type": "array",
+													"items": {
+														"description": "A model. `*` and `?` match within one path segment.",
+														"type": "string"
+													},
+													"minItems": 1
+												},
+												"providers": {
+													"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+													"type": "array",
+													"items": {
+														"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+														"type": "string"
+													},
+													"minItems": 1
+												}
+											}
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"actor",
+										"resource",
+										"condition",
+										"action",
+										"enabled",
+										"created_at",
+										"modified_at"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Input Validation Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7001
+											},
+											"message": {
+												"type": "string",
+												"example": "Input Validation Error"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"example": "body",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message",
+											"path"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "edit",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	},
+	"POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies": {
+		"operationId": "aig-config-create-policy",
+		"summary": "Create a policy",
+		"description": "Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"action": {
+								"description": "What the policy does to matching requests.",
+								"oneOf": [
+									{
+										"additionalProperties": false,
+										"properties": {
+											"type": {
+												"description": "Allow matching requests with no limit.",
+												"type": "string",
+												"enum": [
+													"no-limit"
+												]
+											}
+										},
+										"required": [
+											"type"
+										],
+										"type": "object"
+									},
+									{
+										"additionalProperties": false,
+										"properties": {
+											"except": {
+												"description": "When true, block requests that do not match `resource` instead.",
+												"type": "boolean"
+											},
+											"type": {
+												"description": "Block matching requests.",
+												"type": "string",
+												"enum": [
+													"block"
+												]
+											}
+										},
+										"required": [
+											"type"
+										],
+										"type": "object"
+									},
+									{
+										"additionalProperties": false,
+										"properties": {
+											"alerts": {
+												"description": "Up to 5 alerts. Only for `named-interval`.",
+												"type": "array",
+												"items": {
+													"additionalProperties": false,
+													"properties": {
+														"percentage": {
+															"description": "The share of the limit, in whole percent, at which to alert.",
+															"type": "integer",
+															"maximum": 100,
+															"minimum": 1
+														}
+													},
+													"required": [
+														"percentage"
+													],
+													"type": "object"
+												},
+												"maxItems": 5
+											},
+											"amount": {
+												"description": "The spend limit in USD.",
+												"type": "number",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											},
+											"period": {
+												"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+												"type": "string",
+												"enum": [
+													"monthly",
+													"weekly",
+													"daily",
+													"hourly"
+												]
+											},
+											"technique": {
+												"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+												"type": "string",
+												"enum": [
+													"fixed",
+													"sliding",
+													"named-interval"
+												]
+											},
+											"type": {
+												"description": "Limit spend over a time window or a calendar period.",
+												"type": "string",
+												"enum": [
+													"limit"
+												]
+											},
+											"window": {
+												"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+												"type": "integer",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											}
+										},
+										"required": [
+											"type",
+											"amount",
+											"technique"
+										],
+										"type": "object"
+									}
+								]
+							},
+							"actor": {
+								"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+								"type": "string"
+							},
+							"condition": {
+								"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+								"type": "string"
+							},
+							"enabled": {
+								"description": "Whether the policy applies to requests. Defaults to true.",
+								"type": "boolean",
+								"default": true
+							},
+							"name": {
+								"description": "A label for the policy.",
+								"type": "string"
+							},
+							"resource": {
+								"description": "The requests the policy applies to. Omit both fields to match every request.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"models": {
+										"description": "The models to match. Omit to match every model.",
+										"type": "array",
+										"items": {
+											"description": "A model. `*` and `?` match within one path segment.",
+											"type": "string"
+										},
+										"minItems": 1
+									},
+									"providers": {
+										"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+										"type": "array",
+										"items": {
+											"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+											"type": "string"
+										},
+										"minItems": 1
+									}
+								}
+							}
+						},
+						"additionalProperties": false,
+						"required": [
+							"name",
+							"actor",
+							"resource",
+							"condition",
+							"action"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Returns the created policy",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The policy.",
+									"type": "object",
+									"properties": {
+										"action": {
+											"description": "What the policy does to matching requests.",
+											"oneOf": [
+												{
+													"additionalProperties": false,
+													"properties": {
+														"type": {
+															"description": "Allow matching requests with no limit.",
+															"type": "string",
+															"enum": [
+																"no-limit"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"except": {
+															"description": "When true, block requests that do not match `resource` instead.",
+															"type": "boolean"
+														},
+														"type": {
+															"description": "Block matching requests.",
+															"type": "string",
+															"enum": [
+																"block"
+															]
+														}
+													},
+													"required": [
+														"type"
+													],
+													"type": "object"
+												},
+												{
+													"additionalProperties": false,
+													"properties": {
+														"alerts": {
+															"description": "Up to 5 alerts. Only for `named-interval`.",
+															"type": "array",
+															"items": {
+																"additionalProperties": false,
+																"properties": {
+																	"percentage": {
+																		"description": "The share of the limit, in whole percent, at which to alert.",
+																		"type": "integer",
+																		"maximum": 100,
+																		"minimum": 1
+																	}
+																},
+																"required": [
+																	"percentage"
+																],
+																"type": "object"
+															},
+															"maxItems": 5
+														},
+														"amount": {
+															"description": "The spend limit in USD.",
+															"type": "number",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														},
+														"period": {
+															"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+															"type": "string",
+															"enum": [
+																"monthly",
+																"weekly",
+																"daily",
+																"hourly"
+															]
+														},
+														"technique": {
+															"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+															"type": "string",
+															"enum": [
+																"fixed",
+																"sliding",
+																"named-interval"
+															]
+														},
+														"type": {
+															"description": "Limit spend over a time window or a calendar period.",
+															"type": "string",
+															"enum": [
+																"limit"
+															]
+														},
+														"window": {
+															"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+															"type": "integer",
+															"exclusiveMinimum": true,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"type",
+														"amount",
+														"technique"
+													],
+													"type": "object"
+												}
+											]
+										},
+										"actor": {
+											"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+											"type": "string"
+										},
+										"condition": {
+											"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+											"type": "string"
+										},
+										"created_at": {
+											"description": "When the policy was created.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"enabled": {
+											"description": "Whether the policy applies to requests.",
+											"type": "boolean"
+										},
+										"id": {
+											"description": "The policy ID.",
+											"type": "string",
+											"format": "uuid"
+										},
+										"modified_at": {
+											"description": "When the policy was last changed.",
+											"type": "string",
+											"format": "date-time",
+											"readOnly": true
+										},
+										"name": {
+											"description": "A label for the policy.",
+											"type": "string"
+										},
+										"resource": {
+											"description": "The requests the policy applies to. Omit both fields to match every request.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"models": {
+													"description": "The models to match. Omit to match every model.",
+													"type": "array",
+													"items": {
+														"description": "A model. `*` and `?` match within one path segment.",
+														"type": "string"
+													},
+													"minItems": 1
+												},
+												"providers": {
+													"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+													"type": "array",
+													"items": {
+														"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+														"type": "string"
+													},
+													"minItems": 1
+												}
+											}
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"actor",
+										"resource",
+										"condition",
+										"action",
+										"enabled",
+										"created_at",
+										"modified_at"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Input Validation Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7001
+											},
+											"message": {
+												"type": "string",
+												"example": "Input Validation Error"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"example": "body",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message",
+											"path"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Maximum of 100 policies per gateway reached",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7025
+											},
+											"message": {
+												"type": "string",
+												"example": "Maximum of 100 policies per gateway reached"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	}
+}

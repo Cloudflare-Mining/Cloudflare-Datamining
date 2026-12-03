@@ -725,6 +725,7 @@
 			"required": true,
 			"schema": {
 				"type": "string",
+				"maxLength": 256,
 				"minLength": 1
 			}
 		}

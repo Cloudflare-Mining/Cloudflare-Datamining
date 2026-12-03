@@ -2,7 +2,7 @@
 	"GET /accounts/{account_id}/zt_risk_scoring/{user_id}": {
 		"operationId": "dlp-risk-score-summary-get-for-user",
 		"summary": "Get risk event/score information for a specific user",
-		"description": "Gets the risk level, the last reset time, and the risk events of one user. The server reads\nrisk events from at most 180 days before the current time, and after the last reset of the user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
+		"description": "Gets the highest recorded risk level after the user's last reset, the reset time, and the\nuser's event history. History can include events before the reset, up to 180 days ago.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
 		"parameters": [
 			{
 				"description": "Cloudflare account tag.",
@@ -188,7 +188,7 @@
 								{
 									"properties": {
 										"result": {
-											"description": "Risk level, last reset time, and risk events of one user.",
+											"description": "Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.",
 											"type": "object",
 											"properties": {
 												"email": {
@@ -623,7 +623,7 @@
 								{
 									"properties": {
 										"result": {
-											"description": "Risk level, last reset time, and daily risk event clusters of one user.",
+											"description": "Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.",
 											"type": "object",
 											"properties": {
 												"clusters": {
@@ -704,7 +704,7 @@
 																"format": "date-time"
 															},
 															"highest_risk_level": {
-																"description": "Highest risk level. The value is unset when no event maps to a configured behavior.",
+																"description": "Highest recorded risk level. The value is unset when no event has a recognized level.",
 																"type": "string",
 																"enum": [
 																	"unset",
@@ -1949,7 +1949,7 @@
 	"GET /accounts/{account_id}/zt_risk_scoring/summary": {
 		"operationId": "dlp-risk-score-summary-get",
 		"summary": "Get risk score info for all users in the account",
-		"description": "Gets the users in an account that have risk events, with the highest risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
+		"description": "Gets the users in an account that have risk events, with the highest recorded risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
 		"parameters": [
 			{
 				"description": "Cloudflare account tag.",
@@ -2132,7 +2132,7 @@
 																"format": "date-time"
 															},
 															"max_risk_level": {
-																"description": "Highest risk level. The value is unset when no event maps to a configured behavior.",
+																"description": "Highest recorded risk level. The value is unset when no event has a recognized level.",
 																"type": "string",
 																"enum": [
 																	"unset",

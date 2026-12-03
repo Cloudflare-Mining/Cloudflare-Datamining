@@ -9,7 +9,9 @@
 				"in": "query",
 				"description": "Opaque cursor from a previous response to fetch the next page.",
 				"schema": {
-					"type": "string"
+					"type": "string",
+					"maxLength": 256,
+					"minLength": 1
 				}
 			},
 			{
@@ -443,7 +445,8 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "browser-extension.inventories",
 		"x-forge-method-name": "list",
-		"x-forge-skip": true
+		"x-forge-skip": true,
+		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/browser-extension/config/inventories/{registration_id}": {
 		"operationId": "accounts-browser-extension-inventories-get",

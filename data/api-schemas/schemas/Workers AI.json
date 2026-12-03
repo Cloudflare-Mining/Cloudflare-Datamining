@@ -338,7 +338,8 @@
 				"in": "query",
 				"schema": {
 					"type": "integer",
-					"default": 100
+					"default": 100,
+					"minimum": 1
 				}
 			},
 			{
@@ -346,7 +347,8 @@
 				"in": "query",
 				"schema": {
 					"type": "integer",
-					"default": 1
+					"default": 1,
+					"minimum": 1
 				}
 			},
 			{

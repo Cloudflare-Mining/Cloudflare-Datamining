@@ -286,12 +286,18 @@
 																						"path": {
 																							"description": "Full GitLab resource path.",
 																							"type": "string"
+																						},
+																						"uri": {
+																							"description": "URI of the GitLab resource page.",
+																							"type": "string",
+																							"format": "uri"
 																						}
 																					},
 																					"required": [
 																						"display_name",
 																						"id",
-																						"path"
+																						"path",
+																						"uri"
 																					]
 																				}
 																			},
@@ -313,12 +319,18 @@
 																						"path": {
 																							"description": "Full GitLab resource path.",
 																							"type": "string"
+																						},
+																						"uri": {
+																							"description": "URI of the GitLab resource page.",
+																							"type": "string",
+																							"format": "uri"
 																						}
 																					},
 																					"required": [
 																						"display_name",
 																						"id",
-																						"path"
+																						"path",
+																						"uri"
 																					]
 																				}
 																			}
@@ -675,12 +687,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				},
@@ -702,12 +720,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				}
@@ -1298,12 +1322,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				},
@@ -1325,12 +1355,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				}
@@ -1872,12 +1908,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				},
@@ -1899,12 +1941,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				}
@@ -2261,12 +2309,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				},
@@ -2288,12 +2342,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				}
@@ -2650,12 +2710,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				},
@@ -2677,12 +2743,18 @@
 																							"path": {
 																								"description": "Full GitLab resource path.",
 																								"type": "string"
+																							},
+																							"uri": {
+																								"description": "URI of the GitLab resource page.",
+																								"type": "string",
+																								"format": "uri"
 																							}
 																						},
 																						"required": [
 																							"display_name",
 																							"id",
-																							"path"
+																							"path",
+																							"uri"
 																						]
 																					}
 																				}

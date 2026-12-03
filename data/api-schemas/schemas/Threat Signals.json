@@ -799,7 +799,7 @@
 				"name": "feed_category",
 				"in": "query",
 				"schema": {
-					"description": "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
+					"description": "Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.",
 					"type": "string"
 				}
 			},
@@ -3349,7 +3349,7 @@
 				"name": "sort",
 				"in": "query",
 				"schema": {
-					"description": "Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.",
+					"description": "Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.",
 					"type": "string",
 					"default": "-created_at",
 					"pattern": "^-?(created_at|title|category|url)$"
@@ -3359,7 +3359,7 @@
 				"name": "category",
 				"in": "query",
 				"schema": {
-					"description": "Exact feed-category filter, up to 100 characters. Omit to include all categories.",
+					"description": "Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.",
 					"type": "string",
 					"maxLength": 100
 				}
@@ -3462,6 +3462,28 @@
 											"type": "array",
 											"items": {
 												"properties": {
+													"articles": {
+														"description": "Beta. Article stats of the feed, counted when the feed is read.",
+														"type": "object",
+														"properties": {
+															"last_fetched_at": {
+																"description": "When the feed's newest stored article was fetched. Null when it has none.",
+																"type": "string",
+																"format": "date-time",
+																"nullable": true,
+																"readOnly": true
+															},
+															"total": {
+																"description": "Number of the feed's stored articles.",
+																"type": "integer",
+																"minimum": 0
+															}
+														},
+														"required": [
+															"total",
+															"last_fetched_at"
+														]
+													},
 													"category_id": {
 														"description": "Feed category identifier. Null when unset.",
 														"type": "string",
@@ -3491,9 +3513,53 @@
 														"type": "string",
 														"format": "uuid"
 													},
+													"issues": {
+														"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+														"type": "array",
+														"items": {
+															"properties": {
+																"code": {
+																	"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+																	"type": "string",
+																	"example": "feed_forbidden"
+																},
+																"message": {
+																	"description": "A general, human-readable description of the issue.",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"code",
+																"message"
+															],
+															"type": "object"
+														}
+													},
 													"last_polled_at": {
 														"type": "string",
 														"nullable": true
+													},
+													"poll": {
+														"description": "Beta. Polling health of the feed.",
+														"type": "object",
+														"properties": {
+															"consecutive_failures": {
+																"description": "Failed polls since the last success. 0 after a successful poll.",
+																"type": "integer",
+																"minimum": 0
+															},
+															"last_success_at": {
+																"description": "When a poll of the feed last succeeded. Null when none has.",
+																"type": "string",
+																"format": "date-time",
+																"nullable": true,
+																"readOnly": true
+															}
+														},
+														"required": [
+															"last_success_at",
+															"consecutive_failures"
+														]
 													},
 													"poll_interval_s": {
 														"type": "integer"
@@ -3543,7 +3609,10 @@
 													"poll_interval_s",
 													"status",
 													"subscribed_at",
-													"tagging_enabled"
+													"tagging_enabled",
+													"articles",
+													"poll",
+													"issues"
 												],
 												"type": "object"
 											}
@@ -5513,6 +5582,28 @@
 								"result": {
 									"type": "object",
 									"properties": {
+										"articles": {
+											"description": "Beta. Article stats of the feed, counted when the feed is read.",
+											"type": "object",
+											"properties": {
+												"last_fetched_at": {
+													"description": "When the feed's newest stored article was fetched. Null when it has none.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"readOnly": true
+												},
+												"total": {
+													"description": "Number of the feed's stored articles.",
+													"type": "integer",
+													"minimum": 0
+												}
+											},
+											"required": [
+												"total",
+												"last_fetched_at"
+											]
+										},
 										"category_id": {
 											"description": "Feed category identifier. Null when unset.",
 											"type": "string",
@@ -5542,9 +5633,53 @@
 											"type": "string",
 											"format": "uuid"
 										},
+										"issues": {
+											"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+														"type": "string",
+														"example": "feed_forbidden"
+													},
+													"message": {
+														"description": "A general, human-readable description of the issue.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
 										"last_polled_at": {
 											"type": "string",
 											"nullable": true
+										},
+										"poll": {
+											"description": "Beta. Polling health of the feed.",
+											"type": "object",
+											"properties": {
+												"consecutive_failures": {
+													"description": "Failed polls since the last success. 0 after a successful poll.",
+													"type": "integer",
+													"minimum": 0
+												},
+												"last_success_at": {
+													"description": "When a poll of the feed last succeeded. Null when none has.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"readOnly": true
+												}
+											},
+											"required": [
+												"last_success_at",
+												"consecutive_failures"
+											]
 										},
 										"poll_interval_s": {
 											"type": "integer"
@@ -5594,7 +5729,10 @@
 										"poll_interval_s",
 										"status",
 										"subscribed_at",
-										"tagging_enabled"
+										"tagging_enabled",
+										"articles",
+										"poll",
+										"issues"
 									]
 								},
 								"success": {
@@ -7419,6 +7557,28 @@
 								"result": {
 									"type": "object",
 									"properties": {
+										"articles": {
+											"description": "Beta. Article stats of the feed, counted when the feed is read.",
+											"type": "object",
+											"properties": {
+												"last_fetched_at": {
+													"description": "When the feed's newest stored article was fetched. Null when it has none.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"readOnly": true
+												},
+												"total": {
+													"description": "Number of the feed's stored articles.",
+													"type": "integer",
+													"minimum": 0
+												}
+											},
+											"required": [
+												"total",
+												"last_fetched_at"
+											]
+										},
 										"category_id": {
 											"description": "Feed category identifier. Null when unset.",
 											"type": "string",
@@ -7448,9 +7608,53 @@
 											"type": "string",
 											"format": "uuid"
 										},
+										"issues": {
+											"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+														"type": "string",
+														"example": "feed_forbidden"
+													},
+													"message": {
+														"description": "A general, human-readable description of the issue.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
 										"last_polled_at": {
 											"type": "string",
 											"nullable": true
+										},
+										"poll": {
+											"description": "Beta. Polling health of the feed.",
+											"type": "object",
+											"properties": {
+												"consecutive_failures": {
+													"description": "Failed polls since the last success. 0 after a successful poll.",
+													"type": "integer",
+													"minimum": 0
+												},
+												"last_success_at": {
+													"description": "When a poll of the feed last succeeded. Null when none has.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"readOnly": true
+												}
+											},
+											"required": [
+												"last_success_at",
+												"consecutive_failures"
+											]
 										},
 										"poll_interval_s": {
 											"type": "integer"
@@ -7500,7 +7704,10 @@
 										"poll_interval_s",
 										"status",
 										"subscribed_at",
-										"tagging_enabled"
+										"tagging_enabled",
+										"articles",
+										"poll",
+										"issues"
 									]
 								},
 								"success": {

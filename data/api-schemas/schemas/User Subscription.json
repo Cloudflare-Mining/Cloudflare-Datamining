@@ -160,6 +160,29 @@
 		"operationId": "user-subscription-get-user-subscriptions",
 		"summary": "Get User Subscriptions",
 		"description": "Lists all of a user's subscriptions.",
+		"parameters": [
+			{
+				"name": "page",
+				"in": "query",
+				"schema": {
+					"description": "Page number of paginated results.",
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"schema": {
+					"description": "Number of items per page.",
+					"type": "integer",
+					"default": 25,
+					"maximum": 50,
+					"minimum": 1
+				}
+			}
+		],
 		"responses": {
 			"200": {
 				"description": "Get User Subscriptions response",

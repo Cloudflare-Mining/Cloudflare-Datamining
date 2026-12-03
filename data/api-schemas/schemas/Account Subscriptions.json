@@ -308,6 +308,27 @@
 					"readOnly": true,
 					"x-auditable": true
 				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"schema": {
+					"description": "Page number of paginated results.",
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"schema": {
+					"description": "Number of items per page.",
+					"type": "integer",
+					"default": 25,
+					"maximum": 50,
+					"minimum": 1
+				}
 			}
 		],
 		"responses": {
@@ -805,6 +826,27 @@
 					"maxLength": 32,
 					"readOnly": true,
 					"x-auditable": true
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"schema": {
+					"description": "Page number of paginated results.",
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"schema": {
+					"description": "Number of items per page.",
+					"type": "integer",
+					"default": 25,
+					"maximum": 50,
+					"minimum": 1
 				}
 			}
 		],

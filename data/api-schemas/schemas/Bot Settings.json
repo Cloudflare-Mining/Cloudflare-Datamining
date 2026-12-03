@@ -300,13 +300,6 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
 																		"using_latest_model": {
 																			"description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
 																			"type": "boolean",
@@ -563,13 +556,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,
@@ -835,13 +821,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,
@@ -1113,13 +1092,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,
@@ -1582,13 +1554,6 @@
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
-													"site_insights_sharing_enabled": {
-														"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
-														"type": "boolean",
-														"example": true,
-														"x-auditable": true,
-														"x-stainless-terraform-configurability": "computed_optional"
-													},
 													"using_latest_model": {
 														"description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
 														"type": "boolean",
@@ -1845,13 +1810,6 @@
 													},
 													"jsd_api_results_enabled": {
 														"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-														"type": "boolean",
-														"example": true,
-														"x-auditable": true,
-														"x-stainless-terraform-configurability": "computed_optional"
-													},
-													"site_insights_sharing_enabled": {
-														"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 														"type": "boolean",
 														"example": true,
 														"x-auditable": true,
@@ -2117,13 +2075,6 @@
 													},
 													"jsd_api_results_enabled": {
 														"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-														"type": "boolean",
-														"example": true,
-														"x-auditable": true,
-														"x-stainless-terraform-configurability": "computed_optional"
-													},
-													"site_insights_sharing_enabled": {
-														"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 														"type": "boolean",
 														"example": true,
 														"x-auditable": true,
@@ -2395,13 +2346,6 @@
 													},
 													"jsd_api_results_enabled": {
 														"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-														"type": "boolean",
-														"example": true,
-														"x-auditable": true,
-														"x-stainless-terraform-configurability": "computed_optional"
-													},
-													"site_insights_sharing_enabled": {
-														"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 														"type": "boolean",
 														"example": true,
 														"x-auditable": true,
@@ -2785,13 +2729,6 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
 																		"using_latest_model": {
 																			"description": "A read-only field that indicates whether the zone currently is running the latest ML model.\n",
 																			"type": "boolean",
@@ -3048,13 +2985,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,
@@ -3320,13 +3250,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,
@@ -3598,13 +3521,6 @@
 																		},
 																		"jsd_api_results_enabled": {
 																			"description": "Whether to use JavaScript Detection results submitted through the API for this zone.",
-																			"type": "boolean",
-																			"example": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "computed_optional"
-																		},
-																		"site_insights_sharing_enabled": {
-																			"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
 																			"type": "boolean",
 																			"example": true,
 																			"x-auditable": true,

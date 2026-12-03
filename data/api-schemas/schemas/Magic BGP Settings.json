@@ -129,13 +129,15 @@
 											"type": "object",
 											"properties": {
 												"cloudflare_asn": {
-													"description": "Route advertisements from Cloudflare to ramps in this account will use this ASN.",
+													"description": "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.",
 													"type": "integer",
 													"format": "uint32",
 													"example": 13335,
+													"default": 13335,
 													"minimum": 1
 												},
 												"modified_on": {
+													"description": "When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.",
 													"type": "string",
 													"format": "date-time"
 												},
@@ -144,8 +146,9 @@
 													"type": "object",
 													"properties": {
 														"static:wan": {
-															"description": "Redistribute static WAN routes into BGP",
-															"type": "boolean"
+															"description": "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+															"type": "boolean",
+															"default": true
 														}
 													},
 													"required": [
@@ -305,24 +308,28 @@
 			"content": {
 				"application/json": {
 					"schema": {
+						"description": "Fields that are omitted or null keep their current values.",
 						"type": "object",
 						"properties": {
 							"cloudflare_asn": {
-								"description": "Route advertisements from Cloudflare to ramps in this account will use this ASN.",
+								"description": "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.",
 								"type": "integer",
 								"format": "uint32",
 								"example": 13335,
-								"minimum": 1
+								"minimum": 1,
+								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"redistribute": {
-								"description": "Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.",
+								"description": "Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.",
 								"type": "object",
 								"properties": {
 									"static:wan": {
-										"description": "Redistribute static WAN routes into BGP",
-										"type": "boolean"
+										"description": "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+										"type": "boolean",
+										"x-stainless-terraform-configurability": "computed_optional"
 									}
-								}
+								},
+								"x-stainless-terraform-configurability": "computed_optional"
 							}
 						}
 					}
@@ -441,13 +448,15 @@
 											"type": "object",
 											"properties": {
 												"cloudflare_asn": {
-													"description": "Route advertisements from Cloudflare to ramps in this account will use this ASN.",
+													"description": "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.",
 													"type": "integer",
 													"format": "uint32",
 													"example": 13335,
+													"default": 13335,
 													"minimum": 1
 												},
 												"modified_on": {
+													"description": "When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.",
 													"type": "string",
 													"format": "date-time"
 												},
@@ -456,8 +465,9 @@
 													"type": "object",
 													"properties": {
 														"static:wan": {
-															"description": "Redistribute static WAN routes into BGP",
-															"type": "boolean"
+															"description": "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+															"type": "boolean",
+															"default": true
 														}
 													},
 													"required": [

@@ -196,7 +196,8 @@
 																},
 																"md5_key": {
 																	"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																}
 															},
 															"required": [
@@ -739,7 +740,8 @@
 																	},
 																	"md5_key": {
 																		"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"required": [
@@ -1297,7 +1299,8 @@
 																},
 																"md5_key": {
 																	"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																}
 															},
 															"required": [
@@ -1732,7 +1735,8 @@
 											},
 											"md5_key": {
 												"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											}
 										},
 										"required": [
@@ -1865,6 +1869,7 @@
 										"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 										"type": "string",
 										"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									},
@@ -2038,7 +2043,8 @@
 														},
 														"md5_key": {
 															"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"required": [
@@ -2548,6 +2554,7 @@
 													"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 													"type": "string",
 													"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												},
@@ -2688,11 +2695,11 @@
 			"pro": false
 		},
 		"x-fern-availability": "generally-available",
-		"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels",
-		"x-fern-sdk-method-name": "psk-generate",
+		"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels.psk",
+		"x-fern-sdk-method-name": "generate",
 		"x-forge-availability": "generally-available",
-		"x-forge-group-name": "magic-transit.ipsec-tunnels",
-		"x-forge-method-name": "psk-generate",
+		"x-forge-group-name": "magic-transit.ipsec-tunnels.psk",
+		"x-forge-method-name": "generate",
 		"x-forge-oauth-scopes": [
 			"magic-wan.write",
 			"magic-transit.write"
@@ -2755,6 +2762,7 @@
 											"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 											"type": "string",
 											"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										}
@@ -2907,6 +2915,7 @@
 																"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 																"type": "string",
 																"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															},
@@ -3063,11 +3072,11 @@
 			"pro": false
 		},
 		"x-fern-availability": "generally-available",
-		"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels",
-		"x-fern-sdk-method-name": "psk-set",
+		"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels.psk",
+		"x-fern-sdk-method-name": "bulk-set",
 		"x-forge-availability": "generally-available",
-		"x-forge-group-name": "magic-transit.ipsec-tunnels",
-		"x-forge-method-name": "psk-set",
+		"x-forge-group-name": "magic-transit.ipsec-tunnels.psk",
+		"x-forge-method-name": "bulk-set",
 		"x-forge-oauth-scopes": [
 			"magic-wan.write",
 			"magic-transit.write"
@@ -3273,7 +3282,8 @@
 																	},
 																	"md5_key": {
 																		"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	}
 																},
 																"required": [
@@ -3715,7 +3725,8 @@
 									},
 									"md5_key": {
 										"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -3848,6 +3859,7 @@
 								"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 								"type": "string",
 								"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -4026,7 +4038,8 @@
 																},
 																"md5_key": {
 																	"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																}
 															},
 															"required": [

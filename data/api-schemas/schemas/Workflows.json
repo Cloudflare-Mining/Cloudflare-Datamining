@@ -6804,13 +6804,17 @@
 												"type": "string",
 												"format": "date-time"
 											},
+											"grouped": {
+												"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+												"type": "boolean"
+											},
 											"id": {
 												"description": "Stable identifier of the concurrency key.",
 												"type": "string",
 												"format": "uuid"
 											},
 											"limit": {
-												"description": "Maximum number of steps that may concurrently hold this key.",
+												"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 												"type": "integer",
 												"exclusiveMinimum": true,
 												"maximum": 9007199254740991,
@@ -6827,6 +6831,7 @@
 											"id",
 											"name",
 											"limit",
+											"grouped",
 											"created_on"
 										],
 										"type": "object"
@@ -7115,13 +7120,17 @@
 											"type": "string",
 											"format": "date-time"
 										},
+										"grouped": {
+											"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+											"type": "boolean"
+										},
 										"id": {
 											"description": "Stable identifier of the concurrency key.",
 											"type": "string",
 											"format": "uuid"
 										},
 										"limit": {
-											"description": "Maximum number of steps that may concurrently hold this key.",
+											"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 											"type": "integer",
 											"exclusiveMinimum": true,
 											"maximum": 9007199254740991,
@@ -7158,6 +7167,7 @@
 										"id",
 										"name",
 										"limit",
+										"grouped",
 										"created_on",
 										"referencing_workflows"
 									]
@@ -8629,7 +8639,7 @@
 						"type": "object",
 						"properties": {
 							"limit": {
-								"description": "Maximum number of steps that may concurrently hold this key.",
+								"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 								"type": "integer",
 								"exclusiveMinimum": true,
 								"maximum": 9007199254740991,
@@ -8695,13 +8705,17 @@
 											"type": "string",
 											"format": "date-time"
 										},
+										"grouped": {
+											"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+											"type": "boolean"
+										},
 										"id": {
 											"description": "Stable identifier of the concurrency key.",
 											"type": "string",
 											"format": "uuid"
 										},
 										"limit": {
-											"description": "Maximum number of steps that may concurrently hold this key.",
+											"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 											"type": "integer",
 											"exclusiveMinimum": true,
 											"maximum": 9007199254740991,
@@ -8718,6 +8732,7 @@
 										"id",
 										"name",
 										"limit",
+										"grouped",
 										"created_on"
 									]
 								},
@@ -11002,8 +11017,12 @@
 					"schema": {
 						"type": "object",
 						"properties": {
+							"grouped": {
+								"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+								"type": "boolean"
+							},
 							"limit": {
-								"description": "Maximum number of steps that may concurrently hold this key.",
+								"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 								"type": "integer",
 								"exclusiveMinimum": true,
 								"maximum": 9007199254740991,
@@ -11076,13 +11095,17 @@
 											"type": "string",
 											"format": "date-time"
 										},
+										"grouped": {
+											"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+											"type": "boolean"
+										},
 										"id": {
 											"description": "Stable identifier of the concurrency key.",
 											"type": "string",
 											"format": "uuid"
 										},
 										"limit": {
-											"description": "Maximum number of steps that may concurrently hold this key.",
+											"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 											"type": "integer",
 											"exclusiveMinimum": true,
 											"maximum": 9007199254740991,
@@ -11099,6 +11122,7 @@
 										"id",
 										"name",
 										"limit",
+										"grouped",
 										"created_on"
 									]
 								},
@@ -11258,7 +11282,7 @@
 				}
 			},
 			"409": {
-				"description": "A concurrency key with this name already exists.",
+				"description": "A deleted key of this name is still held by running steps and was of the other kind.",
 				"content": {
 					"application/json": {
 						"schema": {

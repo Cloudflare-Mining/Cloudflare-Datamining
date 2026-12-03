@@ -31,9 +31,9 @@
 				"name": "per_page",
 				"in": "query",
 				"schema": {
-					"description": "Number of items per page.",
+					"description": "Number of items per page. Values above 50 are capped at 50.",
 					"type": "integer",
-					"default": 20,
+					"default": 50,
 					"minimum": 1
 				}
 			},

@@ -2547,7 +2547,8 @@
 						"asc",
 						"desc"
 					]
-				}
+				},
+				"x-auditable": true
 			},
 			"secrets-store_force": {
 				"description": "When true, cascade-deletes all secrets in the store before deleting the store itself.\nRequired when deleting a non-empty store. Without this parameter, attempting to\ndelete a non-empty store returns 409.\n",
@@ -2557,6 +2558,7 @@
 					"type": "boolean",
 					"default": false
 				},
+				"x-auditable": true,
 				"x-fern-parameter-name": "cascade",
 				"x-forge-parameter-name": "cascade"
 			},
@@ -2574,7 +2576,8 @@
 						"modified",
 						"status"
 					]
-				}
+				},
+				"x-auditable": true
 			},
 			"secrets-store_page": {
 				"description": "Page number.",
@@ -2585,7 +2588,8 @@
 					"example": 2,
 					"minimum": 0,
 					"multipleOf": 1
-				}
+				},
+				"x-auditable": true
 			},
 			"secrets-store_per_page": {
 				"description": "Number of objects to return per page.",
@@ -2597,7 +2601,8 @@
 					"maximum": 100,
 					"minimum": 0,
 					"multipleOf": 1
-				}
+				},
+				"x-auditable": true
 			},
 			"secrets-store_scopes_query": {
 				"description": "Only secrets with the given scopes will be returned.",
@@ -2619,7 +2624,8 @@
 						"type": "string"
 					}
 				},
-				"style": "form"
+				"style": "form",
+				"x-auditable": true
 			},
 			"secrets-store_search": {
 				"description": "Search secrets using a filter string, filtering across name and comment.",
@@ -2663,6 +2669,15 @@
 						"created",
 						"modified"
 					]
+				},
+				"x-auditable": true
+			},
+			"secrets-store_store_search": {
+				"description": "Search stores using a filter string, filtering across name.",
+				"in": "query",
+				"name": "search",
+				"schema": {
+					"type": "string"
 				}
 			},
 			"security-center_accountId": {
@@ -6699,6 +6714,7 @@
 					"account",
 					"zone",
 					"domain",
+					"workers_script",
 					"custom_expression"
 				]
 			},
@@ -26259,6 +26275,7 @@
 				]
 			},
 			"analytics-sql_SqlQueryStatistics": {
+				"description": "Execution statistics. All counters are zero for queries authorized through Worker script grants.",
 				"type": "object",
 				"properties": {
 					"bytes_read": {
@@ -33703,9 +33720,6 @@
 							"jsd_api_results_enabled": {
 								"$ref": "#/components/schemas/bot-management_jsd_api_results_enabled"
 							},
-							"site_insights_sharing_enabled": {
-								"$ref": "#/components/schemas/bot-management_site_insights_sharing_enabled"
-							},
 							"using_latest_model": {
 								"$ref": "#/components/schemas/bot-management_using_latest_model"
 							}
@@ -34235,13 +34249,6 @@
 				"description": "Indicates that the zone's verified bot requests are being blocked.",
 				"type": "string",
 				"title": "sbfm_verified_bots",
-				"x-auditable": true,
-				"x-stainless-terraform-configurability": "computed_optional"
-			},
-			"bot-management_site_insights_sharing_enabled": {
-				"description": "Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.",
-				"type": "boolean",
-				"example": true,
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed_optional"
 			},
@@ -40701,7 +40708,7 @@
 				"type": "object",
 				"properties": {
 					"bytes_reclaimed": {
-						"description": "The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.",
+						"description": "The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted.",
 						"type": "integer",
 						"minimum": 0
 					},
@@ -41468,6 +41475,24 @@
 					"image_digest",
 					"created_at",
 					"blob_size_bytes"
+				]
+			},
+			"cc_SnapshotDeletionInProgress": {
+				"description": "The deletion is still running and continues on its own.",
+				"type": "object",
+				"properties": {
+					"bytes_reclaimed": {
+						"description": "The bytes of snapshot data this deletion has removed from the registry so far.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"id": {
+						"$ref": "#/components/schemas/cc_SnapshotID"
+					}
+				},
+				"required": [
+					"id",
+					"bytes_reclaimed"
 				]
 			},
 			"cc_SnapshotID": {
@@ -79262,8 +79287,14 @@
 						"example": "/metrics",
 						"x-auditable": true
 					},
+					"forwardClientIpHeaders": {
+						"description": "Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.",
+						"type": "boolean",
+						"example": true,
+						"x-auditable": true
+					},
 					"hideOriginalIp": {
-						"description": "Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.",
+						"description": "Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.",
 						"type": "boolean",
 						"example": true,
 						"deprecated": true,
@@ -96904,7 +96935,8 @@
 					},
 					"md5_key": {
 						"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					}
 				},
 				"required": [
@@ -96977,8 +97009,9 @@
 				"type": "object",
 				"properties": {
 					"static:wan": {
-						"description": "Redistribute static WAN routes into BGP",
-						"type": "boolean"
+						"description": "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+						"type": "boolean",
+						"default": true
 					}
 				},
 				"required": [
@@ -96989,13 +97022,15 @@
 				"type": "object",
 				"properties": {
 					"cloudflare_asn": {
-						"description": "Route advertisements from Cloudflare to ramps in this account will use this ASN.",
+						"description": "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.",
 						"type": "integer",
 						"format": "uint32",
 						"example": 13335,
+						"default": 13335,
 						"minimum": 1
 					},
 					"modified_on": {
+						"description": "When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.",
 						"type": "string",
 						"format": "date-time"
 					},
@@ -98074,7 +98109,8 @@
 					},
 					"md5_key": {
 						"description": "MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`\"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					}
 				}
 			},
@@ -99040,6 +99076,7 @@
 				"description": "A randomly generated or provided string for use in the IPsec tunnel.",
 				"type": "string",
 				"example": "O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -100004,24 +100041,28 @@
 				"minProperties": 1
 			},
 			"magic_update_bgp_settings_redistribute_sources": {
-				"description": "Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.",
+				"description": "Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.",
 				"type": "object",
 				"properties": {
 					"static:wan": {
-						"description": "Redistribute static WAN routes into BGP",
-						"type": "boolean"
+						"description": "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+						"type": "boolean",
+						"x-stainless-terraform-configurability": "computed_optional"
 					}
-				}
+				},
+				"x-stainless-terraform-configurability": "computed_optional"
 			},
 			"magic_update_bgp_settings_request": {
+				"description": "Fields that are omitted or null keep their current values.",
 				"type": "object",
 				"properties": {
 					"cloudflare_asn": {
-						"description": "Route advertisements from Cloudflare to ramps in this account will use this ASN.",
+						"description": "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.",
 						"type": "integer",
 						"format": "uint32",
 						"example": 13335,
-						"minimum": 1
+						"minimum": 1,
+						"x-stainless-terraform-configurability": "computed_optional"
 					},
 					"redistribute": {
 						"$ref": "#/components/schemas/magic_update_bgp_settings_redistribute_sources"
@@ -109922,12 +109963,18 @@
 					"path": {
 						"description": "Full GitLab resource path.",
 						"type": "string"
+					},
+					"uri": {
+						"description": "URI of the GitLab resource page.",
+						"type": "string",
+						"format": "uri"
 					}
 				},
 				"required": [
 					"display_name",
 					"id",
-					"path"
+					"path",
+					"uri"
 				]
 			},
 			"one_SetupFlow": {
@@ -110894,6 +110941,9 @@
 					"account_mobility": {
 						"type": "string"
 					},
+					"enterprise_account_creation": {
+						"type": "string"
+					},
 					"enterprise_capability": {
 						"type": "string"
 					},
@@ -110911,6 +110961,7 @@
 					"account_migration",
 					"account_mobility",
 					"enterprise_capability",
+					"enterprise_account_creation",
 					"member_management",
 					"sub_org_creation"
 				]
@@ -136930,7 +136981,7 @@
 				]
 			},
 			"risk-scoring_MaxRiskLevel": {
-				"description": "Highest risk level. The value is unset when no event maps to a configured behavior.",
+				"description": "Highest recorded risk level. The value is unset when no event has a recognized level.",
 				"type": "string",
 				"enum": [
 					"unset",
@@ -137076,7 +137127,7 @@
 				]
 			},
 			"risk-scoring_RiskEventClusters": {
-				"description": "Risk level, last reset time, and daily risk event clusters of one user.",
+				"description": "Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.",
 				"type": "object",
 				"properties": {
 					"clusters": {
@@ -137138,7 +137189,7 @@
 				]
 			},
 			"risk-scoring_RiskEvents": {
-				"description": "Risk level, last reset time, and risk events of one user.",
+				"description": "Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.",
 				"type": "object",
 				"properties": {
 					"email": {
@@ -140926,6 +140977,14 @@
 										"title": "Disable Apps",
 										"x-stainless-deprecation-message": "Cloudflare Apps are deprected."
 									},
+									"disable_google_tag_gateway": {
+										"description": "Whether to disable Google tag gateway for advertisers.",
+										"type": "boolean",
+										"enum": [
+											true
+										],
+										"title": "Disable Google tag gateway"
+									},
 									"disable_pay_per_crawl": {
 										"description": "Whether to disable Pay Per Crawl.",
 										"type": "boolean",
@@ -142716,7 +142775,8 @@
 				"type": "string",
 				"example": "985e105f4ecef8ad9ca31a8372d0c353",
 				"maxLength": 32,
-				"readOnly": true
+				"readOnly": true,
+				"x-auditable": true
 			},
 			"secrets-store_api-response-collection": {
 				"type": "object",
@@ -142958,7 +143018,8 @@
 						"websearch",
 						"agents"
 					],
-					"type": "string"
+					"type": "string",
+					"x-auditable": true
 				},
 				"example": [
 					"workers",
@@ -143056,7 +143117,8 @@
 						"websearch",
 						"agents"
 					],
-					"type": "string"
+					"type": "string",
+					"x-auditable": true
 				},
 				"example": [
 					"workers",
@@ -143105,7 +143167,8 @@
 			"secrets-store_secret_name": {
 				"description": "The name of the secret.",
 				"type": "string",
-				"example": "MY_API_KEY"
+				"example": "MY_API_KEY",
+				"x-auditable": true
 			},
 			"secrets-store_secret_response": {
 				"allOf": [
@@ -143186,7 +143249,8 @@
 			"secrets-store_store_name": {
 				"description": "The name of the store.",
 				"type": "string",
-				"example": "service_x_keys"
+				"example": "service_x_keys",
+				"x-auditable": true
 			},
 			"secrets-store_store_response": {
 				"allOf": [
@@ -159416,7 +159480,7 @@
 						"$ref": "#/components/schemas/tunnel_config_src-2"
 					},
 					"tunnel_id": {
-						"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 					},
 					"version": {
 						"$ref": "#/components/schemas/tunnel_config_version-2"
@@ -159566,7 +159630,7 @@
 						"$ref": "#/components/schemas/tunnel_hostname_record_id"
 					},
 					"tunnel_id": {
-						"$ref": "#/components/schemas/tunnel_tunnel_id-2"
+						"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 					}
 				},
 				"required": [
@@ -159679,7 +159743,7 @@
 						]
 					},
 					"tunnel_id": {
-						"$ref": "#/components/schemas/tunnel_tunnel_id-2"
+						"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 					},
 					"tunnel_name": {
 						"$ref": "#/components/schemas/tunnel_tunnel_name-2"
@@ -159884,7 +159948,7 @@
 						"$ref": "#/components/schemas/tunnel_mesh_ha_mode"
 					},
 					"tunnel_id": {
-						"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 					},
 					"updated_at": {
 						"$ref": "#/components/schemas/tunnel_updated_at"
@@ -160728,7 +160792,7 @@
 				"format": "uuid",
 				"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 				"maxLength": 36,
-				"x-auditable": true
+				"readOnly": true
 			},
 			"tunnel_tunnel_id-3": {
 				"description": "UUID of the tunnel.",
@@ -160736,7 +160800,7 @@
 				"format": "uuid",
 				"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 				"maxLength": 36,
-				"readOnly": true
+				"x-auditable": true
 			},
 			"tunnel_tunnel_name": {
 				"description": "A user-friendly name for a tunnel.",
@@ -208469,6 +208533,27 @@
 						"schema": {
 							"$ref": "#/components/schemas/bill-subs_identifier"
 						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"schema": {
+							"description": "Page number of paginated results.",
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"schema": {
+							"description": "Number of items per page.",
+							"type": "integer",
+							"default": 25,
+							"maximum": 50,
+							"minimum": 1
+						}
 					}
 				],
 				"responses": {
@@ -249813,6 +249898,2355 @@
 				"x-forge-group-name": "ai-gateway.model-aliases",
 				"x-forge-method-name": "update",
 				"x-forge-oauth-scopes": [
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			}
+		},
+		"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies": {
+			"get": {
+				"operationId": "aig-config-list-policies",
+				"summary": "List policies",
+				"description": "Lists the policies on a gateway, oldest first.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"description": "The page to return, from 1.",
+						"schema": {
+							"description": "The page to return, from 1.",
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "How many policies to return per page.",
+						"schema": {
+							"description": "How many policies to return per page.",
+							"type": "integer",
+							"default": 100,
+							"maximum": 100,
+							"minimum": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List of policies",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The policies.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"action": {
+														"description": "What the policy does to matching requests.",
+														"oneOf": [
+															{
+																"additionalProperties": false,
+																"properties": {
+																	"type": {
+																		"description": "Allow matching requests with no limit.",
+																		"type": "string",
+																		"enum": [
+																			"no-limit"
+																		]
+																	}
+																},
+																"required": [
+																	"type"
+																],
+																"type": "object"
+															},
+															{
+																"additionalProperties": false,
+																"properties": {
+																	"except": {
+																		"description": "When true, block requests that do not match `resource` instead.",
+																		"type": "boolean"
+																	},
+																	"type": {
+																		"description": "Block matching requests.",
+																		"type": "string",
+																		"enum": [
+																			"block"
+																		]
+																	}
+																},
+																"required": [
+																	"type"
+																],
+																"type": "object"
+															},
+															{
+																"additionalProperties": false,
+																"properties": {
+																	"alerts": {
+																		"description": "Up to 5 alerts. Only for `named-interval`.",
+																		"type": "array",
+																		"items": {
+																			"additionalProperties": false,
+																			"properties": {
+																				"percentage": {
+																					"description": "The share of the limit, in whole percent, at which to alert.",
+																					"type": "integer",
+																					"maximum": 100,
+																					"minimum": 1
+																				}
+																			},
+																			"required": [
+																				"percentage"
+																			],
+																			"type": "object"
+																		},
+																		"maxItems": 5
+																	},
+																	"amount": {
+																		"description": "The spend limit in USD.",
+																		"type": "number",
+																		"exclusiveMinimum": true,
+																		"minimum": 0
+																	},
+																	"period": {
+																		"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+																		"type": "string",
+																		"enum": [
+																			"monthly",
+																			"weekly",
+																			"daily",
+																			"hourly"
+																		]
+																	},
+																	"technique": {
+																		"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+																		"type": "string",
+																		"enum": [
+																			"fixed",
+																			"sliding",
+																			"named-interval"
+																		]
+																	},
+																	"type": {
+																		"description": "Limit spend over a time window or a calendar period.",
+																		"type": "string",
+																		"enum": [
+																			"limit"
+																		]
+																	},
+																	"window": {
+																		"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+																		"type": "integer",
+																		"exclusiveMinimum": true,
+																		"minimum": 0
+																	}
+																},
+																"required": [
+																	"type",
+																	"amount",
+																	"technique"
+																],
+																"type": "object"
+															}
+														]
+													},
+													"actor": {
+														"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+														"type": "string"
+													},
+													"condition": {
+														"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+														"type": "string"
+													},
+													"created_at": {
+														"description": "When the policy was created.",
+														"type": "string",
+														"format": "date-time",
+														"readOnly": true
+													},
+													"enabled": {
+														"description": "Whether the policy applies to requests.",
+														"type": "boolean"
+													},
+													"id": {
+														"description": "The policy ID.",
+														"type": "string",
+														"format": "uuid"
+													},
+													"modified_at": {
+														"description": "When the policy was last changed.",
+														"type": "string",
+														"format": "date-time",
+														"readOnly": true
+													},
+													"name": {
+														"description": "A label for the policy.",
+														"type": "string"
+													},
+													"resource": {
+														"description": "The requests the policy applies to. Omit both fields to match every request.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"models": {
+																"description": "The models to match. Omit to match every model.",
+																"type": "array",
+																"items": {
+																	"description": "A model. `*` and `?` match within one path segment.",
+																	"type": "string"
+																},
+																"minItems": 1
+															},
+															"providers": {
+																"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+																"type": "array",
+																"items": {
+																	"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+																	"type": "string"
+																},
+																"minItems": 1
+															}
+														}
+													}
+												},
+												"required": [
+													"id",
+													"name",
+													"actor",
+													"resource",
+													"condition",
+													"action",
+													"enabled",
+													"created_at",
+													"modified_at"
+												],
+												"type": "object"
+											}
+										},
+										"result_info": {
+											"description": "Pagination details.",
+											"type": "object",
+											"properties": {
+												"count": {
+													"description": "How many policies this page has.",
+													"type": "integer"
+												},
+												"page": {
+													"description": "The current page.",
+													"type": "integer"
+												},
+												"per_page": {
+													"description": "The most policies a page can hold.",
+													"type": "integer"
+												},
+												"total_count": {
+													"description": "How many policies the gateway has.",
+													"type": "integer"
+												},
+												"total_pages": {
+													"description": "How many pages there are.",
+													"type": "integer"
+												}
+											},
+											"required": [
+												"page",
+												"per_page",
+												"count",
+												"total_count",
+												"total_pages"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Input Validation Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7001
+													},
+													"message": {
+														"type": "string",
+														"example": "Input Validation Error"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"example": "body",
+															"type": "string"
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message",
+													"path"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Gateway Metadata Read",
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write",
+					"AI Gateway Read"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"aig.metadata_read",
+					"aig.read",
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			},
+			"post": {
+				"operationId": "aig-config-create-policy",
+				"summary": "Create a policy",
+				"description": "Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"action": {
+										"description": "What the policy does to matching requests.",
+										"oneOf": [
+											{
+												"additionalProperties": false,
+												"properties": {
+													"type": {
+														"description": "Allow matching requests with no limit.",
+														"type": "string",
+														"enum": [
+															"no-limit"
+														]
+													}
+												},
+												"required": [
+													"type"
+												],
+												"type": "object"
+											},
+											{
+												"additionalProperties": false,
+												"properties": {
+													"except": {
+														"description": "When true, block requests that do not match `resource` instead.",
+														"type": "boolean"
+													},
+													"type": {
+														"description": "Block matching requests.",
+														"type": "string",
+														"enum": [
+															"block"
+														]
+													}
+												},
+												"required": [
+													"type"
+												],
+												"type": "object"
+											},
+											{
+												"additionalProperties": false,
+												"properties": {
+													"alerts": {
+														"description": "Up to 5 alerts. Only for `named-interval`.",
+														"type": "array",
+														"items": {
+															"additionalProperties": false,
+															"properties": {
+																"percentage": {
+																	"description": "The share of the limit, in whole percent, at which to alert.",
+																	"type": "integer",
+																	"maximum": 100,
+																	"minimum": 1
+																}
+															},
+															"required": [
+																"percentage"
+															],
+															"type": "object"
+														},
+														"maxItems": 5
+													},
+													"amount": {
+														"description": "The spend limit in USD.",
+														"type": "number",
+														"exclusiveMinimum": true,
+														"minimum": 0
+													},
+													"period": {
+														"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+														"type": "string",
+														"enum": [
+															"monthly",
+															"weekly",
+															"daily",
+															"hourly"
+														]
+													},
+													"technique": {
+														"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+														"type": "string",
+														"enum": [
+															"fixed",
+															"sliding",
+															"named-interval"
+														]
+													},
+													"type": {
+														"description": "Limit spend over a time window or a calendar period.",
+														"type": "string",
+														"enum": [
+															"limit"
+														]
+													},
+													"window": {
+														"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+														"type": "integer",
+														"exclusiveMinimum": true,
+														"minimum": 0
+													}
+												},
+												"required": [
+													"type",
+													"amount",
+													"technique"
+												],
+												"type": "object"
+											}
+										]
+									},
+									"actor": {
+										"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+										"type": "string"
+									},
+									"condition": {
+										"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+										"type": "string"
+									},
+									"enabled": {
+										"description": "Whether the policy applies to requests. Defaults to true.",
+										"type": "boolean",
+										"default": true
+									},
+									"name": {
+										"description": "A label for the policy.",
+										"type": "string"
+									},
+									"resource": {
+										"description": "The requests the policy applies to. Omit both fields to match every request.",
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"models": {
+												"description": "The models to match. Omit to match every model.",
+												"type": "array",
+												"items": {
+													"description": "A model. `*` and `?` match within one path segment.",
+													"type": "string"
+												},
+												"minItems": 1
+											},
+											"providers": {
+												"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+												"type": "array",
+												"items": {
+													"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+													"type": "string"
+												},
+												"minItems": 1
+											}
+										}
+									}
+								},
+								"additionalProperties": false,
+								"required": [
+									"name",
+									"actor",
+									"resource",
+									"condition",
+									"action"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Returns the created policy",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The policy.",
+											"type": "object",
+											"properties": {
+												"action": {
+													"description": "What the policy does to matching requests.",
+													"oneOf": [
+														{
+															"additionalProperties": false,
+															"properties": {
+																"type": {
+																	"description": "Allow matching requests with no limit.",
+																	"type": "string",
+																	"enum": [
+																		"no-limit"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"except": {
+																	"description": "When true, block requests that do not match `resource` instead.",
+																	"type": "boolean"
+																},
+																"type": {
+																	"description": "Block matching requests.",
+																	"type": "string",
+																	"enum": [
+																		"block"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"alerts": {
+																	"description": "Up to 5 alerts. Only for `named-interval`.",
+																	"type": "array",
+																	"items": {
+																		"additionalProperties": false,
+																		"properties": {
+																			"percentage": {
+																				"description": "The share of the limit, in whole percent, at which to alert.",
+																				"type": "integer",
+																				"maximum": 100,
+																				"minimum": 1
+																			}
+																		},
+																		"required": [
+																			"percentage"
+																		],
+																		"type": "object"
+																	},
+																	"maxItems": 5
+																},
+																"amount": {
+																	"description": "The spend limit in USD.",
+																	"type": "number",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																},
+																"period": {
+																	"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+																	"type": "string",
+																	"enum": [
+																		"monthly",
+																		"weekly",
+																		"daily",
+																		"hourly"
+																	]
+																},
+																"technique": {
+																	"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+																	"type": "string",
+																	"enum": [
+																		"fixed",
+																		"sliding",
+																		"named-interval"
+																	]
+																},
+																"type": {
+																	"description": "Limit spend over a time window or a calendar period.",
+																	"type": "string",
+																	"enum": [
+																		"limit"
+																	]
+																},
+																"window": {
+																	"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+																	"type": "integer",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"type",
+																"amount",
+																"technique"
+															],
+															"type": "object"
+														}
+													]
+												},
+												"actor": {
+													"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+													"type": "string"
+												},
+												"condition": {
+													"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+													"type": "string"
+												},
+												"created_at": {
+													"description": "When the policy was created.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"enabled": {
+													"description": "Whether the policy applies to requests.",
+													"type": "boolean"
+												},
+												"id": {
+													"description": "The policy ID.",
+													"type": "string",
+													"format": "uuid"
+												},
+												"modified_at": {
+													"description": "When the policy was last changed.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"name": {
+													"description": "A label for the policy.",
+													"type": "string"
+												},
+												"resource": {
+													"description": "The requests the policy applies to. Omit both fields to match every request.",
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"models": {
+															"description": "The models to match. Omit to match every model.",
+															"type": "array",
+															"items": {
+																"description": "A model. `*` and `?` match within one path segment.",
+																"type": "string"
+															},
+															"minItems": 1
+														},
+														"providers": {
+															"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+															"type": "array",
+															"items": {
+																"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+																"type": "string"
+															},
+															"minItems": 1
+														}
+													}
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"actor",
+												"resource",
+												"condition",
+												"action",
+												"enabled",
+												"created_at",
+												"modified_at"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Input Validation Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7001
+													},
+													"message": {
+														"type": "string",
+														"example": "Input Validation Error"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"example": "body",
+															"type": "string"
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message",
+													"path"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Maximum of 100 policies per gateway reached",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7025
+													},
+													"message": {
+														"type": "string",
+														"example": "Maximum of 100 policies per gateway reached"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies",
+				"x-forge-method-name": "create",
+				"x-forge-oauth-scopes": [
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			}
+		},
+		"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
+			"delete": {
+				"operationId": "aig-config-delete-policy",
+				"summary": "Delete a policy",
+				"description": "Deletes a policy from a gateway.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					},
+					{
+						"name": "id",
+						"in": "path",
+						"description": "The policy ID.",
+						"required": true,
+						"schema": {
+							"description": "The policy ID.",
+							"type": "string",
+							"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns the id of the deleted policy",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The deleted policy.",
+											"type": "object",
+											"properties": {
+												"id": {
+													"description": "The ID of the deleted policy.",
+													"type": "string"
+												}
+											},
+											"required": [
+												"id"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies",
+				"x-forge-method-name": "delete",
+				"x-forge-oauth-scopes": [
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				],
+				"x-forge-require-confirmation": "This permanently deletes the policy. Requests it matched stop being limited or blocked by it. This action cannot be undone."
+			},
+			"get": {
+				"operationId": "aig-config-get-policy",
+				"summary": "Get a policy",
+				"description": "Retrieves a policy on a gateway.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					},
+					{
+						"name": "id",
+						"in": "path",
+						"description": "The policy ID.",
+						"required": true,
+						"schema": {
+							"description": "The policy ID.",
+							"type": "string",
+							"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns the policy",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The policy.",
+											"type": "object",
+											"properties": {
+												"action": {
+													"description": "What the policy does to matching requests.",
+													"oneOf": [
+														{
+															"additionalProperties": false,
+															"properties": {
+																"type": {
+																	"description": "Allow matching requests with no limit.",
+																	"type": "string",
+																	"enum": [
+																		"no-limit"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"except": {
+																	"description": "When true, block requests that do not match `resource` instead.",
+																	"type": "boolean"
+																},
+																"type": {
+																	"description": "Block matching requests.",
+																	"type": "string",
+																	"enum": [
+																		"block"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"alerts": {
+																	"description": "Up to 5 alerts. Only for `named-interval`.",
+																	"type": "array",
+																	"items": {
+																		"additionalProperties": false,
+																		"properties": {
+																			"percentage": {
+																				"description": "The share of the limit, in whole percent, at which to alert.",
+																				"type": "integer",
+																				"maximum": 100,
+																				"minimum": 1
+																			}
+																		},
+																		"required": [
+																			"percentage"
+																		],
+																		"type": "object"
+																	},
+																	"maxItems": 5
+																},
+																"amount": {
+																	"description": "The spend limit in USD.",
+																	"type": "number",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																},
+																"period": {
+																	"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+																	"type": "string",
+																	"enum": [
+																		"monthly",
+																		"weekly",
+																		"daily",
+																		"hourly"
+																	]
+																},
+																"technique": {
+																	"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+																	"type": "string",
+																	"enum": [
+																		"fixed",
+																		"sliding",
+																		"named-interval"
+																	]
+																},
+																"type": {
+																	"description": "Limit spend over a time window or a calendar period.",
+																	"type": "string",
+																	"enum": [
+																		"limit"
+																	]
+																},
+																"window": {
+																	"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+																	"type": "integer",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"type",
+																"amount",
+																"technique"
+															],
+															"type": "object"
+														}
+													]
+												},
+												"actor": {
+													"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+													"type": "string"
+												},
+												"condition": {
+													"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+													"type": "string"
+												},
+												"created_at": {
+													"description": "When the policy was created.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"enabled": {
+													"description": "Whether the policy applies to requests.",
+													"type": "boolean"
+												},
+												"id": {
+													"description": "The policy ID.",
+													"type": "string",
+													"format": "uuid"
+												},
+												"modified_at": {
+													"description": "When the policy was last changed.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"name": {
+													"description": "A label for the policy.",
+													"type": "string"
+												},
+												"resource": {
+													"description": "The requests the policy applies to. Omit both fields to match every request.",
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"models": {
+															"description": "The models to match. Omit to match every model.",
+															"type": "array",
+															"items": {
+																"description": "A model. `*` and `?` match within one path segment.",
+																"type": "string"
+															},
+															"minItems": 1
+														},
+														"providers": {
+															"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+															"type": "array",
+															"items": {
+																"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+																"type": "string"
+															},
+															"minItems": 1
+														}
+													}
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"actor",
+												"resource",
+												"condition",
+												"action",
+												"enabled",
+												"created_at",
+												"modified_at"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Gateway Metadata Read",
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write",
+					"AI Gateway Read"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"aig.metadata_read",
+					"aig.read",
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			},
+			"patch": {
+				"operationId": "aig-config-edit-policy",
+				"summary": "Edit a policy",
+				"description": "Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					},
+					{
+						"name": "id",
+						"in": "path",
+						"description": "The policy ID.",
+						"required": true,
+						"schema": {
+							"description": "The policy ID.",
+							"type": "string",
+							"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"action": {
+										"description": "What the policy does to matching requests.",
+										"oneOf": [
+											{
+												"additionalProperties": false,
+												"properties": {
+													"type": {
+														"description": "Allow matching requests with no limit.",
+														"type": "string",
+														"enum": [
+															"no-limit"
+														]
+													}
+												},
+												"required": [
+													"type"
+												],
+												"type": "object"
+											},
+											{
+												"additionalProperties": false,
+												"properties": {
+													"except": {
+														"description": "When true, block requests that do not match `resource` instead.",
+														"type": "boolean"
+													},
+													"type": {
+														"description": "Block matching requests.",
+														"type": "string",
+														"enum": [
+															"block"
+														]
+													}
+												},
+												"required": [
+													"type"
+												],
+												"type": "object"
+											},
+											{
+												"additionalProperties": false,
+												"properties": {
+													"alerts": {
+														"description": "Up to 5 alerts. Only for `named-interval`.",
+														"type": "array",
+														"items": {
+															"additionalProperties": false,
+															"properties": {
+																"percentage": {
+																	"description": "The share of the limit, in whole percent, at which to alert.",
+																	"type": "integer",
+																	"maximum": 100,
+																	"minimum": 1
+																}
+															},
+															"required": [
+																"percentage"
+															],
+															"type": "object"
+														},
+														"maxItems": 5
+													},
+													"amount": {
+														"description": "The spend limit in USD.",
+														"type": "number",
+														"exclusiveMinimum": true,
+														"minimum": 0
+													},
+													"period": {
+														"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+														"type": "string",
+														"enum": [
+															"monthly",
+															"weekly",
+															"daily",
+															"hourly"
+														]
+													},
+													"technique": {
+														"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+														"type": "string",
+														"enum": [
+															"fixed",
+															"sliding",
+															"named-interval"
+														]
+													},
+													"type": {
+														"description": "Limit spend over a time window or a calendar period.",
+														"type": "string",
+														"enum": [
+															"limit"
+														]
+													},
+													"window": {
+														"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+														"type": "integer",
+														"exclusiveMinimum": true,
+														"minimum": 0
+													}
+												},
+												"required": [
+													"type",
+													"amount",
+													"technique"
+												],
+												"type": "object"
+											}
+										]
+									},
+									"actor": {
+										"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+										"type": "string"
+									},
+									"condition": {
+										"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+										"type": "string"
+									},
+									"enabled": {
+										"description": "Whether the policy applies to requests.",
+										"type": "boolean"
+									},
+									"name": {
+										"description": "A label for the policy.",
+										"type": "string"
+									},
+									"resource": {
+										"description": "The requests the policy applies to. Omit both fields to match every request.",
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"models": {
+												"description": "The models to match. Omit to match every model.",
+												"type": "array",
+												"items": {
+													"description": "A model. `*` and `?` match within one path segment.",
+													"type": "string"
+												},
+												"minItems": 1
+											},
+											"providers": {
+												"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+												"type": "array",
+												"items": {
+													"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+													"type": "string"
+												},
+												"minItems": 1
+											}
+										}
+									}
+								},
+								"additionalProperties": false,
+								"minProperties": 1
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Returns the edited policy",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The policy.",
+											"type": "object",
+											"properties": {
+												"action": {
+													"description": "What the policy does to matching requests.",
+													"oneOf": [
+														{
+															"additionalProperties": false,
+															"properties": {
+																"type": {
+																	"description": "Allow matching requests with no limit.",
+																	"type": "string",
+																	"enum": [
+																		"no-limit"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"except": {
+																	"description": "When true, block requests that do not match `resource` instead.",
+																	"type": "boolean"
+																},
+																"type": {
+																	"description": "Block matching requests.",
+																	"type": "string",
+																	"enum": [
+																		"block"
+																	]
+																}
+															},
+															"required": [
+																"type"
+															],
+															"type": "object"
+														},
+														{
+															"additionalProperties": false,
+															"properties": {
+																"alerts": {
+																	"description": "Up to 5 alerts. Only for `named-interval`.",
+																	"type": "array",
+																	"items": {
+																		"additionalProperties": false,
+																		"properties": {
+																			"percentage": {
+																				"description": "The share of the limit, in whole percent, at which to alert.",
+																				"type": "integer",
+																				"maximum": 100,
+																				"minimum": 1
+																			}
+																		},
+																		"required": [
+																			"percentage"
+																		],
+																		"type": "object"
+																	},
+																	"maxItems": 5
+																},
+																"amount": {
+																	"description": "The spend limit in USD.",
+																	"type": "number",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																},
+																"period": {
+																	"description": "A UTC calendar period. Required for `named-interval`, and only for it.",
+																	"type": "string",
+																	"enum": [
+																		"monthly",
+																		"weekly",
+																		"daily",
+																		"hourly"
+																	]
+																},
+																"technique": {
+																	"description": "How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.",
+																	"type": "string",
+																	"enum": [
+																		"fixed",
+																		"sliding",
+																		"named-interval"
+																	]
+																},
+																"type": {
+																	"description": "Limit spend over a time window or a calendar period.",
+																	"type": "string",
+																	"enum": [
+																		"limit"
+																	]
+																},
+																"window": {
+																	"description": "The window length in seconds. Required for `fixed` and `sliding`, and only for them.",
+																	"type": "integer",
+																	"exclusiveMinimum": true,
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"type",
+																"amount",
+																"technique"
+															],
+															"type": "object"
+														}
+													]
+												},
+												"actor": {
+													"description": "Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.",
+													"type": "string"
+												},
+												"condition": {
+													"description": "A CEL expression over `cf` and `metadata`; the policy applies when it is true.",
+													"type": "string"
+												},
+												"created_at": {
+													"description": "When the policy was created.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"enabled": {
+													"description": "Whether the policy applies to requests.",
+													"type": "boolean"
+												},
+												"id": {
+													"description": "The policy ID.",
+													"type": "string",
+													"format": "uuid"
+												},
+												"modified_at": {
+													"description": "When the policy was last changed.",
+													"type": "string",
+													"format": "date-time",
+													"readOnly": true
+												},
+												"name": {
+													"description": "A label for the policy.",
+													"type": "string"
+												},
+												"resource": {
+													"description": "The requests the policy applies to. Omit both fields to match every request.",
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"models": {
+															"description": "The models to match. Omit to match every model.",
+															"type": "array",
+															"items": {
+																"description": "A model. `*` and `?` match within one path segment.",
+																"type": "string"
+															},
+															"minItems": 1
+														},
+														"providers": {
+															"description": "The providers to match. Omit to match every provider. With `models`, list exactly one.",
+															"type": "array",
+															"items": {
+																"description": "A provider name, such as `openai`. Wildcards are not allowed.",
+																"type": "string"
+															},
+															"minItems": 1
+														}
+													}
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"actor",
+												"resource",
+												"condition",
+												"action",
+												"enabled",
+												"created_at",
+												"modified_at"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Input Validation Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7001
+													},
+													"message": {
+														"type": "string",
+														"example": "Input Validation Error"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"example": "body",
+															"type": "string"
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message",
+													"path"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies",
+				"x-fern-sdk-method-name": "edit",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies",
+				"x-forge-method-name": "edit",
+				"x-forge-oauth-scopes": [
+					"aig.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			}
+		},
+		"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage": {
+			"get": {
+				"operationId": "aig-config-get-policy-usage",
+				"summary": "Get policy usage",
+				"description": "Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "The account ID.",
+						"required": true,
+						"schema": {
+							"description": "The account ID.",
+							"type": "string",
+							"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+						}
+					},
+					{
+						"name": "gateway_id",
+						"in": "path",
+						"description": "The gateway ID.",
+						"required": true,
+						"schema": {
+							"description": "The gateway ID.",
+							"type": "string",
+							"example": "my-gateway"
+						}
+					},
+					{
+						"name": "id",
+						"in": "path",
+						"description": "The policy ID.",
+						"required": true,
+						"schema": {
+							"description": "The policy ID.",
+							"type": "string",
+							"example": "c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90"
+						}
+					},
+					{
+						"name": "start",
+						"in": "query",
+						"description": "The start of the range. The operation describes the default.",
+						"schema": {
+							"description": "The start of the range. The operation describes the default.",
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "end",
+						"in": "query",
+						"description": "The end of the range. Defaults to now.",
+						"schema": {
+							"description": "The end of the range. Defaults to now.",
+							"type": "string",
+							"format": "date-time"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns the policy's usage",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"description": "The policy's usage.",
+											"type": "object",
+											"properties": {
+												"end": {
+													"description": "The end of the range used.",
+													"type": "string",
+													"format": "date-time"
+												},
+												"start": {
+													"description": "The start of the range used.",
+													"type": "string",
+													"format": "date-time"
+												},
+												"total_cost": {
+													"description": "The total spend in USD.",
+													"type": "number"
+												},
+												"total_requests": {
+													"description": "The total requests matched.",
+													"type": "integer"
+												},
+												"usage_by_dimension": {
+													"description": "Usage per value, keyed by each dimension in the policy's actor.",
+													"type": "object",
+													"additionalProperties": {
+														"items": {
+															"properties": {
+																"cost": {
+																	"description": "The spend in USD for this value.",
+																	"type": "number"
+																},
+																"requests": {
+																	"description": "The requests matched for this value.",
+																	"type": "integer"
+																},
+																"value": {
+																	"description": "A value of the actor's dimension.",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"value",
+																"cost",
+																"requests"
+															],
+															"type": "object"
+														},
+														"type": "array"
+													}
+												}
+											},
+											"required": [
+												"usage_by_dimension",
+												"total_cost",
+												"total_requests",
+												"start",
+												"end"
+											]
+										},
+										"success": {
+											"description": "Whether the request succeeded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Input Validation Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7001
+													},
+													"message": {
+														"type": "string",
+														"example": "Input Validation Error"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"example": "body",
+															"type": "string"
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message",
+													"path"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Policy usage is not available in this environment.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7026
+													},
+													"message": {
+														"type": "string",
+														"example": "Policy usage is not available in this environment."
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"example": 7002
+													},
+													"message": {
+														"type": "string",
+														"example": "Not Found"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"AI Gateway Policies"
+				],
+				"x-api-token-group": [
+					"AI Gateway Metadata Read",
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"AI Gateway Write",
+					"AI Gateway Read"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.aig"
+					]
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "ai-gateway.policies.usage",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "ai-gateway.policies.usage",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"aig.metadata_read",
+					"aig.read",
 					"aig.write",
 					"ai-search.index",
 					"rag.run"
@@ -291399,7 +293833,8 @@
 						"in": "query",
 						"schema": {
 							"type": "integer",
-							"default": 100
+							"default": 100,
+							"minimum": 1
 						}
 					},
 					{
@@ -291407,7 +293842,8 @@
 						"in": "query",
 						"schema": {
 							"type": "integer",
-							"default": 1
+							"default": 1,
+							"minimum": 1
 						}
 					},
 					{
@@ -317490,9 +319926,9 @@
 						"name": "per_page",
 						"in": "query",
 						"schema": {
-							"description": "Number of items per page.",
+							"description": "Number of items per page. Values above 50 are capped at 50.",
 							"type": "integer",
-							"default": 20,
+							"default": 50,
 							"minimum": 1
 						}
 					},
@@ -323327,7 +325763,9 @@
 						"in": "query",
 						"description": "Opaque cursor from a previous response to fetch the next page.",
 						"schema": {
-							"type": "string"
+							"type": "string",
+							"maxLength": 256,
+							"minLength": 1
 						}
 					},
 					{
@@ -323381,7 +325819,8 @@
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "browser-extension.inventories",
 				"x-forge-method-name": "list",
-				"x-forge-skip": true
+				"x-forge-skip": true,
+				"x-stability": "beta"
 			},
 			"parameters": [
 				{
@@ -323449,6 +325888,7 @@
 					"required": true,
 					"schema": {
 						"type": "string",
+						"maxLength": 256,
 						"minLength": 1
 					}
 				}
@@ -345015,7 +347455,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 						}
 					}
 				],
@@ -345115,7 +347555,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 						}
 					}
 				],
@@ -345203,7 +347643,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 						}
 					}
 				],
@@ -397794,7 +400234,7 @@
 						"name": "feed_category",
 						"in": "query",
 						"schema": {
-							"description": "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
+							"description": "Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.",
 							"type": "string"
 						}
 					},
@@ -402268,7 +404708,7 @@
 						"name": "sort",
 						"in": "query",
 						"schema": {
-							"description": "Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.",
+							"description": "Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.",
 							"type": "string",
 							"default": "-created_at",
 							"pattern": "^-?(created_at|title|category|url)$"
@@ -402278,7 +404718,7 @@
 						"name": "category",
 						"in": "query",
 						"schema": {
-							"description": "Exact feed-category filter, up to 100 characters. Omit to include all categories.",
+							"description": "Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.",
 							"type": "string",
 							"maxLength": 100
 						}
@@ -402381,6 +404821,28 @@
 													"type": "array",
 													"items": {
 														"properties": {
+															"articles": {
+																"description": "Beta. Article stats of the feed, counted when the feed is read.",
+																"type": "object",
+																"properties": {
+																	"last_fetched_at": {
+																		"description": "When the feed's newest stored article was fetched. Null when it has none.",
+																		"type": "string",
+																		"format": "date-time",
+																		"nullable": true,
+																		"readOnly": true
+																	},
+																	"total": {
+																		"description": "Number of the feed's stored articles.",
+																		"type": "integer",
+																		"minimum": 0
+																	}
+																},
+																"required": [
+																	"total",
+																	"last_fetched_at"
+																]
+															},
 															"category_id": {
 																"description": "Feed category identifier. Null when unset.",
 																"type": "string",
@@ -402410,9 +404872,53 @@
 																"type": "string",
 																"format": "uuid"
 															},
+															"issues": {
+																"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"code": {
+																			"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+																			"type": "string",
+																			"example": "feed_forbidden"
+																		},
+																		"message": {
+																			"description": "A general, human-readable description of the issue.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"code",
+																		"message"
+																	],
+																	"type": "object"
+																}
+															},
 															"last_polled_at": {
 																"type": "string",
 																"nullable": true
+															},
+															"poll": {
+																"description": "Beta. Polling health of the feed.",
+																"type": "object",
+																"properties": {
+																	"consecutive_failures": {
+																		"description": "Failed polls since the last success. 0 after a successful poll.",
+																		"type": "integer",
+																		"minimum": 0
+																	},
+																	"last_success_at": {
+																		"description": "When a poll of the feed last succeeded. Null when none has.",
+																		"type": "string",
+																		"format": "date-time",
+																		"nullable": true,
+																		"readOnly": true
+																	}
+																},
+																"required": [
+																	"last_success_at",
+																	"consecutive_failures"
+																]
 															},
 															"poll_interval_s": {
 																"type": "integer"
@@ -402462,7 +404968,10 @@
 															"poll_interval_s",
 															"status",
 															"subscribed_at",
-															"tagging_enabled"
+															"tagging_enabled",
+															"articles",
+															"poll",
+															"issues"
 														],
 														"type": "object"
 													}
@@ -402741,6 +405250,28 @@
 										"result": {
 											"type": "object",
 											"properties": {
+												"articles": {
+													"description": "Beta. Article stats of the feed, counted when the feed is read.",
+													"type": "object",
+													"properties": {
+														"last_fetched_at": {
+															"description": "When the feed's newest stored article was fetched. Null when it has none.",
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"readOnly": true
+														},
+														"total": {
+															"description": "Number of the feed's stored articles.",
+															"type": "integer",
+															"minimum": 0
+														}
+													},
+													"required": [
+														"total",
+														"last_fetched_at"
+													]
+												},
 												"category_id": {
 													"description": "Feed category identifier. Null when unset.",
 													"type": "string",
@@ -402770,9 +405301,53 @@
 													"type": "string",
 													"format": "uuid"
 												},
+												"issues": {
+													"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+																"type": "string",
+																"example": "feed_forbidden"
+															},
+															"message": {
+																"description": "A general, human-readable description of the issue.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object"
+													}
+												},
 												"last_polled_at": {
 													"type": "string",
 													"nullable": true
+												},
+												"poll": {
+													"description": "Beta. Polling health of the feed.",
+													"type": "object",
+													"properties": {
+														"consecutive_failures": {
+															"description": "Failed polls since the last success. 0 after a successful poll.",
+															"type": "integer",
+															"minimum": 0
+														},
+														"last_success_at": {
+															"description": "When a poll of the feed last succeeded. Null when none has.",
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"readOnly": true
+														}
+													},
+													"required": [
+														"last_success_at",
+														"consecutive_failures"
+													]
 												},
 												"poll_interval_s": {
 													"type": "integer"
@@ -402822,7 +405397,10 @@
 												"poll_interval_s",
 												"status",
 												"subscribed_at",
-												"tagging_enabled"
+												"tagging_enabled",
+												"articles",
+												"poll",
+												"issues"
 											]
 										},
 										"success": {
@@ -403448,6 +406026,28 @@
 										"result": {
 											"type": "object",
 											"properties": {
+												"articles": {
+													"description": "Beta. Article stats of the feed, counted when the feed is read.",
+													"type": "object",
+													"properties": {
+														"last_fetched_at": {
+															"description": "When the feed's newest stored article was fetched. Null when it has none.",
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"readOnly": true
+														},
+														"total": {
+															"description": "Number of the feed's stored articles.",
+															"type": "integer",
+															"minimum": 0
+														}
+													},
+													"required": [
+														"total",
+														"last_fetched_at"
+													]
+												},
 												"category_id": {
 													"description": "Feed category identifier. Null when unset.",
 													"type": "string",
@@ -403477,9 +406077,53 @@
 													"type": "string",
 													"format": "uuid"
 												},
+												"issues": {
+													"description": "Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"description": "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+																"type": "string",
+																"example": "feed_forbidden"
+															},
+															"message": {
+																"description": "A general, human-readable description of the issue.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object"
+													}
+												},
 												"last_polled_at": {
 													"type": "string",
 													"nullable": true
+												},
+												"poll": {
+													"description": "Beta. Polling health of the feed.",
+													"type": "object",
+													"properties": {
+														"consecutive_failures": {
+															"description": "Failed polls since the last success. 0 after a successful poll.",
+															"type": "integer",
+															"minimum": 0
+														},
+														"last_success_at": {
+															"description": "When a poll of the feed last succeeded. Null when none has.",
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"readOnly": true
+														}
+													},
+													"required": [
+														"last_success_at",
+														"consecutive_failures"
+													]
 												},
 												"poll_interval_s": {
 													"type": "integer"
@@ -403529,7 +406173,10 @@
 												"poll_interval_s",
 												"status",
 												"subscribed_at",
-												"tagging_enabled"
+												"tagging_enabled",
+												"articles",
+												"poll",
+												"issues"
 											]
 										},
 										"success": {
@@ -410101,7 +412748,7 @@
 			"delete": {
 				"operationId": "deleteSnapshot",
 				"summary": "Delete a snapshot",
-				"description": "Deletes a snapshot and its data from the managed registry it was saved in.\nA snapshot can't be deleted while other snapshots are built on it, or while\na container lazy loads it.\n",
+				"description": "Deletes a snapshot and its data from the managed registry it was saved in.\nSome snapshots can't be deleted while other snapshots are built on them,\nand no snapshot can be deleted while a container lazy loads it.\nA large snapshot may take longer than one request to delete. The request\nthen answers 202 and the deletion continues on its own; repeating the\nrequest reports its progress and can speed it up. A 404 after a 202\nmeans the deletion finished.\n",
 				"parameters": [
 					{
 						"name": "snapshot_id",
@@ -410134,6 +412781,31 @@
 											"properties": {
 												"result": {
 													"$ref": "#/components/schemas/cc_DeletedSnapshot"
+												}
+											},
+											"required": [
+												"result"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"202": {
+						"description": "The deletion is still running and continues on its own.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cc_V4BaseResponse"
+										},
+										{
+											"properties": {
+												"result": {
+													"$ref": "#/components/schemas/cc_SnapshotDeletionInProgress"
 												}
 											},
 											"required": [
@@ -475612,10 +478284,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "intel.attack-surface-report.issue-types",
-				"x-fern-sdk-method-name": "get",
+				"x-fern-sdk-method-name": "list",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "intel.attack-surface-report.issue-types",
-				"x-forge-method-name": "get",
+				"x-forge-method-name": "list",
 				"x-forge-oauth-scopes": [
 					"intel.read",
 					"intel.write"
@@ -494380,11 +497052,11 @@
 					"pro": false
 				},
 				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels",
-				"x-fern-sdk-method-name": "psk-generate",
+				"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels.psk",
+				"x-fern-sdk-method-name": "generate",
 				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "magic-transit.ipsec-tunnels",
-				"x-forge-method-name": "psk-generate",
+				"x-forge-group-name": "magic-transit.ipsec-tunnels.psk",
+				"x-forge-method-name": "generate",
 				"x-forge-oauth-scopes": [
 					"magic-wan.write",
 					"magic-transit.write"
@@ -494467,11 +497139,11 @@
 					"pro": false
 				},
 				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels",
-				"x-fern-sdk-method-name": "psk-set",
+				"x-fern-sdk-group-name": "magic-transit.ipsec-tunnels.psk",
+				"x-fern-sdk-method-name": "bulk-set",
 				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "magic-transit.ipsec-tunnels",
-				"x-forge-method-name": "psk-set",
+				"x-forge-group-name": "magic-transit.ipsec-tunnels.psk",
+				"x-forge-method-name": "bulk-set",
 				"x-forge-oauth-scopes": [
 					"magic-wan.write",
 					"magic-transit.write"
@@ -494895,10 +497567,10 @@
 				},
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "magic-transit.routes",
-				"x-fern-sdk-method-name": "empty",
+				"x-fern-sdk-method-name": "bulk-delete",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "magic-transit.routes",
-				"x-forge-method-name": "empty",
+				"x-forge-method-name": "bulk-delete",
 				"x-forge-oauth-scopes": [
 					"magic-wan.write",
 					"magic-transit.write"
@@ -544520,6 +547192,9 @@
 					},
 					{
 						"$ref": "#/components/parameters/secrets-store_store_order"
+					},
+					{
+						"$ref": "#/components/parameters/secrets-store_store_search"
 					}
 				],
 				"responses": {
@@ -556099,6 +558774,27 @@
 						"schema": {
 							"$ref": "#/components/schemas/bill-subs_identifier"
 						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"schema": {
+							"description": "Page number of paginated results.",
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"schema": {
+							"description": "Number of items per page.",
+							"type": "integer",
+							"default": 25,
+							"maximum": 50,
+							"minimum": 1
+						}
 					}
 				],
 				"responses": {
@@ -561146,515 +563842,6 @@
 					"teams-connectors.write",
 					"argotunnel.write"
 				]
-			}
-		},
-		"/accounts/{account_id}/tunnels/{tunnel_id}/hostnames": {
-			"get": {
-				"operationId": "cloudflare-tunnel-hostname-list",
-				"summary": "List tunnel hostnames",
-				"description": "Lists and filters the hostnames assigned to a tunnel.",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_account_id"
-						}
-					},
-					{
-						"name": "tunnel_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
-						}
-					},
-					{
-						"name": "hostname",
-						"in": "query",
-						"description": "If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.",
-						"schema": {
-							"type": "string"
-						}
-					},
-					{
-						"name": "canonical",
-						"in": "query",
-						"description": "If set, only list tunnel hostnames with the specified canonical status.",
-						"schema": {
-							"type": "boolean"
-						}
-					},
-					{
-						"name": "is_deleted",
-						"in": "query",
-						"description": "If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.",
-						"schema": {
-							"type": "boolean",
-							"default": false
-						}
-					},
-					{
-						"name": "per_page",
-						"in": "query",
-						"description": "Number of results to display, up to 1000. The server caps larger values at 1000.",
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_per_page"
-						}
-					},
-					{
-						"name": "page",
-						"in": "query",
-						"description": "Page number to return.",
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_page_number"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "List tunnel hostnames response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "List tunnel hostnames response failure",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
-										},
-										{
-											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_email": [],
-						"api_key": []
-					},
-					{
-						"api_token": []
-					},
-					{
-						"user_service_key": []
-					}
-				],
-				"tags": [
-					"Cloudflare Tunnel Hostname"
-				],
-				"x-api-token-group": [
-					"Connectivity Directory Read",
-					"Connectivity Directory Bind",
-					"Connectivity Directory Admin",
-					"Cloudflare One Connectors Write",
-					"Cloudflare One Connectors Read",
-					"Cloudflare One Connector: cloudflared Write",
-					"Cloudflare One Connector: cloudflared Read",
-					"Cloudflare Tunnel Write",
-					"Cloudflare Tunnel Read"
-				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "tunnels.hostnames",
-				"x-fern-sdk-method-name": "list",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "tunnels.hostnames",
-				"x-forge-method-name": "list",
-				"x-forge-oauth-scopes": [
-					"teams-connector-cloudflared.read",
-					"teams-connectors.read",
-					"connectivity-directory.read",
-					"argotunnel.read",
-					"connectivity-directory.bind",
-					"teams-connector-cloudflared.write",
-					"connectivity-directory.admin",
-					"teams-connectors.write",
-					"argotunnel.write"
-				]
-			},
-			"post": {
-				"operationId": "cloudflare-tunnel-hostname-create",
-				"summary": "Create a tunnel hostname",
-				"description": "Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_account_id"
-						}
-					},
-					{
-						"name": "tunnel_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
-						}
-					}
-				],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/tunnel_post_hostname_record_body"
-							}
-						}
-					}
-				},
-				"responses": {
-					"200": {
-						"description": "Create tunnel hostname response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "Create tunnel hostname response failure",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-										},
-										{
-											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_email": [],
-						"api_key": []
-					},
-					{
-						"api_token": []
-					},
-					{
-						"user_service_key": []
-					}
-				],
-				"tags": [
-					"Cloudflare Tunnel Hostname"
-				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "tunnels.hostnames",
-				"x-fern-sdk-method-name": "create",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "tunnels.hostnames",
-				"x-forge-method-name": "create"
-			}
-		},
-		"/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}": {
-			"delete": {
-				"operationId": "cloudflare-tunnel-hostname-delete",
-				"summary": "Delete a tunnel hostname",
-				"description": "Deletes a hostname assigned to a tunnel.",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_account_id"
-						}
-					},
-					{
-						"name": "tunnel_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
-						}
-					},
-					{
-						"name": "hostname_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_hostname_record_id"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Delete tunnel hostname response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "Delete tunnel hostname response failure",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-										},
-										{
-											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_email": [],
-						"api_key": []
-					},
-					{
-						"api_token": []
-					},
-					{
-						"user_service_key": []
-					}
-				],
-				"tags": [
-					"Cloudflare Tunnel Hostname"
-				],
-				"x-api-token-group": [
-					"Cloudflare One Connectors Write",
-					"Cloudflare One Connector: cloudflared Write",
-					"Cloudflare Tunnel Write"
-				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "tunnels.hostnames",
-				"x-fern-sdk-method-name": "delete",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "tunnels.hostnames",
-				"x-forge-method-name": "delete",
-				"x-forge-oauth-scopes": [
-					"teams-connector-cloudflared.write",
-					"teams-connectors.write",
-					"argotunnel.write"
-				],
-				"x-forge-require-confirmation": "This operation permanently deletes a tunnel hostname."
-			},
-			"get": {
-				"operationId": "cloudflare-tunnel-hostname-get",
-				"summary": "Get a tunnel hostname",
-				"description": "Fetches a hostname assigned to a tunnel.",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_account_id"
-						}
-					},
-					{
-						"name": "tunnel_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
-						}
-					},
-					{
-						"name": "hostname_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_hostname_record_id"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Get tunnel hostname response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "Get tunnel hostname response failure",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-										},
-										{
-											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_email": [],
-						"api_key": []
-					},
-					{
-						"api_token": []
-					},
-					{
-						"user_service_key": []
-					}
-				],
-				"tags": [
-					"Cloudflare Tunnel Hostname"
-				],
-				"x-api-token-group": [
-					"Connectivity Directory Read",
-					"Connectivity Directory Bind",
-					"Connectivity Directory Admin",
-					"Cloudflare One Connectors Write",
-					"Cloudflare One Connectors Read",
-					"Cloudflare One Connector: cloudflared Write",
-					"Cloudflare One Connector: cloudflared Read",
-					"Cloudflare Tunnel Write",
-					"Cloudflare Tunnel Read"
-				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "tunnels.hostnames",
-				"x-fern-sdk-method-name": "get",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "tunnels.hostnames",
-				"x-forge-method-name": "get",
-				"x-forge-oauth-scopes": [
-					"teams-connector-cloudflared.read",
-					"teams-connectors.read",
-					"connectivity-directory.read",
-					"argotunnel.read",
-					"connectivity-directory.bind",
-					"teams-connector-cloudflared.write",
-					"connectivity-directory.admin",
-					"teams-connectors.write",
-					"argotunnel.write"
-				]
-			},
-			"patch": {
-				"operationId": "cloudflare-tunnel-hostname-update",
-				"summary": "Update a tunnel hostname",
-				"description": "Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_account_id"
-						}
-					},
-					{
-						"name": "tunnel_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
-						}
-					},
-					{
-						"name": "hostname_id",
-						"in": "path",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/tunnel_hostname_record_id"
-						}
-					}
-				],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/tunnel_patch_hostname_record_body"
-							}
-						}
-					}
-				},
-				"responses": {
-					"200": {
-						"description": "Update tunnel hostname response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "Update tunnel hostname response failure",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
-										},
-										{
-											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_email": [],
-						"api_key": []
-					},
-					{
-						"api_token": []
-					},
-					{
-						"user_service_key": []
-					}
-				],
-				"tags": [
-					"Cloudflare Tunnel Hostname"
-				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "tunnels.hostnames",
-				"x-fern-sdk-method-name": "edit",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "tunnels.hostnames",
-				"x-forge-method-name": "edit"
 			}
 		},
 		"/accounts/{account_id}/urlscanner/response/{response_id}": {
@@ -577026,7 +579213,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 						}
 					}
 				],
@@ -577104,7 +579291,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
 						}
 					}
 				],
@@ -577467,6 +579654,509 @@
 				"x-forge-require-confirmation": "This operation triggers a manual failover, changing the active connector for a Mesh node."
 			}
 		},
+		"/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames": {
+			"get": {
+				"operationId": "cloudflare-tunnel-warp-connector-hostname-list",
+				"summary": "List Mesh node hostnames",
+				"description": "Lists and filters the hostnames assigned to a Mesh node tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname",
+						"in": "query",
+						"description": "If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "canonical",
+						"in": "query",
+						"description": "If set, only list tunnel hostnames with the specified canonical status.",
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "is_deleted",
+						"in": "query",
+						"description": "If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.",
+						"schema": {
+							"type": "boolean",
+							"default": false
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Number of results to display, up to 1000. The server caps larger values at 1000.",
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_per_page"
+						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"description": "Page number to return.",
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_page_number"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List tunnel hostnames response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List tunnel hostnames response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Connectors Write",
+					"Cloudflare One Connectors Read",
+					"Cloudflare One Connector: WARP Write",
+					"Cloudflare One Connector: WARP Read"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "mesh.nodes.hostnames",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "mesh.nodes.hostnames",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"teams-connector-warp.read",
+					"teams-connector-warp.write",
+					"teams-connectors.read",
+					"teams-connectors.write"
+				]
+			},
+			"post": {
+				"operationId": "cloudflare-tunnel-warp-connector-hostname-create",
+				"summary": "Create a Mesh node hostname",
+				"description": "Assigns a hostname to a Mesh node tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/tunnel_post_hostname_record_body"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Create tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Create tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Connectors Write",
+					"Cloudflare One Connector: WARP Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "mesh.nodes.hostnames",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "mesh.nodes.hostnames",
+				"x-forge-method-name": "create",
+				"x-forge-oauth-scopes": [
+					"teams-connector-warp.write",
+					"teams-connectors.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}": {
+			"delete": {
+				"operationId": "cloudflare-tunnel-warp-connector-hostname-delete",
+				"summary": "Delete a Mesh node hostname",
+				"description": "Deletes a hostname assigned to a Mesh node tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Delete tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Delete tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Connectors Write",
+					"Cloudflare One Connector: WARP Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "mesh.nodes.hostnames",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "mesh.nodes.hostnames",
+				"x-forge-method-name": "delete",
+				"x-forge-oauth-scopes": [
+					"teams-connector-warp.write",
+					"teams-connectors.write"
+				],
+				"x-forge-require-confirmation": "This operation permanently deletes a tunnel hostname."
+			},
+			"get": {
+				"operationId": "cloudflare-tunnel-warp-connector-hostname-get",
+				"summary": "Get a Mesh node hostname",
+				"description": "Fetches a hostname assigned to a Mesh node tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Get tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Get tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Connectors Write",
+					"Cloudflare One Connectors Read",
+					"Cloudflare One Connector: WARP Write",
+					"Cloudflare One Connector: WARP Read"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "mesh.nodes.hostnames",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "mesh.nodes.hostnames",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"teams-connector-warp.read",
+					"teams-connector-warp.write",
+					"teams-connectors.read",
+					"teams-connectors.write"
+				]
+			},
+			"patch": {
+				"operationId": "cloudflare-tunnel-warp-connector-hostname-update",
+				"summary": "Update a Mesh node hostname",
+				"description": "Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/tunnel_patch_hostname_record_body"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Update tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Update tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Connectors Write",
+					"Cloudflare One Connector: WARP Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "mesh.nodes.hostnames",
+				"x-fern-sdk-method-name": "edit",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "mesh.nodes.hostnames",
+				"x-forge-method-name": "edit",
+				"x-forge-oauth-scopes": [
+					"teams-connector-warp.write",
+					"teams-connectors.write"
+				]
+			}
+		},
 		"/accounts/{account_id}/warp_connector/{tunnel_id}/token": {
 			"get": {
 				"operationId": "cloudflare-tunnel-get-a-warp-connector-tunnel-token",
@@ -577552,6 +580242,477 @@
 					"teams-connectors.write",
 					"argotunnel.write"
 				]
+			}
+		},
+		"/accounts/{account_id}/warp/{tunnel_id}/hostnames": {
+			"get": {
+				"operationId": "cloudflare-tunnel-warp-device-hostname-list",
+				"summary": "List device hostnames",
+				"description": "Lists and filters the hostnames assigned to a device tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname",
+						"in": "query",
+						"description": "If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "canonical",
+						"in": "query",
+						"description": "If set, only list tunnel hostnames with the specified canonical status.",
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "is_deleted",
+						"in": "query",
+						"description": "If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.",
+						"schema": {
+							"type": "boolean",
+							"default": false
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Number of results to display, up to 1000. The server caps larger values at 1000.",
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_per_page"
+						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"description": "Page number to return.",
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_page_number"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List tunnel hostnames response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List tunnel hostnames response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_collection"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.hostnames",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.hostnames",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"post": {
+				"operationId": "cloudflare-tunnel-warp-device-hostname-create",
+				"summary": "Create a device hostname",
+				"description": "Assigns a hostname to a device tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/tunnel_post_hostname_record_body"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Create tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Create tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.hostnames",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.hostnames",
+				"x-forge-method-name": "create"
+			}
+		},
+		"/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}": {
+			"delete": {
+				"operationId": "cloudflare-tunnel-warp-device-hostname-delete",
+				"summary": "Delete a device hostname",
+				"description": "Deletes a hostname assigned to a device tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Delete tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Delete tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.hostnames",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.hostnames",
+				"x-forge-method-name": "delete",
+				"x-forge-require-confirmation": "This operation permanently deletes a tunnel hostname."
+			},
+			"get": {
+				"operationId": "cloudflare-tunnel-warp-device-hostname-get",
+				"summary": "Get a device hostname",
+				"description": "Fetches a hostname assigned to a device tunnel.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Get tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Get tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.hostnames",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.hostnames",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"patch": {
+				"operationId": "cloudflare-tunnel-warp-device-hostname-update",
+				"summary": "Update a device hostname",
+				"description": "Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "tunnel_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
+						}
+					},
+					{
+						"name": "hostname_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_record_id"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/tunnel_patch_hostname_record_body"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Update tunnel hostname response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Update tunnel hostname response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/tunnel_hostname_record_response_single"
+										},
+										{
+											"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Cloudflare Tunnel Hostname"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.hostnames",
+				"x-fern-sdk-method-name": "edit",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.hostnames",
+				"x-forge-method-name": "edit"
 			}
 		},
 		"/accounts/{account_id}/workers/account-settings": {
@@ -616495,13 +619656,17 @@
 														"type": "string",
 														"format": "date-time"
 													},
+													"grouped": {
+														"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+														"type": "boolean"
+													},
 													"id": {
 														"description": "Stable identifier of the concurrency key.",
 														"type": "string",
 														"format": "uuid"
 													},
 													"limit": {
-														"description": "Maximum number of steps that may concurrently hold this key.",
+														"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 														"type": "integer",
 														"exclusiveMinimum": true,
 														"maximum": 9007199254740991,
@@ -616518,6 +619683,7 @@
 													"id",
 													"name",
 													"limit",
+													"grouped",
 													"created_on"
 												],
 												"type": "object"
@@ -616751,8 +619917,12 @@
 							"schema": {
 								"type": "object",
 								"properties": {
+									"grouped": {
+										"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+										"type": "boolean"
+									},
 									"limit": {
-										"description": "Maximum number of steps that may concurrently hold this key.",
+										"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 										"type": "integer",
 										"exclusiveMinimum": true,
 										"maximum": 9007199254740991,
@@ -616825,13 +619995,17 @@
 													"type": "string",
 													"format": "date-time"
 												},
+												"grouped": {
+													"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+													"type": "boolean"
+												},
 												"id": {
 													"description": "Stable identifier of the concurrency key.",
 													"type": "string",
 													"format": "uuid"
 												},
 												"limit": {
-													"description": "Maximum number of steps that may concurrently hold this key.",
+													"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 													"type": "integer",
 													"exclusiveMinimum": true,
 													"maximum": 9007199254740991,
@@ -616848,6 +620022,7 @@
 												"id",
 												"name",
 												"limit",
+												"grouped",
 												"created_on"
 											]
 										},
@@ -617007,7 +620182,7 @@
 						}
 					},
 					"409": {
-						"description": "A concurrency key with this name already exists.",
+						"description": "A deleted key of this name is still held by running steps and was of the other kind.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -617569,13 +620744,17 @@
 													"type": "string",
 													"format": "date-time"
 												},
+												"grouped": {
+													"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+													"type": "boolean"
+												},
 												"id": {
 													"description": "Stable identifier of the concurrency key.",
 													"type": "string",
 													"format": "uuid"
 												},
 												"limit": {
-													"description": "Maximum number of steps that may concurrently hold this key.",
+													"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 													"type": "integer",
 													"exclusiveMinimum": true,
 													"maximum": 9007199254740991,
@@ -617612,6 +620791,7 @@
 												"id",
 												"name",
 												"limit",
+												"grouped",
 												"created_on",
 												"referencing_workflows"
 											]
@@ -617910,7 +621090,7 @@
 								"type": "object",
 								"properties": {
 									"limit": {
-										"description": "Maximum number of steps that may concurrently hold this key.",
+										"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 										"type": "integer",
 										"exclusiveMinimum": true,
 										"maximum": 9007199254740991,
@@ -617976,13 +621156,17 @@
 													"type": "string",
 													"format": "date-time"
 												},
+												"grouped": {
+													"description": "Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.",
+													"type": "boolean"
+												},
 												"id": {
 													"description": "Stable identifier of the concurrency key.",
 													"type": "string",
 													"format": "uuid"
 												},
 												"limit": {
-													"description": "Maximum number of steps that may concurrently hold this key.",
+													"description": "Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.",
 													"type": "integer",
 													"exclusiveMinimum": true,
 													"maximum": 9007199254740991,
@@ -617999,6 +621183,7 @@
 												"id",
 												"name",
 												"limit",
+												"grouped",
 												"created_on"
 											]
 										},
@@ -619208,7 +622393,7 @@
 						"in": "query",
 						"description": "If set, only list hostname routes that point to a specific tunnel.",
 						"schema": {
-							"$ref": "#/components/schemas/tunnel_tunnel_id-2"
+							"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 						}
 					},
 					{
@@ -619341,7 +622526,7 @@
 										"$ref": "#/components/schemas/tunnel_hostname"
 									},
 									"tunnel_id": {
-										"$ref": "#/components/schemas/tunnel_tunnel_id-2"
+										"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 									}
 								}
 							}
@@ -619612,7 +622797,7 @@
 										"$ref": "#/components/schemas/tunnel_hostname"
 									},
 									"tunnel_id": {
-										"$ref": "#/components/schemas/tunnel_tunnel_id-2"
+										"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 									}
 								}
 							}
@@ -620572,7 +623757,7 @@
 			"get": {
 				"operationId": "dlp-risk-score-summary-get-for-user",
 				"summary": "Get risk event/score information for a specific user",
-				"description": "Gets the risk level, the last reset time, and the risk events of one user. The server reads\nrisk events from at most 180 days before the current time, and after the last reset of the user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
+				"description": "Gets the highest recorded risk level after the user's last reset, the reset time, and the\nuser's event history. History can include events before the reset, up to 180 days ago.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/risk-scoring_account_id"
@@ -621706,7 +624891,7 @@
 			"get": {
 				"operationId": "dlp-risk-score-summary-get",
 				"summary": "Get risk score info for all users in the account",
-				"description": "Gets the users in an account that have risk events, with the highest risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
+				"description": "Gets the users in an account that have risk events, with the highest recorded risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/risk-scoring_account_id"
@@ -766706,6 +769891,29 @@
 				"operationId": "user-subscription-get-user-subscriptions",
 				"summary": "Get User Subscriptions",
 				"description": "Lists all of a user's subscriptions.",
+				"parameters": [
+					{
+						"name": "page",
+						"in": "query",
+						"schema": {
+							"description": "Page number of paginated results.",
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"schema": {
+							"description": "Number of items per page.",
+							"type": "integer",
+							"default": 25,
+							"maximum": 50,
+							"minimum": 1
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "Get User Subscriptions response",
@@ -835556,6 +838764,12 @@
 				},
 				"model-aliases": {
 					"description": "Map a custom model name to one or more provider models on a gateway"
+				},
+				"policies": {
+					"description": "Control who can use which models through a gateway, and how much they can spend"
+				},
+				"policies.usage": {
+					"description": "See the spend and requests a policy matched, by each value of its actor"
 				}
 			}
 		},
@@ -836165,6 +839379,9 @@
 				},
 				"ipsec-tunnels": {
 					"description": "IPsec tunnel endpoints with pre-shared key management for encrypted transit"
+				},
+				"ipsec-tunnels.psk": {
+					"description": "Generate a pre-shared key for one IPsec tunnel or set pre-shared keys for many"
 				},
 				"pcaps": {
 					"description": "Packet capture requests for debugging traffic flowing through Magic Transit tunnels"
