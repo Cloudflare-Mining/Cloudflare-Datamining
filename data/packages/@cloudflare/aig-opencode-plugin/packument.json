@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/aig-opencode-plugin",
 	"dist-tags": {
-		"latest": "2026.11.18"
+		"latest": "2026.12.3"
 	},
 	"versions": {
 		"2026.9.18": {
@@ -344,11 +344,51 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQC71Mj8IBtPT8NhQdcM9Gkq+U/2XI2keZvttEdJyiMb3QIhAIGhSBituzKFUuYt0ugfCbkbqcuIkiLagNJha6SZ+wRF"
+						"sig": "MEYCIQC71Mj8IBtPT8NhQdcM9Gkq+U/2XI2keZvttEdJyiMb3QIhAIGhSBituzKFUuYt0ugfCbkbqcuIkiLagNJha6SZ+wRF",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 69126
+			}
+		},
+		"2026.12.3": {
+			"name": "@cloudflare/aig-opencode-plugin",
+			"version": "2026.12.3",
+			"dependencies": {
+				"@opencode-ai/plugin": "1.18.4"
+			},
+			"devDependencies": {
+				"vitest": "4.1.11",
+				"solid-js": "1.9.12",
+				"@repo/tools": "0.0.0",
+				"@opentui/core": "0.5.11",
+				"@opentui/solid": "0.5.11",
+				"@opencode/theme": "2.0.10",
+				"@opencode/plugin": "2.0.10",
+				"@repo/eslint-config": "0.0.0",
+				"@repo/typescript-config": "0.0.0"
+			},
+			"peerDependencies": {
+				"solid-js": ">=1.9.0",
+				"@opentui/core": ">=0.4.5",
+				"@opentui/solid": ">=0.4.5"
+			},
+			"dist": {
+				"shasum": "37230752161798637525dddb70c64a487fb7f6ab",
+				"tarball": "https://registry.npmjs.org/@cloudflare/aig-opencode-plugin/-/aig-opencode-plugin-2026.12.3.tgz",
+				"fileCount": 16,
+				"integrity": "sha512-gnPthXWKpHnPwjzHQfMhlJi2aX+YjJb78eSSLWxo/n1RZTSHDEMdW724MbN+tCWaaGiLnt/5MmqjzkamRJbmUw==",
+				"signatures": [
+					{
+						"sig": "MEUCIGWvdr5kNDxyLe23bWHp31nR59LwUNF4rnUYcjktrCSwAiEA+KhwvGZbU3PXI/N3TGt47L/BvfzBkmNEuXgH9agxM94=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDSg9aVffu2q54n/PZ1qyOEj2uSn8MJkWSoh9UuZKSwSQIhAIdar2ks71parT9pgVk+rR4aqSaTC+1LsLvToNeppQeP"
+					}
+				],
+				"unpackedSize": 69125
 			}
 		}
 	}

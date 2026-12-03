@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/realtimekit-angular-ui",
 	"dist-tags": {
-		"latest": "2.1.0",
+		"latest": "2.2.0",
 		"staging": "2.2.0-staging.12"
 	},
 	"versions": {
@@ -3840,8 +3840,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDhgw2/6M0OkSIcBIcSrungtg4ZOC5tAKZLfuC92gy4AgIgaPPU6XZqmD+QcB0WvV9KL2LYHAZDRpmAso1FzxMq9cI="
+						"sig": "MEUCIQDhgw2/6M0OkSIcBIcSrungtg4ZOC5tAKZLfuC92gy4AgIgaPPU6XZqmD+QcB0WvV9KL2LYHAZDRpmAso1FzxMq9cI=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3851,6 +3851,41 @@
 					}
 				},
 				"unpackedSize": 1709919
+			}
+		},
+		"2.2.0": {
+			"name": "@cloudflare/realtimekit-angular-ui",
+			"version": "2.2.0",
+			"dependencies": {
+				"tslib": "^2.3.0",
+				"@cloudflare/realtimekit-ui": "2.2.0"
+			},
+			"peerDependencies": {
+				"@angular/core": ">=12",
+				"@angular/common": ">=12"
+			},
+			"dist": {
+				"shasum": "6d887f1bf8c18bf8dcae2c9a652dc2f096298adc",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-angular-ui/-/realtimekit-angular-ui-2.2.0.tgz",
+				"fileCount": 18,
+				"integrity": "sha512-gNR+CHC29XAXaZ6kyNoiKe6b3T+EXjXNzF00IANpWuXVNBGeFR+AQ9mpJVMZvkNwkIkacEpZPdk47BHZC3JBkQ==",
+				"signatures": [
+					{
+						"sig": "MEUCIHzI+uKNEOQAh4suvL1kbi++mBIRlA4N5bUiWPdrkNLxAiEA47/a8XusYTkQN1c8tGa+gz+tQpfrIk4ivbqNZjLaDac=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIBLsTrqjhO5KNY1WKiOQLwuou3T0fcjyDc+8Ow6XBkRqAiBpJ3qYr/61JYPLv1rJlzs6l5R7ceoc704ty6rljnsweA=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-angular-ui@2.2.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1709920
 			}
 		}
 	}

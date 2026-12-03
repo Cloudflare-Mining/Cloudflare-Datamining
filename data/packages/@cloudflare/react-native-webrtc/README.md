@@ -9,7 +9,7 @@ Cloudflare's WebRTC module for React Native.
 
 ## WebRTC Revision
 
-* Currently used revision: M125
+* Currently used revision: M137 (Cloudflare RTKWebRTC 137.7151.10.2)
 * Supported architectures
   * Android: armeabi-v7a, arm64-v8a, x86, x86_64
   * iOS: arm64, x86_64
