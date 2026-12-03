@@ -32,16 +32,18 @@
 				"name": "page",
 				"in": "query",
 				"schema": {
-					"type": "string",
-					"default": "1"
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
 				}
 			},
 			{
 				"name": "per_page",
 				"in": "query",
 				"schema": {
-					"type": "string",
-					"default": "10"
+					"type": "integer",
+					"default": 10,
+					"minimum": 1
 				}
 			}
 		],

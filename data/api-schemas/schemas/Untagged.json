@@ -954,6 +954,30 @@
 			}
 		}
 	],
+	"PARAMETERS /accounts/{account_id}/containers/snapshots": [
+		{
+			"description": "Account identifier.",
+			"in": "path",
+			"name": "account_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"example": "account-123"
+			}
+		}
+	],
+	"PARAMETERS /accounts/{account_id}/containers/snapshots/{snapshot_id}": [
+		{
+			"description": "Account identifier.",
+			"in": "path",
+			"name": "account_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"example": "account-123"
+			}
+		}
+	],
 	"PARAMETERS /accounts/{account_id}/containers/usage": [
 		{
 			"description": "Account identifier.",

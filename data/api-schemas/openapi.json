@@ -2613,7 +2613,8 @@
 							"dex",
 							"access",
 							"containers",
-							"websearch"
+							"websearch",
+							"agents"
 						],
 						"type": "string"
 					}
@@ -13911,6 +13912,18 @@
 				"description": "**Beta:** Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.\n",
 				"type": "object",
 				"properties": {
+					"device_authorization": {
+						"description": "Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.\n",
+						"type": "object",
+						"properties": {
+							"enabled": {
+								"description": "Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.\n",
+								"type": "boolean",
+								"default": false,
+								"x-auditable": true
+							}
+						}
+					},
 					"dynamic_client_registration": {
 						"description": "Settings for OAuth dynamic client registration.",
 						"type": "object",
@@ -40684,6 +40697,23 @@
 					"default"
 				]
 			},
+			"cc_DeletedSnapshot": {
+				"type": "object",
+				"properties": {
+					"bytes_reclaimed": {
+						"description": "The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"id": {
+						"$ref": "#/components/schemas/cc_SnapshotID"
+					}
+				},
+				"required": [
+					"id",
+					"bytes_reclaimed"
+				]
+			},
 			"cc_DeploymentObservability": {
 				"description": "Settings for deployment observability such as logging.",
 				"type": "object",
@@ -41085,6 +41115,13 @@
 					}
 				]
 			},
+			"cc_ListSnapshots": {
+				"description": "A page of snapshots.",
+				"type": "array",
+				"items": {
+					"$ref": "#/components/schemas/cc_Snapshot"
+				}
+			},
 			"cc_LocationID": {
 				"description": "Unique location code used to identify locations on a logical level.",
 				"type": "string"
@@ -41368,6 +41405,85 @@
 				"required": [
 					"store_id",
 					"secret_name"
+				]
+			},
+			"cc_Snapshot": {
+				"type": "object",
+				"properties": {
+					"application_id": {
+						"$ref": "#/components/schemas/cc_ApplicationID"
+					},
+					"blob_size_bytes": {
+						"description": "The size of the snapshot's own data, without its parents.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"created_at": {
+						"description": "When the snapshot was created, to the second.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/cc_ISO8601Timestamp"
+							}
+						]
+					},
+					"dir_id": {
+						"description": "The directory a directory snapshot is of. Null for a rootfs snapshot.",
+						"type": "string",
+						"nullable": true
+					},
+					"id": {
+						"$ref": "#/components/schemas/cc_SnapshotID"
+					},
+					"image_digest": {
+						"description": "The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot.",
+						"type": "string",
+						"nullable": true
+					},
+					"image_ref": {
+						"description": "The image a rootfs snapshot was taken from. Null for a directory snapshot.",
+						"type": "string",
+						"nullable": true
+					},
+					"parent_snapshot_id": {
+						"description": "The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain.",
+						"type": "string",
+						"nullable": true
+					},
+					"snapshot_type": {
+						"description": "A snapshot of a container's root filesystem, or of one of its directories.",
+						"type": "string",
+						"enum": [
+							"rootfs",
+							"directory"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"parent_snapshot_id",
+					"application_id",
+					"snapshot_type",
+					"dir_id",
+					"image_ref",
+					"image_digest",
+					"created_at",
+					"blob_size_bytes"
+				]
+			},
+			"cc_SnapshotID": {
+				"description": "The ID of a snapshot.",
+				"type": "string",
+				"maxLength": 128,
+				"minLength": 1,
+				"pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+			},
+			"cc_SnapshotRegistryJurisdiction": {
+				"description": "The jurisdiction of a managed registry.",
+				"type": "string",
+				"enum": [
+					"eu",
+					"fedramp",
+					"us"
 				]
 			},
 			"cc_UserDeploymentConfiguration": {
@@ -91021,19 +91137,18 @@
 				]
 			},
 			"load-balancing_load_shedding": {
-				"description": "Configures load shedding policies and percentages for the pool.",
+				"description": "Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.",
 				"type": "object",
 				"properties": {
 					"default_percent": {
-						"description": "The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.",
+						"description": "The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.",
 						"type": "number",
-						"default": 0,
 						"maximum": 100,
 						"minimum": 0,
 						"x-auditable": true
 					},
 					"default_policy": {
-						"description": "The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.",
+						"description": "The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.",
 						"type": "string",
 						"default": "random",
 						"enum": [
@@ -91042,21 +91157,40 @@
 						],
 						"x-auditable": true
 					},
-					"session_percent": {
-						"description": "The percent of existing sessions to shed from the pool, according to the session policy.",
+					"mode": {
+						"description": "How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.",
+						"type": "string",
+						"enum": [
+							"dynamic"
+						],
+						"x-auditable": true
+					},
+					"scaling_factor": {
+						"description": "Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.",
 						"type": "number",
-						"default": 0,
+						"exclusiveMinimum": true,
+						"minimum": 0,
+						"x-auditable": true
+					},
+					"session_percent": {
+						"description": "The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.",
+						"type": "number",
 						"maximum": 100,
 						"minimum": 0,
 						"x-auditable": true
 					},
 					"session_policy": {
-						"description": "Only the hash policy is supported for existing sessions (to avoid exponential decay).",
+						"description": "Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic.",
 						"type": "string",
-						"default": "hash",
 						"enum": [
 							"hash"
 						],
+						"x-auditable": true
+					},
+					"target_load": {
+						"description": "The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header.",
+						"type": "number",
+						"minimum": 0,
 						"x-auditable": true
 					}
 				},
@@ -100408,7 +100542,12 @@
 						"uniqueItems": true
 					},
 					"telemetry_window": {
-						"$ref": "#/components/schemas/managed-defense-vulnerability-discovery_TelemetryWindow"
+						"description": "Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/managed-defense-vulnerability-discovery_TelemetryWindow"
+							}
+						]
 					}
 				},
 				"additionalProperties": false,
@@ -101022,6 +101161,13 @@
 					"id": {
 						"type": "string",
 						"minLength": 1
+					},
+					"name": {
+						"description": "Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.",
+						"type": "string",
+						"maxLength": 200,
+						"minLength": 1,
+						"nullable": true
 					},
 					"paths": {
 						"type": "array",
@@ -101749,7 +101895,12 @@
 						"readOnly": true
 					},
 					"telemetry_window": {
-						"$ref": "#/components/schemas/managed-defense-vulnerability-discovery_TelemetryWindow"
+						"description": "Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/managed-defense-vulnerability-discovery_TelemetryWindow"
+							}
+						]
 					}
 				},
 				"required": [
@@ -101916,7 +102067,10 @@
 					"token": {
 						"type": "string",
 						"maxLength": 8192,
-						"minLength": 1
+						"minLength": 1,
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					}
 				},
 				"required": [
@@ -106752,6 +106906,7 @@
 					"token": {
 						"type": "string",
 						"example": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -116119,6 +116274,7 @@
 						"type": "string",
 						"example": "my-secret-key",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
@@ -116350,6 +116506,7 @@
 						"type": "string",
 						"example": "my-secret-key",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -118301,6 +118458,7 @@
 						"type": "string",
 						"example": "my-secret-key",
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
@@ -118516,6 +118674,7 @@
 									"type": "string",
 									"example": "my-authorization-value",
 									"writeOnly": true,
+									"x-auditable": false,
 									"x-forge-sensitive": true,
 									"x-sensitive": true
 								}
@@ -118587,6 +118746,7 @@
 						"maxLength": 4096,
 						"nullable": true,
 						"writeOnly": true,
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -142795,7 +142955,8 @@
 						"dex",
 						"access",
 						"containers",
-						"websearch"
+						"websearch",
+						"agents"
 					],
 					"type": "string"
 				},
@@ -142892,7 +143053,8 @@
 						"dex",
 						"access",
 						"containers",
-						"websearch"
+						"websearch",
+						"agents"
 					],
 					"type": "string"
 				},
@@ -143085,6 +143247,7 @@
 				"example": "api-token-secret-123",
 				"maxLength": 65536,
 				"writeOnly": true,
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -146609,21 +146772,12 @@
 								"$ref": "#/components/schemas/spectrum-config_protocol"
 							},
 							"traffic_type": {
-								"description": "Determines how traffic is sent to the origin. If absent or empty, defaults to \"direct\". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.",
+								"description": "Determines how traffic is sent to the origin. If absent, defaults to \"direct\". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.",
 								"type": "string",
 								"default": "direct",
-								"anyOf": [
-									{
-										"enum": [
-											"direct",
-											"worker"
-										],
-										"type": "string"
-									},
-									{
-										"maxLength": 0,
-										"type": "string"
-									}
+								"enum": [
+									"direct",
+									"worker"
 								]
 							}
 						},
@@ -149890,6 +150044,28 @@
 				"default": true,
 				"x-auditable": true
 			},
+			"teams-devices_always_exclude_request": {
+				"description": "Deprecated and unused. This field is ignored by the server.",
+				"type": "array",
+				"items": {
+					"additionalProperties": true,
+					"type": "object"
+				},
+				"deprecated": true,
+				"nullable": true,
+				"x-fern-deprecated": true
+			},
+			"teams-devices_always_include_request": {
+				"description": "Deprecated and unused. This field is ignored by the server.",
+				"type": "array",
+				"items": {
+					"additionalProperties": true,
+					"type": "object"
+				},
+				"deprecated": true,
+				"nullable": true,
+				"x-fern-deprecated": true
+			},
 			"teams-devices_antivirus_input_request": {
 				"type": "object",
 				"properties": {
@@ -150654,6 +150830,9 @@
 						"example": true,
 						"x-auditable": true
 					},
+					"description": {
+						"$ref": "#/components/schemas/teams-devices_schemas-description"
+					},
 					"disable_auto_fallback": {
 						"$ref": "#/components/schemas/teams-devices_disable_auto_fallback"
 					},
@@ -151315,27 +151494,42 @@
 					"1": {
 						"description": "Override code that is valid for 1 hour.",
 						"type": "string",
-						"example": "9106681"
+						"example": "9106681",
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					},
 					"3": {
 						"description": "Override code that is valid for 3 hours.",
 						"type": "string",
-						"example": "5356247"
+						"example": "5356247",
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					},
 					"6": {
 						"description": "Override code that is valid for 6 hours.",
 						"type": "string",
-						"example": "9478972"
+						"example": "9478972",
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					},
 					"12": {
 						"description": "Override code that is valid for 12 hour2.",
 						"type": "string",
-						"example": "3424359"
+						"example": "3424359",
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					},
 					"24": {
 						"description": "Override code that is valid for 24 hour.2.",
 						"type": "string",
-						"example": "2887634"
+						"example": "2887634",
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					}
 				}
 			},
@@ -151526,41 +151720,11 @@
 					"address"
 				]
 			},
-			"teams-devices_exclude_split_tunnel_with_address_request": {
-				"type": "object",
-				"properties": {
-					"address": {
-						"$ref": "#/components/schemas/teams-devices_split_tunnel_address"
-					},
-					"description": {
-						"$ref": "#/components/schemas/teams-devices_split_tunnel_description_request"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"address"
-				]
-			},
 			"teams-devices_exclude_split_tunnel_with_host": {
 				"type": "object",
 				"properties": {
 					"description": {
 						"$ref": "#/components/schemas/teams-devices_split_tunnel_description"
-					},
-					"host": {
-						"$ref": "#/components/schemas/teams-devices_split_tunnel_host"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"host"
-				]
-			},
-			"teams-devices_exclude_split_tunnel_with_host_request": {
-				"type": "object",
-				"properties": {
-					"description": {
-						"$ref": "#/components/schemas/teams-devices_split_tunnel_description_request"
 					},
 					"host": {
 						"$ref": "#/components/schemas/teams-devices_split_tunnel_host"
@@ -151634,6 +151798,83 @@
 				"type": "array",
 				"items": {
 					"$ref": "#/components/schemas/teams-devices_fallback_domain"
+				},
+				"default": [
+					{
+						"suffix": "intranet"
+					},
+					{
+						"suffix": "internal"
+					},
+					{
+						"suffix": "private"
+					},
+					{
+						"suffix": "localdomain"
+					},
+					{
+						"suffix": "domain"
+					},
+					{
+						"suffix": "lan"
+					},
+					{
+						"suffix": "home"
+					},
+					{
+						"suffix": "host"
+					},
+					{
+						"suffix": "corp"
+					},
+					{
+						"suffix": "local"
+					},
+					{
+						"suffix": "localhost"
+					},
+					{
+						"suffix": "home.arpa"
+					},
+					{
+						"suffix": "invalid"
+					},
+					{
+						"suffix": "test"
+					}
+				]
+			},
+			"teams-devices_fallback_domains_request": {
+				"type": "array",
+				"items": {
+					"properties": {
+						"description": {
+							"description": "A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.",
+							"type": "string",
+							"example": "Domain bypass for local development",
+							"maxLength": 100,
+							"nullable": true,
+							"x-auditable": true
+						},
+						"dns_server": {
+							"description": "A list of IP addresses to handle domain resolution. Null is treated as an empty list.",
+							"type": "array",
+							"items": {
+								"$ref": "#/components/schemas/teams-devices_ip"
+							},
+							"nullable": true
+						},
+						"suffix": {
+							"description": "The domain suffix to match when resolving locally.",
+							"type": "string",
+							"example": "example.com",
+							"x-auditable": true
+						}
+					},
+					"required": [
+						"suffix"
+					],
+					"type": "object"
 				},
 				"default": [
 					{
@@ -151955,41 +152196,11 @@
 					"address"
 				]
 			},
-			"teams-devices_include_split_tunnel_with_address_request": {
-				"type": "object",
-				"properties": {
-					"address": {
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_address"
-					},
-					"description": {
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_description_request"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"address"
-				]
-			},
 			"teams-devices_include_split_tunnel_with_host": {
 				"type": "object",
 				"properties": {
 					"description": {
 						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_description"
-					},
-					"host": {
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_host"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"host"
-				]
-			},
-			"teams-devices_include_split_tunnel_with_host_request": {
-				"type": "object",
-				"properties": {
-					"description": {
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_description_request"
 					},
 					"host": {
 						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_host"
@@ -152626,10 +152837,14 @@
 			"teams-devices_override_codes": {
 				"properties": {
 					"disable_for_time": {
+						"description": "Admin override codes keyed by the number of hours they remain valid.",
 						"type": "object",
 						"additionalProperties": {
 							"type": "string"
-						}
+						},
+						"x-auditable": false,
+						"x-forge-sensitive": true,
+						"x-sensitive": true
 					}
 				}
 			},
@@ -152942,7 +153157,7 @@
 				"x-auditable": true
 			},
 			"teams-devices_profile_type": {
-				"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+				"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 				"type": "string",
 				"example": "warp",
 				"default": "warp",
@@ -153223,10 +153438,18 @@
 				]
 			},
 			"teams-devices_schemas-description": {
-				"description": "A description of the policy.",
+				"description": "A description of the profile.",
 				"type": "string",
 				"example": "Policy for test teams.",
 				"maxLength": 500,
+				"x-auditable": true
+			},
+			"teams-devices_schemas-description-request": {
+				"description": "A description of the profile. Set to null to unset.",
+				"type": "string",
+				"example": "Policy for test teams.",
+				"maxLength": 500,
+				"nullable": true,
 				"x-auditable": true
 			},
 			"teams-devices_schemas-id_response": {
@@ -153479,6 +153702,14 @@
 					}
 				]
 			},
+			"teams-devices_speed_test_settings_request": {
+				"description": "Deprecated and unused. This field is ignored by the server.",
+				"type": "object",
+				"additionalProperties": true,
+				"deprecated": true,
+				"nullable": true,
+				"x-fern-deprecated": true
+			},
 			"teams-devices_split_tunnel": {
 				"type": "object",
 				"oneOf": [
@@ -153533,15 +153764,20 @@
 				]
 			},
 			"teams-devices_split_tunnel_include_request": {
+				"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 				"type": "object",
-				"oneOf": [
-					{
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_with_address_request"
+				"properties": {
+					"address": {
+						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_address"
 					},
-					{
-						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_with_host_request"
+					"description": {
+						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_description_request"
+					},
+					"host": {
+						"$ref": "#/components/schemas/teams-devices_include_split_tunnel_host"
 					}
-				]
+				},
+				"additionalProperties": true
 			},
 			"teams-devices_split_tunnel_include_response_collection": {
 				"allOf": [
@@ -153562,15 +153798,20 @@
 				]
 			},
 			"teams-devices_split_tunnel_request": {
+				"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 				"type": "object",
-				"oneOf": [
-					{
-						"$ref": "#/components/schemas/teams-devices_exclude_split_tunnel_with_address_request"
+				"properties": {
+					"address": {
+						"$ref": "#/components/schemas/teams-devices_split_tunnel_address"
 					},
-					{
-						"$ref": "#/components/schemas/teams-devices_exclude_split_tunnel_with_host_request"
+					"description": {
+						"$ref": "#/components/schemas/teams-devices_split_tunnel_description_request"
+					},
+					"host": {
+						"$ref": "#/components/schemas/teams-devices_split_tunnel_host"
 					}
-				]
+				},
+				"additionalProperties": true
 			},
 			"teams-devices_split_tunnel_response_collection": {
 				"allOf": [
@@ -154067,6 +154308,35 @@
 					"allowed",
 					"default"
 				]
+			},
+			"teams-devices_virtual_networks_update_request": {
+				"description": "Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.",
+				"type": "object",
+				"properties": {
+					"allowed": {
+						"description": "List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.",
+						"type": "array",
+						"items": {
+							"format": "uuid",
+							"type": "string",
+							"x-auditable": true
+						},
+						"example": [
+							"f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
+						],
+						"minItems": 1,
+						"uniqueItems": true
+					},
+					"default": {
+						"description": "The default virtual network ID. Must be included in the `allowed` list.",
+						"type": "string",
+						"format": "uuid",
+						"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+						"x-auditable": true
+					}
+				},
+				"additionalProperties": false,
+				"nullable": true
 			},
 			"teams-devices_workspace_one_config_request": {
 				"type": "object",
@@ -174283,148 +174553,7 @@
 						"x-stainless-collection-type": "set"
 					},
 					"metadata": {
-						"description": "JSON-encoded metadata about the uploaded parts and Worker configuration.",
-						"type": "object",
-						"properties": {
-							"assets": {
-								"$ref": "#/components/schemas/workers_assets-2"
-							},
-							"bindings": {
-								"$ref": "#/components/schemas/workers_bindings"
-							},
-							"body_part": {
-								"description": "Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.",
-								"type": "string",
-								"example": "worker.js"
-							},
-							"cache_options": {
-								"$ref": "#/components/schemas/workers_cache_options"
-							},
-							"code_update_strategy": {
-								"description": "Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.",
-								"oneOf": [
-									{
-										"$ref": "#/components/schemas/workers_code_update_strategy"
-									},
-									{
-										"enum": [
-											null
-										],
-										"nullable": true,
-										"type": "object"
-									}
-								]
-							},
-							"compatibility_date": {
-								"$ref": "#/components/schemas/workers_compatibility_date"
-							},
-							"compatibility_flags": {
-								"$ref": "#/components/schemas/workers_compatibility_flags"
-							},
-							"exports": {
-								"description": "Declarative exports for the Worker. Worker entrypoint\nentries (`type: worker`) carry cache configuration for\nthat entrypoint.\n",
-								"allOf": [
-									{
-										"$ref": "#/components/schemas/workers_exports_config_map"
-									}
-								],
-								"writeOnly": true
-							},
-							"exports_reconciliation": {
-								"description": "Summary of the declarative exports reconciliation that ran\non this upload. Populated only when the uploaded metadata\nincluded an `exports` block. Durable Object entries drive\nreconciliation; `type: worker` entries do not contribute to\nthis summary.\n",
-								"allOf": [
-									{
-										"$ref": "#/components/schemas/workers_exports_reconciliation_result"
-									}
-								]
-							},
-							"keep_assets": {
-								"description": "Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.",
-								"type": "boolean",
-								"example": false
-							},
-							"keep_bindings": {
-								"description": "List of binding types to keep from previous_upload.",
-								"type": "array",
-								"items": {
-									"type": "string"
-								},
-								"x-stainless-collection-type": "set"
-							},
-							"limits": {
-								"$ref": "#/components/schemas/workers_limits"
-							},
-							"logpush": {
-								"$ref": "#/components/schemas/workers_logpush"
-							},
-							"main_module": {
-								"description": "Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.",
-								"type": "string",
-								"example": "worker.js"
-							},
-							"migrations": {
-								"description": "Migrations to apply for Durable Objects associated with this Worker.",
-								"oneOf": [
-									{
-										"$ref": "#/components/schemas/workers_single_step_migrations"
-									},
-									{
-										"$ref": "#/components/schemas/workers_multiple_step_migrations"
-									}
-								],
-								"writeOnly": true
-							},
-							"observability": {
-								"$ref": "#/components/schemas/workers_observability-2"
-							},
-							"package_dependencies": {
-								"description": "The list of npm packages that were installed and used when this Worker\nversion was built.\n",
-								"type": "array",
-								"items": {
-									"properties": {
-										"installedVersion": {
-											"description": "The exact version that was resolved and installed by the package manager.",
-											"type": "string",
-											"example": "4.17.22"
-										},
-										"name": {
-											"description": "The npm package name.",
-											"type": "string",
-											"example": "lodash"
-										},
-										"packageJsonVersion": {
-											"description": "The version constraint as written in package.json.",
-											"type": "string",
-											"example": "^4.17.21"
-										}
-									},
-									"required": [
-										"name",
-										"packageJsonVersion",
-										"installedVersion"
-									],
-									"type": "object"
-								},
-								"x-auditable": true
-							},
-							"placement": {
-								"$ref": "#/components/schemas/workers_placement_info"
-							},
-							"tags": {
-								"description": "List of strings to use as tags for this Worker.",
-								"type": "array",
-								"items": {
-									"type": "string"
-								},
-								"x-stainless-collection-type": "set"
-							},
-							"tail_consumers": {
-								"$ref": "#/components/schemas/workers_tail_consumers"
-							},
-							"usage_model": {
-								"$ref": "#/components/schemas/workers_usage_model"
-							}
-						}
+						"$ref": "#/components/schemas/workers_multipart-script-metadata"
 					}
 				},
 				"example": {
@@ -174442,6 +174571,150 @@
 				"required": [
 					"metadata"
 				]
+			},
+			"workers_multipart-script-metadata": {
+				"description": "JSON-encoded metadata about the uploaded parts and Worker configuration.",
+				"type": "object",
+				"properties": {
+					"assets": {
+						"$ref": "#/components/schemas/workers_assets-2"
+					},
+					"bindings": {
+						"$ref": "#/components/schemas/workers_bindings"
+					},
+					"body_part": {
+						"description": "Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.",
+						"type": "string",
+						"example": "worker.js"
+					},
+					"cache_options": {
+						"$ref": "#/components/schemas/workers_cache_options"
+					},
+					"code_update_strategy": {
+						"description": "Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/workers_code_update_strategy"
+							},
+							{
+								"enum": [
+									null
+								],
+								"nullable": true,
+								"type": "object"
+							}
+						]
+					},
+					"compatibility_date": {
+						"$ref": "#/components/schemas/workers_compatibility_date"
+					},
+					"compatibility_flags": {
+						"$ref": "#/components/schemas/workers_compatibility_flags"
+					},
+					"exports": {
+						"description": "Declarative exports for the Worker. Worker entrypoint\nentries (`type: worker`) carry cache configuration for\nthat entrypoint.\n",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/workers_exports_config_map"
+							}
+						],
+						"writeOnly": true
+					},
+					"exports_reconciliation": {
+						"description": "Summary of the declarative exports reconciliation that ran\non this upload. Populated only when the uploaded metadata\nincluded an `exports` block. Durable Object entries drive\nreconciliation; `type: worker` entries do not contribute to\nthis summary.\n",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/workers_exports_reconciliation_result"
+							}
+						]
+					},
+					"keep_assets": {
+						"description": "Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.",
+						"type": "boolean",
+						"example": false
+					},
+					"keep_bindings": {
+						"description": "List of binding types to keep from previous_upload.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"x-stainless-collection-type": "set"
+					},
+					"limits": {
+						"$ref": "#/components/schemas/workers_limits"
+					},
+					"logpush": {
+						"$ref": "#/components/schemas/workers_logpush"
+					},
+					"main_module": {
+						"description": "Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.",
+						"type": "string",
+						"example": "worker.js"
+					},
+					"migrations": {
+						"description": "Migrations to apply for Durable Objects associated with this Worker.",
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/workers_single_step_migrations"
+							},
+							{
+								"$ref": "#/components/schemas/workers_multiple_step_migrations"
+							}
+						],
+						"writeOnly": true
+					},
+					"observability": {
+						"$ref": "#/components/schemas/workers_observability-2"
+					},
+					"package_dependencies": {
+						"description": "The list of npm packages that were installed and used when this Worker\nversion was built.\n",
+						"type": "array",
+						"items": {
+							"properties": {
+								"installedVersion": {
+									"description": "The exact version that was resolved and installed by the package manager.",
+									"type": "string",
+									"example": "4.17.22"
+								},
+								"name": {
+									"description": "The npm package name.",
+									"type": "string",
+									"example": "lodash"
+								},
+								"packageJsonVersion": {
+									"description": "The version constraint as written in package.json.",
+									"type": "string",
+									"example": "^4.17.21"
+								}
+							},
+							"required": [
+								"name",
+								"packageJsonVersion",
+								"installedVersion"
+							],
+							"type": "object"
+						},
+						"x-auditable": true
+					},
+					"placement": {
+						"$ref": "#/components/schemas/workers_placement_info"
+					},
+					"tags": {
+						"description": "List of strings to use as tags for this Worker.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"x-stainless-collection-type": "set"
+					},
+					"tail_consumers": {
+						"$ref": "#/components/schemas/workers_tail_consumers"
+					},
+					"usage_model": {
+						"$ref": "#/components/schemas/workers_usage_model"
+					}
+				}
 			},
 			"workers_multiple_step_migrations": {
 				"allOf": [
@@ -190896,14 +191169,23 @@
 							}
 						},
 						"schema": {
-							"allOf": [
-								{
-									"$ref": "#/components/schemas/workers_multipart-script"
+							"type": "object",
+							"properties": {
+								"files": {
+									"description": "An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.",
+									"type": "array",
+									"items": {
+										"format": "binary",
+										"type": "string"
+									},
+									"x-stainless-collection-type": "set"
 								},
-								{
-									"properties": {
-										"metadata": {
-											"type": "object",
+								"metadata": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/workers_multipart-script-metadata"
+										},
+										{
 											"properties": {
 												"annotations": {
 													"description": "Annotations for the version created by this upload.",
@@ -190923,11 +191205,26 @@
 														}
 													}
 												}
-											}
+											},
+											"type": "object"
 										}
-									},
-									"type": "object"
+									]
 								}
+							},
+							"example": {
+								"files": [
+									"export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};"
+								],
+								"metadata": {
+									"compatibility_date": {},
+									"compatibility_flags": [
+										"nodejs_compat"
+									],
+									"main_module": "worker.js"
+								}
+							},
+							"required": [
+								"metadata"
 							]
 						}
 					},
@@ -217269,8 +217566,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Revoke",
 					"Access: Apps Read",
@@ -217367,7 +217662,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -217442,7 +217736,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -217514,8 +217807,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Zero Trust Read",
@@ -217616,7 +217907,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -217691,7 +217981,6 @@
 					"Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -217763,8 +218052,6 @@
 					"Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Zero Trust Read",
@@ -217842,7 +218129,6 @@
 					"Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -217931,8 +218217,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Zero Trust Read",
@@ -218021,7 +218305,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -218105,7 +218388,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -218187,8 +218469,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Zero Trust Read",
@@ -218340,7 +218620,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -218424,7 +218703,6 @@
 					"Access application-scoped policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -218500,7 +218778,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Revoke",
 					"Access: Apps and Policies Revoke",
@@ -218668,7 +218945,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -218742,8 +219018,6 @@
 					"Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Zero Trust Read",
@@ -218829,8 +219103,6 @@
 					"Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Zero Trust Read",
@@ -218960,8 +219232,6 @@
 					"Access Bookmark applications (Deprecated)"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Revoke",
 					"Access: Apps Read",
@@ -219054,7 +219324,6 @@
 					"Access Bookmark applications (Deprecated)"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -219135,8 +219404,6 @@
 					"Access Bookmark applications (Deprecated)"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Zero Trust Read",
@@ -219293,7 +219560,6 @@
 					"Access Bookmark applications (Deprecated)"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -221063,8 +221329,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -221144,7 +221408,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -221218,7 +221481,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -221290,8 +221552,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -221379,7 +221639,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -221587,8 +221846,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -221671,7 +221928,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -221753,8 +222009,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -221889,8 +222143,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -221973,7 +222225,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -222055,8 +222306,6 @@
 					"Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -224380,8 +224629,6 @@
 					"Access reusable policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Zero Trust Read",
@@ -224463,7 +224710,6 @@
 					"Access reusable policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -224539,7 +224785,6 @@
 					"Access reusable policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -224613,8 +224858,6 @@
 					"Access reusable policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Zero Trust Read",
@@ -224704,7 +224947,6 @@
 					"Access reusable policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Zero Trust Write",
 					"Access: Apps and Policies Write"
@@ -225445,8 +225687,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Read",
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Access: Service Tokens Read",
 					"Zero Trust Read",
@@ -225545,7 +225785,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -225617,7 +225856,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -225687,8 +225925,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Read",
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Access: Service Tokens Read",
 					"Zero Trust Read",
@@ -225792,7 +226028,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -225864,7 +226099,6 @@
 					"Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -261686,7 +261920,7 @@
 												"default": false
 											},
 											"keyword_tokenizer": {
-												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 												"type": "string",
 												"default": "porter",
 												"enum": [
@@ -262469,7 +262703,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -263615,7 +263849,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -264592,7 +264826,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -265500,7 +265734,7 @@
 												"default": false
 											},
 											"keyword_tokenizer": {
-												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 												"type": "string",
 												"default": "porter",
 												"enum": [
@@ -266299,7 +266533,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -275218,7 +275452,7 @@
 												"default": false
 											},
 											"keyword_tokenizer": {
-												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 												"type": "string",
 												"default": "porter",
 												"enum": [
@@ -276001,7 +276235,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -277177,7 +277411,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -278174,7 +278408,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -279398,7 +279632,7 @@
 												"default": false
 											},
 											"keyword_tokenizer": {
-												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+												"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 												"type": "string",
 												"default": "porter",
 												"enum": [
@@ -280197,7 +280431,7 @@
 															"default": false
 														},
 														"keyword_tokenizer": {
-															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.",
+															"description": "Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.",
 															"type": "string",
 															"default": "porter",
 															"enum": [
@@ -323811,7 +324045,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -324207,6 +324441,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -324867,7 +325149,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -325241,6 +325523,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -326661,6 +326991,54 @@
 							}
 						}
 					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.",
 						"headers": {
@@ -327392,6 +327770,45 @@
 							}
 						}
 					},
+					"404": {
+						"description": "Crawl job not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
 					"500": {
 						"description": "Internal server error.",
 						"content": {
@@ -327443,7 +327860,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -327597,6 +328013,54 @@
 									},
 									"required": [
 										"sessionId"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
 									]
 								}
 							}
@@ -327957,7 +328421,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -328177,7 +328640,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -328397,7 +328859,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -328608,7 +329069,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -328854,7 +329314,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -329301,7 +329760,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -329496,7 +329954,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -329751,6 +330208,54 @@
 							}
 						}
 					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
 					"500": {
 						"description": "Internal server error",
 						"content": {
@@ -329949,7 +330454,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -330086,7 +330590,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -330585,7 +331088,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -330983,6 +331486,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -331651,7 +332202,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -332032,6 +332583,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -332692,7 +333291,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -333066,6 +333665,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -333726,7 +334373,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -334202,6 +334849,54 @@
 							}
 						}
 					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
 					"422": {
 						"description": "Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.",
 						"content": {
@@ -334611,7 +335306,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -334796,7 +335490,6 @@
 					"brapi"
 				],
 				"x-api-token-group": [
-					"Browser Run Metadata Read",
 					"AI Search Index Engine",
 					"Auto Rag Write Run Engine",
 					"Browser Run Write",
@@ -335295,7 +335988,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -335743,6 +336436,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -336403,7 +337144,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -336841,6 +337582,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -338226,7 +339015,7 @@
 			"post": {
 				"operationId": "brapi-post_Snapshot",
 				"summary": "Capture multiple page formats.",
-				"description": "Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.",
+				"description": "Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -338732,7 +339521,7 @@
 										}
 									},
 									"html": {
-										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.",
+										"description": "Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.",
 										"type": "string",
 										"example": "<h1>Hello World!</h1>",
 										"minLength": 1
@@ -339480,6 +340269,54 @@
 						"description": "The request contains errors or didn't properly encode content.",
 						"content": {
 							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "The request body exceeds the 32 MiB limit.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 2000,
+											"message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+										}
+									],
+									"success": false
+								},
 								"schema": {
 									"type": "object",
 									"properties": {
@@ -348178,7 +349015,7 @@
 			"delete": {
 				"operationId": "delete_LegacyEventDelete",
 				"summary": "Delete events (legacy)",
-				"description": "Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.",
+				"description": "Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -348892,10 +349729,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -349527,10 +350364,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.legacy.raw",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events.legacy.raw",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -351125,7 +351962,7 @@
 			"patch": {
 				"operationId": "patch_LegacyCategoryUpdate",
 				"summary": "Update an event category (legacy)",
-				"description": "Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
+				"description": "Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -351300,7 +352137,7 @@
 			"post": {
 				"operationId": "post_LegacyCategoryUpdate",
 				"summary": "Update an event category (legacy)",
-				"description": "Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
+				"description": "Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -354296,10 +355133,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.datasets",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.datasets",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -356013,10 +356850,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.indicators",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.indicators",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -356794,10 +357631,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.indicators.relationships",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.indicators.relationships",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -359413,10 +360250,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-				"x-fern-sdk-method-name": "delete",
+				"x-fern-sdk-method-name": "bulk-delete",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events",
-				"x-forge-method-name": "delete",
+				"x-forge-method-name": "bulk-delete",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -361852,10 +362689,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.categories",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events.categories",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -364828,10 +365665,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.queries",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events.queries",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -366494,10 +367331,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.tags.categories",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.tags.categories",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -368914,10 +369751,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.tags",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.tags",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -370087,10 +370924,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.tags.relationships",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.tags.relationships",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -370524,7 +371361,7 @@
 			"patch": {
 				"operationId": "patch_LegacyTagCategoryUpdate",
 				"summary": "Update a tag category (legacy)",
-				"description": "Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.",
+				"description": "Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -373106,10 +373943,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-				"x-fern-sdk-method-name": "bulk-update",
+				"x-fern-sdk-method-name": "bulk-edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-intel.events",
-				"x-forge-method-name": "bulk-update",
+				"x-forge-method-name": "bulk-edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -383497,8 +384334,8 @@
 		"/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info": {
 			"get": {
 				"operationId": "get_BrandProtectionUrlInfo",
-				"summary": "Get URL scan information",
-				"description": "Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.",
+				"summary": "[Deprecated] Get URL scan information",
+				"description": "DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -383620,6 +384457,7 @@
 						"description": "URL information rate limit exceeded"
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -383632,23 +384470,27 @@
 					"Cloudforce One Write",
 					"Cloudforce One Read"
 				],
-				"x-fern-availability": "beta",
+				"x-fern-availability": "deprecated",
 				"x-fern-sdk-group-name": "brand-protection.urls",
 				"x-fern-sdk-method-name": "get",
-				"x-forge-availability": "beta",
+				"x-forge-availability": "deprecated",
 				"x-forge-group-name": "brand-protection.urls",
 				"x-forge-method-name": "get",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.read",
 					"cloudforce-one.write"
-				]
+				],
+				"x-forge-sunset": {
+					"date": "2027-03-01T00:00:00Z"
+				},
+				"x-stainless-deprecation-message": "The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints."
 			}
 		},
 		"/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit": {
 			"post": {
 				"operationId": "post_BrandProtectionUrlSubmit",
-				"summary": "Submit a URL for scanning",
-				"description": "Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.",
+				"summary": "[Deprecated] Submit a URL for scanning",
+				"description": "DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -383778,6 +384620,7 @@
 						"description": "URL submission rate limit exceeded"
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -383789,15 +384632,19 @@
 				"x-api-token-group": [
 					"Cloudforce One Write"
 				],
-				"x-fern-availability": "beta",
+				"x-fern-availability": "deprecated",
 				"x-fern-sdk-group-name": "brand-protection.urls",
 				"x-fern-sdk-method-name": "submit",
-				"x-forge-availability": "beta",
+				"x-forge-availability": "deprecated",
 				"x-forge-group-name": "brand-protection.urls",
 				"x-forge-method-name": "submit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
-				]
+				],
+				"x-forge-sunset": {
+					"date": "2027-03-01T00:00:00Z"
+				},
+				"x-stainless-deprecation-message": "The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints."
 			}
 		},
 		"/accounts/{account_id}/cloudforce-one/v2/collections": {
@@ -389067,10 +389914,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.priority-intelligence.matches",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "triage",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.priority-intelligence.matches",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "triage",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				],
@@ -390788,10 +391635,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.priority-intelligence.interests",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.priority-intelligence.interests",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -394481,16 +395328,18 @@
 						"name": "page",
 						"in": "query",
 						"schema": {
-							"type": "string",
-							"default": "1"
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
 						}
 					},
 					{
 						"name": "per_page",
 						"in": "query",
 						"schema": {
-							"type": "string",
-							"default": "10"
+							"type": "integer",
+							"default": 10,
+							"minimum": 1
 						}
 					}
 				],
@@ -397115,6 +397964,56 @@
 																"type": "string",
 																"nullable": true
 															},
+															"processing": {
+																"description": "Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.",
+																"type": "object",
+																"nullable": true,
+																"properties": {
+																	"content": {
+																		"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																		"enum": [
+																			"pending",
+																			"running",
+																			"succeeded",
+																			"failed",
+																			"skipped"
+																		],
+																		"type": "string"
+																	},
+																	"done": {
+																		"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+																		"type": "boolean"
+																	},
+																	"enrichment": {
+																		"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																		"type": "string",
+																		"enum": [
+																			"pending",
+																			"running",
+																			"succeeded",
+																			"failed",
+																			"skipped"
+																		]
+																	},
+																	"indicators": {
+																		"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																		"type": "string",
+																		"enum": [
+																			"pending",
+																			"running",
+																			"succeeded",
+																			"failed",
+																			"skipped"
+																		]
+																	}
+																},
+																"required": [
+																	"done",
+																	"content",
+																	"indicators",
+																	"enrichment"
+																]
+															},
 															"published_at": {
 																"type": "string",
 																"nullable": true
@@ -397270,7 +398169,8 @@
 															"event_id",
 															"dataset_id",
 															"relevance",
-															"relevance_coverage"
+															"relevance_coverage",
+															"processing"
 														],
 														"type": "object"
 													}
@@ -397477,10 +398377,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles",
-				"x-fern-sdk-method-name": "bulk-mark-read",
+				"x-fern-sdk-method-name": "bulk-edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-signals.articles",
-				"x-forge-method-name": "bulk-mark-read",
+				"x-forge-method-name": "bulk-edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -397490,7 +398390,7 @@
 			"get": {
 				"operationId": "rssArticleGet",
 				"summary": "Get Threat Signals article",
-				"description": "Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.",
+				"description": "Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -397593,6 +398493,277 @@
 													"type": "object",
 													"additionalProperties": true,
 													"nullable": true
+												},
+												"processing": {
+													"description": "Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.",
+													"type": "object",
+													"nullable": true,
+													"properties": {
+														"counts": {
+															"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+															"type": "object",
+															"properties": {
+																"failed": {
+																	"type": "integer"
+																},
+																"not_recorded": {
+																	"type": "integer"
+																},
+																"pending": {
+																	"type": "integer"
+																},
+																"running": {
+																	"type": "integer"
+																},
+																"skipped": {
+																	"type": "integer"
+																},
+																"succeeded": {
+																	"type": "integer"
+																},
+																"total": {
+																	"type": "integer"
+																}
+															},
+															"required": [
+																"total",
+																"pending",
+																"running",
+																"succeeded",
+																"failed",
+																"skipped",
+																"not_recorded"
+															]
+														},
+														"done": {
+															"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+															"type": "boolean"
+														},
+														"stages": {
+															"type": "object",
+															"properties": {
+																"content": {
+																	"properties": {
+																		"counts": {
+																			"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																			"type": "object",
+																			"properties": {
+																				"failed": {
+																					"type": "integer"
+																				},
+																				"not_recorded": {
+																					"type": "integer"
+																				},
+																				"pending": {
+																					"type": "integer"
+																				},
+																				"running": {
+																					"type": "integer"
+																				},
+																				"skipped": {
+																					"type": "integer"
+																				},
+																				"succeeded": {
+																					"type": "integer"
+																				},
+																				"total": {
+																					"type": "integer"
+																				}
+																			},
+																			"required": [
+																				"total",
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped",
+																				"not_recorded"
+																			]
+																		},
+																		"finished_at": {
+																			"description": "When the stage's last step finished. Null until the stage is done.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"started_at": {
+																			"description": "When the stage's first step started.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"status": {
+																			"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																			"type": "string",
+																			"enum": [
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped"
+																			]
+																		}
+																	},
+																	"required": [
+																		"status",
+																		"started_at",
+																		"finished_at",
+																		"counts"
+																	],
+																	"type": "object"
+																},
+																"enrichment": {
+																	"type": "object",
+																	"properties": {
+																		"counts": {
+																			"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																			"type": "object",
+																			"properties": {
+																				"failed": {
+																					"type": "integer"
+																				},
+																				"not_recorded": {
+																					"type": "integer"
+																				},
+																				"pending": {
+																					"type": "integer"
+																				},
+																				"running": {
+																					"type": "integer"
+																				},
+																				"skipped": {
+																					"type": "integer"
+																				},
+																				"succeeded": {
+																					"type": "integer"
+																				},
+																				"total": {
+																					"type": "integer"
+																				}
+																			},
+																			"required": [
+																				"total",
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped",
+																				"not_recorded"
+																			]
+																		},
+																		"finished_at": {
+																			"description": "When the stage's last step finished. Null until the stage is done.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"started_at": {
+																			"description": "When the stage's first step started.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"status": {
+																			"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																			"type": "string",
+																			"enum": [
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped"
+																			]
+																		}
+																	},
+																	"required": [
+																		"status",
+																		"started_at",
+																		"finished_at",
+																		"counts"
+																	]
+																},
+																"indicators": {
+																	"type": "object",
+																	"properties": {
+																		"counts": {
+																			"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																			"type": "object",
+																			"properties": {
+																				"failed": {
+																					"type": "integer"
+																				},
+																				"not_recorded": {
+																					"type": "integer"
+																				},
+																				"pending": {
+																					"type": "integer"
+																				},
+																				"running": {
+																					"type": "integer"
+																				},
+																				"skipped": {
+																					"type": "integer"
+																				},
+																				"succeeded": {
+																					"type": "integer"
+																				},
+																				"total": {
+																					"type": "integer"
+																				}
+																			},
+																			"required": [
+																				"total",
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped",
+																				"not_recorded"
+																			]
+																		},
+																		"finished_at": {
+																			"description": "When the stage's last step finished. Null until the stage is done.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"started_at": {
+																			"description": "When the stage's first step started.",
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"status": {
+																			"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																			"type": "string",
+																			"enum": [
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped"
+																			]
+																		}
+																	},
+																	"required": [
+																		"status",
+																		"started_at",
+																		"finished_at",
+																		"counts"
+																	]
+																}
+															},
+															"required": [
+																"content",
+																"indicators",
+																"enrichment"
+															]
+														},
+														"updated_at": {
+															"description": "When the article's processing last changed.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"done",
+														"updated_at",
+														"counts",
+														"stages"
+													]
 												},
 												"published_at": {
 													"type": "string",
@@ -397768,7 +398939,8 @@
 												"source_count",
 												"indicator_extraction_status",
 												"relevance",
-												"relevance_coverage"
+												"relevance_coverage",
+												"processing"
 											]
 										},
 										"success": {
@@ -398075,10 +399247,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles",
-				"x-fern-sdk-method-name": "mark-read",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-signals.articles",
-				"x-forge-method-name": "mark-read",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -398163,6 +399335,279 @@
 					"cloudforce-one.read",
 					"cloudforce-one.write"
 				]
+			}
+		},
+		"/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing": {
+			"get": {
+				"operationId": "rssArticleProcessingGet",
+				"summary": "Get Threat Signals article processing",
+				"description": "Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "article_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"description": "Threat Signals article UUID",
+							"type": "string",
+							"format": "uuid"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Threat Signals response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"properties": {
+												"counts": {
+													"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+													"type": "object",
+													"properties": {
+														"failed": {
+															"type": "integer"
+														},
+														"not_recorded": {
+															"type": "integer"
+														},
+														"pending": {
+															"type": "integer"
+														},
+														"running": {
+															"type": "integer"
+														},
+														"skipped": {
+															"type": "integer"
+														},
+														"succeeded": {
+															"type": "integer"
+														},
+														"total": {
+															"type": "integer"
+														}
+													},
+													"required": [
+														"total",
+														"pending",
+														"running",
+														"succeeded",
+														"failed",
+														"skipped",
+														"not_recorded"
+													]
+												},
+												"done": {
+													"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+													"type": "boolean"
+												},
+												"stages": {
+													"description": "content, indicators and enrichment, in that order.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"counts": {
+																"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																"type": "object",
+																"properties": {
+																	"failed": {
+																		"type": "integer"
+																	},
+																	"not_recorded": {
+																		"type": "integer"
+																	},
+																	"pending": {
+																		"type": "integer"
+																	},
+																	"running": {
+																		"type": "integer"
+																	},
+																	"skipped": {
+																		"type": "integer"
+																	},
+																	"succeeded": {
+																		"type": "integer"
+																	},
+																	"total": {
+																		"type": "integer"
+																	}
+																},
+																"required": [
+																	"total",
+																	"pending",
+																	"running",
+																	"succeeded",
+																	"failed",
+																	"skipped",
+																	"not_recorded"
+																]
+															},
+															"finished_at": {
+																"description": "When the stage's last step finished. Null until the stage is done.",
+																"type": "string",
+																"nullable": true
+															},
+															"stage": {
+																"type": "string",
+																"enum": [
+																	"content",
+																	"indicators",
+																	"enrichment"
+																]
+															},
+															"started_at": {
+																"description": "When the stage's first step started.",
+																"type": "string",
+																"nullable": true
+															},
+															"status": {
+																"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																"type": "string",
+																"enum": [
+																	"pending",
+																	"running",
+																	"succeeded",
+																	"failed",
+																	"skipped"
+																]
+															},
+															"steps": {
+																"description": "In the order they started.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"finished_at": {
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"key": {
+																			"description": "The custom skill ID for skill steps; empty otherwise.",
+																			"type": "string"
+																		},
+																		"started_at": {
+																			"type": "string",
+																			"nullable": true
+																		},
+																		"status": {
+																			"description": "pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded.",
+																			"type": "string",
+																			"enum": [
+																				"pending",
+																				"running",
+																				"succeeded",
+																				"failed",
+																				"skipped",
+																				"not_recorded"
+																			]
+																		},
+																		"step": {
+																			"description": "content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"step",
+																		"key",
+																		"status",
+																		"started_at",
+																		"finished_at"
+																	],
+																	"type": "object"
+																}
+															}
+														},
+														"required": [
+															"status",
+															"started_at",
+															"finished_at",
+															"counts",
+															"stage",
+															"steps"
+														],
+														"type": "object"
+													}
+												},
+												"updated_at": {
+													"description": "When the article's processing last changed.",
+													"type": "string"
+												}
+											},
+											"required": [
+												"done",
+												"updated_at",
+												"counts",
+												"stages"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/cloudforce-one-events_ApiV4ClientError"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Threat Signals"
+				],
+				"x-api-token-group": [
+					"Cloudforce One Write",
+					"Cloudforce One Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles.processing",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "cloudforce-one.threat-signals.articles.processing",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"cloudforce-one.read",
+					"cloudforce-one.write"
+				],
+				"x-stability": "beta"
 			}
 		},
 		"/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess": {
@@ -402121,10 +403566,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-signals.feeds",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-signals.feeds",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -404596,10 +406041,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "cloudforce-one.threat-signals.skills",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "cloudforce-one.threat-signals.skills",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
 					"cloudforce-one.write"
 				]
@@ -408498,6 +409943,413 @@
 				"x-forge-group-name": "containers.registries.credentials",
 				"x-forge-method-name": "generate"
 			}
+		},
+		"/accounts/{account_id}/containers/snapshots": {
+			"get": {
+				"operationId": "listSnapshots",
+				"summary": "List snapshots",
+				"description": "Lists the account's snapshots in a managed registry, by application and newest\nfirst within each. A new snapshot can take up to a minute to appear, and a\ndeleted one to disappear.\n",
+				"parameters": [
+					{
+						"name": "application_id",
+						"in": "query",
+						"description": "Only list the snapshots of this application.",
+						"schema": {
+							"type": "string",
+							"pattern": "^[A-Za-z0-9._-]{1,128}$"
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Maximum number of snapshots to return. Defaults to 100.",
+						"schema": {
+							"type": "integer",
+							"maximum": 1000,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "page_token",
+						"in": "query",
+						"description": "Opaque token from a previous response to retrieve the next page.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "jurisdiction",
+						"in": "query",
+						"description": "The jurisdiction of the managed registry to list. Without it, the default managed registry is listed.",
+						"schema": {
+							"$ref": "#/components/schemas/cc_SnapshotRegistryJurisdiction"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "A page of the account's snapshots.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cc_V4BaseResponse"
+										},
+										{
+											"properties": {
+												"result": {
+													"$ref": "#/components/schemas/cc_ListSnapshots"
+												},
+												"result_info": {
+													"$ref": "#/components/schemas/cc_V4PaginatedResultInfo"
+												}
+											},
+											"required": [
+												"result",
+												"result_info"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request that contains a specific constant code and details object about the error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "The account does not have the required capability for this operation.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "An internal error has occurred.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "The account's snapshots are still being indexed. Retry later.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Snapshots"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-pagination": {
+					"cursor": "$request.page_token",
+					"next_cursor": "$response.result_info.next_page_token",
+					"results": "$response.result"
+				},
+				"x-fern-sdk-group-name": "containers.snapshots",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "containers.snapshots",
+				"x-forge-method-name": "list"
+			},
+			"parameters": [
+				{
+					"$ref": "#/components/parameters/cc_AccountId"
+				}
+			]
+		},
+		"/accounts/{account_id}/containers/snapshots/{snapshot_id}": {
+			"delete": {
+				"operationId": "deleteSnapshot",
+				"summary": "Delete a snapshot",
+				"description": "Deletes a snapshot and its data from the managed registry it was saved in.\nA snapshot can't be deleted while other snapshots are built on it, or while\na container lazy loads it.\n",
+				"parameters": [
+					{
+						"name": "snapshot_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/cc_SnapshotID"
+						}
+					},
+					{
+						"name": "jurisdiction",
+						"in": "query",
+						"description": "The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry.",
+						"schema": {
+							"$ref": "#/components/schemas/cc_SnapshotRegistryJurisdiction"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The snapshot was deleted.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cc_V4BaseResponse"
+										},
+										{
+											"properties": {
+												"result": {
+													"$ref": "#/components/schemas/cc_DeletedSnapshot"
+												}
+											},
+											"required": [
+												"result"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request that contains a specific constant code and details object about the error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "The account does not have the required capability for this operation.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "The snapshot does not exist.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "The snapshot has children, or a container is lazy loading it.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "An internal error has occurred.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Snapshots"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "containers.snapshots",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "containers.snapshots",
+				"x-forge-method-name": "delete",
+				"x-forge-require-confirmation": "This operation permanently deletes the snapshot and its data. It can't be undone."
+			},
+			"get": {
+				"operationId": "getSnapshot",
+				"summary": "Get a snapshot",
+				"description": "Returns a snapshot from the managed registry it was saved in.",
+				"parameters": [
+					{
+						"name": "snapshot_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/cc_SnapshotID"
+						}
+					},
+					{
+						"name": "jurisdiction",
+						"in": "query",
+						"description": "The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read.",
+						"schema": {
+							"$ref": "#/components/schemas/cc_SnapshotRegistryJurisdiction"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The snapshot.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cc_V4BaseResponse"
+										},
+										{
+											"properties": {
+												"result": {
+													"$ref": "#/components/schemas/cc_Snapshot"
+												}
+											},
+											"required": [
+												"result"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request that contains a specific constant code and details object about the error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "The account does not have the required capability for this operation.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "The snapshot does not exist.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "An internal error has occurred.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/cc_V4BaseErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Snapshots"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "containers.snapshots",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "containers.snapshots",
+				"x-forge-method-name": "get"
+			},
+			"parameters": [
+				{
+					"$ref": "#/components/parameters/cc_AccountId"
+				}
+			]
 		},
 		"/accounts/{account_id}/containers/usage": {
 			"get": {
@@ -424392,11 +426244,20 @@
 									"allowed_to_leave": {
 										"$ref": "#/components/schemas/teams-devices_allowed_to_leave"
 									},
+									"always_exclude": {
+										"$ref": "#/components/schemas/teams-devices_always_exclude_request"
+									},
+									"always_include": {
+										"$ref": "#/components/schemas/teams-devices_always_include_request"
+									},
 									"auto_connect": {
 										"$ref": "#/components/schemas/teams-devices_auto_connect"
 									},
 									"captive_portal": {
 										"$ref": "#/components/schemas/teams-devices_captive_portal"
+									},
+									"description": {
+										"$ref": "#/components/schemas/teams-devices_schemas-description-request"
 									},
 									"disable_auto_fallback": {
 										"$ref": "#/components/schemas/teams-devices_disable_auto_fallback"
@@ -424437,6 +426298,9 @@
 									"service_mode_v2": {
 										"$ref": "#/components/schemas/teams-devices_service_mode_v2"
 									},
+									"speed_test_settings": {
+										"$ref": "#/components/schemas/teams-devices_speed_test_settings_request"
+									},
 									"support_url": {
 										"$ref": "#/components/schemas/teams-devices_support_url"
 									},
@@ -424450,7 +426314,7 @@
 										"$ref": "#/components/schemas/teams-devices_uninstall_protection"
 									},
 									"virtual_networks": {
-										"$ref": "#/components/schemas/teams-devices_virtual_networks"
+										"$ref": "#/components/schemas/teams-devices_virtual_networks_update_request"
 									}
 								}
 							}
@@ -424534,6 +426398,12 @@
 									"allowed_to_leave": {
 										"$ref": "#/components/schemas/teams-devices_allowed_to_leave"
 									},
+									"always_exclude": {
+										"$ref": "#/components/schemas/teams-devices_always_exclude_request"
+									},
+									"always_include": {
+										"$ref": "#/components/schemas/teams-devices_always_include_request"
+									},
 									"auto_connect": {
 										"$ref": "#/components/schemas/teams-devices_auto_connect"
 									},
@@ -424580,7 +426450,7 @@
 										"$ref": "#/components/schemas/teams-devices_exclude_office_ips"
 									},
 									"fallback_domains": {
-										"$ref": "#/components/schemas/teams-devices_fallback_domains"
+										"$ref": "#/components/schemas/teams-devices_fallback_domains_request"
 									},
 									"global_acceleration": {
 										"$ref": "#/components/schemas/teams-devices_global_acceleration"
@@ -424618,6 +426488,9 @@
 									},
 									"service_mode_v2": {
 										"$ref": "#/components/schemas/teams-devices_service_mode_v2"
+									},
+									"speed_test_settings": {
+										"$ref": "#/components/schemas/teams-devices_speed_test_settings_request"
 									},
 									"support_url": {
 										"$ref": "#/components/schemas/teams-devices_support_url"
@@ -424861,6 +426734,12 @@
 									"allowed_to_leave": {
 										"$ref": "#/components/schemas/teams-devices_allowed_to_leave"
 									},
+									"always_exclude": {
+										"$ref": "#/components/schemas/teams-devices_always_exclude_request"
+									},
+									"always_include": {
+										"$ref": "#/components/schemas/teams-devices_always_include_request"
+									},
 									"auto_connect": {
 										"$ref": "#/components/schemas/teams-devices_auto_connect"
 									},
@@ -424874,7 +426753,7 @@
 										"$ref": "#/components/schemas/teams-devices_default"
 									},
 									"description": {
-										"$ref": "#/components/schemas/teams-devices_schemas-description"
+										"$ref": "#/components/schemas/teams-devices_schemas-description-request"
 									},
 									"disable_auto_fallback": {
 										"$ref": "#/components/schemas/teams-devices_disable_auto_fallback"
@@ -424925,6 +426804,9 @@
 									"precedence": {
 										"$ref": "#/components/schemas/teams-devices_precedence"
 									},
+									"profile_type": {
+										"$ref": "#/components/schemas/teams-devices_profile_type"
+									},
 									"register_interface_ip_with_dns": {
 										"$ref": "#/components/schemas/teams-devices_register_interface_ip_with_dns"
 									},
@@ -424933,6 +426815,9 @@
 									},
 									"service_mode_v2": {
 										"$ref": "#/components/schemas/teams-devices_service_mode_v2"
+									},
+									"speed_test_settings": {
+										"$ref": "#/components/schemas/teams-devices_speed_test_settings_request"
 									},
 									"support_url": {
 										"$ref": "#/components/schemas/teams-devices_support_url"
@@ -424947,7 +426832,7 @@
 										"$ref": "#/components/schemas/teams-devices_uninstall_protection"
 									},
 									"virtual_networks": {
-										"$ref": "#/components/schemas/teams-devices_virtual_networks"
+										"$ref": "#/components/schemas/teams-devices_virtual_networks_update_request"
 									}
 								}
 							}
@@ -425176,7 +427061,8 @@
 								"type": "array",
 								"items": {
 									"$ref": "#/components/schemas/teams-devices_split_tunnel_request"
-								}
+								},
+								"nullable": true
 							}
 						}
 					}
@@ -425400,10 +427286,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"type": "array",
-								"items": {
-									"$ref": "#/components/schemas/teams-devices_fallback_domain"
-								}
+								"$ref": "#/components/schemas/teams-devices_fallback_domains_request"
 							}
 						}
 					}
@@ -425550,7 +427433,8 @@
 								"type": "array",
 								"items": {
 									"$ref": "#/components/schemas/teams-devices_split_tunnel_include_request"
-								}
+								},
+								"nullable": true
 							}
 						}
 					}
@@ -425753,7 +427637,8 @@
 								"type": "array",
 								"items": {
 									"$ref": "#/components/schemas/teams-devices_split_tunnel_request"
-								}
+								},
+								"nullable": true
 							}
 						}
 					}
@@ -425953,10 +427838,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"type": "array",
-								"items": {
-									"$ref": "#/components/schemas/teams-devices_fallback_domain"
-								}
+								"$ref": "#/components/schemas/teams-devices_fallback_domains_request"
 							}
 						}
 					}
@@ -426087,7 +427969,8 @@
 								"type": "array",
 								"items": {
 									"$ref": "#/components/schemas/teams-devices_split_tunnel_include_request"
-								}
+								},
+								"nullable": true
 							}
 						}
 					}
@@ -496866,7 +498749,7 @@
 			"post": {
 				"operationId": "createAccountVulnerabilityDiscoveryScan",
 				"summary": "Create scan",
-				"description": "Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted.",
+				"description": "Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/managed-defense-vulnerability-discovery_OptionalIdempotencyKey"
@@ -532689,7 +534572,7 @@
 			"post": {
 				"operationId": "registrar-domain-registration-create",
 				"summary": "Create Registration",
-				"description": "Starts a domain registration workflow. This is a billable operation — successful\nregistration charges the account's default payment method. All successful\ndomain registrations are non-refundable — once the workflow completes with\n`state: succeeded`, the charge cannot be reversed.\n\n### Prerequisites\n- The account must have a billing profile with a valid default payment method.\n  Set this up at `https://dash.cloudflare.com/{account_id}/billing/payment-info`.\n- The account must not already be at the maximum supported domain limit.\n  A single account may own up to 500 domains in total across registrations\n  created through either the dashboard or this API.\n- The domain must be on a supported extension for programmatic registration.\n- Use `POST /domain-check` immediately before calling this endpoint to confirm\n  real-time availability and pricing.\n\n### Supported extensions\n\nThis API supports programmatic registration for all extensions supported by\nthe dashboard experience, with the following exceptions:\n\n`giving`, `mom`, `inc`, `lol`, `sh`, `link`, `cc`, `new`\n\nCloudflare Registrar supports 400+ extensions in the dashboard. Extensions\nlisted above can be registered at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Express mode\nThe only required field is `domain_name`. If `contacts` is omitted, the system\nuses the account's default address book entry as the registrant. If no default\nexists and no contact is provided, the request fails. Set up a default address\nbook entry and accept the required agreement at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Defaults\n- `years`: defaults to the extension's minimum registration period (1 year for\n  most extensions, but varies — for example, `.ai` (if supported) requires a minimum of 2 years).\n- `auto_renew`: defaults to `false`. Setting it to `true` is an explicit\n  opt-in authorizing Cloudflare to charge the account's default payment\n  method up to 30 days before domain expiry to renew the registration.\n  Renewal pricing may change over time based on registry pricing.\n- `privacy_mode`: defaults to `redaction`.\n\n### Premium domains\nPremium domain registration is not currently supported by this API.\nIf `POST /domain-check` returns `tier: premium`, do not call this\nendpoint for that domain.\n\n### Response behavior\nBy default, the server holds the connection for a bounded, server-defined\namount of time while the registration completes. Most registrations finish\nwithin this window and return `201 Created` with a completed workflow status.\n\nIf the registration is still processing after this synchronous wait window,\nthe server returns `202 Accepted`. Poll the URL in `links.self` to track progress.\n\nTo skip the wait and receive an immediate `202`, send `Prefer: respond-async`.\n",
+				"description": "Starts a domain registration workflow. This is a billable operation — successful\nregistration charges the account's default payment method. All successful\ndomain registrations are non-refundable — once the workflow completes with\n`state: succeeded`, the charge cannot be reversed.\n\n### Prerequisites\n- The account must have a billing profile with a valid default payment method.\n  Set this up at `https://dash.cloudflare.com/{account_id}/billing/payment-info`.\n- The account must not already be at the maximum supported domain limit.\n  A single account may own up to 500 domains in total across registrations\n  created through either the dashboard or this API.\n- The domain must be on a supported extension for programmatic registration.\n- Use `POST /domain-check` immediately before calling this endpoint to confirm\n  real-time availability and pricing.\n\n### Supported extensions\n\nThis API supports programmatic registration for all extensions supported by\nthe dashboard experience.\n\n### Express mode\nThe only required field is `domain_name`. If `contacts` is omitted, the system\nuses the account's default address book entry as the registrant. If no default\nexists and no contact is provided, the request fails. Set up a default address\nbook entry and accept the required agreement at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Defaults\n- `years`: defaults to the extension's minimum registration period (1 year for\n  most extensions, but varies — for example, `.ai` (if supported) requires a minimum of 2 years).\n- `auto_renew`: defaults to `false`. Setting it to `true` is an explicit\n  opt-in authorizing Cloudflare to charge the account's default payment\n  method up to 30 days before domain expiry to renew the registration.\n  Renewal pricing may change over time based on registry pricing.\n- `privacy_mode`: defaults to `redaction`.\n\n### Premium domains\nPremium domain registration is not currently supported by this API.\nIf `POST /domain-check` returns `tier: premium`, do not call this\nendpoint for that domain.\n\n### Response behavior\nBy default, the server holds the connection for a bounded, server-defined\namount of time while the registration completes. Most registrations finish\nwithin this window and return `201 Created` with a completed workflow status.\n\nIf the registration is still processing after this synchronous wait window,\nthe server returns `202 Accepted`. Poll the URL in `links.self` to track progress.\n\nTo skip the wait and receive an immediate `202`, send `Prefer: respond-async`.\n",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -598183,8 +600066,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
-					"IAM Test - Granular Workers Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -603873,8 +605754,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
-					"IAM Test - Granular Workers Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -604198,8 +606077,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
-					"IAM Test - Granular Workers Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -604592,8 +606469,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
-					"IAM Test - Granular Workers Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -604964,8 +606839,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
-					"IAM Test - Granular Workers Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -605905,7 +607778,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -606357,7 +608229,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -607003,7 +608874,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -607881,7 +609751,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -609320,7 +611189,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -610661,7 +612529,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -611023,7 +612890,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -612356,7 +614222,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -612685,7 +614550,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -613056,7 +614920,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -613326,7 +615189,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -614513,7 +616375,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -614837,7 +616698,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -615986,7 +617846,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -616598,7 +618457,6 @@
 					"Individual Workers Editor",
 					"Individual Workers Content Read-Only",
 					"Individual Workers Admin",
-					"Granular Workers Scripts Read",
 					"Workers Tail Read",
 					"Workers Scripts Write",
 					"Workers Scripts Read"
@@ -766702,7 +768560,6 @@
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Access: Mutual TLS Certificates Write",
 					"Access: Organizations, Identity Providers, and Groups Write",
 					"Zone Settings Write",
@@ -766729,9 +768586,7 @@
 					"Firewall Services Read",
 					"DNS Write",
 					"Apps Write",
-					"Analytics Read",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Analytics Read"
 				],
 				"x-cfPermissionsRequired": {
 					"enum": [
@@ -766984,19 +768839,14 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Revoke",
 					"Access: Apps Read",
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767088,11 +768938,9 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767165,11 +769013,9 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767239,16 +769085,12 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767345,11 +769187,9 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767422,11 +769262,9 @@
 					"Zone-Level Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767496,16 +769334,12 @@
 					"Zone-Level Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767579,11 +769413,9 @@
 					"Zone-Level Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767655,16 +769487,12 @@
 					"Zone-Level Access policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767788,11 +769616,9 @@
 					"Zone-Level Access policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767872,11 +769698,9 @@
 					"Zone-Level Access policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -767954,16 +769778,12 @@
 					"Zone-Level Access policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Read",
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Policies Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -768095,11 +769915,9 @@
 					"Zone-Level Access policies"
 				],
 				"x-api-token-group": [
-					"Individual Access Policy Admin",
 					"Access: Policies Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -768171,14 +769989,11 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Revoke",
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Revoke",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -768343,11 +770158,9 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps and Policies Write",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -768419,16 +770232,12 @@
 					"Zone-Level Access applications"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -768496,16 +770305,12 @@
 					"Zone-Level Access short-lived certificate CAs"
 				],
 				"x-api-token-group": [
-					"Individual Access App Read",
-					"Individual Access App Admin",
 					"Access: Apps Write",
 					"Access: Apps Read",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
 					"Zero Trust Read",
-					"Zero Trust Write",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Zero Trust Write"
 				],
 				"x-fern-availability": "deprecated",
 				"x-fern-ignore": true,
@@ -769522,8 +771327,6 @@
 					"Zone-Level Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -769603,7 +771406,6 @@
 					"Zone-Level Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -769678,7 +771480,6 @@
 					"Zone-Level Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -769750,8 +771551,6 @@
 					"Zone-Level Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Read",
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Access: Identity Providers Read",
 					"Zero Trust Read",
@@ -769839,7 +771638,6 @@
 					"Zone-Level Access identity providers"
 				],
 				"x-api-token-group": [
-					"Individual Access Identity Provider Admin",
 					"Access: Identity Providers Write",
 					"Zero Trust Write",
 					"Access: Organizations, Identity Providers, and Groups Write"
@@ -770259,8 +772057,6 @@
 					"Zone-Level Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Read",
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Access: Service Tokens Read",
 					"Zero Trust Read",
@@ -770359,7 +772155,6 @@
 					"Zone-Level Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -770431,7 +772226,6 @@
 					"Zone-Level Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -770501,8 +772295,6 @@
 					"Zone-Level Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Read",
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Access: Service Tokens Read",
 					"Zero Trust Read",
@@ -770606,7 +772398,6 @@
 					"Zone-Level Access service tokens"
 				],
 				"x-api-token-group": [
-					"Individual Access Service Token Admin",
 					"Access: Service Tokens Write",
 					"Zero Trust Write"
 				],
@@ -783495,7 +785286,6 @@
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Access: Mutual TLS Certificates Write",
 					"Access: Organizations, Identity Providers, and Groups Write",
 					"Zone Settings Write",
@@ -783522,9 +785312,7 @@
 					"Firewall Services Read",
 					"DNS Write",
 					"Apps Write",
-					"Analytics Read",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Analytics Read"
 				],
 				"x-cfPermissionsRequired": {
 					"enum": [
@@ -796099,7 +797887,6 @@
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Access: Mutual TLS Certificates Write",
 					"Access: Organizations, Identity Providers, and Groups Write",
 					"Zone Settings Write",
@@ -796126,9 +797913,7 @@
 					"Firewall Services Read",
 					"DNS Write",
 					"Apps Write",
-					"Analytics Read",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Analytics Read"
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "zones.holds",
@@ -798533,7 +800318,6 @@
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Access: Mutual TLS Certificates Write",
 					"Access: Organizations, Identity Providers, and Groups Write",
 					"Zone Settings Write",
@@ -798560,9 +800344,7 @@
 					"Firewall Services Read",
 					"DNS Write",
 					"Apps Write",
-					"Analytics Read",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Analytics Read"
 				],
 				"x-cfPermissionsRequired": {
 					"enum": [
@@ -802533,7 +804315,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -802658,8 +804439,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -802790,7 +804569,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -809752,7 +811530,6 @@
 					"Access: Apps and Policies Revoke",
 					"Access: Apps and Policies Write",
 					"Access: Apps and Policies Read",
-					"Access: Apps and Policies Revoke",
 					"Access: Mutual TLS Certificates Write",
 					"Access: Organizations, Identity Providers, and Groups Write",
 					"Zone Settings Write",
@@ -809779,9 +811556,7 @@
 					"Firewall Services Read",
 					"DNS Write",
 					"Apps Write",
-					"Analytics Read",
-					"Access: Apps and Policies Write",
-					"Access: Apps and Policies Read"
+					"Analytics Read"
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "page-rules",
@@ -811899,8 +813674,6 @@
 					"Account Rulesets Read",
 					"Account Rulesets Write",
 					"Logs Write",
-					"Logs Read",
-					"Logs Write",
 					"Logs Read"
 				],
 				"x-cfPlanAvailability": {
@@ -812031,7 +813804,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812147,7 +813919,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812280,8 +814051,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -812421,7 +814190,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812538,7 +814306,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812660,7 +814427,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812783,7 +814549,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -812918,8 +814683,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -813068,7 +814831,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -813209,8 +814971,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -813389,8 +815149,6 @@
 					"Account Rulesets Read",
 					"Account Rulesets Write",
 					"Logs Write",
-					"Logs Read",
-					"Logs Write",
 					"Logs Read"
 				],
 				"x-cfPlanAvailability": {
@@ -813550,8 +815308,6 @@
 					"Account Rulesets Read",
 					"Account Rulesets Write",
 					"Logs Write",
-					"Logs Read",
-					"Logs Write",
 					"Logs Read"
 				],
 				"x-cfPlanAvailability": {
@@ -813692,7 +815448,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -813827,8 +815582,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -813996,8 +815749,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -817996,7 +819747,7 @@
 			"patch": {
 				"operationId": "zone-cache-settings-change-aegis-setting",
 				"summary": "Change aegis setting",
-				"description": "Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.",
+				"description": "Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.\n\nSend a `value` with every request:\n\n- `enabled: false` turns Aegis off and removes its `pool_id`, whatever else the request sets.\n- A `pool_id` sets the pool, which must belong to your account. Send `enabled: true` with it. Currently a `pool_id` without `enabled` also turns Aegis on while it's off, but don't rely on that: it may be rejected in the future.\n- A request without `pool_id` is rejected unless it sends `enabled: false` to turn Aegis off.",
 				"parameters": [
 					{
 						"name": "zone_id",
@@ -829804,7 +831555,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -829929,8 +831679,6 @@
 					"Account WAF Read",
 					"Account Rulesets Read",
 					"Account Rulesets Write",
-					"Logs Write",
-					"Logs Read",
 					"Logs Write",
 					"Logs Read"
 				],
@@ -830061,7 +831809,6 @@
 					"Zone WAF Write",
 					"Account WAF Write",
 					"Account Rulesets Write",
-					"Logs Write",
 					"Logs Write"
 				],
 				"x-cfPlanAvailability": {
@@ -834046,6 +835793,9 @@
 				},
 				"registries.credentials": {
 					"description": "Generate image registry credentials"
+				},
+				"snapshots": {
+					"description": "Manage Containers snapshots"
 				}
 			}
 		},

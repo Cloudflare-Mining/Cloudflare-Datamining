@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/cloudforce-one/events/{dataset_id}/delete": {
 		"operationId": "delete_LegacyEventDelete",
 		"summary": "Delete events (legacy)",
-		"description": "Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.",
+		"description": "Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -222,10 +222,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-		"x-fern-sdk-method-name": "delete",
+		"x-fern-sdk-method-name": "bulk-delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events",
-		"x-forge-method-name": "delete",
+		"x-forge-method-name": "bulk-delete",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -4331,10 +4331,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -4473,10 +4473,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.legacy.raw",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events.legacy.raw",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -4718,10 +4718,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.queries",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events.queries",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -4946,10 +4946,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events",
-		"x-fern-sdk-method-name": "bulk-update",
+		"x-fern-sdk-method-name": "bulk-edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events",
-		"x-forge-method-name": "bulk-update",
+		"x-forge-method-name": "bulk-edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]

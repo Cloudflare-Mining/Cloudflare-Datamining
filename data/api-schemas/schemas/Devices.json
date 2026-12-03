@@ -227,7 +227,7 @@
 														"x-auditable": true
 													},
 													"description": {
-														"description": "A description of the policy.",
+														"description": "A description of the profile.",
 														"type": "string",
 														"example": "Policy for test teams.",
 														"maxLength": 500,
@@ -653,7 +653,7 @@
 														"x-auditable": true
 													},
 													"profile_type": {
-														"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+														"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 														"type": "string",
 														"example": "warp",
 														"default": "warp",
@@ -3189,27 +3189,42 @@
 														"1": {
 															"description": "Override code that is valid for 1 hour.",
 															"type": "string",
-															"example": "9106681"
+															"example": "9106681",
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
 														},
 														"3": {
 															"description": "Override code that is valid for 3 hours.",
 															"type": "string",
-															"example": "5356247"
+															"example": "5356247",
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
 														},
 														"6": {
 															"description": "Override code that is valid for 6 hours.",
 															"type": "string",
-															"example": "9478972"
+															"example": "9478972",
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
 														},
 														"12": {
 															"description": "Override code that is valid for 12 hour2.",
 															"type": "string",
-															"example": "3424359"
+															"example": "3424359",
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
 														},
 														"24": {
 															"description": "Override code that is valid for 24 hour.2.",
 															"type": "string",
-															"example": "2887634"
+															"example": "2887634",
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
 														}
 													}
 												}
@@ -3360,7 +3375,7 @@
 				"in": "query",
 				"description": "Filter profiles by client type. When omitted, only WARP profiles are returned.",
 				"schema": {
-					"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+					"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 					"type": "string",
 					"example": "warp",
 					"default": "warp",
@@ -3574,7 +3589,7 @@
 														"x-auditable": true
 													},
 													"description": {
-														"description": "A description of the policy.",
+														"description": "A description of the profile.",
 														"type": "string",
 														"example": "Policy for test teams.",
 														"maxLength": 500,
@@ -4000,7 +4015,7 @@
 														"x-auditable": true
 													},
 													"profile_type": {
-														"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+														"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 														"type": "string",
 														"example": "warp",
 														"default": "warp",
@@ -4421,6 +4436,13 @@
 													"example": true,
 													"x-auditable": true
 												},
+												"description": {
+													"description": "A description of the profile.",
+													"type": "string",
+													"example": "Policy for test teams.",
+													"maxLength": 500,
+													"x-auditable": true
+												},
 												"disable_auto_fallback": {
 													"description": "If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.",
 													"type": "boolean",
@@ -4821,7 +4843,7 @@
 													"x-auditable": true
 												},
 												"profile_type": {
-													"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+													"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 													"type": "string",
 													"example": "warp",
 													"default": "warp",
@@ -5252,7 +5274,7 @@
 													"x-auditable": true
 												},
 												"description": {
-													"description": "A description of the policy.",
+													"description": "A description of the profile.",
 													"type": "string",
 													"example": "Policy for test teams.",
 													"maxLength": 500,
@@ -5678,7 +5700,7 @@
 													"x-auditable": true
 												},
 												"profile_type": {
-													"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+													"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 													"type": "string",
 													"example": "warp",
 													"default": "warp",
@@ -8126,6 +8148,28 @@
 								"default": true,
 								"x-auditable": true
 							},
+							"always_exclude": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
+							"always_include": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
 							"auto_connect": {
 								"description": "The amount of time in seconds to reconnect after having been disabled.",
 								"type": "number",
@@ -8138,6 +8182,14 @@
 								"type": "number",
 								"example": 180,
 								"default": 180,
+								"x-auditable": true
+							},
+							"description": {
+								"description": "A description of the profile. Set to null to unset.",
+								"type": "string",
+								"example": "Policy for test teams.",
+								"maxLength": 500,
+								"nullable": true,
 								"x-auditable": true
 							},
 							"disable_auto_fallback": {
@@ -8192,59 +8244,34 @@
 								"description": "List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Exclude testing domains from the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -8329,59 +8356,34 @@
 								"description": "List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Include testing domains in the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -8433,6 +8435,14 @@
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
+							"speed_test_settings": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "object",
+								"additionalProperties": true,
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
 							"support_url": {
 								"description": "The URL to launch when the Send Feedback button is clicked.",
 								"type": "string",
@@ -8461,7 +8471,7 @@
 								"x-auditable": true
 							},
 							"virtual_networks": {
-								"description": "Virtual network access settings for the device.",
+								"description": "Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.",
 								"type": "object",
 								"properties": {
 									"allowed": {
@@ -8487,11 +8497,7 @@
 									}
 								},
 								"additionalProperties": false,
-								"nullable": true,
-								"required": [
-									"allowed",
-									"default"
-								]
+								"nullable": true
 							}
 						}
 					}
@@ -8648,6 +8654,13 @@
 													"description": "Whether the policy will be applied to matching devices.",
 													"type": "boolean",
 													"example": true,
+													"x-auditable": true
+												},
+												"description": {
+													"description": "A description of the profile.",
+													"type": "string",
+													"example": "Policy for test teams.",
+													"maxLength": 500,
 													"x-auditable": true
 												},
 												"disable_auto_fallback": {
@@ -9050,7 +9063,7 @@
 													"x-auditable": true
 												},
 												"profile_type": {
-													"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+													"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 													"type": "string",
 													"example": "warp",
 													"default": "warp",
@@ -9335,6 +9348,28 @@
 								"default": true,
 								"x-auditable": true
 							},
+							"always_exclude": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
+							"always_include": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
 							"auto_connect": {
 								"description": "The amount of time in seconds to reconnect after having been disabled.",
 								"type": "number",
@@ -9383,10 +9418,11 @@
 								"x-auditable": true
 							},
 							"description": {
-								"description": "A description of the policy.",
+								"description": "A description of the profile. Set to null to unset.",
 								"type": "string",
 								"example": "Policy for test teams.",
 								"maxLength": 500,
+								"nullable": true,
 								"x-auditable": true
 							},
 							"disable_auto_fallback": {
@@ -9447,59 +9483,34 @@
 								"description": "List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Exclude testing domains from the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -9584,59 +9595,34 @@
 								"description": "List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Include testing domains in the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -9674,6 +9660,17 @@
 								"example": 100,
 								"x-auditable": true
 							},
+							"profile_type": {
+								"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
+								"type": "string",
+								"example": "warp",
+								"default": "warp",
+								"enum": [
+									"warp",
+									"browser_extension"
+								],
+								"x-auditable": true
+							},
 							"register_interface_ip_with_dns": {
 								"description": "Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.",
 								"type": "boolean",
@@ -9708,6 +9705,14 @@
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
+							"speed_test_settings": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "object",
+								"additionalProperties": true,
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
 							"support_url": {
 								"description": "The URL to launch when the Send Feedback button is clicked.",
 								"type": "string",
@@ -9736,7 +9741,7 @@
 								"x-auditable": true
 							},
 							"virtual_networks": {
-								"description": "Virtual network access settings for the device.",
+								"description": "Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.",
 								"type": "object",
 								"properties": {
 									"allowed": {
@@ -9762,11 +9767,7 @@
 									}
 								},
 								"additionalProperties": false,
-								"nullable": true,
-								"required": [
-									"allowed",
-									"default"
-								]
+								"nullable": true
 							}
 						}
 					}
@@ -9953,7 +9954,7 @@
 													"x-auditable": true
 												},
 												"description": {
-													"description": "A description of the policy.",
+													"description": "A description of the profile.",
 													"type": "string",
 													"example": "Policy for test teams.",
 													"maxLength": 500,
@@ -10379,7 +10380,7 @@
 													"x-auditable": true
 												},
 												"profile_type": {
-													"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+													"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 													"type": "string",
 													"example": "warp",
 													"default": "warp",
@@ -10954,6 +10955,28 @@
 								"default": true,
 								"x-auditable": true
 							},
+							"always_exclude": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
+							"always_include": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "array",
+								"items": {
+									"additionalProperties": true,
+									"type": "object"
+								},
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
+							},
 							"auto_connect": {
 								"description": "The amount of time in seconds to reconnect after having been disabled.",
 								"type": "number",
@@ -11068,59 +11091,34 @@
 								"description": "List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Exclude testing domains from the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Exclude testing domains from the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -11134,24 +11132,25 @@
 							"fallback_domains": {
 								"type": "array",
 								"items": {
-									"type": "object",
 									"properties": {
 										"description": {
-											"description": "A description of the fallback domain, displayed in the client UI.",
+											"description": "A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.",
 											"type": "string",
 											"example": "Domain bypass for local development",
 											"maxLength": 100,
+											"nullable": true,
 											"x-auditable": true
 										},
 										"dns_server": {
-											"description": "A list of IP addresses to handle domain resolution.",
+											"description": "A list of IP addresses to handle domain resolution. Null is treated as an empty list.",
 											"type": "array",
 											"items": {
 												"description": "IPv4 or IPv6 address.",
 												"type": "string",
 												"example": "1.1.1.1",
 												"x-auditable": true
-											}
+											},
+											"nullable": true
 										},
 										"suffix": {
 											"description": "The domain suffix to match when resolving locally.",
@@ -11162,7 +11161,8 @@
 									},
 									"required": [
 										"suffix"
-									]
+									],
+									"type": "object"
 								},
 								"default": [
 									{
@@ -11283,59 +11283,34 @@
 								"description": "List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.",
 								"type": "array",
 								"items": {
+									"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 									"type": "object",
-									"oneOf": [
-										{
-											"type": "object",
-											"properties": {
-												"address": {
-													"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
-													"type": "string",
-													"example": "192.0.2.0/24",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"address"
-											]
+									"properties": {
+										"address": {
+											"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
+											"type": "string",
+											"example": "192.0.2.0/24",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										},
-										{
-											"type": "object",
-											"properties": {
-												"description": {
-													"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-													"type": "string",
-													"example": "Include testing domains in the tunnel",
-													"maxLength": 100,
-													"nullable": true,
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												},
-												"host": {
-													"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
-													"type": "string",
-													"example": "*.example.com",
-													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
-												}
-											},
-											"additionalProperties": false,
-											"required": [
-												"host"
-											]
+										"description": {
+											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+											"type": "string",
+											"example": "Include testing domains in the tunnel",
+											"maxLength": 100,
+											"nullable": true,
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
+										},
+										"host": {
+											"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
+											"type": "string",
+											"example": "*.example.com",
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed_optional"
 										}
-									]
+									},
+									"additionalProperties": true
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
@@ -11374,7 +11349,7 @@
 								"x-auditable": true
 							},
 							"profile_type": {
-								"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+								"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 								"type": "string",
 								"example": "warp",
 								"default": "warp",
@@ -11417,6 +11392,14 @@
 									}
 								},
 								"x-stainless-terraform-configurability": "computed_optional"
+							},
+							"speed_test_settings": {
+								"description": "Deprecated and unused. This field is ignored by the server.",
+								"type": "object",
+								"additionalProperties": true,
+								"deprecated": true,
+								"nullable": true,
+								"x-fern-deprecated": true
 							},
 							"support_url": {
 								"description": "The URL to launch when the Send Feedback button is clicked.",
@@ -11666,7 +11649,7 @@
 													"x-auditable": true
 												},
 												"description": {
-													"description": "A description of the policy.",
+													"description": "A description of the profile.",
 													"type": "string",
 													"example": "Policy for test teams.",
 													"maxLength": 500,
@@ -12092,7 +12075,7 @@
 													"x-auditable": true
 												},
 												"profile_type": {
-													"description": "The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.",
+													"description": "The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.",
 													"type": "string",
 													"example": "warp",
 													"default": "warp",
@@ -12894,60 +12877,36 @@
 					"schema": {
 						"type": "array",
 						"items": {
+							"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 							"type": "object",
-							"oneOf": [
-								{
-									"type": "object",
-									"properties": {
-										"address": {
-											"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
-											"type": "string",
-											"example": "192.0.2.0/24",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Exclude testing domains from the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"address"
-									]
+							"properties": {
+								"address": {
+									"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
+									"type": "string",
+									"example": "192.0.2.0/24",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								},
-								{
-									"type": "object",
-									"properties": {
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Exclude testing domains from the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"host": {
-											"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
-											"type": "string",
-											"example": "*.example.com",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"host"
-									]
+								"description": {
+									"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+									"type": "string",
+									"example": "Exclude testing domains from the tunnel",
+									"maxLength": 100,
+									"nullable": true,
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
+								},
+								"host": {
+									"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
+									"type": "string",
+									"example": "*.example.com",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								}
-							]
-						}
+							},
+							"additionalProperties": true
+						},
+						"nullable": true
 					}
 				}
 			}
@@ -13294,24 +13253,25 @@
 					"schema": {
 						"type": "array",
 						"items": {
-							"type": "object",
 							"properties": {
 								"description": {
-									"description": "A description of the fallback domain, displayed in the client UI.",
+									"description": "A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.",
 									"type": "string",
 									"example": "Domain bypass for local development",
 									"maxLength": 100,
+									"nullable": true,
 									"x-auditable": true
 								},
 								"dns_server": {
-									"description": "A list of IP addresses to handle domain resolution.",
+									"description": "A list of IP addresses to handle domain resolution. Null is treated as an empty list.",
 									"type": "array",
 									"items": {
 										"description": "IPv4 or IPv6 address.",
 										"type": "string",
 										"example": "1.1.1.1",
 										"x-auditable": true
-									}
+									},
+									"nullable": true
 								},
 								"suffix": {
 									"description": "The domain suffix to match when resolving locally.",
@@ -13322,8 +13282,53 @@
 							},
 							"required": [
 								"suffix"
-							]
-						}
+							],
+							"type": "object"
+						},
+						"default": [
+							{
+								"suffix": "intranet"
+							},
+							{
+								"suffix": "internal"
+							},
+							{
+								"suffix": "private"
+							},
+							{
+								"suffix": "localdomain"
+							},
+							{
+								"suffix": "domain"
+							},
+							{
+								"suffix": "lan"
+							},
+							{
+								"suffix": "home"
+							},
+							{
+								"suffix": "host"
+							},
+							{
+								"suffix": "corp"
+							},
+							{
+								"suffix": "local"
+							},
+							{
+								"suffix": "localhost"
+							},
+							{
+								"suffix": "home.arpa"
+							},
+							{
+								"suffix": "invalid"
+							},
+							{
+								"suffix": "test"
+							}
+						]
 					}
 				}
 			}
@@ -13648,60 +13653,36 @@
 					"schema": {
 						"type": "array",
 						"items": {
+							"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 							"type": "object",
-							"oneOf": [
-								{
-									"type": "object",
-									"properties": {
-										"address": {
-											"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
-											"type": "string",
-											"example": "192.0.2.0/24",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Include testing domains in the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"address"
-									]
+							"properties": {
+								"address": {
+									"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
+									"type": "string",
+									"example": "192.0.2.0/24",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								},
-								{
-									"type": "object",
-									"properties": {
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Include testing domains in the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"host": {
-											"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
-											"type": "string",
-											"example": "*.example.com",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"host"
-									]
+								"description": {
+									"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+									"type": "string",
+									"example": "Include testing domains in the tunnel",
+									"maxLength": 100,
+									"nullable": true,
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
+								},
+								"host": {
+									"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
+									"type": "string",
+									"example": "*.example.com",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								}
-							]
-						}
+							},
+							"additionalProperties": true
+						},
+						"nullable": true
 					}
 				}
 			}
@@ -14037,60 +14018,36 @@
 					"schema": {
 						"type": "array",
 						"items": {
+							"description": "A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.",
 							"type": "object",
-							"oneOf": [
-								{
-									"type": "object",
-									"properties": {
-										"address": {
-											"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
-											"type": "string",
-											"example": "192.0.2.0/24",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Exclude testing domains from the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"address"
-									]
+							"properties": {
+								"address": {
+									"description": "The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.",
+									"type": "string",
+									"example": "192.0.2.0/24",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								},
-								{
-									"type": "object",
-									"properties": {
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Exclude testing domains from the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"host": {
-											"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
-											"type": "string",
-											"example": "*.example.com",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"host"
-									]
+								"description": {
+									"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+									"type": "string",
+									"example": "Exclude testing domains from the tunnel",
+									"maxLength": 100,
+									"nullable": true,
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
+								},
+								"host": {
+									"description": "The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.",
+									"type": "string",
+									"example": "*.example.com",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								}
-							]
-						}
+							},
+							"additionalProperties": true
+						},
+						"nullable": true
 					}
 				}
 			}
@@ -14426,24 +14383,25 @@
 					"schema": {
 						"type": "array",
 						"items": {
-							"type": "object",
 							"properties": {
 								"description": {
-									"description": "A description of the fallback domain, displayed in the client UI.",
+									"description": "A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.",
 									"type": "string",
 									"example": "Domain bypass for local development",
 									"maxLength": 100,
+									"nullable": true,
 									"x-auditable": true
 								},
 								"dns_server": {
-									"description": "A list of IP addresses to handle domain resolution.",
+									"description": "A list of IP addresses to handle domain resolution. Null is treated as an empty list.",
 									"type": "array",
 									"items": {
 										"description": "IPv4 or IPv6 address.",
 										"type": "string",
 										"example": "1.1.1.1",
 										"x-auditable": true
-									}
+									},
+									"nullable": true
 								},
 								"suffix": {
 									"description": "The domain suffix to match when resolving locally.",
@@ -14454,8 +14412,53 @@
 							},
 							"required": [
 								"suffix"
-							]
-						}
+							],
+							"type": "object"
+						},
+						"default": [
+							{
+								"suffix": "intranet"
+							},
+							{
+								"suffix": "internal"
+							},
+							{
+								"suffix": "private"
+							},
+							{
+								"suffix": "localdomain"
+							},
+							{
+								"suffix": "domain"
+							},
+							{
+								"suffix": "lan"
+							},
+							{
+								"suffix": "home"
+							},
+							{
+								"suffix": "host"
+							},
+							{
+								"suffix": "corp"
+							},
+							{
+								"suffix": "local"
+							},
+							{
+								"suffix": "localhost"
+							},
+							{
+								"suffix": "home.arpa"
+							},
+							{
+								"suffix": "invalid"
+							},
+							{
+								"suffix": "test"
+							}
+						]
 					}
 				}
 			}
@@ -14769,60 +14772,36 @@
 					"schema": {
 						"type": "array",
 						"items": {
+							"description": "A Split Tunnel include entry. Only one of `address` or `host` can be provided.",
 							"type": "object",
-							"oneOf": [
-								{
-									"type": "object",
-									"properties": {
-										"address": {
-											"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
-											"type": "string",
-											"example": "192.0.2.0/24",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Include testing domains in the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"address"
-									]
+							"properties": {
+								"address": {
+									"description": "The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.",
+									"type": "string",
+									"example": "192.0.2.0/24",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								},
-								{
-									"type": "object",
-									"properties": {
-										"description": {
-											"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
-											"type": "string",
-											"example": "Include testing domains in the tunnel",
-											"maxLength": 100,
-											"nullable": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										},
-										"host": {
-											"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
-											"type": "string",
-											"example": "*.example.com",
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed_optional"
-										}
-									},
-									"additionalProperties": false,
-									"required": [
-										"host"
-									]
+								"description": {
+									"description": "A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.",
+									"type": "string",
+									"example": "Include testing domains in the tunnel",
+									"maxLength": 100,
+									"nullable": true,
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
+								},
+								"host": {
+									"description": "The domain name to include in the tunnel. If `host` is present, `address` must not be present.",
+									"type": "string",
+									"example": "*.example.com",
+									"x-auditable": true,
+									"x-stainless-terraform-configurability": "computed_optional"
 								}
-							]
-						}
+							},
+							"additionalProperties": true
+						},
+						"nullable": true
 					}
 				}
 			}

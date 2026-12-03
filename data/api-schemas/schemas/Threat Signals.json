@@ -969,6 +969,56 @@
 														"type": "string",
 														"nullable": true
 													},
+													"processing": {
+														"description": "Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.",
+														"type": "object",
+														"nullable": true,
+														"properties": {
+															"content": {
+																"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																"enum": [
+																	"pending",
+																	"running",
+																	"succeeded",
+																	"failed",
+																	"skipped"
+																],
+																"type": "string"
+															},
+															"done": {
+																"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+																"type": "boolean"
+															},
+															"enrichment": {
+																"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																"type": "string",
+																"enum": [
+																	"pending",
+																	"running",
+																	"succeeded",
+																	"failed",
+																	"skipped"
+																]
+															},
+															"indicators": {
+																"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																"type": "string",
+																"enum": [
+																	"pending",
+																	"running",
+																	"succeeded",
+																	"failed",
+																	"skipped"
+																]
+															}
+														},
+														"required": [
+															"done",
+															"content",
+															"indicators",
+															"enrichment"
+														]
+													},
 													"published_at": {
 														"type": "string",
 														"nullable": true
@@ -1124,7 +1174,8 @@
 													"event_id",
 													"dataset_id",
 													"relevance",
-													"relevance_coverage"
+													"relevance_coverage",
+													"processing"
 												],
 												"type": "object"
 											}
@@ -1198,7 +1249,7 @@
 	"GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}": {
 		"operationId": "rssArticleGet",
 		"summary": "Get Threat Signals article",
-		"description": "Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.",
+		"description": "Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1301,6 +1352,277 @@
 											"type": "object",
 											"additionalProperties": true,
 											"nullable": true
+										},
+										"processing": {
+											"description": "Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.",
+											"type": "object",
+											"nullable": true,
+											"properties": {
+												"counts": {
+													"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+													"type": "object",
+													"properties": {
+														"failed": {
+															"type": "integer"
+														},
+														"not_recorded": {
+															"type": "integer"
+														},
+														"pending": {
+															"type": "integer"
+														},
+														"running": {
+															"type": "integer"
+														},
+														"skipped": {
+															"type": "integer"
+														},
+														"succeeded": {
+															"type": "integer"
+														},
+														"total": {
+															"type": "integer"
+														}
+													},
+													"required": [
+														"total",
+														"pending",
+														"running",
+														"succeeded",
+														"failed",
+														"skipped",
+														"not_recorded"
+													]
+												},
+												"done": {
+													"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+													"type": "boolean"
+												},
+												"stages": {
+													"type": "object",
+													"properties": {
+														"content": {
+															"properties": {
+																"counts": {
+																	"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																	"type": "object",
+																	"properties": {
+																		"failed": {
+																			"type": "integer"
+																		},
+																		"not_recorded": {
+																			"type": "integer"
+																		},
+																		"pending": {
+																			"type": "integer"
+																		},
+																		"running": {
+																			"type": "integer"
+																		},
+																		"skipped": {
+																			"type": "integer"
+																		},
+																		"succeeded": {
+																			"type": "integer"
+																		},
+																		"total": {
+																			"type": "integer"
+																		}
+																	},
+																	"required": [
+																		"total",
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped",
+																		"not_recorded"
+																	]
+																},
+																"finished_at": {
+																	"description": "When the stage's last step finished. Null until the stage is done.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"started_at": {
+																	"description": "When the stage's first step started.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"status": {
+																	"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																	"type": "string",
+																	"enum": [
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped"
+																	]
+																}
+															},
+															"required": [
+																"status",
+																"started_at",
+																"finished_at",
+																"counts"
+															],
+															"type": "object"
+														},
+														"enrichment": {
+															"type": "object",
+															"properties": {
+																"counts": {
+																	"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																	"type": "object",
+																	"properties": {
+																		"failed": {
+																			"type": "integer"
+																		},
+																		"not_recorded": {
+																			"type": "integer"
+																		},
+																		"pending": {
+																			"type": "integer"
+																		},
+																		"running": {
+																			"type": "integer"
+																		},
+																		"skipped": {
+																			"type": "integer"
+																		},
+																		"succeeded": {
+																			"type": "integer"
+																		},
+																		"total": {
+																			"type": "integer"
+																		}
+																	},
+																	"required": [
+																		"total",
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped",
+																		"not_recorded"
+																	]
+																},
+																"finished_at": {
+																	"description": "When the stage's last step finished. Null until the stage is done.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"started_at": {
+																	"description": "When the stage's first step started.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"status": {
+																	"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																	"type": "string",
+																	"enum": [
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped"
+																	]
+																}
+															},
+															"required": [
+																"status",
+																"started_at",
+																"finished_at",
+																"counts"
+															]
+														},
+														"indicators": {
+															"type": "object",
+															"properties": {
+																"counts": {
+																	"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+																	"type": "object",
+																	"properties": {
+																		"failed": {
+																			"type": "integer"
+																		},
+																		"not_recorded": {
+																			"type": "integer"
+																		},
+																		"pending": {
+																			"type": "integer"
+																		},
+																		"running": {
+																			"type": "integer"
+																		},
+																		"skipped": {
+																			"type": "integer"
+																		},
+																		"succeeded": {
+																			"type": "integer"
+																		},
+																		"total": {
+																			"type": "integer"
+																		}
+																	},
+																	"required": [
+																		"total",
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped",
+																		"not_recorded"
+																	]
+																},
+																"finished_at": {
+																	"description": "When the stage's last step finished. Null until the stage is done.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"started_at": {
+																	"description": "When the stage's first step started.",
+																	"type": "string",
+																	"nullable": true
+																},
+																"status": {
+																	"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+																	"type": "string",
+																	"enum": [
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped"
+																	]
+																}
+															},
+															"required": [
+																"status",
+																"started_at",
+																"finished_at",
+																"counts"
+															]
+														}
+													},
+													"required": [
+														"content",
+														"indicators",
+														"enrichment"
+													]
+												},
+												"updated_at": {
+													"description": "When the article's processing last changed.",
+													"type": "string"
+												}
+											},
+											"required": [
+												"done",
+												"updated_at",
+												"counts",
+												"stages"
+											]
 										},
 										"published_at": {
 											"type": "string",
@@ -1476,7 +1798,8 @@
 										"source_count",
 										"indicator_extraction_status",
 										"relevance",
-										"relevance_coverage"
+										"relevance_coverage",
+										"processing"
 									]
 								},
 								"success": {
@@ -1600,6 +1923,277 @@
 			"cloudforce-one.read",
 			"cloudforce-one.write"
 		]
+	},
+	"GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing": {
+		"operationId": "rssArticleProcessingGet",
+		"summary": "Get Threat Signals article processing",
+		"description": "Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "article_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Threat Signals article UUID",
+					"type": "string",
+					"format": "uuid"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Threat Signals response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"counts": {
+											"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+											"type": "object",
+											"properties": {
+												"failed": {
+													"type": "integer"
+												},
+												"not_recorded": {
+													"type": "integer"
+												},
+												"pending": {
+													"type": "integer"
+												},
+												"running": {
+													"type": "integer"
+												},
+												"skipped": {
+													"type": "integer"
+												},
+												"succeeded": {
+													"type": "integer"
+												},
+												"total": {
+													"type": "integer"
+												}
+											},
+											"required": [
+												"total",
+												"pending",
+												"running",
+												"succeeded",
+												"failed",
+												"skipped",
+												"not_recorded"
+											]
+										},
+										"done": {
+											"description": "True when every stage succeeded, failed or was skipped. Clients can stop polling then.",
+											"type": "boolean"
+										},
+										"stages": {
+											"description": "content, indicators and enrichment, in that order.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"counts": {
+														"description": "Step counts by status. Custom skills count once they start; the other steps always count.",
+														"type": "object",
+														"properties": {
+															"failed": {
+																"type": "integer"
+															},
+															"not_recorded": {
+																"type": "integer"
+															},
+															"pending": {
+																"type": "integer"
+															},
+															"running": {
+																"type": "integer"
+															},
+															"skipped": {
+																"type": "integer"
+															},
+															"succeeded": {
+																"type": "integer"
+															},
+															"total": {
+																"type": "integer"
+															}
+														},
+														"required": [
+															"total",
+															"pending",
+															"running",
+															"succeeded",
+															"failed",
+															"skipped",
+															"not_recorded"
+														]
+													},
+													"finished_at": {
+														"description": "When the stage's last step finished. Null until the stage is done.",
+														"type": "string",
+														"nullable": true
+													},
+													"stage": {
+														"type": "string",
+														"enum": [
+															"content",
+															"indicators",
+															"enrichment"
+														]
+													},
+													"started_at": {
+														"description": "When the stage's first step started.",
+														"type": "string",
+														"nullable": true
+													},
+													"status": {
+														"description": "pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.",
+														"type": "string",
+														"enum": [
+															"pending",
+															"running",
+															"succeeded",
+															"failed",
+															"skipped"
+														]
+													},
+													"steps": {
+														"description": "In the order they started.",
+														"type": "array",
+														"items": {
+															"properties": {
+																"finished_at": {
+																	"type": "string",
+																	"nullable": true
+																},
+																"key": {
+																	"description": "The custom skill ID for skill steps; empty otherwise.",
+																	"type": "string"
+																},
+																"started_at": {
+																	"type": "string",
+																	"nullable": true
+																},
+																"status": {
+																	"description": "pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded.",
+																	"type": "string",
+																	"enum": [
+																		"pending",
+																		"running",
+																		"succeeded",
+																		"failed",
+																		"skipped",
+																		"not_recorded"
+																	]
+																},
+																"step": {
+																	"description": "content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir.",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"step",
+																"key",
+																"status",
+																"started_at",
+																"finished_at"
+															],
+															"type": "object"
+														}
+													}
+												},
+												"required": [
+													"status",
+													"started_at",
+													"finished_at",
+													"counts",
+													"stage",
+													"steps"
+												],
+												"type": "object"
+											}
+										},
+										"updated_at": {
+											"description": "When the article's processing last changed.",
+											"type": "string"
+										}
+									},
+									"required": [
+										"done",
+										"updated_at",
+										"counts",
+										"stages"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Client error response."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Threat Signals"
+		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles.processing",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "cloudforce-one.threat-signals.articles.processing",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		],
+		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/skills": {
 		"operationId": "rssArticleCustomSkillsList",
@@ -4515,10 +5109,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles",
-		"x-fern-sdk-method-name": "bulk-mark-read",
+		"x-fern-sdk-method-name": "bulk-edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-signals.articles",
-		"x-forge-method-name": "bulk-mark-read",
+		"x-forge-method-name": "bulk-edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -4784,10 +5378,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-signals.articles",
-		"x-fern-sdk-method-name": "mark-read",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-signals.articles",
-		"x-forge-method-name": "mark-read",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -5037,10 +5631,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-signals.feeds",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-signals.feeds",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -5358,10 +5952,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-signals.skills",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-signals.skills",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]

@@ -70,10 +70,14 @@
 								"result": {
 									"properties": {
 										"disable_for_time": {
+											"description": "Admin override codes keyed by the number of hours they remain valid.",
 											"type": "object",
 											"additionalProperties": {
 												"type": "string"
-											}
+											},
+											"x-auditable": false,
+											"x-forge-sensitive": true,
+											"x-sensitive": true
 										}
 									}
 								},

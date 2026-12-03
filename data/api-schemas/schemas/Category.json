@@ -1543,7 +1543,7 @@
 	"PATCH /accounts/{account_id}/cloudforce-one/events/categories/{category_id}": {
 		"operationId": "patch_LegacyCategoryUpdate",
 		"summary": "Update an event category (legacy)",
-		"description": "Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
+		"description": "Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1877,10 +1877,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.events.categories",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.events.categories",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -1888,7 +1888,7 @@
 	"POST /accounts/{account_id}/cloudforce-one/events/categories/{category_id}": {
 		"operationId": "post_LegacyCategoryUpdate",
 		"summary": "Update an event category (legacy)",
-		"description": "Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
+		"description": "Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.",
 		"parameters": [
 			{
 				"name": "account_id",

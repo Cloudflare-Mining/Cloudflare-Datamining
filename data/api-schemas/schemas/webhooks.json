@@ -551,6 +551,7 @@
 																	"type": "string",
 																	"example": "my-authorization-value",
 																	"writeOnly": true,
+																	"x-auditable": false,
 																	"x-forge-sensitive": true,
 																	"x-sensitive": true
 																}
@@ -1150,6 +1151,7 @@
 																"type": "string",
 																"example": "my-authorization-value",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															}
@@ -1848,6 +1850,7 @@
 											"maxLength": 4096,
 											"nullable": true,
 											"writeOnly": true,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										}
@@ -1873,6 +1876,7 @@
 								"type": "string",
 								"example": "my-secret-key",
 								"writeOnly": true,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -2048,6 +2052,7 @@
 																"type": "string",
 																"example": "my-authorization-value",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															}
@@ -3479,6 +3484,7 @@
 											"maxLength": 4096,
 											"nullable": true,
 											"writeOnly": true,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										}
@@ -3499,6 +3505,7 @@
 								"type": "string",
 								"example": "my-secret-key",
 								"writeOnly": true,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -5085,6 +5092,7 @@
 											"maxLength": 4096,
 											"nullable": true,
 											"writeOnly": true,
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										}
@@ -5110,6 +5118,7 @@
 								"type": "string",
 								"example": "my-secret-key",
 								"writeOnly": true,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -5285,6 +5294,7 @@
 																"type": "string",
 																"example": "my-authorization-value",
 																"writeOnly": true,
+																"x-auditable": false,
 																"x-forge-sensitive": true,
 																"x-sensitive": true
 															}

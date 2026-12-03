@@ -2191,8 +2191,8 @@
 	},
 	"GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info": {
 		"operationId": "get_BrandProtectionUrlInfo",
-		"summary": "Get URL scan information",
-		"description": "Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.",
+		"summary": "[Deprecated] Get URL scan information",
+		"description": "DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -2314,6 +2314,7 @@
 				"description": "URL information rate limit exceeded"
 			}
 		},
+		"deprecated": true,
 		"security": [
 			{
 				"api_token": []
@@ -2326,16 +2327,20 @@
 			"Cloudforce One Write",
 			"Cloudforce One Read"
 		],
-		"x-fern-availability": "beta",
+		"x-fern-availability": "deprecated",
 		"x-fern-sdk-group-name": "brand-protection.urls",
 		"x-fern-sdk-method-name": "get",
-		"x-forge-availability": "beta",
+		"x-forge-availability": "deprecated",
 		"x-forge-group-name": "brand-protection.urls",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.read",
 			"cloudforce-one.write"
-		]
+		],
+		"x-forge-sunset": {
+			"date": "2027-03-01T00:00:00Z"
+		},
+		"x-stainless-deprecation-message": "The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints."
 	},
 	"PATCH /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries/{query_id}": {
 		"operationId": "patch_UpdateDomainQuery",
@@ -4279,8 +4284,8 @@
 	},
 	"POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit": {
 		"operationId": "post_BrandProtectionUrlSubmit",
-		"summary": "Submit a URL for scanning",
-		"description": "Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.",
+		"summary": "[Deprecated] Submit a URL for scanning",
+		"description": "DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -4410,6 +4415,7 @@
 				"description": "URL submission rate limit exceeded"
 			}
 		},
+		"deprecated": true,
 		"security": [
 			{
 				"api_token": []
@@ -4421,15 +4427,19 @@
 		"x-api-token-group": [
 			"Cloudforce One Write"
 		],
-		"x-fern-availability": "beta",
+		"x-fern-availability": "deprecated",
 		"x-fern-sdk-group-name": "brand-protection.urls",
 		"x-fern-sdk-method-name": "submit",
-		"x-forge-availability": "beta",
+		"x-forge-availability": "deprecated",
 		"x-forge-group-name": "brand-protection.urls",
 		"x-forge-method-name": "submit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
-		]
+		],
+		"x-forge-sunset": {
+			"date": "2027-03-01T00:00:00Z"
+		},
+		"x-stainless-deprecation-message": "The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints."
 	},
 	"PUT /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}": {
 		"operationId": "put_LetterTemplateUpdate",

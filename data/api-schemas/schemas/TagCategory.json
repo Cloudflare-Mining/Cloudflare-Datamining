@@ -1505,10 +1505,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.threat-intel.tags.categories",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.threat-intel.tags.categories",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "edit",
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
@@ -1516,7 +1516,7 @@
 	"PATCH /accounts/{account_id}/cloudforce-one/events/tags/categories/{category_uuid}": {
 		"operationId": "patch_LegacyTagCategoryUpdate",
 		"summary": "Update a tag category (legacy)",
-		"description": "Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.",
+		"description": "Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.",
 		"parameters": [
 			{
 				"name": "account_id",
