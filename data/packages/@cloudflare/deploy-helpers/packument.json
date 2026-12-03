@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/deploy-helpers",
 	"dist-tags": {
-		"latest": "0.32.1"
+		"latest": "0.33.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -5006,8 +5006,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCT0MHjkEQwhcIaoA4+5TeNB4wcSfdNgCp2Bw0IHkb/+AIgSuojqgWbzh5/RN97jSav+6P7nmY5sXpTBYccc4k9KxA="
+						"sig": "MEUCIQCT0MHjkEQwhcIaoA4+5TeNB4wcSfdNgCp2Bw0IHkb/+AIgSuojqgWbzh5/RN97jSav+6P7nmY5sXpTBYccc4k9KxA=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -5017,6 +5017,65 @@
 					}
 				},
 				"unpackedSize": 766355
+			}
+		},
+		"0.33.0": {
+			"name": "@cloudflare/deploy-helpers",
+			"version": "0.33.0",
+			"dependencies": {
+				"ws": "8.23.1",
+				"chalk": "5.3.0",
+				"dotenv": "16.3.1",
+				"undici": "7.30.2",
+				"p-queue": "9.0.0",
+				"miniflare": "5.20261201.0-beta",
+				"pretty-bytes": "6.1.1",
+				"command-exists": "1.2.9",
+				"devtools-protocol": "0.0.1182435",
+				"@cloudflare/config": "1.0.0-rc.7",
+				"@cloudflare/workers-utils": "0.61.0",
+				"@cloudflare/containers-shared": "0.28.3",
+				"@cloudflare/cli-shared-helpers": "0.4.2"
+			},
+			"devDependencies": {
+				"tsdown": "0.22.14",
+				"vitest": "5.0.4",
+				"esbuild": "0.28.2",
+				"@types/ws": "^8.5.7",
+				"json-diff": "^1.0.6",
+				"ts-dedent": "^2.2.0",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"concurrently": "^8.2.2",
+				"@types/json-diff": "^1.0.3",
+				"@types/command-exists": "^1.2.0",
+				"@cloudflare/workers-types": "^5.20261201.1",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@cloudflare/workers-tsconfig": "0.0.0",
+				"@cspotcode/source-map-support": "0.8.1"
+			},
+			"dist": {
+				"shasum": "acd23c2af186eebe5b9f9fb4aa6ab6a53c739b46",
+				"tarball": "https://registry.npmjs.org/@cloudflare/deploy-helpers/-/deploy-helpers-0.33.0.tgz",
+				"fileCount": 12,
+				"integrity": "sha512-g9fEVC8Nh5CCWtaw8hYnU8r4ZcD/WjuHDtWq9EprXiagH/rJjn3B3kcJs+8ruu8QL9LUj2H+IcUOlvCf0b5wxw==",
+				"signatures": [
+					{
+						"sig": "MEQCIB15QSo9Grnc/R0Ksuaper/I+CGsEe1nVGZD8uvRiNy1AiAfLnbkRe4wqipc63CYJKnHYqH8SSqC3v3Col+qwFFU/g==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQCTZ4PqImUNRhc4gfUvbAm2TE2uUE+it3mveowt9KO8KAIgL8W81lnnPlqLxVv/2Beb6KnBHxlIbVqfL52Z//Jv5+Y="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fdeploy-helpers@0.33.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 767593
 			}
 		}
 	}

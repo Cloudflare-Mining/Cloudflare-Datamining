@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/aig-opencode-plugin",
 	"dist-tags": {
-		"latest": "2026.12.3"
+		"latest": "2026.12.4"
 	},
 	"versions": {
 		"2026.9.18": {
@@ -384,8 +384,48 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
+						"sig": "MEYCIQDSg9aVffu2q54n/PZ1qyOEj2uSn8MJkWSoh9UuZKSwSQIhAIdar2ks71parT9pgVk+rR4aqSaTC+1LsLvToNeppQeP",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"unpackedSize": 69125
+			}
+		},
+		"2026.12.4": {
+			"name": "@cloudflare/aig-opencode-plugin",
+			"version": "2026.12.4",
+			"dependencies": {
+				"@opencode-ai/plugin": "1.18.4"
+			},
+			"devDependencies": {
+				"vitest": "4.1.11",
+				"solid-js": "1.9.12",
+				"@repo/tools": "0.0.0",
+				"@opentui/core": "0.5.11",
+				"@opentui/solid": "0.5.11",
+				"@opencode/theme": "2.0.10",
+				"@opencode/plugin": "2.0.10",
+				"@repo/eslint-config": "0.0.0",
+				"@repo/typescript-config": "0.0.0"
+			},
+			"peerDependencies": {
+				"solid-js": ">=1.9.0",
+				"@opentui/core": ">=0.4.5",
+				"@opentui/solid": ">=0.4.5"
+			},
+			"dist": {
+				"shasum": "7440a3aad078e1e1daeff6e58eaba7d5b57284cf",
+				"tarball": "https://registry.npmjs.org/@cloudflare/aig-opencode-plugin/-/aig-opencode-plugin-2026.12.4.tgz",
+				"fileCount": 16,
+				"integrity": "sha512-gsIHJMFZAQxl4iwvs9tBDz3jkh+2H9JRxV0+Tpjv9872bpZ3tRRm+4YlkApVx3iEtFUxbnwL2PmpdXBzuliyng==",
+				"signatures": [
+					{
+						"sig": "MEQCIGQJoJixH+eaxKycgUY6RizcBtlabiXS/GZ5qvTFuKCAAiAoHpUac9O2DKBuIzmvXJZlbgi5rx/obcmN8IqPI6PrKw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDSg9aVffu2q54n/PZ1qyOEj2uSn8MJkWSoh9UuZKSwSQIhAIdar2ks71parT9pgVk+rR4aqSaTC+1LsLvToNeppQeP"
+						"sig": "MEUCIEHXiCV0GqoJojTx82KD2rRm58NkgCoTDIud3M3CqW/vAiEAxjAyr1UOJnqLvn/ZPYgnEhNIf3vd8VMaq521Ue9kScs="
 					}
 				],
 				"unpackedSize": 69125
