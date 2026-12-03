@@ -50,6 +50,19 @@
 				}
 			}
 		},
+		"/.well-known/ai-catalog.json": {
+			"get": {
+				"summary": "Discover agent-facing resources (ARD manifest)",
+				"responses": {
+					"200": {
+						"description": "ARD capability manifest (ai-catalog data model)",
+						"content": {
+							"application/ai-catalog+json": {}
+						}
+					}
+				}
+			}
+		},
 		"/.well-known/agents.json": {
 			"get": {
 				"summary": "Get agents catalog metadata",

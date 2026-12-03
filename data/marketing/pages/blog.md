@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 2, 2026 [<h2>Varlock is joining Cloudflare</h2>](https://blog.cloudflare.com/varlock-joins-cloudflare/)
+
+Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI workflows.
+
+![Theo Ephraim](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8SMFRMAQEJS9ABM9X89GGXY.01M8SMFRXQXV23HD8S0CABBHAK.jpeg&w=64&h=64&f=webp&fit=cover&position=center)![Brendan Irvine-Broque](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49H9641F9RZN2BA8BPX7HK.JPG&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Theo Ephraim](https://blog.cloudflare.com/author/theo-ephraim/) and  [Brendan Irvine-Broque](https://blog.cloudflare.com/author/brendan-irvine-broque/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8T07BZPAN1QPARWKWTG1TWB.png&w=1999&h=1151&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/varlock-joins-cloudflare/)
+
 December 1, 2026 [<h2>Post-quantum cryptography is still safe</h2>](https://blog.cloudflare.com/pq-is-still-safe/)
 
 Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are still safe. Here's what the research shows.
@@ -22,8 +32,6 @@ Anthropic published new math on the lattice problems behind post-quantum cryptog
 ![JP Aumasson](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QHZ1S9AX4A8FRG0N86PCP9.01M8QHZ20N06CKEKCV6PA2CS6E.png&w=64&h=64&f=webp&fit=cover&position=center)![Mari Galicer](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW481GPW34N2TYBX476WQC8S.png&w=64&h=64&f=webp&fit=cover&position=center)![Christopher Patton](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW471WT491ZC11M0S5HA34X3.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Bas Westerbaan](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46N3BWJ6WS6790KRRJ4RWD.png&w=64&h=64&f=webp&fit=cover&position=center)
 
 [JP Aumasson](https://blog.cloudflare.com/author/jp-aumasson/),  [Mari Galicer](https://blog.cloudflare.com/author/mari/),  [Christopher Patton](https://blog.cloudflare.com/author/christopher-patton/), and  [Bas Westerbaan](https://blog.cloudflare.com/author/bas/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QJ2BNEMDMP808PM28XP20T.01M8QJ2BY9QBVTW97FQN9CP9NG.webp&w=2400&h=1350&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/pq-is-still-safe/)
 
 November 25, 2026 [<h2>Introducing Search for Agents</h2>](https://blog.cloudflare.com/search-for-agents/)
 
@@ -160,14 +168,6 @@ Personal AI agents have changed how users interact with the web, blurring the li
 ![Marina Elmore](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW477HVM8X1SKDG8ADKQJ9T3.png&w=64&h=64&f=webp&fit=cover&position=center)![Nicole Justus](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3WPE05QZCEYBD5624DD07B6.01M3WPE0S25WCYVW4RR6PMRCP1.webp&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Marina Elmore](https://blog.cloudflare.com/author/marina-elmore/) and  [Nicole Justus](https://blog.cloudflare.com/author/nicole-justus/)
-
-November 3, 2026 [<h2>Introducing Zero Wire, a hub for investigating critical Internet vulnerabilities</h2>](https://blog.cloudflare.com/zero-wire/)
-
-Zero Wire on Cloudflare Radar pairs plain-language briefings with global attack telemetry and remediation steps. Triage critical CVEs faster and decide how to protect your infrastructure.
-
-![Daniele Molteni](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW464793D50Z8QJQK451PK2A.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Celso Martinho](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW45K1GG0634XMEFX9CSSGM2.png&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Daniele Molteni](https://blog.cloudflare.com/author/daniele/) and  [Celso Martinho](https://blog.cloudflare.com/author/celso/)
 
 Load more
 
