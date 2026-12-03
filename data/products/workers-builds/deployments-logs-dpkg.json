@@ -45,17 +45,17 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"binutils": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "GNU assembler, linker and binary utilities",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"binutils-common:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "Common files for the GNU assembler, linker and binary utilities",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"binutils-x86-64-linux-gnu": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "GNU binary utilities, for x86-64-linux-gnu target",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -80,7 +80,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"ca-certificates": {
-		"version": "20260816ubuntu0.24.04.2",
+		"version": "20261130ubuntu0.24.04.1",
 		"short_description": "Common CA certificates",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -200,27 +200,27 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"docker-buildx-plugin": {
-		"version": "0.39.0-1~ubuntu.24.04~noble",
+		"version": "0.39.1-1~ubuntu.24.04~noble",
 		"short_description": "Docker Buildx plugin extends build capabilities with BuildKit.",
 		"author": "Docker <support@docker.com>"
 	},
 	"docker-ce": {
-		"version": "5:29.9.3-1~ubuntu.24.04~noble",
+		"version": "5:29.10.1-1~ubuntu.24.04~noble",
 		"short_description": "Docker: the open-source application container engine",
 		"author": "Docker <support@docker.com>"
 	},
 	"docker-ce-cli": {
-		"version": "5:29.9.3-1~ubuntu.24.04~noble",
+		"version": "5:29.10.1-1~ubuntu.24.04~noble",
 		"short_description": "Docker CLI: the open-source application container engine",
 		"author": "Docker <support@docker.com>"
 	},
 	"docker-ce-rootless-extras": {
-		"version": "5:29.9.3-1~ubuntu.24.04~noble",
+		"version": "5:29.10.1-1~ubuntu.24.04~noble",
 		"short_description": "Rootless support for Docker.",
 		"author": "Docker <support@docker.com>"
 	},
 	"docker-compose-plugin": {
-		"version": "5.7.1-1~ubuntu.24.04~noble",
+		"version": "5.8.1-1~ubuntu.24.04~noble",
 		"short_description": "Docker Compose (V2) plugin for the Docker CLI.",
 		"author": "Docker <support@docker.com>"
 	},
@@ -505,7 +505,7 @@
 		"author": "Benjamin Drung <bdrung@ubuntu.com>"
 	},
 	"icu-devtools": {
-		"version": "74.2-1ubuntu3.1",
+		"version": "74.2-1ubuntu3.2",
 		"short_description": "Development utilities for International Components for Unicode",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -530,7 +530,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"jq": {
-		"version": "1.7.1-3ubuntu0.24.04.2",
+		"version": "1.7.1-3ubuntu0.24.04.3",
 		"short_description": "lightweight and flexible command-line JSON processor",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -540,7 +540,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"krb5-locales": {
-		"version": "1.20.1-6ubuntu2.10",
+		"version": "1.20.1-6ubuntu2.12",
 		"short_description": "internationalization support for MIT Kerberos",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -675,7 +675,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libbinutils:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "GNU binary utilities (private shared library)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -845,12 +845,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libctf-nobfd0:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "Compact C Type Format library (runtime, no BFD dependency)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libctf0:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "Compact C Type Format library (runtime, BFD dependency)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -990,7 +990,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libelf1t64:amd64": {
-		"version": "0.190-1.1ubuntu0.1",
+		"version": "0.190-1.1ubuntu0.2",
 		"short_description": "library to read and write ELF files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1015,12 +1015,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libexpat1-dev:amd64": {
-		"version": "2.6.1-2ubuntu0.6",
+		"version": "2.6.1-2ubuntu0.8",
 		"short_description": "XML parsing C library - development kit",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libexpat1:amd64": {
-		"version": "2.6.1-2ubuntu0.6",
+		"version": "2.6.1-2ubuntu0.8",
 		"short_description": "XML parsing C library - runtime library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1130,7 +1130,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libgbm1:amd64": {
-		"version": "25.2.8-0ubuntu0.24.04.4",
+		"version": "25.2.8-0ubuntu0.24.04.5",
 		"short_description": "generic buffer management API -- runtime",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1250,7 +1250,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libgprofng0:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "GNU Next Generation profiler (runtime library)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1280,7 +1280,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libgssapi-krb5-2:amd64": {
-		"version": "1.20.1-6ubuntu2.10",
+		"version": "1.20.1-6ubuntu2.12",
 		"short_description": "MIT Kerberos runtime libraries - krb5 GSS-API Mechanism",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1345,22 +1345,22 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libheif-dev:amd64": {
-		"version": "1.17.6-1ubuntu4.9",
+		"version": "1.17.6-1ubuntu4.10",
 		"short_description": "ISO/IEC 23008-12:2017 HEIF file format decoder - development files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libheif-plugin-aomdec:amd64": {
-		"version": "1.17.6-1ubuntu4.9",
+		"version": "1.17.6-1ubuntu4.10",
 		"short_description": "ISO/IEC 23008-12:2017 HEIF file format decoder - aomdec plugin",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libheif-plugin-aomenc:amd64": {
-		"version": "1.17.6-1ubuntu4.9",
+		"version": "1.17.6-1ubuntu4.10",
 		"short_description": "ISO/IEC 23008-12:2017 HEIF file format decoder - aomenc plugin",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libheif1:amd64": {
-		"version": "1.17.6-1ubuntu4.9",
+		"version": "1.17.6-1ubuntu4.10",
 		"short_description": "ISO/IEC 23008-12:2017 HEIF file format decoder - shared library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1400,12 +1400,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libicu-dev:amd64": {
-		"version": "74.2-1ubuntu3.1",
+		"version": "74.2-1ubuntu3.2",
 		"short_description": "Development files for International Components for Unicode",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libicu74:amd64": {
-		"version": "74.2-1ubuntu3.1",
+		"version": "74.2-1ubuntu3.2",
 		"short_description": "International Components for Unicode",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1510,7 +1510,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libjq1:amd64": {
-		"version": "1.7.1-3ubuntu0.24.04.2",
+		"version": "1.7.1-3ubuntu0.24.04.3",
 		"short_description": "lightweight and flexible command-line JSON processor - shared library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1540,7 +1540,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libk5crypto3:amd64": {
-		"version": "1.20.1-6ubuntu2.10",
+		"version": "1.20.1-6ubuntu2.12",
 		"short_description": "MIT Kerberos runtime libraries - Crypto Library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1555,12 +1555,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libkrb5-3:amd64": {
-		"version": "1.20.1-6ubuntu2.10",
+		"version": "1.20.1-6ubuntu2.12",
 		"short_description": "MIT Kerberos runtime libraries",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libkrb5support0:amd64": {
-		"version": "1.20.1-6ubuntu2.10",
+		"version": "1.20.1-6ubuntu2.12",
 		"short_description": "MIT Kerberos runtime libraries - Support library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1805,7 +1805,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libnss-systemd:amd64": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "nss module providing dynamic user and group name resolution",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1880,7 +1880,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libpam-systemd:amd64": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "system and service manager - PAM module",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -1920,7 +1920,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libpcap0.8t64:amd64": {
-		"version": "1.10.4-4.1ubuntu3.1",
+		"version": "1.10.4-4.1ubuntu3.2",
 		"short_description": "system interface for user-level packet capture",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2025,12 +2025,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libpython3.12-minimal:amd64": {
-		"version": "3.12.3-1ubuntu0.17",
+		"version": "3.12.3-1ubuntu0.18",
 		"short_description": "Minimal subset of the Python language (version 3.12)",
 		"author": "Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libpython3.12-stdlib:amd64": {
-		"version": "3.12.3-1ubuntu0.17",
+		"version": "3.12.3-1ubuntu0.18",
 		"short_description": "Interactive high-level object-oriented language (standard library, version 3.12)",
 		"author": "Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2070,17 +2070,17 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsasl2-2:amd64": {
-		"version": "2.1.28+dfsg1-5ubuntu3.1",
+		"version": "2.1.28+dfsg1-5ubuntu3.2",
 		"short_description": "Cyrus SASL - authentication abstraction library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsasl2-modules-db:amd64": {
-		"version": "2.1.28+dfsg1-5ubuntu3.1",
+		"version": "2.1.28+dfsg1-5ubuntu3.2",
 		"short_description": "Cyrus SASL - pluggable authentication modules (DB)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsasl2-modules:amd64": {
-		"version": "2.1.28+dfsg1-5ubuntu3.1",
+		"version": "2.1.28+dfsg1-5ubuntu3.2",
 		"short_description": "Cyrus SASL - pluggable authentication modules",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2130,7 +2130,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsframe1:amd64": {
-		"version": "2.42-4ubuntu2.10",
+		"version": "2.42-4ubuntu2.11",
 		"short_description": "Library to handle the SFrame format (runtime library)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2175,12 +2175,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsqlite3-0:amd64": {
-		"version": "3.45.1-1ubuntu2.9",
+		"version": "3.45.1-1ubuntu2.11",
 		"short_description": "SQLite 3 shared library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsqlite3-dev:amd64": {
-		"version": "3.45.1-1ubuntu2.9",
+		"version": "3.45.1-1ubuntu2.11",
 		"short_description": "SQLite 3 development files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2190,17 +2190,17 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libssh-4:amd64": {
-		"version": "0.10.6-2ubuntu0.5",
+		"version": "0.10.6-2ubuntu0.6",
 		"short_description": "tiny C SSH library (OpenSSL flavor)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libssl-dev:amd64": {
-		"version": "3.0.13-0ubuntu3.16",
+		"version": "3.0.13-0ubuntu3.17",
 		"short_description": "Secure Sockets Layer toolkit - development files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libssl3t64:amd64": {
-		"version": "3.0.13-0ubuntu3.16",
+		"version": "3.0.13-0ubuntu3.17",
 		"short_description": "Secure Sockets Layer toolkit - shared libraries",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2220,12 +2220,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsystemd-shared:amd64": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "systemd shared private library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libsystemd0:amd64": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "systemd utility library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2255,17 +2255,17 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libtiff-dev:amd64": {
-		"version": "4.5.1+git230720-4ubuntu2.5",
+		"version": "4.5.1+git230720-4ubuntu2.6",
 		"short_description": "Tag Image File Format library (TIFF), development files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libtiff6:amd64": {
-		"version": "4.5.1+git230720-4ubuntu2.5",
+		"version": "4.5.1+git230720-4ubuntu2.6",
 		"short_description": "Tag Image File Format (TIFF) library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libtiffxx6:amd64": {
-		"version": "4.5.1+git230720-4ubuntu2.5",
+		"version": "4.5.1+git230720-4ubuntu2.6",
 		"short_description": "Tag Image File Format (TIFF) library -- C++ interface",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2290,7 +2290,7 @@
 		"author": "Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libudev1:amd64": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "libudev shared library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2505,12 +2505,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libxrender-dev:amd64": {
-		"version": "1:0.9.10-1.1build1",
+		"version": "1:0.9.10-1.1ubuntu0.1",
 		"short_description": "X Rendering Extension client library (development files)",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"libxrender1:amd64": {
-		"version": "1:0.9.10-1.1build1",
+		"version": "1:0.9.10-1.1ubuntu0.1",
 		"short_description": "X Rendering Extension client library",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2560,7 +2560,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"linux-libc-dev:amd64": {
-		"version": "6.8.0-149.149",
+		"version": "6.8.0-151.151",
 		"short_description": "Linux Kernel Headers for development",
 		"author": "Ubuntu Kernel Team <kernel-team@lists.ubuntu.com>"
 	},
@@ -2610,7 +2610,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"mesa-libgallium:amd64": {
-		"version": "25.2.8-0ubuntu0.24.04.4",
+		"version": "25.2.8-0ubuntu0.24.04.5",
 		"short_description": "shared infrastructure for Mesa drivers",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2655,7 +2655,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"openssl": {
-		"version": "3.0.13-0ubuntu3.16",
+		"version": "3.0.13-0ubuntu3.17",
 		"short_description": "Secure Sockets Layer toolkit - cryptographic utility",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2735,12 +2735,12 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"python3.12": {
-		"version": "3.12.3-1ubuntu0.17",
+		"version": "3.12.3-1ubuntu0.18",
 		"short_description": "Interactive high-level object-oriented language (version 3.12)",
 		"author": "Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"python3.12-minimal": {
-		"version": "3.12.3-1ubuntu0.17",
+		"version": "3.12.3-1ubuntu0.18",
 		"short_description": "Minimal subset of the Python language (version 3.12)",
 		"author": "Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2770,27 +2770,27 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"systemd": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "system and service manager",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"systemd-dev": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "systemd development files",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"systemd-resolved": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "systemd DNS resolver",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"systemd-sysv": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "system and service manager - SysV compatibility symlinks",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"systemd-timesyncd": {
-		"version": "255.4-1ubuntu8.18",
+		"version": "255.4-1ubuntu8.19",
 		"short_description": "minimalistic service to synchronize local time with NTP servers",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
@@ -2810,7 +2810,7 @@
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
 	"tzdata": {
-		"version": "2026e-0ubuntu0.24.04.1",
+		"version": "2026f-0ubuntu0.24.04.1",
 		"short_description": "time zone and daylight-saving time data",
 		"author": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
 	},
