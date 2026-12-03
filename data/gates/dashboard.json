@@ -1390,7 +1390,7 @@
 		"enabled": true
 	},
 	"durable-objects-empty-state": {
-		"enabled": false,
+		"enabled": true,
 		"branches": [
 			"baseline",
 			"guide",
@@ -2040,6 +2040,9 @@
 	"magicwan-stratus-migration": {
 		"enabled": true
 	},
+	"managed-defense-case-analysis": {
+		"enabled": false
+	},
 	"managed-defense-communications-rfi": {
 		"enabled": false
 	},
@@ -2048,6 +2051,9 @@
 	},
 	"managed-defense-reporting-overview": {
 		"enabled": true
+	},
+	"managed-ruleset-wizard": {
+		"enabled": false
 	},
 	"mapbox-removal": {
 		"enabled": true
