@@ -26,7 +26,7 @@ With their remote access project stalled, Gusto began evaluating Cloudflare as a
 
 "Security, reliability, and partnership were our three points of focus," says Kitamura. "As we researched vendors, in reviewing Gartner analyst reports, Cloudflare emerged as the clear choice — not just for their industry leadership and technical capabilities, but for their approach to customer relationships. The global scale and built-in resiliency of the Cloudflare network made the decision much easier."
 
-Specifically, Gusto selected Cloudflare Access, a ZTNA service to secure access to internal applications for their 4,000-plus users. "With Cloudflare, the ZTNA migration took less than 3 months, whereas the previous transition took over a year," says Chandler.
+Specifically, Gusto selected Cloudflare Access, a ZTNA service to secure access to internal applications for their 4,000-plus users. "With Cloudflare, the ZTNA migration took less than 3 months, whereas the previous transition took over a year," says Eric Chandler, Senior IT Infrastructure Engineer, Gusto.
 
 "Since moving to Cloudflare, we haven't just added new tools — we've changed how we work," says Kitamura. "There are plenty of vendors that offer solid products. What we were really looking for was a true partner. From day one, Cloudflare demonstrated not just interest, but real commitment to our success."
 

@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 3, 2026 [<h2>Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</h2>](https://blog.cloudflare.com/project-quantum-leap/)
+
+Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we've moved our deadline to be fully post-quantum from 2029 to 2027.
+
+![JP Aumasson](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QHZ1S9AX4A8FRG0N86PCP9.01M8QHZ20N06CKEKCV6PA2CS6E.png&w=64&h=64&f=webp&fit=cover&position=center)![Mari Galicer](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW481GPW34N2TYBX476WQC8S.png&w=64&h=64&f=webp&fit=cover&position=center)![Sharon Goldberg](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW488S3YN4RV24QXC7PM57EC.png&w=64&h=64&f=webp&fit=cover&position=center)![John Graham-Cumming](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW47SEV81RPKWD16DDB0V03K.jpg&w=64&h=64&f=webp&fit=cover&position=center)
+
+[JP Aumasson](https://blog.cloudflare.com/author/jp-aumasson/),  [Mari Galicer](https://blog.cloudflare.com/author/mari/),  [Sharon Goldberg](https://blog.cloudflare.com/author/goldbe/), and  [John Graham-Cumming](https://blog.cloudflare.com/author/john-graham-cumming/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8XW5ACYZGC7G61ZND6QJ3T2.01M8XW5AWP5A00KPWV22ZYWQX8.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/project-quantum-leap/)
+
 December 2, 2026 [<h2>Varlock is joining Cloudflare</h2>](https://blog.cloudflare.com/varlock-joins-cloudflare/)
 
 Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI workflows.
@@ -22,8 +32,6 @@ Varlock is joining Cloudflare to bring structured schema validation and security
 ![Theo Ephraim](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8SMFRMAQEJS9ABM9X89GGXY.01M8SMFRXQXV23HD8S0CABBHAK.jpeg&w=64&h=64&f=webp&fit=cover&position=center)![Brendan Irvine-Broque](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49H9641F9RZN2BA8BPX7HK.JPG&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Theo Ephraim](https://blog.cloudflare.com/author/theo-ephraim/) and  [Brendan Irvine-Broque](https://blog.cloudflare.com/author/brendan-irvine-broque/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8T07BZPAN1QPARWKWTG1TWB.png&w=1999&h=1151&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/varlock-joins-cloudflare/)
 
 December 1, 2026 [<h2>Post-quantum cryptography is still safe</h2>](https://blog.cloudflare.com/pq-is-still-safe/)
 
@@ -160,14 +168,6 @@ AI agents act for millions, but servers see intermediaries that strip user visib
 ![Bryan Becker](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2PPX6Y9F64M9HHDMGBP2Q.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Bryan Becker](https://blog.cloudflare.com/author/bryan-becker/)
-
-November 4, 2026 [<h2>See the agents, set the terms: New visibility and control for personal agents</h2>](https://blog.cloudflare.com/personal-agents-visibility-control/)
-
-Personal AI agents have changed how users interact with the web, blurring the lines between automated and human traffic. Learn how Cloudflare gives site owners visibility and control to manage personal agent access.
-
-![Marina Elmore](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW477HVM8X1SKDG8ADKQJ9T3.png&w=64&h=64&f=webp&fit=cover&position=center)![Nicole Justus](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3WPE05QZCEYBD5624DD07B6.01M3WPE0S25WCYVW4RR6PMRCP1.webp&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Marina Elmore](https://blog.cloudflare.com/author/marina-elmore/) and  [Nicole Justus](https://blog.cloudflare.com/author/nicole-justus/)
 
 Load more
 
