@@ -1,5 +1,24 @@
 [
 	{
+		"id": "bd1f0432eef85d63afc61a5e94718cb0",
+		"name": "Dashboards",
+		"description": "Can create, edit and delete custom dashboards, and view analytics",
+		"permissions": {
+			"analytics": {
+				"read": true,
+				"edit": false
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
 		"id": "ea60410266f6de9652b3130034dc4178",
 		"name": "Observability Read",
 		"description": "Grants read access to Cloudflare Observability (Logs, Traces, Analytics, Export, Alerts, and more)",
@@ -1731,25 +1750,6 @@
 		"id": "fbc579bd0be8a61ca12fc15c609aae40",
 		"name": "Zero Trust Gateway Network Policies Admin",
 		"description": "Can view and edit all Zero Trust Gateway Network Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "ba268eeccbf6a8c4ccc486f0d7d1eeb8",
-		"name": "Zero Trust Gateway Resolver Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway Resolver Policies.",
 		"permissions": {
 			"teams": {
 				"read": true,
