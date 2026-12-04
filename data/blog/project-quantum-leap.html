@@ -1,0 +1,69 @@
+<p>Ten years ago, and just two years after having dramatically improved security on the Internet by <a href="https://blog.cloudflare.com/introducing-universal-ssl"><u>rolling out Universal SSL</u></a>, Cloudflare decided that the future was post-quantum and that, given our scale, we had a responsibility to be part of leading the process of helping build a post-quantum Internet. Our first blog post on post-quantum encryption, <a href="https://blog.cloudflare.com/sidh-go"><u>announcing open-source post-quantum code</u></a>, dates to 2017. Seven years ago we wrote about <a href="https://blog.cloudflare.com/the-tls-post-quantum-experiment"><u>our experiments with Google on post-quantum TLS</u></a>. Four years ago, <a href="https://blog.cloudflare.com/experiment-with-pq"><u>we allowed our customers to enable post-quantum encrypted TLS</u></a>&nbsp;on their domains and <a href="https://blog.cloudflare.com/post-quantum-tunnel"><u>upgraded Cloudflare Tunnel to support post-quantum encryption</u></a>. Three years ago we made <a href="https://blog.cloudflare.com/post-quantum-cryptography-ga"><u>post-quantum encryption available to all customers</u></a>, for free. You can read the full ten-year history of Cloudflare’s leadership, research and industry experimentation via <a href="https://blog.cloudflare.com/tag/post-quantum"><u>our many blog posts on the subject</u></a>.</p>
+<p>We’ve also played a large role in standardizing post-quantum cryptography through <a href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs"><u>Merkle Tree Certificates</u></a>&nbsp;which are vital to the coming full post-quantum transition. You can read more about <a href="https://blog.cloudflare.com/bootstrap-mtc"><u>our work on them here</u></a>&nbsp;and our push to <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>build a post-quantum certificate authority</u></a>.</p>
+<p>Part of Cloudflare’s promise to our customers and to the Internet at large is that we believe our motto: helping build a better Internet. Our promise is to always be ahead of what’s coming next. That’s one reason we started our post-quantum efforts so long ago and why <a href="https://radar.cloudflare.com/post-quantum"><u>73% of browser-generated connections</u></a>&nbsp;to Cloudflare are post-quantum encrypted today.</p>
+<p>Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.</p>
+<p>When we started upgrading to post-quantum cryptography in 2016, the reason was quantum computers. AI-accelerated research has given us a second reason, and a reason to move faster. Our own analysis of the risk over recent months, and yesterday’s <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and"><u>joint statement</u></a>&nbsp;from the National Security Agency, the Cybersecurity and Infrastructure Security Agency, and the Office of the National Cyber Director, have led us to bring the date forward.</p>
+<p>The joint statement says that new discoveries “impact the security of some cryptography currently in use.” Its current assessment is that recent advances “do not present an immediate and widespread threat to that cryptography.” It also says the government has further accelerated the move to post-quantum cryptography, and that industry and government need to “expeditiously upgrade our digital infrastructure.” For us, that means moving every system that depends on RSA or elliptic curve cryptography (together, sometimes called classical cryptography) to post-quantum cryptography, two years sooner than we’d planned. But we’re ready to do it.</p>
+<p>In 2019, we began the migration of TLS to <a href="https://blog.cloudflare.com/towards-post-quantum-cryptography-in-tls"><u>post-quantum encryption</u></a>, upgrading the protocol that secures connections to websites. In 2022, we started collaborating on redesigning the WebPKI, the system of certificates browsers use to check a site’s identity, around <a href="https://blog.cloudflare.com/bootstrap-mtc"><u>post-quantum certificates</u></a>. Today, <a href="https://radar.cloudflare.com/post-quantum"><u>73% of human connections</u></a>&nbsp;to Cloudflare’s network use post-quantum encryption. But those connections still use classical certificates to prove who’s on the other end. We’ve also been working on fixing that.</p>
+<p>Encryption protects <em>what</em>&nbsp;you send. Authentication proves <em>who</em>&nbsp;you’re talking to. We upgraded encryption first, and that was deliberate. Someone can record encrypted traffic today and store it until they find a way to break it, so traffic that has to stay private for years needs post-quantum encryption now. Authentication is different. Breaking it in the future doesn’t expose conversations that have already happened. So authentication could come second, as long as it was done before anyone could break it. AI-accelerated research changed that, and replacing all systems across the Internet could take years. So we’re hitting the gas on post-quantum authentication.</p>
+<p>But we can’t do this alone.</p>
+<p>Most cryptographic connections involve more than one party. That’s why we&nbsp;will be working with the broader ecosystem of standards bodies, third-party vendors, and open-source software to upgrade with us and help protect the Internet.</p>
+<p>This is our new timeline:</p>
+<div class="emdash-table-wrapper">
+	<table class="emdash-table" style="min-width: 192px;">
+		<tbody>
+			<tr>
+				<td>
+					<p>Done by end of…</p>
+				</td>
+				<td>
+					<p>Milestone</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>2026</p>
+				</td>
+				<td>
+					<p>All key system components (like our internal certificate authority) support post-quantum cryptography, unblocking the migration for the rest of the company.</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Q1 2027</p>
+				</td>
+				<td>
+					<p>Cloudflare is ready to issue post-quantum MTC certificates, to support the WebPKI and our future Certificate Authority.</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Q2 2027</p>
+				</td>
+				<td>
+					<p>Internal and customer-facing interfaces all support post-quantum JWT tokens and post-quantum encrypted and authenticated TLS and SSH.</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>2027</p>
+				</td>
+				<td>
+					<p>All Cloudflare products and their internal infrastructure are fully post-quantum. Cloudflare will mandate that critical vendors use post-quantum cryptography to protect our data.</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+<h2>How you can use Cloudflare to make the post-quantum transition</h2>
+<p>If you use Cloudflare there are a lot of options that help get you post-quantum ready. We invested in post-quantum cryptography early, so your traffic can be protected today, even if you haven't started migrating yourself. Cloudflare acts as a protective layer in front of your traffic. Connections between your visitors and Cloudflare use post-quantum encryption now, before your own servers support it. &nbsp;</p>
+<p><strong>Connections to sites that use Cloudflare: </strong>We’ve deployed post-quantum encryption on the visitor-to-Cloudflare connection by default since 2022. You can also see how much traffic to your domain is post-quantum encrypted on the <a href="https://blog.cloudflare.com/post-quantum-visibility"><u>Cloudflare dashboard</u></a>.</p>
+<p><strong>Connections between Cloudflare and origin servers: </strong>The connection from Cloudflare to origins already supports <a href="https://blog.cloudflare.com/automatic-key-exchange-for-origins"><u>post-quantum encryption</u></a>&nbsp;and <a href="https://blog.cloudflare.com/post-quantum-authentication-to-origins"><u>post-quantum authentication with private CA</u></a>. For origin servers that are not yet ready to move to post-quantum cryptography, you can instead put your origin server behind <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel"><u>Cloudflare Tunnel</u></a>,&nbsp;which tunnels your connection over post-quantum encryption today, and with post-quantum authentication soon.</p>
+<p><strong>Enterprise networking: </strong><a href="https://www.cloudflare.com/sase"><u>Cloudflare One</u></a>, our SASE platform, supports <a href="https://blog.cloudflare.com/post-quantum-sase"><u>post-quantum key agreement</u></a>&nbsp;on every on-ramp and off-ramp, including <a href="https://blog.cloudflare.com/post-quantum-ipsec"><u>IPsec</u></a>. We are in the process of adding support for post-quantum certificates in Cloudflare One.</p>
+<p><strong>Infrastructure access: </strong>For administrative access to servers using post-quantum encryption, you can use <a href="https://www.cloudflare.com/products/access"><u>Access</u></a>&nbsp;for Infrastructure SSH. This product is also being upgraded to support post-quantum client certificates.</p>
+<h2>How we’re accelerating</h2>
+<p>The migration for TLS certificates is well underway with a PKI redesign with <a href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs"><u>Merkle Tree Certificates</u></a>&nbsp;(MTCs)&nbsp;— we ran and concluded a successful <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>pilot with Chrome</u></a>&nbsp;earlier this year. &nbsp;</p>
+<p>The next step is to have MTCs available to the whole Internet. To meet this goal, Cloudflare&nbsp;is accelerating our MTC project, and shifting our internal deadlines to be ready as early as possible, both from a technical and compliance standpoint. We plan to <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>issue our first MTCs</u></a>&nbsp;in early 2027, which, <a href="https://blog.cloudflare.com/post-quantum-crypto-should-be-free"><u>as all </u></a><a href="https://blog.cloudflare.com/post-quantum-crypto-should-be-free">post-quantum</a><a href="https://blog.cloudflare.com/post-quantum-crypto-should-be-free"><u> upgrades</u></a>, will be free. Traffic for hostnames proxied through Cloudflare will be protected with post-quantum certificates.</p>
+<p>Upgrading all our systems to post-quantum cryptography is an effort of massive size and scope. To ensure that our work is deep and thorough, we’re proceeding in an orderly fashion but with great urgency. As we’ve done in the <a href="https://blog.cloudflare.com/code-orange-fail-small-complete"><u>past</u></a>&nbsp;(e.g. when Cloudflare has had an outage) every team in the company will be part of the effort to ensure that all our systems are upgraded to post-quantum cryptography.</p>
+<h2>Cloudflare is here for you</h2>
+<p>Our commitment to post-quantum security remains the same as it has been since we began this journey in 2016: your traffic behind Cloudflare will be protected from evolving threats.&nbsp;Because we believe that everyone deserves to be protected&nbsp;with the safest cryptography, our implementation of post-quantum cryptography has always been provided at <a href="https://blog.cloudflare.com/post-quantum-crypto-should-be-free"><u>no additional cost</u></a>. Post-quantum encryption is already widely deployed throughout our network, we’re actively deploying post-quantum authentication (certificates and tokens) across our platform, and we will launch our post-quantum certificate authority early next year.</p>
