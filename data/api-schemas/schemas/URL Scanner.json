@@ -2785,6 +2785,129 @@
 																			"required": [
 																				"status"
 																			]
+																		},
+																		"searchForAgents": {
+																			"type": "object",
+																			"properties": {
+																				"details": {
+																					"type": "object"
+																				},
+																				"durationMs": {
+																					"type": "number"
+																				},
+																				"evidence": {
+																					"type": "array",
+																					"items": {
+																						"properties": {
+																							"action": {
+																								"type": "string",
+																								"example": "fetch"
+																							},
+																							"finding": {
+																								"type": "object",
+																								"properties": {
+																									"outcome": {
+																										"type": "string",
+																										"example": "positive"
+																									},
+																									"summary": {
+																										"type": "string",
+																										"example": "Found valid robots.txt"
+																									}
+																								},
+																								"required": [
+																									"outcome",
+																									"summary"
+																								]
+																							},
+																							"label": {
+																								"type": "string",
+																								"example": "GET /robots.txt"
+																							},
+																							"request": {
+																								"type": "object",
+																								"properties": {
+																									"headers": {
+																										"type": "object"
+																									},
+																									"method": {
+																										"type": "string",
+																										"example": "GET"
+																									},
+																									"url": {
+																										"type": "string",
+																										"example": "https://example.com/robots.txt"
+																									}
+																								},
+																								"required": [
+																									"url",
+																									"method"
+																								]
+																							},
+																							"response": {
+																								"type": "object",
+																								"properties": {
+																									"bodyPreview": {
+																										"type": "string"
+																									},
+																									"bodySize": {
+																										"type": "integer"
+																									},
+																									"headers": {
+																										"type": "object"
+																									},
+																									"redirectedTo": {
+																										"type": "string"
+																									},
+																									"status": {
+																										"type": "integer",
+																										"example": 200
+																									},
+																									"statusText": {
+																										"type": "string",
+																										"example": "OK"
+																									}
+																								},
+																								"required": [
+																									"status",
+																									"statusText"
+																								]
+																							}
+																						},
+																						"required": [
+																							"action",
+																							"label"
+																						],
+																						"type": "object"
+																					}
+																				},
+																				"message": {
+																					"type": "string"
+																				},
+																				"messageRef": {
+																					"type": "object",
+																					"properties": {
+																						"code": {
+																							"description": "Stable, translatable message code.",
+																							"type": "string",
+																							"example": "check.robotsTxt.valid"
+																						},
+																						"params": {
+																							"type": "object"
+																						}
+																					},
+																					"required": [
+																						"code"
+																					]
+																				},
+																				"status": {
+																					"type": "string",
+																					"example": "fail"
+																				}
+																			},
+																			"required": [
+																				"status"
+																			]
 																		}
 																	},
 																	"required": [

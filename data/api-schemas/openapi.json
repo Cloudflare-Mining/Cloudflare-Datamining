@@ -87703,7 +87703,8 @@
 					"r2_secret": {
 						"description": "The secret key for the R2 API token. Required if you want to store large request bodies in R2.",
 						"type": "string",
-						"writeOnly": true
+						"writeOnly": true,
+						"x-auditable": false
 					}
 				},
 				"required": [
@@ -122083,6 +122084,7 @@
 							"secretAccessKey": {
 								"description": "Value of a Cloudflare API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122116,6 +122118,7 @@
 							"secretAccessKey": {
 								"description": "Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket).",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122143,6 +122146,7 @@
 							"secretAccessKey": {
 								"description": "Value of a Cloudflare API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122155,6 +122159,7 @@
 							"accountKey": {
 								"description": "Access key for the Azure Storage account. Mutually exclusive with sasToken.",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -122178,6 +122183,7 @@
 							"sasToken": {
 								"description": "Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey.",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122204,6 +122210,7 @@
 							"secretAccessKey": {
 								"description": "Value of a Cloudflare API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122225,6 +122232,7 @@
 							"privateKey": {
 								"description": "Private Key of an IAM credential (ideally scoped to a single GCS bucket).",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							},
@@ -122258,6 +122266,7 @@
 							"secretAccessKey": {
 								"description": "Value of a Cloudflare API token.\nThis is the value labelled \"Secret Access Key\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -122286,6 +122295,7 @@
 							"secretAccessKey": {
 								"description": "Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket).",
 								"type": "string",
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -123631,12 +123641,14 @@
 					"secretAccessKey": {
 						"description": "Secret access key.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					},
 					"sessionToken": {
 						"description": "Security token.",
 						"type": "string",
+						"x-auditable": false,
 						"x-forge-sensitive": true,
 						"x-sensitive": true
 					}
@@ -139989,14 +140001,14 @@
 				"type": "array",
 				"items": {
 					"description": "A port to enable caching on.",
-					"example": 8080,
+					"example": 8443,
 					"maximum": 65535,
 					"minimum": 1,
 					"title": "Additional Cacheable Port",
 					"type": "integer"
 				},
 				"minItems": 1,
-				"title": "Additional Cacheable Ports (Enterprise-Only)",
+				"title": "Additional Cacheable Ports",
 				"uniqueItems": true
 			},
 			"rulesets_SetCacheSettingsBrowserTTL": {
@@ -202566,10 +202578,10 @@
 				},
 				"x-fern-availability": "beta",
 				"x-fern-sdk-group-name": "firewall.payload-logging",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "firewall.payload-logging",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-stainless-skip": true
 			}
 		},
@@ -570553,6 +570565,129 @@
 																			"type": "object",
 																			"properties": {
 																				"markdownNegotiation": {
+																					"type": "object",
+																					"properties": {
+																						"details": {
+																							"type": "object"
+																						},
+																						"durationMs": {
+																							"type": "number"
+																						},
+																						"evidence": {
+																							"type": "array",
+																							"items": {
+																								"properties": {
+																									"action": {
+																										"type": "string",
+																										"example": "fetch"
+																									},
+																									"finding": {
+																										"type": "object",
+																										"properties": {
+																											"outcome": {
+																												"type": "string",
+																												"example": "positive"
+																											},
+																											"summary": {
+																												"type": "string",
+																												"example": "Found valid robots.txt"
+																											}
+																										},
+																										"required": [
+																											"outcome",
+																											"summary"
+																										]
+																									},
+																									"label": {
+																										"type": "string",
+																										"example": "GET /robots.txt"
+																									},
+																									"request": {
+																										"type": "object",
+																										"properties": {
+																											"headers": {
+																												"type": "object"
+																											},
+																											"method": {
+																												"type": "string",
+																												"example": "GET"
+																											},
+																											"url": {
+																												"type": "string",
+																												"example": "https://example.com/robots.txt"
+																											}
+																										},
+																										"required": [
+																											"url",
+																											"method"
+																										]
+																									},
+																									"response": {
+																										"type": "object",
+																										"properties": {
+																											"bodyPreview": {
+																												"type": "string"
+																											},
+																											"bodySize": {
+																												"type": "integer"
+																											},
+																											"headers": {
+																												"type": "object"
+																											},
+																											"redirectedTo": {
+																												"type": "string"
+																											},
+																											"status": {
+																												"type": "integer",
+																												"example": 200
+																											},
+																											"statusText": {
+																												"type": "string",
+																												"example": "OK"
+																											}
+																										},
+																										"required": [
+																											"status",
+																											"statusText"
+																										]
+																									}
+																								},
+																								"required": [
+																									"action",
+																									"label"
+																								],
+																								"type": "object"
+																							}
+																						},
+																						"message": {
+																							"type": "string"
+																						},
+																						"messageRef": {
+																							"type": "object",
+																							"properties": {
+																								"code": {
+																									"description": "Stable, translatable message code.",
+																									"type": "string",
+																									"example": "check.robotsTxt.valid"
+																								},
+																								"params": {
+																									"type": "object"
+																								}
+																							},
+																							"required": [
+																								"code"
+																							]
+																						},
+																						"status": {
+																							"type": "string",
+																							"example": "fail"
+																						}
+																					},
+																					"required": [
+																						"status"
+																					]
+																				},
+																				"searchForAgents": {
 																					"type": "object",
 																					"properties": {
 																						"details": {
