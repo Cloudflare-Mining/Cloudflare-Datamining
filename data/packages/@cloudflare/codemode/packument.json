@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/codemode",
 	"dist-tags": {
-		"latest": "0.5.6"
+		"latest": "0.5.7"
 	},
 	"versions": {
 		"0.0.1": {
@@ -1360,8 +1360,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCVvu8tNpi7Q/ujPVoafEF7uZgSfPFw8gHuVo5rzJHZrwIgRX+MN5EPVc2GCHsarfcyR4nur70qJwdS/RYZKxCgF+s="
+						"sig": "MEUCIQCVvu8tNpi7Q/ujPVoafEF7uZgSfPFw8gHuVo5rzJHZrwIgRX+MN5EPVc2GCHsarfcyR4nur70qJwdS/RYZKxCgF+s=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1371,6 +1371,50 @@
 					}
 				},
 				"unpackedSize": 650818
+			}
+		},
+		"0.5.7": {
+			"name": "@cloudflare/codemode",
+			"version": "0.5.7",
+			"dependencies": {
+				"acorn": "^8.17.0",
+				"@types/json-schema": "^7.0.15"
+			},
+			"devDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.6.7",
+				"@tanstack/ai": "0.38.0",
+				"@playwright/test": "^1.61.1",
+				"@modelcontextprotocol/sdk": "1.32.2"
+			},
+			"peerDependencies": {
+				"ai": "^6.0.0 || ^7.0.0",
+				"zod": "^4.0.0",
+				"@tanstack/ai": ">=0.8.0 <2.0.0",
+				"@modelcontextprotocol/sdk": "^1.25.0"
+			},
+			"dist": {
+				"shasum": "6fc3ea8a442ab8eb2b73a048302acd744e43e4c1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/codemode/-/codemode-0.5.7.tgz",
+				"fileCount": 44,
+				"integrity": "sha512-wRjpLP0f7AmHmBf62+KpfN3E2kRr9UV+xEw0qj6qbXbe9S/mRBAkkzlpYHsDT0zma21EfFVnWbLH2EBwMjse7g==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDOSzUMM5hetJMSDUjgoIyqxtC9gEXyMUSsa5COMd4iegIhAKE8aJ2R4+feOUr35fb3TTLa0xZGnIfye1nWcsQQxRFL",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDj651KF+5xJ3dRxgIGgD2Zi9iGpoI6el5E/cuN1HUQjwIhAM8aiAaugQ+ce4jCE1ISRw/+1ZLJcX8MHErqLYABmcQk"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcodemode@0.5.7",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 655283
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/ai-chat",
 	"dist-tags": {
-		"latest": "0.12.3"
+		"latest": "0.12.4"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2462,8 +2462,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQC5BmwMufrzgHuZV7CSpUNRNvcPEVmdZ3GG4/iPMBScgQIgIqD6BfHPaiiRFvNjuSy79DWJ83nroMs+tRNsNMfVUc8="
+						"sig": "MEUCIQC5BmwMufrzgHuZV7CSpUNRNvcPEVmdZ3GG4/iPMBScgQIgIqD6BfHPaiiRFvNjuSy79DWJ83nroMs+tRNsNMfVUc8=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2473,6 +2473,51 @@
 					}
 				},
 				"unpackedSize": 719208
+			}
+		},
+		"0.12.4": {
+			"name": "@cloudflare/ai-chat",
+			"version": "0.12.4",
+			"dependencies": {
+				"nanoid": "^5.1.16"
+			},
+			"devDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.6.7",
+				"react": "^19.2.7",
+				"agents": "^0.35.0",
+				"@types/react": "^19.2.17",
+				"@ai-sdk/react": "^4.0.0",
+				"@playwright/test": "^1.61.1"
+			},
+			"peerDependencies": {
+				"ai": "^6.0.0 || ^7.0.0",
+				"react": "^19.0.0",
+				"agents": ">=0.35.0 <1.0.0",
+				"@ai-sdk/react": "^3.0.0 || ^4.0.0"
+			},
+			"dist": {
+				"shasum": "d14af904af8546b72289e89a11fb877f1971465b",
+				"tarball": "https://registry.npmjs.org/@cloudflare/ai-chat/-/ai-chat-0.12.4.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-cyRQyU5L398U8XgKrJX6nZFHeDshtt1IMU/jg3frXPR/t5KXpo8CdwqiVoyxyz8PD1ZOhhh9vZJDQyvFUhDoQQ==",
+				"signatures": [
+					{
+						"sig": "MEQCIA0f5Ggk3UlE08KGFOZLWOaeV+l3caNeE/POHGsRokKmAiBk5gi35cdYKvsML36b5y5QZytry8gtbhcYGSs3l9hj+w==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIGvgvmMMw3k8GwJwL0+6vhncDgPIZyP0xUSyI9qN5WeeAiEAstmpJ9gbFELyWcJ/Af5eFudrbR8zspOpECXkhF+x6WU="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fai-chat@0.12.4",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 348187
 			}
 		}
 	}

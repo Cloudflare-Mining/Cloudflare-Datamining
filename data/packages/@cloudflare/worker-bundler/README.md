@@ -8,7 +8,7 @@ Bundle and serve full-stack applications on Cloudflare's [Worker Loader binding]
 
 This package only runs **inside the Cloudflare Workers runtime (`workerd`)** — both in production and in `wrangler dev`. It bundles via an `esbuild-wasm` `WebAssembly.Module` import that only the Workers module loader can resolve.
 
-It will **not** work under plain Node.js. In particular, importing it from a Vitest/Jest test that uses the default Node pool will surface an error pointing you here. To test code that depends on `@cloudflare/worker-bundler`, run your tests with [`@cloudflare/vitest-pool-workers`](https://developers.cloudflare.com/workers/testing/vitest-integration/) so the test body executes inside `workerd`. See `packages/worker-bundler/src/tests/vitest.config.ts` in this repo for an example setup.
+It will **not** work under plain Node.js. In particular, importing it from a Vitest/Jest test that uses the default Node pool will surface an error pointing you here. To test code that depends on `@cloudflare/worker-bundler`, run your tests with [`@cloudflare/vitest-plugin`](https://developers.cloudflare.com/workers/testing/vitest-integration/) so the test body executes inside `workerd`. See `packages/worker-bundler/src/tests/vitest.config.ts` in this repo for an example setup.
 
 ## Installation
 
@@ -272,12 +272,16 @@ function createR2Storage(bucket: R2Bucket, prefix = "assets"): AssetStorage {
 ### Custom: Workspace Storage
 
 ```ts
-import type { Workspace } from "@cloudflare/shell";
+import type { Workspace } from "@cloudflare/computer";
 
 function createWorkspaceStorage(workspace: Workspace): AssetStorage {
   return {
     async get(pathname) {
-      return workspace.readFile(pathname);
+      try {
+        return await workspace.fs.readFile(`/workspace/assets${pathname}`);
+      } catch {
+        return null;
+      }
     }
   };
 }
@@ -489,9 +493,7 @@ Skip bundling to preserve the module structure:
 
 ```ts
 const { mainModule, modules } = await createWorker({
-  files: {
-    /* ... */
-  },
+  files: {/* ... */},
   bundle: false
 });
 ```
@@ -711,16 +713,17 @@ const fs = new DurableObjectRawFileSystem(this.ctx.storage);
 
 ### Snapshotting from async sources
 
-The `FileSystem` interface is synchronous because esbuild and TypeScript require synchronous file access. To bridge from an async storage backend (like `Workspace` from `@cloudflare/shell`), use `createFileSystemSnapshot`:
+The `FileSystem` interface is synchronous because esbuild and TypeScript require synchronous file access. To bridge from an async storage backend (like a `Workspace` from `@cloudflare/computer`), use `createFileSystemSnapshot`:
 
 ```ts
 import { createFileSystemSnapshot } from "@cloudflare/worker-bundler";
 
 // Accepts any sync or async iterable of [path, content] pairs
 async function* workspaceFiles(workspace) {
-  for (const entry of workspace.glob("**/*.{ts,tsx,json}")) {
-    const content = await workspace.readFile(entry.path);
-    if (content !== null) yield [entry.path, content];
+  for (const entry of await workspace.fs.find("/workspace", "**")) {
+    if (entry.type !== "file" || !/\.(tsx?|json)$/.test(entry.path)) continue;
+    const content = await workspace.fs.readFile(entry.path, "utf8");
+    yield [entry.path.slice("/workspace/".length), content];
   }
 }
 
@@ -837,7 +840,7 @@ const diagnostics = languageService.getSemanticDiagnostics("src/index.ts");
 
 ### Integrating with Workspace
 
-When using `Workspace` from `@cloudflare/shell` as durable storage, snapshot source files into an `InMemoryFileSystem` for type checking:
+When using a `Workspace` from `@cloudflare/computer` as durable storage, snapshot source files into an `InMemoryFileSystem` for type checking:
 
 ```ts
 import { createFileSystemSnapshot } from "@cloudflare/worker-bundler";
@@ -845,9 +848,10 @@ import { createTypescriptLanguageService } from "@cloudflare/worker-bundler/type
 
 // 1. Snapshot source files from Workspace (async reads)
 async function* sourceFiles(workspace) {
-  for (const entry of workspace.glob("**/*.{ts,tsx,json}")) {
-    const content = await workspace.readFile(entry.path);
-    if (content !== null) yield [entry.path, content];
+  for (const entry of await workspace.fs.find("/workspace", "**")) {
+    if (entry.type !== "file" || !/\.(tsx?|json)$/.test(entry.path)) continue;
+    const content = await workspace.fs.readFile(entry.path, "utf8");
+    yield [entry.path.slice("/workspace/".length), content];
   }
 }
 
@@ -863,7 +867,7 @@ const errors = languageService.getSemanticDiagnostics("src/index.ts");
 
 // 4. On edits, update both the TS environment and durable storage
 fileSystem.write("src/index.ts", newContent);
-await workspace.writeFile("src/index.ts", newContent);
+await workspace.fs.writeFile("/workspace/src/index.ts", newContent);
 ```
 
 ## Known Limitations
