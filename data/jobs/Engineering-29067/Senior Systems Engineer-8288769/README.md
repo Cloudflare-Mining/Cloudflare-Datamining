@@ -7,23 +7,45 @@
 <ul>
 	<li>San Francisco</li>
 </ul>
-<p>&nbsp;</p>
 <p><strong>Position Title:</strong> Senior Systems Engineer</p>
-<p><strong>Role Summary</strong></p>
-<p>Work on our edge CDN proxy services and products focussing on our customer speed improvement products, our caching systems and our connectivity to customer origins. Work hands on and in a leadership role for small groups of engineers, building products and operating services to make Cloudflare the fastest place in the world to serve content from.</p>
-<p><strong>Role Requirements (Must-Have Skills)</strong></p>
-<p><strong>Must-Have Skills</strong></p>
+<h3>Role summary</h3>
+<p>Cloudflare's network sits in front of millions of websites and applications. On its way through, each request passes through several layers of systems: traffic management and load balancing, DNS, DDoS detection and mitigation, and the reverse proxy that secures, caches and routes it. Each layer is built and run by a team that knows it deeply. Customers, though, experience them as one system, and the hardest problems sit between them: an incident that spans several services, or a customer escalation that passes from team to team for weeks without anyone owning the whole problem.</p>
+<p>Chaos Prevention and Resilience (CPR) is a new engineering team that owns those problems. CPR looks at these systems as a whole, and cares about the full customer journey through Cloudflare's network rather than the edges of any one team. We're the first engineering team to respond to incidents across these systems, and we own customer escalations through to resolution. CPR is an engineering team, not an operations team: we take on operational work to understand where problems come from, then build the tooling, automation and system improvements that remove them. We measure success by how much operational toil we remove, not by how much we handle.</p>
+<p>This is a very broad role, with the potential for huge impact across Cloudflare. Our initial scope covers the systems behind our CDN and application security products, and we plan to extend it to more of our network, including network-layer DDoS protection, network services and DNS. As one of the team's founding engineers, you'll help shape how CPR works as well as what it builds. You'll work in codebases you don't own, alongside the teams that do, and use what you learn from incidents and escalations to make the whole system more reliable and easier to operate.</p>
+<h3>Role responsibilities</h3>
 <ul>
-	<li>At least 5 years experience as a hands-on engineer</li>
-	<li>Experience of operating high performance and large scale software systems</li>
-	<li>Experience leading teams of engineers to deliver projects</li>
-	<li>Experience of working on multiple concurrent projects with competing priorities</li>
-	<li>Detailed knowledge of HTTP and transport protocols</li>
-	<li>Working with other teams, maintaining clear lines of communication across and upwards in an organisation</li>
-	<li>Customer focussed experience - building what customers need</li>
+	<li>Take part in the team's on-call rotation, typically working in follow-the-sun patterns to provide 24/7 coverage. You'll be the first engineer to respond to incidents across the systems CPR supports: triage and mitigate, bring in the owning team when needed, then work out what it would take to avoid the same problem yourself next time.</li>
+	<li>Own customer escalations through to resolution. Make sure each one has the information needed to act on it, get it to the right team, and keep it moving instead of letting it stall between teams.</li>
+	<li>Build the investigation and control tooling that lets on-call engineers find problems quickly and fix them safely without escalating, and work with owning teams to add the controls their systems need.</li>
+	<li>Capture operational knowledge in AI-assisted tools, such as shared agent skills for investigating escalations and bots that help in incident channels, so that the whole team and the engineers we support can use it.</li>
+	<li>Find patterns across incidents and escalations and turn them into engineering work: fix bugs in code you don't own, design fixes that span systems, and deliver them with the owning teams.</li>
+	<li>Define and maintain service level indicators (SLIs) that measure the customer journey across systems, and improve alerting so that it reflects real customer impact.</li>
+	<li>Share incident follow-up work with the owning teams, so that fixes land rather than wait in backlogs.</li>
+	<li>Use your view across systems to spot designs that create unnecessary operational burden, propose better alternatives, and influence other teams' plans by showing what works rather than by mandate.</li>
+	<li>Help shape the team as it forms: its processes, its scope, and when to say no to work that belongs elsewhere. Mentor other engineers, and share what you learn across Cloudflare.</li>
 </ul>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
+<h3>Role requirements (must-have skills)</h3>
+<ul>
+	<li>Significant professional experience building and operating large-scale production distributed systems, ideally in networking or web infrastructure such as proxies, load balancers, CDNs, DNS or DDoS mitigation.</li>
+	<li>Proficiency in Rust or Go, and willingness to work in both. The ability to read, debug and contribute to large codebases you didn't write. We use AI heavily, but understanding the fundamentals is still critical.</li>
+	<li>Strong knowledge of networking and web protocols, including TCP/IP, TLS, HTTP and DNS, and of how requests flow through layers of load balancers and proxies.</li>
+	<li>Extensive experience of incident response and on-call for systems where failures have broad customer impact, with a methodical approach to diagnosing complex failures that cross system boundaries.</li>
+	<li>Experience debugging and tuning Linux systems in production, using metrics, logs, traces and packet captures.</li>
+	<li>A track record of turning operational pain into lasting engineering improvements: tooling, automation or design changes that removed a whole class of problem.</li>
+	<li>The ability to influence teams you don't belong to: write clear designs, make the case with data, and push back with credibility.</li>
+	<li>Comfort with ambiguity, and a drive to learn unfamiliar systems and domains well outside your comfort zone.</li>
+	<li>Clear written and spoken communication, including during incidents and with support and customer-facing teams.</li>
+</ul>
+<h3>Nice-to-have skills</h3>
+<ul>
+	<li>Deep expertise in one or more of: reverse proxies and caching, DDoS detection and mitigation, layer 4 load balancing, or DNS.</li>
+	<li>Experience defining SLIs and SLOs, and building alerting that is tied to customer impact.</li>
+	<li>Experience building operator or developer tooling, or using AI agents and LLMs to investigate and resolve operational problems.</li>
+	<li>Experience working with support and solutions engineering teams on complex customer escalations, including web performance investigations.</li>
+	<li>Experience with observability tools such as Prometheus, Grafana, ClickHouse or distributed tracing.</li>
+	<li>Experience with safe release practices and configuration management at scale, such as staged rollouts, feature flags and fast rollback.</li>
+	<li>Experience on a team that improved reliability across many services it didn't own.</li>
+</ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
