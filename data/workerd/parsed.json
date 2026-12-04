@@ -4769,6 +4769,15 @@
 						"compatEnableDate": "2026-12-22"
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "webCryptoEd25519SpecVerify",
+					"annotations": {
+						"compatEnableFlag": "webcrypto_ed25519_spec_verify",
+						"compatDisableFlag": "no_webcrypto_ed25519_spec_verify",
+						"compatEnableDate": "2027-01-12"
+					},
+					"type": "Bool"
 				}
 			]
 		},
