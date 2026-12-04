@@ -3313,7 +3313,7 @@
 	"GET /accounts/{account_id}/ai-gateway/billing/topup/eligibility": {
 		"operationId": "aig-billing-get-topup-eligibility",
 		"summary": "Get top-up eligibility",
-		"description": "Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn't available for the account yet.",
+		"description": "Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -3946,93 +3946,6 @@
 					}
 				}
 			},
-			"409": {
-				"description": "This endpoint isn't available for the account yet.",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"properties": {
-											"action": {
-												"type": "string",
-												"enum": [
-													"contact_support",
-													"contact_bank",
-													"change_payment_method",
-													"update_payment_details",
-													"authenticate",
-													"retry_authentication",
-													"restart_card_setup",
-													"wait",
-													"retry_later"
-												]
-											},
-											"code": {
-												"type": "number"
-											},
-											"message": {
-												"type": "string"
-											},
-											"reason": {
-												"type": "string",
-												"enum": [
-													"no_default_card",
-													"payment_declined",
-													"issuer_declined",
-													"insufficient_funds",
-													"expired_card",
-													"incorrect_cvc",
-													"incorrect_postal_code",
-													"incorrect_address",
-													"incorrect_card_number",
-													"invalid_expiry",
-													"card_limit_exceeded",
-													"card_not_supported",
-													"currency_not_supported",
-													"prepaid_card_not_supported",
-													"payment_method_not_supported",
-													"authentication_required",
-													"authentication_failed",
-													"card_not_3ds_capable",
-													"card_setup_canceled",
-													"card_setup_processing",
-													"card_setup_incomplete",
-													"card_setup_not_started",
-													"payment_temporarily_unavailable"
-												]
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										],
-										"type": "object"
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										false
-									]
-								}
-							},
-							"required": [
-								"result",
-								"success",
-								"errors"
-							]
-						}
-					}
-				}
-			},
 			"500": {
 				"description": "Eligibility couldn't be read, for example because the auto top-up configuration couldn't be read.",
 				"content": {
@@ -4143,11 +4056,11 @@
 			"free": true,
 			"pro": true
 		},
-		"x-fern-availability": "beta",
+		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-fern-sdk-group-name": "ai-gateway.billing.topup",
 		"x-fern-sdk-method-name": "get-eligibility",
-		"x-forge-availability": "beta",
+		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-gateway.billing.topup",
 		"x-forge-method-name": "get-eligibility",
 		"x-forge-oauth-scopes": [
@@ -6998,7 +6911,7 @@
 	"POST /accounts/{account_id}/ai-gateway/billing/topup/eligibility": {
 		"operationId": "aig-billing-topup-eligibility",
 		"summary": "Check top-up eligibility (deprecated)",
-		"description": "Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.",
+		"description": "Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.",
 		"parameters": [
 			{
 				"name": "account_id",

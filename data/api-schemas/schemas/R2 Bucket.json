@@ -8551,10 +8551,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.event-notifications",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.event-notifications",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
 			"workers-r2.write",
 			"rag.run"
@@ -9101,10 +9101,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.cors",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.cors",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "replace",
 		"x-forge-require-confirmation": "This replaces the R2 bucket's CORS policy. Browser requests that relied on the previous rules may fail."
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}": {
@@ -9389,10 +9389,10 @@
 		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.domains.custom",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.domains.custom",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "edit"
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed": {
 		"operationId": "r2-put-bucket-public-policy",
@@ -9634,10 +9634,10 @@
 		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.domains.managed",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.domains.managed",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "replace",
 		"x-forge-require-confirmation": "This changes public access to the R2 bucket through its r2.dev domain."
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle": {
@@ -10024,10 +10024,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.lifecycle",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.lifecycle",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "replace",
 		"x-forge-require-confirmation": "This operation replaces all of the R2 bucket's object lifecycle rules. Rules left out of the request are removed, including the Default Multipart Abort Rule that aborts incomplete multipart uploads after 7 days, and the new rules can schedule object deletion."
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads": {
@@ -10218,10 +10218,10 @@
 		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "r2.buckets.local-uploads",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "r2.buckets.local-uploads",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "replace"
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lock": {
 		"operationId": "r2-put-bucket-lock-configuration",
@@ -10507,10 +10507,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.buckets.locks",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.buckets.locks",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "replace",
 		"x-forge-require-confirmation": "This replaces the R2 bucket's lock rules. Removing or shortening retention can allow objects to be overwritten or deleted."
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/sippy": {
@@ -10601,7 +10601,7 @@
 												"type": "string"
 											},
 											"bucket": {
-												"description": "Name of the AWS S3 bucket.",
+												"description": "Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.",
 												"type": "string",
 												"x-auditable": true
 											},
@@ -10613,7 +10613,7 @@
 												"x-auditable": true
 											},
 											"region": {
-												"description": "AWS region containing the source S3 bucket.",
+												"description": "AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`).",
 												"type": "string",
 												"x-auditable": true
 											},
@@ -10658,7 +10658,7 @@
 										"type": "object",
 										"properties": {
 											"bucket": {
-												"description": "Name of the GCS bucket.",
+												"description": "Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters.",
 												"type": "string",
 												"x-auditable": true
 											},
@@ -10718,7 +10718,7 @@
 												"type": "string"
 											},
 											"bucketUrl": {
-												"description": "URL to the S3-compatible API of the bucket.",
+												"description": "URL to the S3-compatible API of the bucket.\nMust be an `https://` URL. It must not contain credentials, a\nquery string or a fragment, and its hostname must not be an R2\nor Cloudflare-internal host, `localhost`, a\n`.local`/`.localdomain`/`.internal`/`.arpa` name, a\nsingle-label name, or a\nprivate, loopback, link-local or reserved IP address literal.\nA URL containing `cloudflarestorage.com` anywhere is also\nrejected. Hostnames are not resolved during validation.\nRedirects from the source are only followed to URLs that meet\nthe same rules.\n",
 												"type": "string",
 												"x-auditable": true
 											},
@@ -10778,12 +10778,12 @@
 												"x-sensitive": true
 											},
 											"accountName": {
-												"description": "Name of the Azure Storage account.",
+												"description": "Name of the Azure Storage account. 3-24 lowercase letters and digits.",
 												"type": "string",
 												"x-auditable": true
 											},
 											"container": {
-												"description": "Name of the Azure Blob Storage container.",
+												"description": "Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`.",
 												"type": "string",
 												"x-auditable": true
 											},

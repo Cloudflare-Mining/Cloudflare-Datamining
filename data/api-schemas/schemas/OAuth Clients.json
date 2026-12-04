@@ -3166,6 +3166,7 @@
 															"type": "string",
 															"example": "cf-oauth-secret-example",
 															"readOnly": true,
+															"x-auditable": false,
 															"x-forge-sensitive": true,
 															"x-sensitive": true
 														}
@@ -3472,6 +3473,7 @@
 													"type": "string",
 													"example": "cf-oauth-secret-new-example",
 													"readOnly": true,
+													"x-auditable": false,
 													"x-forge-sensitive": true,
 													"x-sensitive": true
 												}

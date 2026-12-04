@@ -463,6 +463,7 @@
 														"format": "int64"
 													},
 													"price_usd_microcents": {
+														"description": "Proposed price of one use in microcents.",
 														"type": "integer"
 													},
 													"zone_name": {
@@ -662,10 +663,251 @@
 		"x-forge-method-name": "list",
 		"x-stability": "beta"
 	},
+	"GET /accounts/{account_id}/pay-per-use/publisher/suggested-pricing": {
+		"operationId": "pay-per-crawl.getPPUPublisherSuggestedPricing",
+		"summary": "Get pay-per-use publisher suggested pricing",
+		"description": "Returns ordered non-binding prices keyed by content type and unit. Each dimension may be a known label slug or free text.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Suggested pricing returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"prices": {
+											"description": "Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique.",
+											"type": "array",
+											"items": {
+												"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+												"type": "object",
+												"properties": {
+													"content_type": {
+														"description": "Lowercase content-type label slug or publisher-defined content type.",
+														"type": "string",
+														"maxLength": 64,
+														"minLength": 1
+													},
+													"description": {
+														"description": "Optional explanation of publisher-defined dimensions.",
+														"type": "string",
+														"maxLength": 255,
+														"minLength": 1
+													},
+													"price_usd_microcents": {
+														"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+														"type": "integer",
+														"format": "int64",
+														"maximum": 999999900000,
+														"minimum": 100000,
+														"multipleOf": 100
+													},
+													"unit": {
+														"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+														"type": "string",
+														"maxLength": 64,
+														"minLength": 1
+													}
+												},
+												"additionalProperties": false,
+												"required": [
+													"content_type",
+													"unit",
+													"price_usd_microcents"
+												]
+											},
+											"maxItems": 100
+										}
+									},
+									"required": [
+										"prices"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded. Always true for this response.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Suggested pricing could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_pricing"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publisher.suggested-pricing",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publisher.suggested-pricing",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	},
 	"GET /zones/{zone_id}/pay-per-use/operators": {
 		"operationId": "pay-per-crawl.listPPUOperators",
 		"summary": "List pay-per-use operators",
-		"description": "Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.",
+		"description": "Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.",
 		"parameters": [
 			{
 				"description": "zone id",
@@ -830,7 +1072,7 @@
 																		"nullable": true
 																	},
 																	"price_usd_microcents": {
-																		"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+																		"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 																		"type": "integer"
 																	},
 																	"status": {
@@ -851,6 +1093,7 @@
 														]
 													},
 													"default_price_usd_microcents": {
+														"description": "The operator's default price of one use in microcents.",
 														"type": "integer"
 													},
 													"name": {
@@ -886,7 +1129,7 @@
 																		"nullable": true
 																	},
 																	"price_usd_microcents": {
-																		"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+																		"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 																		"type": "integer"
 																	},
 																	"status": {
@@ -929,7 +1172,7 @@
 																		"nullable": true
 																	},
 																	"price_usd_microcents": {
-																		"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+																		"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 																		"type": "integer"
 																	},
 																	"status": {
@@ -1145,7 +1388,7 @@
 	"POST /accounts/{account_id}/pay-per-use/proposals": {
 		"operationId": "pay-per-crawl.postPPUProposalDecision",
 		"summary": "Decide a pay-per-use price proposal",
-		"description": "Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications; rejection remains available for cleanup.",
+		"description": "Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -1311,7 +1554,7 @@
 													"nullable": true
 												},
 												"price_usd_microcents": {
-													"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+													"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 													"type": "integer"
 												},
 												"status": {
@@ -1559,7 +1802,7 @@
 	"POST /zones/{zone_id}/pay-per-use/operators/{operator_id}/price": {
 		"operationId": "pay-per-crawl.postPPUPublisherPriceAction",
 		"summary": "Set a pay-per-use operator price",
-		"description": "Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.",
+		"description": "Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.",
 		"parameters": [
 			{
 				"description": "zone id",
@@ -1609,12 +1852,12 @@
 										]
 									},
 									"price_usd_microcents": {
-										"description": "Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+										"description": "Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.",
 										"type": "integer",
 										"format": "int64",
 										"maximum": 999999900000,
 										"minimum": 100000,
-										"multipleOf": 100000
+										"multipleOf": 100
 									}
 								},
 								"required": [
@@ -1812,7 +2055,7 @@
 													"nullable": true
 												},
 												"price_usd_microcents": {
-													"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+													"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 													"type": "integer"
 												},
 												"status": {
@@ -2055,6 +2298,349 @@
 		"x-fern-sdk-method-name": "set-operator-price",
 		"x-forge-group-name": "pay-per-use.pricing",
 		"x-forge-method-name": "set-operator-price",
+		"x-stability": "beta"
+	},
+	"PUT /accounts/{account_id}/pay-per-use/publisher/suggested-pricing": {
+		"operationId": "pay-per-crawl.putPPUPublisherSuggestedPricing",
+		"summary": "Replace pay-per-use publisher suggested pricing",
+		"description": "Replaces the publisher's complete ordered suggested-price list. Each row names a content type and unit, either of which may be a known label slug or free text, and may explain custom values with a description. An empty prices list clears all suggestions.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"prices": {
+								"description": "Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique.",
+								"type": "array",
+								"items": {
+									"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+									"type": "object",
+									"properties": {
+										"content_type": {
+											"description": "Lowercase content-type label slug or publisher-defined content type.",
+											"type": "string",
+											"maxLength": 64,
+											"minLength": 1
+										},
+										"description": {
+											"description": "Optional explanation of publisher-defined dimensions.",
+											"type": "string",
+											"maxLength": 255,
+											"minLength": 1
+										},
+										"price_usd_microcents": {
+											"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+											"type": "integer",
+											"format": "int64",
+											"maximum": 999999900000,
+											"minimum": 100000,
+											"multipleOf": 100
+										},
+										"unit": {
+											"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+											"type": "string",
+											"maxLength": 64,
+											"minLength": 1
+										}
+									},
+									"additionalProperties": false,
+									"required": [
+										"content_type",
+										"unit",
+										"price_usd_microcents"
+									]
+								},
+								"maxItems": 100
+							}
+						},
+						"required": [
+							"prices"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Suggested pricing replaced successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"prices": {
+											"description": "Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique.",
+											"type": "array",
+											"items": {
+												"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+												"type": "object",
+												"properties": {
+													"content_type": {
+														"description": "Lowercase content-type label slug or publisher-defined content type.",
+														"type": "string",
+														"maxLength": 64,
+														"minLength": 1
+													},
+													"description": {
+														"description": "Optional explanation of publisher-defined dimensions.",
+														"type": "string",
+														"maxLength": 255,
+														"minLength": 1
+													},
+													"price_usd_microcents": {
+														"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+														"type": "integer",
+														"format": "int64",
+														"maximum": 999999900000,
+														"minimum": 100000,
+														"multipleOf": 100
+													},
+													"unit": {
+														"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+														"type": "string",
+														"maxLength": 64,
+														"minLength": 1
+													}
+												},
+												"additionalProperties": false,
+												"required": [
+													"content_type",
+													"unit",
+													"price_usd_microcents"
+												]
+											},
+											"maxItems": 100
+										}
+									},
+									"required": [
+										"prices"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded. Always true for this response.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Suggested pricing could not be replaced",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_pricing"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publisher.suggested-pricing",
+		"x-fern-sdk-method-name": "replace",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publisher.suggested-pricing",
+		"x-forge-method-name": "replace",
 		"x-stability": "beta"
 	}
 }

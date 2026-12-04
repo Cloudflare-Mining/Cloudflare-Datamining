@@ -2,7 +2,7 @@
 	"GET /accounts/{account_id}/pay-per-use/enabled-publishers": {
 		"operationId": "pay-per-use.listEnabledPublishers",
 		"summary": "List enabled Pay Per Use publishers",
-		"description": "Returns the publishers whose offers the requesting Pay Per Use operator has accepted, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Report usage with the item's publisher_id. Each item shows one accepted offer; an active offer takes precedence over an expired one. License expiration is the earlier non-null boundary from the offer and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.",
+		"description": "Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -55,6 +55,11 @@
 											"items": {
 												"type": "object",
 												"properties": {
+													"deal_id": {
+														"description": "Identifier of the selected accepted deal.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
 													"domains": {
 														"description": "Domains the publisher covers, sorted. Empty when the publisher covers no domains.",
 														"type": "array",
@@ -63,26 +68,84 @@
 														}
 													},
 													"license_expires_at": {
-														"description": "Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires",
+														"description": "Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires",
 														"type": "string",
 														"format": "date-time",
 														"nullable": true
 													},
 													"license_status": {
-														"description": "Whether the selected accepted offer is currently active or retained after expiration",
+														"description": "Whether the selected accepted deal is currently active or retained after expiration",
 														"type": "string",
 														"enum": [
 															"active",
 															"expired"
 														]
 													},
-													"price_usd_microcents": {
-														"description": "Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.",
-														"type": "integer",
-														"format": "int64"
+													"prices": {
+														"description": "The deal's accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed.",
+														"type": "array",
+														"items": {
+															"description": "An accepted price agreement of the selected deal. Its labels say what it prices; a unit the buyer suggested is shown on the deal only.",
+															"type": "object",
+															"properties": {
+																"agreement_id": {
+																	"description": "Stable identifier of the price agreement, which usage reports name.",
+																	"type": "string",
+																	"pattern": "^[0-9a-f]{32}$"
+																},
+																"effective_at": {
+																	"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																},
+																"expires_at": {
+																	"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																},
+																"labels": {
+																	"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.",
+																	"type": "array",
+																	"items": {
+																		"description": "Identifier of a label known to Cloudflare.",
+																		"type": "string",
+																		"maxLength": 64,
+																		"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+																	}
+																},
+																"price_usd_microcents": {
+																	"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+																	"type": "integer",
+																	"format": "int64",
+																	"maximum": 999999900000,
+																	"minimum": 100000,
+																	"multipleOf": 100,
+																	"nullable": true
+																},
+																"status": {
+																	"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+																	"type": "string",
+																	"enum": [
+																		"proposed",
+																		"accepted",
+																		"rejected"
+																	]
+																}
+															},
+															"required": [
+																"agreement_id",
+																"labels",
+																"price_usd_microcents",
+																"status",
+																"effective_at",
+																"expires_at"
+															]
+														}
 													},
 													"publisher_id": {
-														"description": "Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id.",
+														"description": "Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id.",
 														"type": "string",
 														"pattern": "^[0-9a-f]{32}$"
 													},
@@ -97,7 +160,8 @@
 													"domains",
 													"license_status",
 													"license_expires_at",
-													"price_usd_microcents"
+													"deal_id",
+													"prices"
 												]
 											}
 										}

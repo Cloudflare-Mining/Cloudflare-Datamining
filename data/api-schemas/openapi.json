@@ -1590,6 +1590,19 @@
 				},
 				"x-auditable": true
 			},
+			"pay-per-crawl_PPUDealID": {
+				"description": "Stable pay-per-use deal identifier.",
+				"in": "path",
+				"name": "deal_id",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 32,
+					"minLength": 32,
+					"pattern": "^[0-9a-f]{32}$"
+				},
+				"x-auditable": true
+			},
 			"pay-per-crawl_PPUOperatorID": {
 				"description": "Stable pay-per-use operator identifier.",
 				"in": "path",
@@ -81365,7 +81378,8 @@
 				"type": "string",
 				"example": "US",
 				"maxLength": 30,
-				"nullable": true
+				"nullable": true,
+				"x-auditable": false
 			},
 			"iam_create-account": {
 				"type": "object",
@@ -82208,6 +82222,7 @@
 										"type": "string",
 										"example": "cf-oauth-secret-new-example",
 										"readOnly": true,
+										"x-auditable": false,
 										"x-forge-sensitive": true,
 										"x-sensitive": true
 									}
@@ -82288,6 +82303,7 @@
 								"type": "string",
 								"example": "cf-oauth-secret-example",
 								"readOnly": true,
+								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
@@ -84761,7 +84777,8 @@
 				"type": "string",
 				"example": "+1 123-123-1234",
 				"maxLength": 20,
-				"nullable": true
+				"nullable": true,
+				"x-auditable": false
 			},
 			"iam_token_base": {
 				"type": "object",
@@ -85324,6 +85341,7 @@
 				"maxLength": 80,
 				"minLength": 40,
 				"readOnly": true,
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -85332,7 +85350,8 @@
 				"type": "string",
 				"example": "12345",
 				"maxLength": 20,
-				"nullable": true
+				"nullable": true,
+				"x-auditable": false
 			},
 			"images_account_identifier": {
 				"description": "Account identifier tag.",
@@ -95418,6 +95437,7 @@
 				"description": "Authentication token to be used for VPC Flows export authentication.",
 				"type": "string",
 				"example": "JWE/JWT auth token",
+				"x-auditable": false,
 				"x-forge-sensitive": true,
 				"x-sensitive": true
 			},
@@ -113613,7 +113633,7 @@
 						]
 					},
 					"price_usd_microcents": {
-						"description": "Price of the selected accepted agreement in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.",
+						"description": "Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.",
 						"type": "integer",
 						"format": "int64"
 					}
@@ -113666,6 +113686,11 @@
 			"pay-per-crawl_EnabledPublisher": {
 				"type": "object",
 				"properties": {
+					"deal_id": {
+						"description": "Identifier of the selected accepted deal.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
 					"domains": {
 						"description": "Domains the publisher covers, sorted. Empty when the publisher covers no domains.",
 						"type": "array",
@@ -113674,26 +113699,28 @@
 						}
 					},
 					"license_expires_at": {
-						"description": "Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires",
+						"description": "Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires",
 						"type": "string",
 						"format": "date-time",
 						"nullable": true
 					},
 					"license_status": {
-						"description": "Whether the selected accepted offer is currently active or retained after expiration",
+						"description": "Whether the selected accepted deal is currently active or retained after expiration",
 						"type": "string",
 						"enum": [
 							"active",
 							"expired"
 						]
 					},
-					"price_usd_microcents": {
-						"description": "Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.",
-						"type": "integer",
-						"format": "int64"
+					"prices": {
+						"description": "The deal's accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUEnabledAgreement"
+						}
 					},
 					"publisher_id": {
-						"description": "Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id.",
+						"description": "Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id.",
 						"type": "string",
 						"pattern": "^[0-9a-f]{32}$"
 					},
@@ -113708,7 +113735,8 @@
 					"domains",
 					"license_status",
 					"license_expires_at",
-					"price_usd_microcents"
+					"deal_id",
+					"prices"
 				]
 			},
 			"pay-per-crawl_EnabledPublishersResponse": {
@@ -113797,23 +113825,242 @@
 				}
 			},
 			"pay-per-crawl_PPUAgreement": {
+				"description": "A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.",
 				"type": "object",
 				"properties": {
-					"created_at": {
+					"agreement_id": {
+						"description": "Stable identifier of the price agreement, which usage reports name.",
 						"type": "string",
-						"format": "date-time"
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"description": {
+						"description": "What the suggested unit is. Null for a price agreement without a suggested unit.",
+						"type": "string",
+						"maxLength": 255,
+						"minLength": 1,
+						"nullable": true
+					},
+					"effective_at": {
+						"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"expires_at": {
+						"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"labels": {
+						"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						}
 					},
 					"price_usd_microcents": {
-						"description": "Offered price per use in USD microcents, or null when no price is agreed yet.",
+						"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
 						"type": "integer",
 						"format": "int64",
 						"maximum": 999999900000,
 						"minimum": 100000,
-						"multipleOf": 100000,
+						"multipleOf": 100,
 						"nullable": true
 					},
+					"status": {
+						"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+						"type": "string",
+						"enum": [
+							"proposed",
+							"accepted",
+							"rejected"
+						]
+					},
+					"suggested_unit": {
+						"description": "The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementSuggestedUnit"
+							}
+						],
+						"nullable": true
+					}
+				},
+				"required": [
+					"agreement_id",
+					"labels",
+					"suggested_unit",
+					"description",
+					"price_usd_microcents",
+					"status",
+					"effective_at",
+					"expires_at"
+				]
+			},
+			"pay-per-crawl_PPUAgreementRequest": {
+				"description": "A price agreement to propose. Labels say what it prices, such as its content type and its unit. A buyer that needs a unit no label names suggests one with suggested_unit and its description. It needs labels, a suggested_unit, or both.",
+				"type": "object",
+				"properties": {
+					"description": {
+						"description": "What the suggested unit is. Required with suggested_unit and not allowed without it. Surrounding whitespace is removed.",
+						"type": "string",
+						"maxLength": 255,
+						"minLength": 1
+					},
+					"labels": {
+						"description": "Labels that say what the price agreement prices, such as its content type and its unit. Each must be known to Cloudflare and listed once, and the terms labels are refused. They may be omitted when suggested_unit says what is priced.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						},
+						"maxItems": 50,
+						"minItems": 1
+					},
+					"price_usd_microcents": {
+						"description": "Proposed price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Omit it or send null to leave the price open; the price agreement cannot be accepted until it has one.",
+						"type": "integer",
+						"format": "int64",
+						"maximum": 999999900000,
+						"minimum": 100000,
+						"multipleOf": 100,
+						"nullable": true
+					},
+					"suggested_unit": {
+						"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementSuggestedUnit"
+					}
+				}
+			},
+			"pay-per-crawl_PPUAgreementSuggestedUnit": {
+				"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+				"type": "string",
+				"maxLength": 64,
+				"pattern": "^[a-z][a-z0-9_]{0,63}$"
+			},
+			"pay-per-crawl_PPUCatalogPublisher": {
+				"description": "A publisher as the buyers' catalog shows it.",
+				"type": "object",
+				"properties": {
+					"description": {
+						"description": "The publisher's plain-text description of itself, at most 500 words. Null when it has none.",
+						"type": "string",
+						"maxLength": 5000,
+						"nullable": true
+					},
+					"domains": {
+						"description": "The domains the publisher covers, sorted. Informational; they do not restrict usage.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"labels": {
+						"description": "Labels Cloudflare classifies the publisher with, such as its category (category.news), sorted.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						},
+						"maxItems": 50
+					},
 					"publisher_id": {
-						"description": "Identifier of the publisher the offer is made to.",
+						"description": "Stable pay-per-use publisher identifier, which deals and usage reports name.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"publisher_name": {
+						"description": "The publisher's display name.",
+						"type": "string"
+					},
+					"suggested_prices": {
+						"description": "The publisher's ordered, non-binding suggested prices.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPrice"
+						},
+						"maxItems": 100
+					}
+				},
+				"required": [
+					"publisher_id",
+					"publisher_name",
+					"description",
+					"domains",
+					"suggested_prices",
+					"labels"
+				]
+			},
+			"pay-per-crawl_PPUDeal": {
+				"description": "What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.",
+				"type": "object",
+				"properties": {
+					"buyer_id": {
+						"description": "Identifier of the buyer.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"buyer_name": {
+						"description": "Display name of the buyer. Empty while the buyer has not chosen one.",
+						"type": "string"
+					},
+					"cf_percentage_cut": {
+						"description": "Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.",
+						"type": "integer",
+						"maximum": 100,
+						"minimum": 0,
+						"readOnly": true
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"effective_at": {
+						"description": "Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"expires_at": {
+						"description": "Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"id": {
+						"description": "Stable pay-per-use deal identifier.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"labels": {
+						"description": "Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						}
+					},
+					"non_billable_since": {
+						"description": "When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true,
+						"readOnly": true
+					},
+					"prices": {
+						"description": "The deal's price agreements, in the order they were proposed.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUAgreement"
+						}
+					},
+					"proposer": {
+						"description": "The party that proposed the deal. Only buyers propose deals today.",
+						"type": "string",
+						"enum": [
+							"buyer",
+							"publisher"
+						]
+					},
+					"publisher_id": {
+						"description": "Identifier of the publisher.",
 						"type": "string",
 						"pattern": "^[0-9a-f]{32}$"
 					},
@@ -113822,35 +114069,76 @@
 						"type": "string"
 					},
 					"status": {
-						"description": "Open offers are proposed.",
+						"description": "A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.",
 						"type": "string",
 						"enum": [
-							"proposed"
+							"awaiting_cf",
+							"awaiting_pub",
+							"accepted",
+							"rejected_cf",
+							"rejected_pub"
 						]
 					}
 				},
 				"required": [
+					"id",
+					"proposer",
+					"buyer_id",
+					"buyer_name",
 					"publisher_id",
 					"publisher_name",
 					"status",
-					"price_usd_microcents",
+					"labels",
+					"prices",
+					"effective_at",
+					"expires_at",
+					"non_billable_since",
 					"created_at"
 				]
 			},
-			"pay-per-crawl_PPUAgreementRequest": {
+			"pay-per-crawl_PPUDealActionRequest": {
 				"type": "object",
 				"properties": {
-					"price_usd_microcents": {
-						"description": "Offered price per use in USD microcents. Omit it or send null when no price is agreed yet.",
-						"type": "integer",
-						"format": "int64",
-						"maximum": 999999900000,
-						"minimum": 100000,
-						"multipleOf": 100000,
-						"nullable": true
+					"action": {
+						"description": "Publisher decision to accept the deal and all of its price agreements.",
+						"type": "string",
+						"enum": [
+							"accept"
+						]
+					}
+				},
+				"additionalProperties": false,
+				"required": [
+					"action"
+				]
+			},
+			"pay-per-crawl_PPUDealLabel": {
+				"description": "Identifier of a label known to Cloudflare.",
+				"type": "string",
+				"maxLength": 64,
+				"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+			},
+			"pay-per-crawl_PPUDealRequest": {
+				"type": "object",
+				"properties": {
+					"labels": {
+						"description": "Labels that describe the deal. Each must be known to Cloudflare and listed once. The terms labels are refused, because they record an acceptance that only Cloudflare sets.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						},
+						"maxItems": 50
+					},
+					"prices": {
+						"description": "0 to 20 price agreements. A deal with none, or with a price left empty, stays awaiting_cf until Cloudflare sets its prices, because Cloudflare cannot approve a deal before its price agreements each have a price and a label.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementRequest"
+						},
+						"maxItems": 20
 					},
 					"publisher_id": {
-						"description": "Identifier of the publisher the offer is made to.",
+						"description": "Identifier of the publisher the deal is proposed to.",
 						"type": "string",
 						"pattern": "^[0-9a-f]{32}$"
 					}
@@ -113859,7 +114147,7 @@
 					"publisher_id"
 				]
 			},
-			"pay-per-crawl_PPUAgreementResponse": {
+			"pay-per-crawl_PPUDealResponse": {
 				"type": "object",
 				"properties": {
 					"errors": {
@@ -113875,7 +114163,7 @@
 						}
 					},
 					"result": {
-						"$ref": "#/components/schemas/pay-per-crawl_PPUAgreement"
+						"$ref": "#/components/schemas/pay-per-crawl_PPUDeal"
 					},
 					"result_info": {
 						"$ref": "#/components/schemas/pay-per-crawl_ResultInfo"
@@ -113885,21 +114173,21 @@
 					}
 				}
 			},
-			"pay-per-crawl_PPUAgreements": {
+			"pay-per-crawl_PPUDeals": {
 				"type": "object",
 				"properties": {
-					"agreements": {
+					"deals": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/pay-per-crawl_PPUAgreement"
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDeal"
 						}
 					}
 				},
 				"required": [
-					"agreements"
+					"deals"
 				]
 			},
-			"pay-per-crawl_PPUAgreementsResponse": {
+			"pay-per-crawl_PPUDealsResponse": {
 				"type": "object",
 				"properties": {
 					"errors": {
@@ -113915,7 +114203,7 @@
 						}
 					},
 					"result": {
-						"$ref": "#/components/schemas/pay-per-crawl_PPUAgreements"
+						"$ref": "#/components/schemas/pay-per-crawl_PPUDeals"
 					},
 					"result_info": {
 						"$ref": "#/components/schemas/pay-per-crawl_ResultInfo"
@@ -113924,28 +114212,85 @@
 						"type": "boolean"
 					}
 				}
+			},
+			"pay-per-crawl_PPUEnabledAgreement": {
+				"description": "An accepted price agreement of the selected deal. Its labels say what it prices; a unit the buyer suggested is shown on the deal only.",
+				"type": "object",
+				"properties": {
+					"agreement_id": {
+						"description": "Stable identifier of the price agreement, which usage reports name.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"effective_at": {
+						"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"expires_at": {
+						"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"labels": {
+						"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						}
+					},
+					"price_usd_microcents": {
+						"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+						"type": "integer",
+						"format": "int64",
+						"maximum": 999999900000,
+						"minimum": 100000,
+						"multipleOf": 100,
+						"nullable": true
+					},
+					"status": {
+						"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+						"type": "string",
+						"enum": [
+							"proposed",
+							"accepted",
+							"rejected"
+						]
+					}
+				},
+				"required": [
+					"agreement_id",
+					"labels",
+					"price_usd_microcents",
+					"status",
+					"effective_at",
+					"expires_at"
+				]
 			},
 			"pay-per-crawl_PPUOperatorConfiguration": {
 				"type": "object",
 				"properties": {
 					"default_price_usd_microcents": {
-						"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+						"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.",
 						"type": "integer",
 						"maximum": 999999900000,
 						"minimum": 100000,
-						"multipleOf": 100000
+						"multipleOf": 100,
+						"nullable": true
 					},
 					"enabled": {
-						"type": "boolean"
+						"description": "Optional: when omitted or null the operator is disabled.",
+						"type": "boolean",
+						"nullable": true
 					},
 					"name": {
 						"type": "string"
 					}
 				},
 				"required": [
-					"name",
-					"enabled",
-					"default_price_usd_microcents"
+					"name"
 				]
 			},
 			"pay-per-crawl_PPUOperatorConfigurationResponse": {
@@ -113964,7 +114309,7 @@
 						}
 					},
 					"result": {
-						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfiguration"
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationStatus"
 					},
 					"result_info": {
 						"$ref": "#/components/schemas/pay-per-crawl_ResultInfo"
@@ -113977,32 +114322,47 @@
 			"pay-per-crawl_PPUOperatorConfigurationResult": {
 				"type": "object",
 				"properties": {
+					"billing_method": {
+						"description": "How the operator pays for billable usage. manual until the account's Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only.",
+						"type": "string",
+						"enum": [
+							"manual",
+							"stripe"
+						],
+						"readOnly": true
+					},
+					"cf_verified": {
+						"description": "Whether Cloudflare has verified the operator. Set by Cloudflare only.",
+						"type": "boolean",
+						"readOnly": true
+					},
 					"default_price_usd_microcents": {
-						"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+						"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
 						"type": "integer",
 						"maximum": 999999900000,
 						"minimum": 100000,
-						"multipleOf": 100000
+						"multipleOf": 100,
+						"nullable": true
 					},
 					"enabled": {
 						"type": "boolean"
 					},
+					"id": {
+						"description": "Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
 					"name": {
 						"type": "string"
-					},
-					"non_billable_since": {
-						"description": "When this operator was classified for local-only, non-billable settlement. Null for billable operators. Immutable.",
-						"type": "string",
-						"format": "date-time",
-						"nullable": true,
-						"readOnly": true
 					}
 				},
 				"required": [
+					"id",
 					"name",
 					"enabled",
 					"default_price_usd_microcents",
-					"non_billable_since"
+					"cf_verified",
+					"billing_method"
 				]
 			},
 			"pay-per-crawl_PPUOperatorConfigurationResultResponse": {
@@ -114031,15 +114391,46 @@
 					}
 				}
 			},
+			"pay-per-crawl_PPUOperatorConfigurationStatus": {
+				"description": "The operator configuration as write responses return it. Requests cannot set cf_verified.",
+				"type": "object",
+				"properties": {
+					"cf_verified": {
+						"description": "Whether Cloudflare has verified the operator. Set by Cloudflare only.",
+						"type": "boolean",
+						"readOnly": true
+					},
+					"default_price_usd_microcents": {
+						"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
+						"type": "integer",
+						"maximum": 999999900000,
+						"minimum": 100000,
+						"multipleOf": 100,
+						"nullable": true
+					},
+					"enabled": {
+						"type": "boolean"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"enabled",
+					"default_price_usd_microcents",
+					"cf_verified"
+				]
+			},
 			"pay-per-crawl_PPUOperatorConfigurationUpdate": {
 				"type": "object",
 				"properties": {
 					"default_price_usd_microcents": {
-						"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+						"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.",
 						"type": "integer",
 						"maximum": 999999900000,
 						"minimum": 100000,
-						"multipleOf": 100000
+						"multipleOf": 100
 					},
 					"enabled": {
 						"type": "boolean"
@@ -114062,6 +114453,7 @@
 						]
 					},
 					"default_price_usd_microcents": {
+						"description": "The operator's default price of one use in microcents.",
 						"type": "integer"
 					},
 					"name": {
@@ -114159,6 +114551,260 @@
 					"price_id"
 				]
 			},
+			"pay-per-crawl_PPUOperatorUsageStats": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"description": "Sparse time-series data for the publishers on the current page, ordered by period.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsDataPoint"
+						}
+					},
+					"interval": {
+						"description": "UTC aggregation interval selected from the requested range duration.",
+						"type": "string",
+						"enum": [
+							"hour",
+							"day"
+						]
+					},
+					"last_updated_at": {
+						"description": "Time the latest included usage-report rollup run finished, or null before the first run completes.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"publishers": {
+						"description": "Range-wide usage for the current publisher page, ordered by publisher name and then publisher ID.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsPublisher"
+						}
+					},
+					"since": {
+						"description": "Inclusive beginning of the resolved range after UTC interval alignment.",
+						"type": "string",
+						"format": "date-time"
+					},
+					"totals": {
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsTotals"
+					},
+					"until": {
+						"description": "Exclusive end of the resolved range after UTC interval alignment.",
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"interval",
+					"since",
+					"until",
+					"last_updated_at",
+					"totals",
+					"publishers",
+					"data"
+				]
+			},
+			"pay-per-crawl_PPUOperatorUsageStatsDataPoint": {
+				"type": "object",
+				"properties": {
+					"agreement_id": {
+						"description": "Identifier of the price agreement the usage was charged against.",
+						"type": "string",
+						"maxLength": 32,
+						"minLength": 32,
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"period_start": {
+						"description": "Inclusive start of the UTC hour or day represented by this data point.",
+						"type": "string",
+						"format": "date-time"
+					},
+					"publisher_id": {
+						"description": "Identifier of the publisher.",
+						"type": "string",
+						"maxLength": 32,
+						"minLength": 32,
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"total_price_usd_microcents": {
+						"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"unit_count": {
+						"description": "Number of units those events report in this period for this price agreement, which is what they are charged for.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"usage_count": {
+						"description": "Number of reported usage events in this period for this price agreement. An event counts once, however many units it reports.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					}
+				},
+				"required": [
+					"period_start",
+					"publisher_id",
+					"agreement_id",
+					"usage_count",
+					"unit_count",
+					"total_price_usd_microcents"
+				]
+			},
+			"pay-per-crawl_PPUOperatorUsageStatsPublisher": {
+				"description": "The buyer's usage of one publisher over the resolved range.",
+				"type": "object",
+				"properties": {
+					"prices": {
+						"description": "The price agreements the usage was charged against, by deal and then in the order they were proposed.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsPublisherPrice"
+						}
+					},
+					"publisher_id": {
+						"description": "Identifier of the publisher.",
+						"type": "string",
+						"maxLength": 32,
+						"minLength": 32,
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"publisher_name": {
+						"description": "Display name of the publisher.",
+						"type": "string"
+					},
+					"total_price_usd_microcents": {
+						"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"unit_count": {
+						"description": "Number of units those events report for this publisher, which is what they are charged for.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"usage_count": {
+						"description": "Number of reported usage events for this publisher. An event counts once, however many units it reports.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					}
+				},
+				"required": [
+					"publisher_id",
+					"publisher_name",
+					"usage_count",
+					"unit_count",
+					"total_price_usd_microcents",
+					"prices"
+				]
+			},
+			"pay-per-crawl_PPUOperatorUsageStatsPublisherPrice": {
+				"description": "The buyer's usage of one price agreement over the resolved range.",
+				"type": "object",
+				"properties": {
+					"agreement_id": {
+						"description": "Identifier of the price agreement, as usage reports name it.",
+						"type": "string",
+						"maxLength": 32,
+						"minLength": 32,
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"deal_id": {
+						"description": "Identifier of the deal the price agreement belongs to. A replaced deal still reports the usage charged against it.",
+						"type": "string",
+						"maxLength": 32,
+						"minLength": 32,
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"labels": {
+						"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealLabel"
+						}
+					},
+					"total_price_usd_microcents": {
+						"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"unit_count": {
+						"description": "Number of units those events report for this price agreement, which is what they are charged for.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
+					"usage_count": {
+						"description": "Number of reported usage events for this price agreement. An event counts once, however many units it reports.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					}
+				},
+				"required": [
+					"agreement_id",
+					"deal_id",
+					"labels",
+					"usage_count",
+					"unit_count",
+					"total_price_usd_microcents"
+				]
+			},
+			"pay-per-crawl_PPUOperatorUsageStatsResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStats"
+					},
+					"result_info": {
+						"$ref": "#/components/schemas/pay-per-crawl_ResultInfo"
+					},
+					"success": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
+				]
+			},
+			"pay-per-crawl_PPUOperatorUsageStatsTotals": {
+				"type": "object",
+				"properties": {
+					"total_price_usd_microcents": {
+						"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"unit_count": {
+						"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"usage_count": {
+						"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					}
+				},
+				"required": [
+					"usage_count",
+					"unit_count",
+					"total_price_usd_microcents"
+				]
+			},
 			"pay-per-crawl_PPUPrice": {
 				"type": "object",
 				"properties": {
@@ -114179,7 +114825,7 @@
 						"nullable": true
 					},
 					"price_usd_microcents": {
-						"description": "Price in microcents. 1 USD = 100,000,000 microcents.",
+						"description": "Price of one use in microcents. 1 USD = 100,000,000 microcents.",
 						"type": "integer"
 					},
 					"status": {
@@ -114241,6 +114887,7 @@
 						"format": "int64"
 					},
 					"price_usd_microcents": {
+						"description": "Proposed price of one use in microcents.",
 						"type": "integer"
 					},
 					"zone_name": {
@@ -114293,6 +114940,297 @@
 						"type": "boolean"
 					}
 				}
+			},
+			"pay-per-crawl_PPUPublisherBalance": {
+				"type": "object",
+				"properties": {
+					"accumulated": {
+						"description": "Closed-month earnings not yet assigned to a payout. These carry into the next payout run.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceAccumulated"
+							}
+						]
+					},
+					"incoming": {
+						"description": "Current-month earnings processed by billing and not yet assigned to a payout.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceAmount"
+							}
+						]
+					},
+					"minimum_payout_usd_microcents": {
+						"description": "Minimum accumulated publisher share required to create a payout, in USD microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"next_payout_at": {
+						"description": "Next UTC cutoff at which completed earnings can be considered for payout.",
+						"type": "string",
+						"format": "date-time"
+					},
+					"payouts": {
+						"description": "Payouts linked to statements on this page only.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalancePayout"
+						}
+					},
+					"statements": {
+						"description": "Complete UTC-month statements in this page, newest first.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceStatement"
+						}
+					}
+				},
+				"required": [
+					"accumulated",
+					"incoming",
+					"minimum_payout_usd_microcents",
+					"next_payout_at",
+					"statements",
+					"payouts"
+				]
+			},
+			"pay-per-crawl_PPUPublisherBalanceAccumulated": {
+				"type": "object",
+				"properties": {
+					"amount_usd_microcents": {
+						"description": "Closed-month publisher earnings not yet assigned to a payout, in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"since": {
+						"description": "Start of the period containing accumulated earnings, or null when there are none.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"amount_usd_microcents",
+					"since"
+				]
+			},
+			"pay-per-crawl_PPUPublisherBalanceAmount": {
+				"type": "object",
+				"properties": {
+					"amount_usd_microcents": {
+						"description": "Publisher earnings in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					}
+				},
+				"required": [
+					"amount_usd_microcents"
+				]
+			},
+			"pay-per-crawl_PPUPublisherBalancePayout": {
+				"type": "object",
+				"properties": {
+					"amount_usd_cents": {
+						"description": "Rounded payout amount in USD cents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"billing_method": {
+						"description": "Settlement method, or null for a non-billable payout.",
+						"type": "string",
+						"enum": [
+							"manual",
+							"stripe"
+						],
+						"nullable": true
+					},
+					"id": {
+						"description": "Identifier of the payout.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					},
+					"paid_at": {
+						"description": "Time a paid or reversed payout was paid. Null for every other state and for historical successful payouts created before paid-at tracking.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"state": {
+						"description": "Current payout state exposed to the publisher.",
+						"type": "string",
+						"enum": [
+							"processing",
+							"paid",
+							"reversed",
+							"void",
+							"non_billable"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"amount_usd_cents",
+					"state",
+					"billing_method",
+					"paid_at"
+				]
+			},
+			"pay-per-crawl_PPUPublisherBalanceResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"description": "Publisher balance, statements, and payouts.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalance"
+							}
+						]
+					},
+					"result_info": {
+						"description": "Pagination information for the statement list.",
+						"type": "object",
+						"properties": {
+							"cursor": {
+								"description": "Opaque cursor for the next statement page, or null when this is the last page.",
+								"type": "string",
+								"nullable": true
+							},
+							"per_page": {
+								"description": "Maximum number of statements returned in this page.",
+								"type": "integer",
+								"format": "int64"
+							}
+						},
+						"required": [
+							"per_page",
+							"cursor"
+						]
+					},
+					"success": {
+						"description": "Whether the request succeeded. Always true for this response.",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
+				]
+			},
+			"pay-per-crawl_PPUPublisherBalanceStatement": {
+				"type": "object",
+				"properties": {
+					"gross_usd_microcents": {
+						"description": "Full gross value of usage in the month, in USD microcents. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"month": {
+						"description": "Complete UTC month in YYYY-MM form.",
+						"type": "string",
+						"pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+					},
+					"net_usd_microcents": {
+						"description": "Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
+					"payout_id": {
+						"description": "Identifier of the active payout containing this statement, or null when it has not entered a payout.",
+						"type": "string",
+						"nullable": true,
+						"pattern": "^[0-9a-f]{32}$"
+					}
+				},
+				"required": [
+					"month",
+					"gross_usd_microcents",
+					"net_usd_microcents",
+					"payout_id"
+				]
+			},
+			"pay-per-crawl_PPUPublisherCatalogResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"type": "object",
+						"properties": {
+							"cursor": {
+								"description": "Cursor of the next page, or null on the last page.",
+								"type": "string",
+								"nullable": true
+							},
+							"publishers": {
+								"description": "One page of publishers, ordered by name and then publisher_id.",
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUCatalogPublisher"
+								}
+							}
+						},
+						"required": [
+							"publishers",
+							"cursor"
+						]
+					},
+					"success": {
+						"description": "Whether the request succeeded.",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
+				]
+			},
+			"pay-per-crawl_PPUPublisherConfiguration": {
+				"type": "object",
+				"properties": {
+					"display_name": {
+						"description": "The publisher's display name.",
+						"type": "string"
+					},
+					"enabled": {
+						"description": "Whether Pay Per Use is enabled for the publisher.",
+						"type": "boolean"
+					},
+					"id": {
+						"description": "Stable pay-per-use publisher identifier, which deals and usage reports name.",
+						"type": "string",
+						"pattern": "^[0-9a-f]{32}$"
+					}
+				},
+				"required": [
+					"id",
+					"display_name",
+					"enabled"
+				]
+			},
+			"pay-per-crawl_PPUPublisherConfigurationResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"description": "The publisher's own configuration.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherConfiguration"
+							}
+						]
+					},
+					"success": {
+						"description": "Whether the request succeeded. Always true for this response.",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
+				]
 			},
 			"pay-per-crawl_PPUPublisherPriceAcceptDefaultRequest": {
 				"type": "object",
@@ -114349,12 +115287,12 @@
 						]
 					},
 					"price_usd_microcents": {
-						"description": "Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+						"description": "Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.",
 						"type": "integer",
 						"format": "int64",
 						"maximum": 999999900000,
 						"minimum": 100000,
-						"multipleOf": 100000
+						"multipleOf": 100
 					}
 				},
 				"required": [
@@ -114400,6 +115338,282 @@
 				},
 				"required": [
 					"action"
+				]
+			},
+			"pay-per-crawl_PPUPublisherSuggestedPrice": {
+				"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+				"type": "object",
+				"properties": {
+					"content_type": {
+						"description": "Lowercase content-type label slug or publisher-defined content type.",
+						"type": "string",
+						"maxLength": 64,
+						"minLength": 1
+					},
+					"description": {
+						"description": "Optional explanation of publisher-defined dimensions.",
+						"type": "string",
+						"maxLength": 255,
+						"minLength": 1
+					},
+					"price_usd_microcents": {
+						"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+						"type": "integer",
+						"format": "int64",
+						"maximum": 999999900000,
+						"minimum": 100000,
+						"multipleOf": 100
+					},
+					"unit": {
+						"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+						"type": "string",
+						"maxLength": 64,
+						"minLength": 1
+					}
+				},
+				"additionalProperties": false,
+				"required": [
+					"content_type",
+					"unit",
+					"price_usd_microcents"
+				]
+			},
+			"pay-per-crawl_PPUPublisherSuggestedPricing": {
+				"type": "object",
+				"properties": {
+					"prices": {
+						"description": "Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPrice"
+						},
+						"maxItems": 100
+					}
+				},
+				"required": [
+					"prices"
+				]
+			},
+			"pay-per-crawl_PPUPublisherSuggestedPricingResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPricing"
+					},
+					"success": {
+						"description": "Whether the request succeeded. Always true for this response.",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
+				]
+			},
+			"pay-per-crawl_PPUPublisherUsageStats": {
+				"type": "object",
+				"properties": {
+					"accumulated": {
+						"description": "Account-wide billable closed-month earnings not yet assigned to a payout. This is independent of the requested usage range and buyer filter.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceAccumulated"
+							}
+						]
+					},
+					"buyers": {
+						"description": "Range-wide usage for the current buyer page, ordered by buyer name and then buyer ID.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherUsageStatsBuyer"
+						}
+					},
+					"data": {
+						"description": "Sparse time-series data for the buyers on the current page, ordered by period.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherUsageStatsDataPoint"
+						}
+					},
+					"incoming": {
+						"description": "Account-wide billable current-month earnings processed by billing and not yet assigned to a payout. This is independent of the requested usage range and buyer filter.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceAmount"
+							}
+						]
+					},
+					"interval": {
+						"description": "UTC aggregation interval selected from the requested range duration.",
+						"type": "string",
+						"enum": [
+							"hour",
+							"day"
+						]
+					},
+					"last_updated_at": {
+						"description": "Time the latest included usage-report rollup run finished, or null before the first run completes.",
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"since": {
+						"description": "Inclusive beginning of the resolved range after UTC interval alignment.",
+						"type": "string",
+						"format": "date-time"
+					},
+					"totals": {
+						"description": "Range-wide totals across every buyer, including buyers outside the current page.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsTotals"
+							}
+						]
+					},
+					"until": {
+						"description": "Exclusive end of the resolved range after UTC interval alignment.",
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"accumulated",
+					"incoming",
+					"interval",
+					"since",
+					"until",
+					"last_updated_at",
+					"totals",
+					"buyers",
+					"data"
+				]
+			},
+			"pay-per-crawl_PPUPublisherUsageStatsBuyer": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsTotals"
+					},
+					{
+						"properties": {
+							"buyer_id": {
+								"description": "Identifier of the buyer that reported the usage.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							},
+							"buyer_name": {
+								"description": "Display name of the buyer.",
+								"type": "string"
+							},
+							"prices": {
+								"description": "Range-wide usage grouped by the buyer's price agreements.",
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherUsageStatsPrice"
+								}
+							}
+						},
+						"required": [
+							"buyer_id",
+							"buyer_name",
+							"prices"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"pay-per-crawl_PPUPublisherUsageStatsDataPoint": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsTotals"
+					},
+					{
+						"properties": {
+							"agreement_id": {
+								"description": "Identifier of the price agreement the usage was charged against.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							},
+							"buyer_id": {
+								"description": "Identifier of the buyer whose usage is represented.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							},
+							"period_start": {
+								"description": "Inclusive start of the UTC hour or day represented by this data point.",
+								"type": "string",
+								"format": "date-time"
+							}
+						},
+						"required": [
+							"period_start",
+							"buyer_id",
+							"agreement_id"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"pay-per-crawl_PPUPublisherUsageStatsPrice": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsTotals"
+					},
+					{
+						"properties": {
+							"agreement_id": {
+								"description": "Identifier of the price agreement this usage was charged against.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							},
+							"deal_id": {
+								"description": "Identifier of the deal containing the price agreement.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							},
+							"labels": {
+								"description": "Labels that describe what the price agreement charges for.",
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
+						},
+						"required": [
+							"agreement_id",
+							"deal_id",
+							"labels"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"pay-per-crawl_PPUPublisherUsageStatsResponse": {
+				"type": "object",
+				"properties": {
+					"result": {
+						"description": "Publisher usage statistics for the resolved range.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherUsageStats"
+							}
+						]
+					},
+					"result_info": {
+						"description": "Pagination information for the buyer list.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/pay-per-crawl_ResultInfo"
+							}
+						]
+					},
+					"success": {
+						"description": "Whether the request succeeded. Always true for this response.",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"success",
+					"result"
 				]
 			},
 			"pay-per-crawl_PPUUsageStats": {
@@ -114476,8 +115690,14 @@
 						"format": "int64",
 						"minimum": 1
 					},
+					"unit_count": {
+						"description": "Number of units attributed to this buyer over the resolved range.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
 					"usage_count": {
-						"description": "Number of reported usage events attributed to this buyer over the resolved range.",
+						"description": "Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.",
 						"type": "integer",
 						"format": "int64",
 						"minimum": 1
@@ -114487,6 +115707,7 @@
 					"operator_id",
 					"operator_name",
 					"usage_count",
+					"unit_count",
 					"total_price_usd_microcents"
 				]
 			},
@@ -114514,6 +115735,12 @@
 						"format": "int64",
 						"minimum": 1
 					},
+					"unit_count": {
+						"description": "Number of units represented by this data point.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 1
+					},
 					"usage_count": {
 						"type": "integer",
 						"format": "int64",
@@ -114525,6 +115752,7 @@
 					"operator_id",
 					"operator_name",
 					"usage_count",
+					"unit_count",
 					"total_price_usd_microcents"
 				]
 			},
@@ -114555,8 +115783,14 @@
 						"format": "int64",
 						"minimum": 0
 					},
+					"unit_count": {
+						"description": "Number of units reported by those usage events. A zone usage event contributes one unit.",
+						"type": "integer",
+						"format": "int64",
+						"minimum": 0
+					},
 					"usage_count": {
-						"description": "Number of reported usage events in the selected window.",
+						"description": "Number of reported usage events in the selected window. An event counts once, however many units it reports.",
 						"type": "integer",
 						"format": "int64",
 						"minimum": 0
@@ -114564,6 +115798,7 @@
 				},
 				"required": [
 					"usage_count",
+					"unit_count",
 					"total_price_usd_microcents"
 				]
 			},
@@ -122099,7 +123334,7 @@
 								"type": "string"
 							},
 							"bucket": {
-								"description": "Name of the AWS S3 bucket.",
+								"description": "Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.",
 								"type": "string",
 								"x-auditable": true
 							},
@@ -122111,7 +123346,7 @@
 								"x-auditable": true
 							},
 							"region": {
-								"description": "AWS region containing the source S3 bucket.",
+								"description": "AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`).",
 								"type": "string",
 								"x-auditable": true
 							},
@@ -122164,12 +123399,12 @@
 								"x-sensitive": true
 							},
 							"accountName": {
-								"description": "Name of the Azure Storage account.",
+								"description": "Name of the Azure Storage account. 3-24 lowercase letters and digits.",
 								"type": "string",
 								"x-auditable": true
 							},
 							"container": {
-								"description": "Name of the Azure Blob Storage container.",
+								"description": "Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`.",
 								"type": "string",
 								"x-auditable": true
 							},
@@ -122221,7 +123456,7 @@
 						"type": "object",
 						"properties": {
 							"bucket": {
-								"description": "Name of the GCS bucket.",
+								"description": "Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters.",
 								"type": "string",
 								"x-auditable": true
 							},
@@ -122281,7 +123516,7 @@
 								"type": "string"
 							},
 							"bucketUrl": {
-								"description": "URL to the S3-compatible API of the bucket.",
+								"description": "URL to the S3-compatible API of the bucket.\nMust be an `https://` URL. It must not contain credentials, a\nquery string or a fragment, and its hostname must not be an R2\nor Cloudflare-internal host, `localhost`, a\n`.local`/`.localdomain`/`.internal`/`.arpa` name, a\nsingle-label name, or a\nprivate, loopback, link-local or reserved IP address literal.\nA URL containing `cloudflarestorage.com` anywhere is also\nrejected. Hostnames are not resolved during validation.\nRedirects from the source are only followed to URLs that meet\nthe same rules.\n",
 								"type": "string",
 								"x-auditable": true
 							},
@@ -190264,15 +191499,27 @@
 				"required": true,
 				"x-auditable": true
 			},
-			"pay-per-crawl_PPUAgreementRequest": {
+			"pay-per-crawl_PPUDealActionRequest": {
 				"content": {
 					"application/json": {
 						"schema": {
-							"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementRequest"
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealActionRequest"
 						}
 					}
 				},
-				"description": "Pay-per-use agreement",
+				"description": "Pay-per-use deal action",
+				"required": true,
+				"x-auditable": true
+			},
+			"pay-per-crawl_PPUDealRequest": {
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/pay-per-crawl_PPUDealRequest"
+						}
+					}
+				},
+				"description": "Pay-per-use deal",
 				"required": true,
 				"x-auditable": true
 			},
@@ -205644,7 +206891,7 @@
 			"get": {
 				"operationId": "generated:get:/account_or_zone/account_or_zone_id/pay-per-use/usage-stats",
 				"summary": "Get pay-per-use usage statistics",
-				"description": "Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account or zone over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+				"description": "Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account or zone over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.",
 				"parameters": [
 					{
 						"name": "account_or_zone",
@@ -205682,7 +206929,7 @@
 					{
 						"name": "until",
 						"in": "query",
-						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 						"required": true,
 						"schema": {
 							"type": "string",
@@ -237589,7 +238836,7 @@
 			"get": {
 				"operationId": "aig-billing-get-topup-eligibility",
 				"summary": "Get top-up eligibility",
-				"description": "Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn't available for the account yet.",
+				"description": "Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -237642,16 +238889,6 @@
 							}
 						}
 					},
-					"409": {
-						"description": "This endpoint isn't available for the account yet.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/aig-billing_ErrorResponse"
-								}
-							}
-						}
-					},
 					"500": {
 						"description": "Eligibility couldn't be read, for example because the auto top-up configuration couldn't be read.",
 						"content": {
@@ -237685,11 +238922,11 @@
 					"free": true,
 					"pro": true
 				},
-				"x-fern-availability": "beta",
+				"x-fern-availability": "generally-available",
 				"x-fern-ignore": true,
 				"x-fern-sdk-group-name": "ai-gateway.billing.topup",
 				"x-fern-sdk-method-name": "get-eligibility",
-				"x-forge-availability": "beta",
+				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "ai-gateway.billing.topup",
 				"x-forge-method-name": "get-eligibility",
 				"x-forge-oauth-scopes": [
@@ -237704,7 +238941,7 @@
 			"post": {
 				"operationId": "aig-billing-topup-eligibility",
 				"summary": "Check top-up eligibility (deprecated)",
-				"description": "Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.",
+				"description": "Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -264738,7 +265975,7 @@
 														"type": "object",
 														"properties": {
 															"browser_rendering_wait_until": {
-																"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																"type": "string",
 																"example": "load",
 																"enum": [
@@ -265553,7 +266790,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -266699,7 +267936,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -267676,7 +268913,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -268553,7 +269790,7 @@
 														"type": "object",
 														"properties": {
 															"browser_rendering_wait_until": {
-																"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																"type": "string",
 																"example": "load",
 																"enum": [
@@ -269383,7 +270620,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -278270,7 +279507,7 @@
 														"type": "object",
 														"properties": {
 															"browser_rendering_wait_until": {
-																"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																"type": "string",
 																"example": "load",
 																"enum": [
@@ -279085,7 +280322,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -280261,7 +281498,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -281258,7 +282495,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -282451,7 +283688,7 @@
 														"type": "object",
 														"properties": {
 															"browser_rendering_wait_until": {
-																"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																"type": "string",
 																"example": "load",
 																"enum": [
@@ -283281,7 +284518,7 @@
 																	"type": "object",
 																	"properties": {
 																		"browser_rendering_wait_until": {
-																			"description": "Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
+																			"description": "Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.",
 																			"type": "string",
 																			"example": "load",
 																			"enum": [
@@ -457654,6 +458891,65 @@
 								}
 							}
 						}
+					},
+					"503": {
+						"description": "Authorization service is temporarily unavailable. Retry later; no email was sent.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"nullable": true
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"email.sending.error.authentication.upstream"
+														]
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"result": {
+											"type": "object",
+											"enum": [
+												null
+											],
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"messages",
+										"errors",
+										"result"
+									]
+								}
+							}
+						}
 					}
 				},
 				"security": [
@@ -458064,6 +459360,65 @@
 														"type": "string",
 														"enum": [
 															"email.sending.error.internal_server"
+														]
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										},
+										"result": {
+											"type": "object",
+											"enum": [
+												null
+											],
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"messages",
+										"errors",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Authorization service is temporarily unavailable. Retry later; no email was sent.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number",
+														"nullable": true
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"email.sending.error.authentication.upstream"
 														]
 													}
 												},
@@ -460965,10 +462320,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.event-notifications",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "create",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.event-notifications",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "create",
 				"x-forge-oauth-scopes": [
 					"workers-r2.write",
 					"rag.run"
@@ -511969,10 +513324,10 @@
 				"x-api-token-group": [
 					"Account Settings Write"
 				],
-				"x-fern-sdk-group-name": "pay-per-crawl.zones",
-				"x-fern-sdk-method-name": "set-can-be-enabled",
-				"x-forge-group-name": "pay-per-crawl.zones",
-				"x-forge-method-name": "set-can-be-enabled",
+				"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+				"x-fern-sdk-method-name": "bulk-edit",
+				"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+				"x-forge-method-name": "bulk-edit",
 				"x-forge-oauth-scopes": [
 					"account-settings.write"
 				]
@@ -512077,10 +513432,10 @@
 					"Account Settings Write",
 					"Account Settings Read"
 				],
-				"x-fern-sdk-group-name": "pay-per-crawl.zones",
-				"x-fern-sdk-method-name": "query-can-be-enabled",
-				"x-forge-group-name": "pay-per-crawl.zones",
-				"x-forge-method-name": "query-can-be-enabled",
+				"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+				"x-fern-sdk-method-name": "bulk-get",
+				"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+				"x-forge-method-name": "bulk-get",
 				"x-forge-oauth-scopes": [
 					"workers-r2.metadata_read",
 					"account-firewall-access-rules.read",
@@ -512126,20 +513481,14 @@
 				]
 			}
 		},
-		"/accounts/{account_id}/pay-per-use/agreements": {
+		"/accounts/{account_id}/pay-per-use/buyer/configuration": {
 			"get": {
-				"operationId": "pay-per-crawl.listPPUAgreements",
-				"summary": "List pay-per-use agreements",
-				"description": "Lists the requesting buyer's open pay-per-use offers to publishers, newest first.",
+				"operationId": "pay-per-crawl.getPPUBuyerConfiguration",
+				"summary": "Get pay-per-use operator configuration",
+				"description": "Gets the pay-per-use operator configuration for an account, including the buyer's stable ID, the one deals and the publisher's usage stats name, whether Cloudflare has verified it, and its read-only billing method: manual until the account's Stripe onboarding is OK, then stripe.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
-					},
-					{
-						"$ref": "#/components/parameters/pay-per-crawl_PPUPage"
-					},
-					{
-						"$ref": "#/components/parameters/pay-per-crawl_PPUPerPage"
 					}
 				],
 				"responses": {
@@ -512148,16 +513497,16 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementsResponse"
+									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResultResponse"
 								}
 							}
 						}
 					},
-					"400": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
-					},
 					"403": {
 						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
 					}
 				},
 				"security": [
@@ -512170,33 +513519,33 @@
 					}
 				],
 				"tags": [
-					"ppu_agreements"
+					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.agreements",
-				"x-fern-sdk-method-name": "list",
-				"x-forge-group-name": "pay-per-use.agreements",
-				"x-forge-method-name": "list",
+				"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-group-name": "pay-per-use.buyer.configuration",
+				"x-forge-method-name": "get",
 				"x-stability": "beta"
 			},
-			"post": {
-				"operationId": "pay-per-crawl.postPPUAgreement",
-				"summary": "Propose a pay-per-use agreement",
-				"description": "Submits the requesting buyer's offer to a publisher. A buyer has one open offer per publisher; a second returns 409. A missing or null price means no price is agreed yet. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified.",
+			"patch": {
+				"operationId": "pay-per-crawl.patchPPUBuyerConfiguration",
+				"summary": "Update pay-per-use operator configuration",
+				"description": "Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
 					}
 				],
 				"requestBody": {
-					"$ref": "#/components/requestBodies/pay-per-crawl_PPUAgreementRequest"
+					"$ref": "#/components/requestBodies/pay-per-crawl_PPUOperatorConfigurationUpdate"
 				},
 				"responses": {
-					"201": {
-						"description": "Created",
+					"200": {
+						"description": "OK",
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/pay-per-crawl_PPUAgreementResponse"
+									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResponse"
 								}
 							}
 						}
@@ -512224,12 +513573,384 @@
 					}
 				],
 				"tags": [
-					"ppu_agreements"
+					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.agreements",
+				"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+				"x-fern-sdk-method-name": "edit",
+				"x-forge-group-name": "pay-per-use.buyer.configuration",
+				"x-forge-method-name": "edit",
+				"x-stability": "beta"
+			},
+			"put": {
+				"operationId": "pay-per-crawl.putPPUBuyerConfiguration",
+				"summary": "Set pay-per-use operator configuration",
+				"description": "Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					}
+				],
+				"requestBody": {
+					"$ref": "#/components/requestBodies/pay-per-crawl_PPUOperatorConfiguration"
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"409": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUConflict"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_configuration"
+				],
+				"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+				"x-fern-sdk-method-name": "replace",
+				"x-forge-group-name": "pay-per-use.buyer.configuration",
+				"x-forge-method-name": "replace",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/buyer/usage-stats": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUBuyerUsageStats",
+				"summary": "Get pay-per-use usage statistics for a buyer",
+				"description": "Returns the usage the requesting buyer reported against its deals with publishers, and its full gross value, over an explicit UTC range of at most 90 days, grouped by publisher and price agreement. Usage of domains returned by the enabled domains endpoint is not included. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. usage_count counts reported events and unit_count the units they report, which is what they are charged for. Publishers and their data points are paginated, while totals cover every publisher in the range. The account needs the pay-per-use operator entitlement; a buyer without usage gets empty lists.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"name": "since",
+						"in": "query",
+						"description": "Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "until",
+						"in": "query",
+						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "publisher_id",
+						"in": "query",
+						"description": "Reports only this publisher, totals included. A publisher the buyer has no usage of gives an empty result.",
+						"schema": {
+							"type": "string",
+							"maxLength": 32,
+							"minLength": 32,
+							"pattern": "^[0-9a-f]{32}$"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPage"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPerPage"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Usage statistics returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorUsageStatsResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"500": {
+						"description": "Usage statistics could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_usage_stats"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.buyer.usage-stats",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.buyer.usage-stats",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/deals": {
+			"get": {
+				"operationId": "pay-per-crawl.listPPUDeals",
+				"summary": "List pay-per-use deals",
+				"description": "Lists the pay-per-use deals the requesting account is the buyer or the publisher of, in every status, newest first. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher, and proposer says which of them proposed it. Each deal lists its price agreements; usage reports name a price agreement by its agreement_id. A price agreement has a status of its own, and usage is charged against it only while it and its deal are both accepted: its effective_at and expires_at report that window, and are null while it charges nothing. The account needs the pay-per-use operator or publisher entitlement.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPage"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPerPage"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUDealsResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_deals"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.deals",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.deals",
+				"x-forge-method-name": "list",
+				"x-stability": "beta"
+			},
+			"post": {
+				"operationId": "pay-per-crawl.postPPUDeal",
+				"summary": "Propose a pay-per-use deal",
+				"description": "Proposes the requesting buyer's deal with a publisher: up to 20 price agreements and the labels that describe it. Each price agreement says what it prices with labels, such as its content type and its unit, with a suggested_unit of the buyer's own and the description that says what it is, or with both. A buyer that doesn't know what to offer may propose no price agreements, or leave a price empty, and Cloudflare works the prices out with it: the deal stays awaiting_cf until it has price agreements that each have a price and a label, because Cloudflare cannot approve it before then. Labels must be known to Cloudflare, and the terms labels are refused, because they record an acceptance that only Cloudflare sets. A buyer has one open deal per publisher, even one with no prices; a second returns 409. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					}
+				],
+				"requestBody": {
+					"$ref": "#/components/requestBodies/pay-per-crawl_PPUDealRequest"
+				},
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUDealResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					},
+					"409": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUConflict"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_deals"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.deals",
 				"x-fern-sdk-method-name": "create",
-				"x-forge-group-name": "pay-per-use.agreements",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.deals",
 				"x-forge-method-name": "create",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/deals/{deal_id}": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUDeal",
+				"summary": "Get a pay-per-use deal",
+				"description": "Returns a pay-per-use deal the requesting account is the buyer or the publisher of, with its price agreements. Any other deal is not found. cf_percentage_cut is shown only to the publisher.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUDealID"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUDealResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_deals"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.deals",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.deals",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			},
+			"post": {
+				"operationId": "pay-per-crawl.postPPUDealAction",
+				"summary": "Act on a pay-per-use deal",
+				"description": "Accepts a deal that awaits the requesting publisher. The account must hold the publisher entitlement and be the account attached to the deal's publisher. Acceptance atomically accepts the deal and every price agreement at the same effective date.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUDealID"
+					}
+				],
+				"requestBody": {
+					"$ref": "#/components/requestBodies/pay-per-crawl_PPUDealActionRequest"
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUDealResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					},
+					"409": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUConflict"
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_deals"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.deals",
+				"x-fern-sdk-method-name": "accept",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.deals",
+				"x-forge-method-name": "accept",
 				"x-stability": "beta"
 			}
 		},
@@ -512237,7 +513958,7 @@
 			"get": {
 				"operationId": "pay-per-use.listEnabledDomains",
 				"summary": "List enabled Pay Per Use domains",
-				"description": "Returns publisher domains associated with the requesting Pay Per Use operator through an accepted price agreement. License expiration is the earlier non-null boundary from the price agreement and publisher zone lifecycles. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted; an active agreement for the same domain takes precedence. Report usage for these domains with url. Publisher offers are listed by the enabled publishers endpoint instead. The requesting account must be an active Pay Per Use operator.",
+				"description": "Returns publisher domains associated with the requesting Pay Per Use operator through an accepted price agreement. License expiration is the earlier non-null boundary from the price agreement and publisher zone lifecycles. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted; an active agreement for the same domain takes precedence. Report usage for these domains with uri. Publisher offers are listed by the enabled publishers endpoint instead. The requesting account must be an active Pay Per Use operator.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -512344,7 +514065,7 @@
 			"get": {
 				"operationId": "pay-per-use.listEnabledPublishers",
 				"summary": "List enabled Pay Per Use publishers",
-				"description": "Returns the publishers whose offers the requesting Pay Per Use operator has accepted, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Report usage with the item's publisher_id. Each item shows one accepted offer; an active offer takes precedence over an expired one. License expiration is the earlier non-null boundary from the offer and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.",
+				"description": "Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -512447,158 +514168,6 @@
 				"x-stability": "beta"
 			}
 		},
-		"/accounts/{account_id}/pay-per-use/operator/configuration": {
-			"get": {
-				"operationId": "pay-per-crawl.getPPUOperatorConfiguration",
-				"summary": "Get pay-per-use operator configuration",
-				"description": "Gets the pay-per-use operator configuration for an account, including its read-only non-billable classification timestamp.",
-				"parameters": [
-					{
-						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "OK",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResultResponse"
-								}
-							}
-						}
-					},
-					"403": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
-					},
-					"404": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					},
-					{
-						"api_email": [],
-						"api_key": []
-					}
-				],
-				"tags": [
-					"ppu_configuration"
-				],
-				"x-fern-sdk-group-name": "pay-per-use.operator",
-				"x-fern-sdk-method-name": "get-configuration",
-				"x-forge-group-name": "pay-per-use.operator",
-				"x-forge-method-name": "get-configuration",
-				"x-stability": "beta"
-			},
-			"patch": {
-				"operationId": "pay-per-crawl.patchPPUOperatorConfiguration",
-				"summary": "Update pay-per-use operator configuration",
-				"description": "Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.",
-				"parameters": [
-					{
-						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
-					}
-				],
-				"requestBody": {
-					"$ref": "#/components/requestBodies/pay-per-crawl_PPUOperatorConfigurationUpdate"
-				},
-				"responses": {
-					"200": {
-						"description": "OK",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResponse"
-								}
-							}
-						}
-					},
-					"400": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
-					},
-					"403": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
-					},
-					"404": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
-					},
-					"409": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUConflict"
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					},
-					{
-						"api_email": [],
-						"api_key": []
-					}
-				],
-				"tags": [
-					"ppu_configuration"
-				],
-				"x-fern-sdk-group-name": "pay-per-use.operator",
-				"x-fern-sdk-method-name": "update-configuration",
-				"x-forge-group-name": "pay-per-use.operator",
-				"x-forge-method-name": "update-configuration",
-				"x-stability": "beta"
-			},
-			"put": {
-				"operationId": "pay-per-crawl.putPPUOperatorConfiguration",
-				"summary": "Set pay-per-use operator configuration",
-				"description": "Creates or updates the pay-per-use operator configuration for an account. Creating an enabled configuration or re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.",
-				"parameters": [
-					{
-						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
-					}
-				],
-				"requestBody": {
-					"$ref": "#/components/requestBodies/pay-per-crawl_PPUOperatorConfiguration"
-				},
-				"responses": {
-					"200": {
-						"description": "OK",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/pay-per-crawl_PPUOperatorConfigurationResponse"
-								}
-							}
-						}
-					},
-					"400": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
-					},
-					"403": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
-					},
-					"409": {
-						"$ref": "#/components/responses/pay-per-crawl_PPUConflict"
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					},
-					{
-						"api_email": [],
-						"api_key": []
-					}
-				],
-				"tags": [
-					"ppu_configuration"
-				],
-				"x-fern-sdk-group-name": "pay-per-use.operator",
-				"x-fern-sdk-method-name": "set-configuration",
-				"x-forge-group-name": "pay-per-use.operator",
-				"x-forge-method-name": "set-configuration",
-				"x-stability": "beta"
-			}
-		},
 		"/accounts/{account_id}/pay-per-use/proposals": {
 			"get": {
 				"operationId": "pay-per-crawl.listPPUProposals",
@@ -512657,7 +514226,7 @@
 			"post": {
 				"operationId": "pay-per-crawl.postPPUProposalDecision",
 				"summary": "Decide a pay-per-use price proposal",
-				"description": "Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications; rejection remains available for cleanup.",
+				"description": "Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
@@ -512709,6 +514278,472 @@
 				"x-stability": "beta"
 			}
 		},
+		"/accounts/{account_id}/pay-per-use/publisher/balance": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUPublisherBalance",
+				"summary": "Get a pay-per-use publisher balance",
+				"description": "Returns accumulated earnings from closed UTC months, incoming earnings from the current month, newest-first complete UTC-month statements, and the payouts linked to the current statement page. billable defaults to true; false selects the non-billable test flow. Incoming earnings trail usage statistics because daily billing processes aggregates only after a 24-hour safety window. At the start of a month the previous month's earnings are already accumulated, including before the next payout run. Statements appear only after the billing checkpoint passes the end of their month.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"name": "billable",
+						"in": "query",
+						"description": "Select billable earnings or the non-billable test flow.",
+						"schema": {
+							"type": "boolean",
+							"default": true
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Number of monthly statements to return.",
+						"schema": {
+							"type": "integer",
+							"default": 12,
+							"maximum": 100,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque cursor returned by the previous page.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Publisher balance returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherBalanceResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "A query parameter or cursor was invalid",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"500": {
+						"description": "Publisher balance could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_billing"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publisher.balance",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publisher.balance",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/publisher/configuration": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUPublisherConfiguration",
+				"summary": "Get pay-per-use publisher configuration",
+				"description": "Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Publisher configuration returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherConfigurationResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					},
+					"500": {
+						"description": "Publisher configuration could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_configuration"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publisher.configuration",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publisher.configuration",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/publisher/suggested-pricing": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUPublisherSuggestedPricing",
+				"summary": "Get pay-per-use publisher suggested pricing",
+				"description": "Returns ordered non-binding prices keyed by content type and unit. Each dimension may be a known label slug or free text.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Suggested pricing returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPricingResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					},
+					"500": {
+						"description": "Suggested pricing could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_pricing"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publisher.suggested-pricing",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publisher.suggested-pricing",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			},
+			"put": {
+				"operationId": "pay-per-crawl.putPPUPublisherSuggestedPricing",
+				"summary": "Replace pay-per-use publisher suggested pricing",
+				"description": "Replaces the publisher's complete ordered suggested-price list. Each row names a content type and unit, either of which may be a known label slug or free text, and may explain custom values with a description. An empty prices list clears all suggestions.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPricing"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Suggested pricing replaced successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherSuggestedPricingResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"404": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUNotFound"
+					},
+					"500": {
+						"description": "Suggested pricing could not be replaced",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_pricing"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publisher.suggested-pricing",
+				"x-fern-sdk-method-name": "replace",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publisher.suggested-pricing",
+				"x-forge-method-name": "replace",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/publisher/usage-stats": {
+			"get": {
+				"operationId": "pay-per-crawl.getPPUPublisherUsageStats",
+				"summary": "Get pay-per-use usage statistics for a publisher",
+				"description": "Returns publisher usage reported by buyers under deals over an explicit UTC range of at most 90 days, grouped by buyer and price agreement, plus the publisher's account-wide billable accumulated and incoming earnings. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Buyers and their data points are paginated, while totals cover every buyer in the range. The balance buckets are not affected by the range or buyer filter.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"name": "since",
+						"in": "query",
+						"description": "Requested inclusive beginning of the statistics range as an RFC3339 timestamp.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "until",
+						"in": "query",
+						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "buyer_id",
+						"in": "query",
+						"description": "Reports only this buyer, totals included.",
+						"schema": {
+							"type": "string",
+							"maxLength": 32,
+							"minLength": 32,
+							"pattern": "^[0-9a-f]{32}$"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPage"
+					},
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_PPUPerPage"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Publisher usage statistics returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherUsageStatsResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"500": {
+						"description": "Publisher usage statistics could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_usage_stats"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publisher.usage-stats",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publisher.usage-stats",
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/pay-per-use/publishers": {
+			"get": {
+				"operationId": "pay-per-crawl.listPPUPublisherCatalog",
+				"summary": "List the pay-per-use publisher catalog",
+				"description": "Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque, account-bound cursor returned by the previous page. Cursors expire after one hour; restart pagination without a cursor after receiving a 400 response for an expired cursor.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Maximum number of publishers to return",
+						"schema": {
+							"type": "integer",
+							"default": 100,
+							"maximum": 100,
+							"minimum": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Publisher catalog returned successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_PPUPublisherCatalogResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUBadRequest"
+					},
+					"401": {
+						"description": "Invalid or insufficiently scoped API token",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"$ref": "#/components/responses/pay-per-crawl_PPUForbidden"
+					},
+					"500": {
+						"description": "Publisher catalog could not be retrieved",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/pay-per-crawl_apiErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"ppu_deals"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "pay-per-use.publishers",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "pay-per-use.publishers",
+				"x-forge-method-name": "list",
+				"x-stability": "beta"
+			}
+		},
 		"/accounts/{account_id}/pay-per-use/usage-reports": {
 			"post": {
 				"operationId": "pay-per-use.submitUsageReport",
@@ -512731,7 +514766,7 @@
 					"content": {
 						"application/jsonl": {
 							"schema": {
-								"description": "UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, and exactly one of publisher_id and url. publisher_id is the 32-character lowercase hexadecimal publisher identifier returned by the enabled publishers endpoint and is charged against that publisher's offer. url is an absolute HTTP or HTTPS source URL with a hostname, for the domains returned by the enabled domains endpoint. A null value counts as absent; a line with both is rejected with code url_and_publisher_id. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.",
+								"description": "UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, and the content used. Usage of a publisher requires publisher_id, agreement_id and uri: publisher_id and agreement_id are the 32-character lowercase hexadecimal identifiers of the publisher and of one of its price agreements, the agreement_id of a price returned by the enabled publishers and deals endpoints, and the line is charged at that price agreement's price for each unit it reports. units is optional, an integer from 1 to 1000000, and a line without it reports one unit: a deal priced per use sends none, and a deal priced per word or per second sends the count. Cloudflare does not interpret what a unit is; the charge is units times the price. Its uri is one absolute URI with a scheme or a nonempty list of them; it describes the use and does not change the charge. Usage of a domain returned by the enabled domains endpoint requires only uri, a single absolute HTTP or HTTPS URI with a hostname, does not accept units, and is charged at that domain's price. A null value counts as absent. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.",
 								"type": "string"
 							}
 						}
@@ -512862,7 +514897,7 @@
 			"get": {
 				"operationId": "pay-per-crawl.getPPUUsageStats",
 				"summary": "Get pay-per-use usage statistics",
-				"description": "Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+				"description": "Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_AccountID"
@@ -512880,7 +514915,7 @@
 					{
 						"name": "until",
 						"in": "query",
-						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 						"required": true,
 						"schema": {
 							"type": "string",
@@ -512982,10 +515017,10 @@
 				"tags": [
 					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.zones",
-				"x-fern-sdk-method-name": "set-can-be-enabled",
-				"x-forge-group-name": "pay-per-use.zones",
-				"x-forge-method-name": "set-can-be-enabled",
+				"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
+				"x-fern-sdk-method-name": "bulk-edit",
+				"x-forge-group-name": "pay-per-use.zones.eligibility",
+				"x-forge-method-name": "bulk-edit",
 				"x-stability": "beta"
 			}
 		},
@@ -519043,10 +521078,10 @@
 				},
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "queues.consumers",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "queues.consumers",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-oauth-scopes": [
 					"queues.write",
 					"workers-scripts.write",
@@ -524004,10 +526039,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.cors",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.cors",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-require-confirmation": "This replaces the R2 bucket's CORS policy. Browser requests that relied on the previous rules may fail."
 			}
 		},
@@ -524735,10 +526770,10 @@
 				},
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.domains.custom",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "edit",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.domains.custom",
-				"x-forge-method-name": "update"
+				"x-forge-method-name": "edit"
 			}
 		},
 		"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed": {
@@ -524905,10 +526940,10 @@
 				},
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.domains.managed",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.domains.managed",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-require-confirmation": "This changes public access to the R2 bucket through its r2.dev domain."
 			}
 		},
@@ -525581,10 +527616,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.lifecycle",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.lifecycle",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-require-confirmation": "This operation replaces all of the R2 bucket's object lifecycle rules. Rules left out of the request are removed, including the Default Multipart Abort Rule that aborts incomplete multipart uploads after 7 days, and the new rules can schedule object deletion."
 			}
 		},
@@ -525751,10 +527786,10 @@
 				},
 				"x-fern-availability": "beta",
 				"x-fern-sdk-group-name": "r2.buckets.local-uploads",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "r2.buckets.local-uploads",
-				"x-forge-method-name": "update"
+				"x-forge-method-name": "replace"
 			}
 		},
 		"/accounts/{account_id}/r2/buckets/{bucket_name}/lock": {
@@ -525984,10 +528019,10 @@
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "r2.buckets.locks",
-				"x-fern-sdk-method-name": "update",
+				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "r2.buckets.locks",
-				"x-forge-method-name": "update",
+				"x-forge-method-name": "replace",
 				"x-forge-require-confirmation": "This replaces the R2 bucket's lock rules. Removing or shortening retention can allow objects to be overwritten or deleted."
 			}
 		},
@@ -815340,10 +817375,10 @@
 					"Workers Routes Write",
 					"Workers Routes Read"
 				],
-				"x-fern-sdk-group-name": "pay-per-crawl.zones",
-				"x-fern-sdk-method-name": "get-can-be-enabled",
-				"x-forge-group-name": "pay-per-crawl.zones",
-				"x-forge-method-name": "get-can-be-enabled",
+				"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+				"x-forge-method-name": "get",
 				"x-forge-oauth-scopes": [
 					"workers-routes.read",
 					"zone-settings.read",
@@ -815602,10 +817637,10 @@
 				"tags": [
 					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.zones",
-				"x-fern-sdk-method-name": "get-can-be-enabled",
-				"x-forge-group-name": "pay-per-use.zones",
-				"x-forge-method-name": "get-can-be-enabled",
+				"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-group-name": "pay-per-use.zones.eligibility",
+				"x-forge-method-name": "get",
 				"x-stability": "beta"
 			}
 		},
@@ -815646,10 +817681,10 @@
 				"tags": [
 					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.zones",
-				"x-fern-sdk-method-name": "get-configuration",
-				"x-forge-group-name": "pay-per-use.zones",
-				"x-forge-method-name": "get-configuration",
+				"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-group-name": "pay-per-use.zones.configuration",
+				"x-forge-method-name": "get",
 				"x-stability": "beta"
 			},
 			"patch": {
@@ -815700,10 +817735,10 @@
 				"tags": [
 					"ppu_configuration"
 				],
-				"x-fern-sdk-group-name": "pay-per-use.zones",
-				"x-fern-sdk-method-name": "update-configuration",
-				"x-forge-group-name": "pay-per-use.zones",
-				"x-forge-method-name": "update-configuration",
+				"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
+				"x-fern-sdk-method-name": "edit",
+				"x-forge-group-name": "pay-per-use.zones.configuration",
+				"x-forge-method-name": "edit",
 				"x-stability": "beta"
 			}
 		},
@@ -815711,7 +817746,7 @@
 			"get": {
 				"operationId": "pay-per-crawl.listPPUOperators",
 				"summary": "List pay-per-use operators",
-				"description": "Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.",
+				"description": "Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_ZoneID"
@@ -815818,7 +817853,7 @@
 			"post": {
 				"operationId": "pay-per-crawl.postPPUPublisherPriceAction",
 				"summary": "Set a pay-per-use operator price",
-				"description": "Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.",
+				"description": "Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_ZoneID"
@@ -815877,7 +817912,7 @@
 			"get": {
 				"operationId": "pay-per-crawl.getPPUZoneUsageStats",
 				"summary": "Get pay-per-use usage statistics for a zone",
-				"description": "Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 31 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+				"description": "Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 90 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
 				"parameters": [
 					{
 						"$ref": "#/components/parameters/pay-per-crawl_ZoneID"
@@ -815895,7 +817930,7 @@
 					{
 						"name": "until",
 						"in": "query",
-						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+						"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 						"required": true,
 						"schema": {
 							"type": "string",

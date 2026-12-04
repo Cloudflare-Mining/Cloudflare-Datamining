@@ -1744,6 +1744,65 @@
 						}
 					}
 				}
+			},
+			"503": {
+				"description": "Authorization service is temporarily unavailable. Retry later; no email was sent.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"nullable": true
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"email.sending.error.authentication.upstream"
+												]
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"messages",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
 			}
 		},
 		"security": [
@@ -2251,6 +2310,65 @@
 												"type": "string",
 												"enum": [
 													"email.sending.error.internal_server"
+												]
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"messages",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Authorization service is temporarily unavailable. Retry later; no email was sent.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"nullable": true
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"email.sending.error.authentication.upstream"
 												]
 											}
 										},

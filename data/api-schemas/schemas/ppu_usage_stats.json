@@ -2,7 +2,7 @@
 	"GET /{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats": {
 		"operationId": "generated:get:/account_or_zone/account_or_zone_id/pay-per-use/usage-stats",
 		"summary": "Get pay-per-use usage statistics",
-		"description": "Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account or zone over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+		"description": "Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account or zone over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.",
 		"parameters": [
 			{
 				"name": "account_or_zone",
@@ -40,7 +40,7 @@
 			{
 				"name": "until",
 				"in": "query",
-				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -102,8 +102,14 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units attributed to this buyer over the resolved range.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
-														"description": "Number of reported usage events attributed to this buyer over the resolved range.",
+														"description": "Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.",
 														"type": "integer",
 														"format": "int64",
 														"minimum": 1
@@ -113,6 +119,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -144,6 +151,12 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units represented by this data point.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
 														"type": "integer",
 														"format": "int64",
@@ -155,6 +168,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -187,8 +201,14 @@
 													"format": "int64",
 													"minimum": 0
 												},
+												"unit_count": {
+													"description": "Number of units reported by those usage events. A zone usage event contributes one unit.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
 												"usage_count": {
-													"description": "Number of reported usage events in the selected window.",
+													"description": "Number of reported usage events in the selected window. An event counts once, however many units it reports.",
 													"type": "integer",
 													"format": "int64",
 													"minimum": 0
@@ -196,6 +216,7 @@
 											},
 											"required": [
 												"usage_count",
+												"unit_count",
 												"total_price_usd_microcents"
 											]
 										},
@@ -400,10 +421,10 @@
 		"x-stability": "beta",
 		"x-stainless-skip": true
 	},
-	"GET /accounts/{account_id}/pay-per-use/usage-stats": {
-		"operationId": "pay-per-crawl.getPPUUsageStats",
-		"summary": "Get pay-per-use usage statistics",
-		"description": "Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+	"GET /accounts/{account_id}/pay-per-use/buyer/usage-stats": {
+		"operationId": "pay-per-crawl.getPPUBuyerUsageStats",
+		"summary": "Get pay-per-use usage statistics for a buyer",
+		"description": "Returns the usage the requesting buyer reported against its deals with publishers, and its full gross value, over an explicit UTC range of at most 90 days, grouped by publisher and price agreement. Usage of domains returned by the enabled domains endpoint is not included. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. usage_count counts reported events and unit_count the units they report, which is what they are charged for. Publishers and their data points are paginated, while totals cover every publisher in the range. The account needs the pay-per-use operator entitlement; a buyer without usage gets empty lists.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -428,7 +449,1066 @@
 			{
 				"name": "until",
 				"in": "query",
-				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "publisher_id",
+				"in": "query",
+				"description": "Reports only this publisher, totals included. A publisher the buyer has no usage of gives an empty result.",
+				"schema": {
+					"type": "string",
+					"maxLength": 32,
+					"minLength": 32,
+					"pattern": "^[0-9a-f]{32}$"
+				}
+			},
+			{
+				"description": "Page number.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Results per page.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Usage statistics returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"description": "Sparse time-series data for the publishers on the current page, ordered by period.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"agreement_id": {
+														"description": "Identifier of the price agreement the usage was charged against.",
+														"type": "string",
+														"maxLength": 32,
+														"minLength": 32,
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"period_start": {
+														"description": "Inclusive start of the UTC hour or day represented by this data point.",
+														"type": "string",
+														"format": "date-time"
+													},
+													"publisher_id": {
+														"description": "Identifier of the publisher.",
+														"type": "string",
+														"maxLength": 32,
+														"minLength": 32,
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"total_price_usd_microcents": {
+														"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
+													"unit_count": {
+														"description": "Number of units those events report in this period for this price agreement, which is what they are charged for.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
+													"usage_count": {
+														"description": "Number of reported usage events in this period for this price agreement. An event counts once, however many units it reports.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													}
+												},
+												"required": [
+													"period_start",
+													"publisher_id",
+													"agreement_id",
+													"usage_count",
+													"unit_count",
+													"total_price_usd_microcents"
+												]
+											}
+										},
+										"interval": {
+											"description": "UTC aggregation interval selected from the requested range duration.",
+											"type": "string",
+											"enum": [
+												"hour",
+												"day"
+											]
+										},
+										"last_updated_at": {
+											"description": "Time the latest included usage-report rollup run finished, or null before the first run completes.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"publishers": {
+											"description": "Range-wide usage for the current publisher page, ordered by publisher name and then publisher ID.",
+											"type": "array",
+											"items": {
+												"description": "The buyer's usage of one publisher over the resolved range.",
+												"type": "object",
+												"properties": {
+													"prices": {
+														"description": "The price agreements the usage was charged against, by deal and then in the order they were proposed.",
+														"type": "array",
+														"items": {
+															"description": "The buyer's usage of one price agreement over the resolved range.",
+															"type": "object",
+															"properties": {
+																"agreement_id": {
+																	"description": "Identifier of the price agreement, as usage reports name it.",
+																	"type": "string",
+																	"maxLength": 32,
+																	"minLength": 32,
+																	"pattern": "^[0-9a-f]{32}$"
+																},
+																"deal_id": {
+																	"description": "Identifier of the deal the price agreement belongs to. A replaced deal still reports the usage charged against it.",
+																	"type": "string",
+																	"maxLength": 32,
+																	"minLength": 32,
+																	"pattern": "^[0-9a-f]{32}$"
+																},
+																"labels": {
+																	"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.",
+																	"type": "array",
+																	"items": {
+																		"description": "Identifier of a label known to Cloudflare.",
+																		"type": "string",
+																		"maxLength": 64,
+																		"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+																	}
+																},
+																"total_price_usd_microcents": {
+																	"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 1
+																},
+																"unit_count": {
+																	"description": "Number of units those events report for this price agreement, which is what they are charged for.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 1
+																},
+																"usage_count": {
+																	"description": "Number of reported usage events for this price agreement. An event counts once, however many units it reports.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 1
+																}
+															},
+															"required": [
+																"agreement_id",
+																"deal_id",
+																"labels",
+																"usage_count",
+																"unit_count",
+																"total_price_usd_microcents"
+															]
+														}
+													},
+													"publisher_id": {
+														"description": "Identifier of the publisher.",
+														"type": "string",
+														"maxLength": 32,
+														"minLength": 32,
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"publisher_name": {
+														"description": "Display name of the publisher.",
+														"type": "string"
+													},
+													"total_price_usd_microcents": {
+														"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
+													"unit_count": {
+														"description": "Number of units those events report for this publisher, which is what they are charged for.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
+													"usage_count": {
+														"description": "Number of reported usage events for this publisher. An event counts once, however many units it reports.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													}
+												},
+												"required": [
+													"publisher_id",
+													"publisher_name",
+													"usage_count",
+													"unit_count",
+													"total_price_usd_microcents",
+													"prices"
+												]
+											}
+										},
+										"since": {
+											"description": "Inclusive beginning of the resolved range after UTC interval alignment.",
+											"type": "string",
+											"format": "date-time"
+										},
+										"totals": {
+											"type": "object",
+											"properties": {
+												"total_price_usd_microcents": {
+													"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
+												"unit_count": {
+													"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
+												"usage_count": {
+													"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												}
+											},
+											"required": [
+												"usage_count",
+												"unit_count",
+												"total_price_usd_microcents"
+											]
+										},
+										"until": {
+											"description": "Exclusive end of the resolved range after UTC interval alignment.",
+											"type": "string",
+											"format": "date-time"
+										}
+									},
+									"required": [
+										"interval",
+										"since",
+										"until",
+										"last_updated_at",
+										"totals",
+										"publishers",
+										"data"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"type": "integer"
+										},
+										"page": {
+											"type": "integer"
+										},
+										"per_page": {
+											"type": "integer"
+										},
+										"total_count": {
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Usage statistics could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_usage_stats"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.buyer.usage-stats",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.buyer.usage-stats",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/pay-per-use/publisher/usage-stats": {
+		"operationId": "pay-per-crawl.getPPUPublisherUsageStats",
+		"summary": "Get pay-per-use usage statistics for a publisher",
+		"description": "Returns publisher usage reported by buyers under deals over an explicit UTC range of at most 90 days, grouped by buyer and price agreement, plus the publisher's account-wide billable accumulated and incoming earnings. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Buyers and their data points are paginated, while totals cover every buyer in the range. The balance buckets are not affected by the range or buyer filter.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"description": "Requested inclusive beginning of the statistics range as an RFC3339 timestamp.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "until",
+				"in": "query",
+				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "buyer_id",
+				"in": "query",
+				"description": "Reports only this buyer, totals included.",
+				"schema": {
+					"type": "string",
+					"maxLength": 32,
+					"minLength": 32,
+					"pattern": "^[0-9a-f]{32}$"
+				}
+			},
+			{
+				"description": "Page number.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Results per page.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Publisher usage statistics returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "Publisher usage statistics for the resolved range.",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"accumulated": {
+													"description": "Account-wide billable closed-month earnings not yet assigned to a payout. This is independent of the requested usage range and buyer filter.",
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"amount_usd_microcents": {
+																	"description": "Closed-month publisher earnings not yet assigned to a payout, in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																},
+																"since": {
+																	"description": "Start of the period containing accumulated earnings, or null when there are none.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																}
+															},
+															"required": [
+																"amount_usd_microcents",
+																"since"
+															]
+														}
+													]
+												},
+												"buyers": {
+													"description": "Range-wide usage for the current buyer page, ordered by buyer name and then buyer ID.",
+													"type": "array",
+													"items": {
+														"allOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"total_price_usd_microcents": {
+																		"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	},
+																	"unit_count": {
+																		"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	},
+																	"usage_count": {
+																		"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	}
+																},
+																"required": [
+																	"usage_count",
+																	"unit_count",
+																	"total_price_usd_microcents"
+																]
+															},
+															{
+																"properties": {
+																	"buyer_id": {
+																		"description": "Identifier of the buyer that reported the usage.",
+																		"type": "string",
+																		"pattern": "^[0-9a-f]{32}$"
+																	},
+																	"buyer_name": {
+																		"description": "Display name of the buyer.",
+																		"type": "string"
+																	},
+																	"prices": {
+																		"description": "Range-wide usage grouped by the buyer's price agreements.",
+																		"type": "array",
+																		"items": {
+																			"allOf": [
+																				{
+																					"type": "object",
+																					"properties": {
+																						"total_price_usd_microcents": {
+																							"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+																							"type": "integer",
+																							"format": "int64",
+																							"minimum": 0
+																						},
+																						"unit_count": {
+																							"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+																							"type": "integer",
+																							"format": "int64",
+																							"minimum": 0
+																						},
+																						"usage_count": {
+																							"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+																							"type": "integer",
+																							"format": "int64",
+																							"minimum": 0
+																						}
+																					},
+																					"required": [
+																						"usage_count",
+																						"unit_count",
+																						"total_price_usd_microcents"
+																					]
+																				},
+																				{
+																					"properties": {
+																						"agreement_id": {
+																							"description": "Identifier of the price agreement this usage was charged against.",
+																							"type": "string",
+																							"pattern": "^[0-9a-f]{32}$"
+																						},
+																						"deal_id": {
+																							"description": "Identifier of the deal containing the price agreement.",
+																							"type": "string",
+																							"pattern": "^[0-9a-f]{32}$"
+																						},
+																						"labels": {
+																							"description": "Labels that describe what the price agreement charges for.",
+																							"type": "array",
+																							"items": {
+																								"type": "string"
+																							}
+																						}
+																					},
+																					"required": [
+																						"agreement_id",
+																						"deal_id",
+																						"labels"
+																					],
+																					"type": "object"
+																				}
+																			]
+																		}
+																	}
+																},
+																"required": [
+																	"buyer_id",
+																	"buyer_name",
+																	"prices"
+																],
+																"type": "object"
+															}
+														]
+													}
+												},
+												"data": {
+													"description": "Sparse time-series data for the buyers on the current page, ordered by period.",
+													"type": "array",
+													"items": {
+														"allOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"total_price_usd_microcents": {
+																		"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	},
+																	"unit_count": {
+																		"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	},
+																	"usage_count": {
+																		"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+																		"type": "integer",
+																		"format": "int64",
+																		"minimum": 0
+																	}
+																},
+																"required": [
+																	"usage_count",
+																	"unit_count",
+																	"total_price_usd_microcents"
+																]
+															},
+															{
+																"properties": {
+																	"agreement_id": {
+																		"description": "Identifier of the price agreement the usage was charged against.",
+																		"type": "string",
+																		"pattern": "^[0-9a-f]{32}$"
+																	},
+																	"buyer_id": {
+																		"description": "Identifier of the buyer whose usage is represented.",
+																		"type": "string",
+																		"pattern": "^[0-9a-f]{32}$"
+																	},
+																	"period_start": {
+																		"description": "Inclusive start of the UTC hour or day represented by this data point.",
+																		"type": "string",
+																		"format": "date-time"
+																	}
+																},
+																"required": [
+																	"period_start",
+																	"buyer_id",
+																	"agreement_id"
+																],
+																"type": "object"
+															}
+														]
+													}
+												},
+												"incoming": {
+													"description": "Account-wide billable current-month earnings processed by billing and not yet assigned to a payout. This is independent of the requested usage range and buyer filter.",
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"amount_usd_microcents": {
+																	"description": "Publisher earnings in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"amount_usd_microcents"
+															]
+														}
+													]
+												},
+												"interval": {
+													"description": "UTC aggregation interval selected from the requested range duration.",
+													"type": "string",
+													"enum": [
+														"hour",
+														"day"
+													]
+												},
+												"last_updated_at": {
+													"description": "Time the latest included usage-report rollup run finished, or null before the first run completes.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true
+												},
+												"since": {
+													"description": "Inclusive beginning of the resolved range after UTC interval alignment.",
+													"type": "string",
+													"format": "date-time"
+												},
+												"totals": {
+													"description": "Range-wide totals across every buyer, including buyers outside the current page.",
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"total_price_usd_microcents": {
+																	"description": "Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																},
+																"unit_count": {
+																	"description": "Number of units those events report in the resolved range, across every publisher, which is what they are charged for.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																},
+																"usage_count": {
+																	"description": "Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"usage_count",
+																"unit_count",
+																"total_price_usd_microcents"
+															]
+														}
+													]
+												},
+												"until": {
+													"description": "Exclusive end of the resolved range after UTC interval alignment.",
+													"type": "string",
+													"format": "date-time"
+												}
+											},
+											"required": [
+												"accumulated",
+												"incoming",
+												"interval",
+												"since",
+												"until",
+												"last_updated_at",
+												"totals",
+												"buyers",
+												"data"
+											]
+										}
+									]
+								},
+								"result_info": {
+									"description": "Pagination information for the buyer list.",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"count": {
+													"type": "integer"
+												},
+												"page": {
+													"type": "integer"
+												},
+												"per_page": {
+													"type": "integer"
+												},
+												"total_count": {
+													"type": "integer"
+												},
+												"total_pages": {
+													"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+													"type": "integer"
+												}
+											}
+										}
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded. Always true for this response.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Publisher usage statistics could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_usage_stats"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publisher.usage-stats",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publisher.usage-stats",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/pay-per-use/usage-stats": {
+		"operationId": "pay-per-crawl.getPPUUsageStats",
+		"summary": "Get pay-per-use usage statistics",
+		"description": "Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"description": "Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "until",
+				"in": "query",
+				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -490,8 +1570,14 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units attributed to this buyer over the resolved range.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
-														"description": "Number of reported usage events attributed to this buyer over the resolved range.",
+														"description": "Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.",
 														"type": "integer",
 														"format": "int64",
 														"minimum": 1
@@ -501,6 +1587,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -532,6 +1619,12 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units represented by this data point.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
 														"type": "integer",
 														"format": "int64",
@@ -543,6 +1636,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -575,8 +1669,14 @@
 													"format": "int64",
 													"minimum": 0
 												},
+												"unit_count": {
+													"description": "Number of units reported by those usage events. A zone usage event contributes one unit.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
 												"usage_count": {
-													"description": "Number of reported usage events in the selected window.",
+													"description": "Number of reported usage events in the selected window. An event counts once, however many units it reports.",
 													"type": "integer",
 													"format": "int64",
 													"minimum": 0
@@ -584,6 +1684,7 @@
 											},
 											"required": [
 												"usage_count",
+												"unit_count",
 												"total_price_usd_microcents"
 											]
 										},
@@ -788,7 +1889,7 @@
 	"GET /zones/{zone_id}/pay-per-use/usage-stats": {
 		"operationId": "pay-per-crawl.getPPUZoneUsageStats",
 		"summary": "Get pay-per-use usage statistics for a zone",
-		"description": "Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 31 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
+		"description": "Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 90 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.",
 		"parameters": [
 			{
 				"description": "zone id",
@@ -813,7 +1914,7 @@
 			{
 				"name": "until",
 				"in": "query",
-				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.",
+				"description": "Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -875,8 +1976,14 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units attributed to this buyer over the resolved range.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
-														"description": "Number of reported usage events attributed to this buyer over the resolved range.",
+														"description": "Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.",
 														"type": "integer",
 														"format": "int64",
 														"minimum": 1
@@ -886,6 +1993,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -917,6 +2025,12 @@
 														"format": "int64",
 														"minimum": 1
 													},
+													"unit_count": {
+														"description": "Number of units represented by this data point.",
+														"type": "integer",
+														"format": "int64",
+														"minimum": 1
+													},
 													"usage_count": {
 														"type": "integer",
 														"format": "int64",
@@ -928,6 +2042,7 @@
 													"operator_id",
 													"operator_name",
 													"usage_count",
+													"unit_count",
 													"total_price_usd_microcents"
 												]
 											}
@@ -960,8 +2075,14 @@
 													"format": "int64",
 													"minimum": 0
 												},
+												"unit_count": {
+													"description": "Number of units reported by those usage events. A zone usage event contributes one unit.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
 												"usage_count": {
-													"description": "Number of reported usage events in the selected window.",
+													"description": "Number of reported usage events in the selected window. An event counts once, however many units it reports.",
 													"type": "integer",
 													"format": "int64",
 													"minimum": 0
@@ -969,6 +2090,7 @@
 											},
 											"required": [
 												"usage_count",
+												"unit_count",
 												"total_price_usd_microcents"
 											]
 										},

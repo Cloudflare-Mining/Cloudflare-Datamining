@@ -1,8 +1,8 @@
 {
-	"GET /accounts/{account_id}/pay-per-use/operator/configuration": {
-		"operationId": "pay-per-crawl.getPPUOperatorConfiguration",
+	"GET /accounts/{account_id}/pay-per-use/buyer/configuration": {
+		"operationId": "pay-per-crawl.getPPUBuyerConfiguration",
 		"summary": "Get pay-per-use operator configuration",
-		"description": "Gets the pay-per-use operator configuration for an account, including its read-only non-billable classification timestamp.",
+		"description": "Gets the pay-per-use operator configuration for an account, including the buyer's stable ID, the one deals and the publisher's usage stats name, whether Cloudflare has verified it, and its read-only billing method: manual until the account's Stripe onboarding is OK, then stripe.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -36,7 +36,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.errors.items]"
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.errors.items]"
 											},
 											"message": {
 												"type": "string"
@@ -82,7 +82,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.messages.items]"
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.messages.items]"
 											},
 											"message": {
 												"type": "string"
@@ -118,32 +118,47 @@
 								"result": {
 									"type": "object",
 									"properties": {
+										"billing_method": {
+											"description": "How the operator pays for billable usage. manual until the account's Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only.",
+											"type": "string",
+											"enum": [
+												"manual",
+												"stripe"
+											],
+											"readOnly": true
+										},
+										"cf_verified": {
+											"description": "Whether Cloudflare has verified the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
+										},
 										"default_price_usd_microcents": {
-											"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
 											"type": "integer",
 											"maximum": 999999900000,
 											"minimum": 100000,
-											"multipleOf": 100000
+											"multipleOf": 100,
+											"nullable": true
 										},
 										"enabled": {
 											"type": "boolean"
 										},
+										"id": {
+											"description": "Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
 										"name": {
 											"type": "string"
-										},
-										"non_billable_since": {
-											"description": "When this operator was classified for local-only, non-billable settlement. Null for billable operators. Immutable.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true,
-											"readOnly": true
 										}
 									},
 									"required": [
+										"id",
 										"name",
 										"enabled",
 										"default_price_usd_microcents",
-										"non_billable_since"
+										"cf_verified",
+										"billing_method"
 									]
 								},
 								"result_info": {
@@ -276,10 +291,228 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.operator",
-		"x-fern-sdk-method-name": "get-configuration",
-		"x-forge-group-name": "pay-per-use.operator",
-		"x-forge-method-name": "get-configuration",
+		"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-group-name": "pay-per-use.buyer.configuration",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/pay-per-use/publisher/configuration": {
+		"operationId": "pay-per-crawl.getPPUPublisherConfiguration",
+		"summary": "Get pay-per-use publisher configuration",
+		"description": "Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Publisher configuration returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The publisher's own configuration.",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"display_name": {
+													"description": "The publisher's display name.",
+													"type": "string"
+												},
+												"enabled": {
+													"description": "Whether Pay Per Use is enabled for the publisher.",
+													"type": "boolean"
+												},
+												"id": {
+													"description": "Stable pay-per-use publisher identifier, which deals and usage reports name.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{32}$"
+												}
+											},
+											"required": [
+												"id",
+												"display_name",
+												"enabled"
+											]
+										}
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded. Always true for this response.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Publisher configuration could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_configuration"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publisher.configuration",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publisher.configuration",
+		"x-forge-method-name": "get",
 		"x-stability": "beta"
 	},
 	"GET /zones/{zone_id}/pay-per-use/can_be_enabled": {
@@ -525,10 +758,10 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.zones",
-		"x-fern-sdk-method-name": "get-can-be-enabled",
-		"x-forge-group-name": "pay-per-use.zones",
-		"x-forge-method-name": "get-can-be-enabled",
+		"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-group-name": "pay-per-use.zones.eligibility",
+		"x-forge-method-name": "get",
 		"x-stability": "beta"
 	},
 	"GET /zones/{zone_id}/pay-per-use/configuration": {
@@ -781,16 +1014,16 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.zones",
-		"x-fern-sdk-method-name": "get-configuration",
-		"x-forge-group-name": "pay-per-use.zones",
-		"x-forge-method-name": "get-configuration",
+		"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-group-name": "pay-per-use.zones.configuration",
+		"x-forge-method-name": "get",
 		"x-stability": "beta"
 	},
-	"PATCH /accounts/{account_id}/pay-per-use/operator/configuration": {
-		"operationId": "pay-per-crawl.patchPPUOperatorConfiguration",
+	"PATCH /accounts/{account_id}/pay-per-use/buyer/configuration": {
+		"operationId": "pay-per-crawl.patchPPUBuyerConfiguration",
 		"summary": "Update pay-per-use operator configuration",
-		"description": "Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.",
+		"description": "Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -810,11 +1043,11 @@
 						"type": "object",
 						"properties": {
 							"default_price_usd_microcents": {
-								"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+								"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.",
 								"type": "integer",
 								"maximum": 999999900000,
 								"minimum": 100000,
-								"multipleOf": 100000
+								"multipleOf": 100
 							},
 							"enabled": {
 								"type": "boolean"
@@ -852,7 +1085,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.errors.items]"
+												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.errors.items]"
 											},
 											"message": {
 												"type": "string"
@@ -898,7 +1131,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.messages.items]"
+												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.messages.items]"
 											},
 											"message": {
 												"type": "string"
@@ -932,14 +1165,21 @@
 									}
 								},
 								"result": {
+									"description": "The operator configuration as write responses return it. Requests cannot set cf_verified.",
 									"type": "object",
 									"properties": {
+										"cf_verified": {
+											"description": "Whether Cloudflare has verified the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
+										},
 										"default_price_usd_microcents": {
-											"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
 											"type": "integer",
 											"maximum": 999999900000,
 											"minimum": 100000,
-											"multipleOf": 100000
+											"multipleOf": 100,
+											"nullable": true
 										},
 										"enabled": {
 											"type": "boolean"
@@ -951,7 +1191,8 @@
 									"required": [
 										"name",
 										"enabled",
-										"default_price_usd_microcents"
+										"default_price_usd_microcents",
+										"cf_verified"
 									]
 								},
 								"result_info": {
@@ -1172,10 +1413,10 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.operator",
-		"x-fern-sdk-method-name": "update-configuration",
-		"x-forge-group-name": "pay-per-use.operator",
-		"x-forge-method-name": "update-configuration",
+		"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+		"x-fern-sdk-method-name": "edit",
+		"x-forge-group-name": "pay-per-use.buyer.configuration",
+		"x-forge-method-name": "edit",
 		"x-stability": "beta"
 	},
 	"PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled": {
@@ -1460,10 +1701,10 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.zones",
-		"x-fern-sdk-method-name": "set-can-be-enabled",
-		"x-forge-group-name": "pay-per-use.zones",
-		"x-forge-method-name": "set-can-be-enabled",
+		"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
+		"x-fern-sdk-method-name": "bulk-edit",
+		"x-forge-group-name": "pay-per-use.zones.eligibility",
+		"x-forge-method-name": "bulk-edit",
 		"x-stability": "beta"
 	},
 	"PATCH /zones/{zone_id}/pay-per-use/configuration": {
@@ -1846,16 +2087,16 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.zones",
-		"x-fern-sdk-method-name": "update-configuration",
-		"x-forge-group-name": "pay-per-use.zones",
-		"x-forge-method-name": "update-configuration",
+		"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
+		"x-fern-sdk-method-name": "edit",
+		"x-forge-group-name": "pay-per-use.zones.configuration",
+		"x-forge-method-name": "edit",
 		"x-stability": "beta"
 	},
-	"PUT /accounts/{account_id}/pay-per-use/operator/configuration": {
-		"operationId": "pay-per-crawl.putPPUOperatorConfiguration",
+	"PUT /accounts/{account_id}/pay-per-use/buyer/configuration": {
+		"operationId": "pay-per-crawl.putPPUBuyerConfiguration",
 		"summary": "Set pay-per-use operator configuration",
-		"description": "Creates or updates the pay-per-use operator configuration for an account. Creating an enabled configuration or re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.",
+		"description": "Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -1875,23 +2116,24 @@
 						"type": "object",
 						"properties": {
 							"default_price_usd_microcents": {
-								"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+								"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.",
 								"type": "integer",
 								"maximum": 999999900000,
 								"minimum": 100000,
-								"multipleOf": 100000
+								"multipleOf": 100,
+								"nullable": true
 							},
 							"enabled": {
-								"type": "boolean"
+								"description": "Optional: when omitted or null the operator is disabled.",
+								"type": "boolean",
+								"nullable": true
 							},
 							"name": {
 								"type": "string"
 							}
 						},
 						"required": [
-							"name",
-							"enabled",
-							"default_price_usd_microcents"
+							"name"
 						]
 					}
 				}
@@ -1921,7 +2163,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.PUT /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.errors.items]"
+												"items": "[Circular ~.PUT /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.errors.items]"
 											},
 											"message": {
 												"type": "string"
@@ -1967,7 +2209,7 @@
 											},
 											"error_chain": {
 												"type": "array",
-												"items": "[Circular ~.PUT /accounts/{account_id}/pay-per-use/operator/configuration.responses.200.content.application/json.schema.properties.messages.items]"
+												"items": "[Circular ~.PUT /accounts/{account_id}/pay-per-use/buyer/configuration.responses.200.content.application/json.schema.properties.messages.items]"
 											},
 											"message": {
 												"type": "string"
@@ -2001,14 +2243,21 @@
 									}
 								},
 								"result": {
+									"description": "The operator configuration as write responses return it. Requests cannot set cf_verified.",
 									"type": "object",
 									"properties": {
+										"cf_verified": {
+											"description": "Whether Cloudflare has verified the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
+										},
 										"default_price_usd_microcents": {
-											"description": "Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.",
+											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
 											"type": "integer",
 											"maximum": 999999900000,
 											"minimum": 100000,
-											"multipleOf": 100000
+											"multipleOf": 100,
+											"nullable": true
 										},
 										"enabled": {
 											"type": "boolean"
@@ -2020,7 +2269,8 @@
 									"required": [
 										"name",
 										"enabled",
-										"default_price_usd_microcents"
+										"default_price_usd_microcents",
+										"cf_verified"
 									]
 								},
 								"result_info": {
@@ -2197,10 +2447,10 @@
 		"tags": [
 			"ppu_configuration"
 		],
-		"x-fern-sdk-group-name": "pay-per-use.operator",
-		"x-fern-sdk-method-name": "set-configuration",
-		"x-forge-group-name": "pay-per-use.operator",
-		"x-forge-method-name": "set-configuration",
+		"x-fern-sdk-group-name": "pay-per-use.buyer.configuration",
+		"x-fern-sdk-method-name": "replace",
+		"x-forge-group-name": "pay-per-use.buyer.configuration",
+		"x-forge-method-name": "replace",
 		"x-stability": "beta"
 	}
 }

@@ -1,0 +1,405 @@
+{
+	"GET /accounts/{account_id}/pay-per-use/publisher/balance": {
+		"operationId": "pay-per-crawl.getPPUPublisherBalance",
+		"summary": "Get a pay-per-use publisher balance",
+		"description": "Returns accumulated earnings from closed UTC months, incoming earnings from the current month, newest-first complete UTC-month statements, and the payouts linked to the current statement page. billable defaults to true; false selects the non-billable test flow. Incoming earnings trail usage statistics because daily billing processes aggregates only after a 24-hour safety window. At the start of a month the previous month's earnings are already accumulated, including before the next payout run. Statements appear only after the billing checkpoint passes the end of their month.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"name": "billable",
+				"in": "query",
+				"description": "Select billable earnings or the non-billable test flow.",
+				"schema": {
+					"type": "boolean",
+					"default": true
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "Number of monthly statements to return.",
+				"schema": {
+					"type": "integer",
+					"default": 12,
+					"maximum": 100,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "Opaque cursor returned by the previous page.",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Publisher balance returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "Publisher balance, statements, and payouts.",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"accumulated": {
+													"description": "Closed-month earnings not yet assigned to a payout. These carry into the next payout run.",
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"amount_usd_microcents": {
+																	"description": "Closed-month publisher earnings not yet assigned to a payout, in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																},
+																"since": {
+																	"description": "Start of the period containing accumulated earnings, or null when there are none.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																}
+															},
+															"required": [
+																"amount_usd_microcents",
+																"since"
+															]
+														}
+													]
+												},
+												"incoming": {
+													"description": "Current-month earnings processed by billing and not yet assigned to a payout.",
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"amount_usd_microcents": {
+																	"description": "Publisher earnings in USD microcents. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"amount_usd_microcents"
+															]
+														}
+													]
+												},
+												"minimum_payout_usd_microcents": {
+													"description": "Minimum accumulated publisher share required to create a payout, in USD microcents.",
+													"type": "integer",
+													"format": "int64",
+													"minimum": 0
+												},
+												"next_payout_at": {
+													"description": "Next UTC cutoff at which completed earnings can be considered for payout.",
+													"type": "string",
+													"format": "date-time"
+												},
+												"payouts": {
+													"description": "Payouts linked to statements on this page only.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"amount_usd_cents": {
+																"description": "Rounded payout amount in USD cents.",
+																"type": "integer",
+																"format": "int64",
+																"minimum": 0
+															},
+															"billing_method": {
+																"description": "Settlement method, or null for a non-billable payout.",
+																"type": "string",
+																"enum": [
+																	"manual",
+																	"stripe"
+																],
+																"nullable": true
+															},
+															"id": {
+																"description": "Identifier of the payout.",
+																"type": "string",
+																"pattern": "^[0-9a-f]{32}$"
+															},
+															"paid_at": {
+																"description": "Time a paid or reversed payout was paid. Null for every other state and for historical successful payouts created before paid-at tracking.",
+																"type": "string",
+																"format": "date-time",
+																"nullable": true
+															},
+															"state": {
+																"description": "Current payout state exposed to the publisher.",
+																"type": "string",
+																"enum": [
+																	"processing",
+																	"paid",
+																	"reversed",
+																	"void",
+																	"non_billable"
+																]
+															}
+														},
+														"required": [
+															"id",
+															"amount_usd_cents",
+															"state",
+															"billing_method",
+															"paid_at"
+														]
+													}
+												},
+												"statements": {
+													"description": "Complete UTC-month statements in this page, newest first.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"gross_usd_microcents": {
+																"description": "Full gross value of usage in the month, in USD microcents. 1 USD = 100,000,000 microcents.",
+																"type": "integer",
+																"format": "int64",
+																"minimum": 0
+															},
+															"month": {
+																"description": "Complete UTC month in YYYY-MM form.",
+																"type": "string",
+																"pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+															},
+															"net_usd_microcents": {
+																"description": "Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.",
+																"type": "integer",
+																"format": "int64",
+																"minimum": 0
+															},
+															"payout_id": {
+																"description": "Identifier of the active payout containing this statement, or null when it has not entered a payout.",
+																"type": "string",
+																"nullable": true,
+																"pattern": "^[0-9a-f]{32}$"
+															}
+														},
+														"required": [
+															"month",
+															"gross_usd_microcents",
+															"net_usd_microcents",
+															"payout_id"
+														]
+													}
+												}
+											},
+											"required": [
+												"accumulated",
+												"incoming",
+												"minimum_payout_usd_microcents",
+												"next_payout_at",
+												"statements",
+												"payouts"
+											]
+										}
+									]
+								},
+								"result_info": {
+									"description": "Pagination information for the statement list.",
+									"type": "object",
+									"properties": {
+										"cursor": {
+											"description": "Opaque cursor for the next statement page, or null when this is the last page.",
+											"type": "string",
+											"nullable": true
+										},
+										"per_page": {
+											"description": "Maximum number of statements returned in this page.",
+											"type": "integer",
+											"format": "int64"
+										}
+									},
+									"required": [
+										"per_page",
+										"cursor"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded. Always true for this response.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "A query parameter or cursor was invalid",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Publisher balance could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_billing"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publisher.balance",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publisher.balance",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	}
+}

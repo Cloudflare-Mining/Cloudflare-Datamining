@@ -127,6 +127,7 @@
 											"description": "Authentication token to be used for VPC Flows export authentication.",
 											"type": "string",
 											"example": "JWE/JWT auth token",
+											"x-auditable": false,
 											"x-forge-sensitive": true,
 											"x-sensitive": true
 										}

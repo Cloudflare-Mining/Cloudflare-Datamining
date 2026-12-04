@@ -225,10 +225,10 @@
 			"Workers Routes Write",
 			"Workers Routes Read"
 		],
-		"x-fern-sdk-group-name": "pay-per-crawl.zones",
-		"x-fern-sdk-method-name": "get-can-be-enabled",
-		"x-forge-group-name": "pay-per-crawl.zones",
-		"x-forge-method-name": "get-can-be-enabled",
+		"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
 			"workers-routes.read",
 			"zone-settings.read",
@@ -733,10 +733,10 @@
 		"x-api-token-group": [
 			"Account Settings Write"
 		],
-		"x-fern-sdk-group-name": "pay-per-crawl.zones",
-		"x-fern-sdk-method-name": "set-can-be-enabled",
-		"x-forge-group-name": "pay-per-crawl.zones",
-		"x-forge-method-name": "set-can-be-enabled",
+		"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+		"x-fern-sdk-method-name": "bulk-edit",
+		"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+		"x-forge-method-name": "bulk-edit",
 		"x-forge-oauth-scopes": [
 			"account-settings.write"
 		]
@@ -1304,10 +1304,10 @@
 			"Account Settings Write",
 			"Account Settings Read"
 		],
-		"x-fern-sdk-group-name": "pay-per-crawl.zones",
-		"x-fern-sdk-method-name": "query-can-be-enabled",
-		"x-forge-group-name": "pay-per-crawl.zones",
-		"x-forge-method-name": "query-can-be-enabled",
+		"x-fern-sdk-group-name": "pay-per-crawl.zones.eligibility",
+		"x-fern-sdk-method-name": "bulk-get",
+		"x-forge-group-name": "pay-per-crawl.zones.eligibility",
+		"x-forge-method-name": "bulk-get",
 		"x-forge-oauth-scopes": [
 			"workers-r2.metadata_read",
 			"account-firewall-access-rules.read",

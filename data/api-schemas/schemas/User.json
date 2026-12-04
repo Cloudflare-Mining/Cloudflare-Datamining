@@ -117,7 +117,8 @@
 													"type": "string",
 													"example": "US",
 													"maxLength": 30,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												},
 												"email": {
 													"description": "Current email address of the user.",
@@ -232,7 +233,8 @@
 													"type": "string",
 													"example": "+1 123-123-1234",
 													"maxLength": 20,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												},
 												"two_factor_authentication_enabled": {
 													"description": "Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication.",
@@ -251,7 +253,8 @@
 													"type": "string",
 													"example": "12345",
 													"maxLength": 20,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -944,7 +947,8 @@
 								"type": "string",
 								"example": "US",
 								"maxLength": 30,
-								"nullable": true
+								"nullable": true,
+								"x-auditable": false
 							},
 							"first_name": {
 								"description": "User's first name",
@@ -967,14 +971,16 @@
 								"type": "string",
 								"example": "+1 123-123-1234",
 								"maxLength": 20,
-								"nullable": true
+								"nullable": true,
+								"x-auditable": false
 							},
 							"zipcode": {
 								"description": "The zipcode or postal code where the user lives.",
 								"type": "string",
 								"example": "12345",
 								"maxLength": 20,
-								"nullable": true
+								"nullable": true,
+								"x-auditable": false
 							}
 						}
 					}
@@ -1095,7 +1101,8 @@
 													"type": "string",
 													"example": "US",
 													"maxLength": 30,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												},
 												"email": {
 													"description": "Current email address of the user.",
@@ -1210,7 +1217,8 @@
 													"type": "string",
 													"example": "+1 123-123-1234",
 													"maxLength": 20,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												},
 												"two_factor_authentication_enabled": {
 													"description": "Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication.",
@@ -1229,7 +1237,8 @@
 													"type": "string",
 													"example": "12345",
 													"maxLength": 20,
-													"nullable": true
+													"nullable": true,
+													"x-auditable": false
 												}
 											},
 											"required": [

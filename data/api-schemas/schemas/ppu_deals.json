@@ -1,0 +1,2507 @@
+{
+	"GET /accounts/{account_id}/pay-per-use/deals": {
+		"operationId": "pay-per-crawl.listPPUDeals",
+		"summary": "List pay-per-use deals",
+		"description": "Lists the pay-per-use deals the requesting account is the buyer or the publisher of, in every status, newest first. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher, and proposer says which of them proposed it. Each deal lists its price agreements; usage reports name a price agreement by its agreement_id. A price agreement has a status of its own, and usage is charged against it only while it and its deal are both accepted: its effective_at and expires_at report that window, and are null while it charges nothing. The account needs the pay-per-use operator or publisher entitlement.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"description": "Page number.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Results per page.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "OK",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/deals.responses.200.content.application/json.schema.properties.errors.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/deals.responses.200.content.application/json.schema.properties.messages.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"deals": {
+											"type": "array",
+											"items": {
+												"description": "What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.",
+												"type": "object",
+												"properties": {
+													"buyer_id": {
+														"description": "Identifier of the buyer.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"buyer_name": {
+														"description": "Display name of the buyer. Empty while the buyer has not chosen one.",
+														"type": "string"
+													},
+													"cf_percentage_cut": {
+														"description": "Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.",
+														"type": "integer",
+														"maximum": 100,
+														"minimum": 0,
+														"readOnly": true
+													},
+													"created_at": {
+														"type": "string",
+														"format": "date-time"
+													},
+													"effective_at": {
+														"description": "Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"expires_at": {
+														"description": "Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"id": {
+														"description": "Stable pay-per-use deal identifier.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"labels": {
+														"description": "Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.",
+														"type": "array",
+														"items": {
+															"description": "Identifier of a label known to Cloudflare.",
+															"type": "string",
+															"maxLength": 64,
+															"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+														}
+													},
+													"non_billable_since": {
+														"description": "When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true,
+														"readOnly": true
+													},
+													"prices": {
+														"description": "The deal's price agreements, in the order they were proposed.",
+														"type": "array",
+														"items": {
+															"description": "A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.",
+															"type": "object",
+															"properties": {
+																"agreement_id": {
+																	"description": "Stable identifier of the price agreement, which usage reports name.",
+																	"type": "string",
+																	"pattern": "^[0-9a-f]{32}$"
+																},
+																"description": {
+																	"description": "What the suggested unit is. Null for a price agreement without a suggested unit.",
+																	"type": "string",
+																	"maxLength": 255,
+																	"minLength": 1,
+																	"nullable": true
+																},
+																"effective_at": {
+																	"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																},
+																"expires_at": {
+																	"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+																	"type": "string",
+																	"format": "date-time",
+																	"nullable": true
+																},
+																"labels": {
+																	"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.",
+																	"type": "array",
+																	"items": {
+																		"description": "Identifier of a label known to Cloudflare.",
+																		"type": "string",
+																		"maxLength": 64,
+																		"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+																	}
+																},
+																"price_usd_microcents": {
+																	"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+																	"type": "integer",
+																	"format": "int64",
+																	"maximum": 999999900000,
+																	"minimum": 100000,
+																	"multipleOf": 100,
+																	"nullable": true
+																},
+																"status": {
+																	"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+																	"type": "string",
+																	"enum": [
+																		"proposed",
+																		"accepted",
+																		"rejected"
+																	]
+																},
+																"suggested_unit": {
+																	"description": "The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.",
+																	"allOf": [
+																		{
+																			"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+																			"type": "string",
+																			"maxLength": 64,
+																			"pattern": "^[a-z][a-z0-9_]{0,63}$"
+																		}
+																	],
+																	"nullable": true
+																}
+															},
+															"required": [
+																"agreement_id",
+																"labels",
+																"suggested_unit",
+																"description",
+																"price_usd_microcents",
+																"status",
+																"effective_at",
+																"expires_at"
+															]
+														}
+													},
+													"proposer": {
+														"description": "The party that proposed the deal. Only buyers propose deals today.",
+														"type": "string",
+														"enum": [
+															"buyer",
+															"publisher"
+														]
+													},
+													"publisher_id": {
+														"description": "Identifier of the publisher.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"publisher_name": {
+														"description": "Display name of the publisher.",
+														"type": "string"
+													},
+													"status": {
+														"description": "A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.",
+														"type": "string",
+														"enum": [
+															"awaiting_cf",
+															"awaiting_pub",
+															"accepted",
+															"rejected_cf",
+															"rejected_pub"
+														]
+													}
+												},
+												"required": [
+													"id",
+													"proposer",
+													"buyer_id",
+													"buyer_name",
+													"publisher_id",
+													"publisher_name",
+													"status",
+													"labels",
+													"prices",
+													"effective_at",
+													"expires_at",
+													"non_billable_since",
+													"created_at"
+												]
+											}
+										}
+									},
+									"required": [
+										"deals"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"type": "integer"
+										},
+										"page": {
+											"type": "integer"
+										},
+										"per_page": {
+											"type": "integer"
+										},
+										"total_count": {
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_deals"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.deals",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.deals",
+		"x-forge-method-name": "list",
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/pay-per-use/deals/{deal_id}": {
+		"operationId": "pay-per-crawl.getPPUDeal",
+		"summary": "Get a pay-per-use deal",
+		"description": "Returns a pay-per-use deal the requesting account is the buyer or the publisher of, with its price agreements. Any other deal is not found. cf_percentage_cut is shown only to the publisher.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"description": "Stable pay-per-use deal identifier.",
+				"in": "path",
+				"name": "deal_id",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 32,
+					"minLength": 32,
+					"pattern": "^[0-9a-f]{32}$"
+				},
+				"x-auditable": true
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "OK",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/deals/{deal_id}.responses.200.content.application/json.schema.properties.errors.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.GET /accounts/{account_id}/pay-per-use/deals/{deal_id}.responses.200.content.application/json.schema.properties.messages.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"description": "What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.",
+									"type": "object",
+									"properties": {
+										"buyer_id": {
+											"description": "Identifier of the buyer.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"buyer_name": {
+											"description": "Display name of the buyer. Empty while the buyer has not chosen one.",
+											"type": "string"
+										},
+										"cf_percentage_cut": {
+											"description": "Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.",
+											"type": "integer",
+											"maximum": 100,
+											"minimum": 0,
+											"readOnly": true
+										},
+										"created_at": {
+											"type": "string",
+											"format": "date-time"
+										},
+										"effective_at": {
+											"description": "Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"expires_at": {
+											"description": "Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"id": {
+											"description": "Stable pay-per-use deal identifier.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"labels": {
+											"description": "Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.",
+											"type": "array",
+											"items": {
+												"description": "Identifier of a label known to Cloudflare.",
+												"type": "string",
+												"maxLength": 64,
+												"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+											}
+										},
+										"non_billable_since": {
+											"description": "When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true,
+											"readOnly": true
+										},
+										"prices": {
+											"description": "The deal's price agreements, in the order they were proposed.",
+											"type": "array",
+											"items": {
+												"description": "A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.",
+												"type": "object",
+												"properties": {
+													"agreement_id": {
+														"description": "Stable identifier of the price agreement, which usage reports name.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"description": {
+														"description": "What the suggested unit is. Null for a price agreement without a suggested unit.",
+														"type": "string",
+														"maxLength": 255,
+														"minLength": 1,
+														"nullable": true
+													},
+													"effective_at": {
+														"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"expires_at": {
+														"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"labels": {
+														"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.",
+														"type": "array",
+														"items": {
+															"description": "Identifier of a label known to Cloudflare.",
+															"type": "string",
+															"maxLength": 64,
+															"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+														}
+													},
+													"price_usd_microcents": {
+														"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+														"type": "integer",
+														"format": "int64",
+														"maximum": 999999900000,
+														"minimum": 100000,
+														"multipleOf": 100,
+														"nullable": true
+													},
+													"status": {
+														"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+														"type": "string",
+														"enum": [
+															"proposed",
+															"accepted",
+															"rejected"
+														]
+													},
+													"suggested_unit": {
+														"description": "The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.",
+														"allOf": [
+															{
+																"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+																"type": "string",
+																"maxLength": 64,
+																"pattern": "^[a-z][a-z0-9_]{0,63}$"
+															}
+														],
+														"nullable": true
+													}
+												},
+												"required": [
+													"agreement_id",
+													"labels",
+													"suggested_unit",
+													"description",
+													"price_usd_microcents",
+													"status",
+													"effective_at",
+													"expires_at"
+												]
+											}
+										},
+										"proposer": {
+											"description": "The party that proposed the deal. Only buyers propose deals today.",
+											"type": "string",
+											"enum": [
+												"buyer",
+												"publisher"
+											]
+										},
+										"publisher_id": {
+											"description": "Identifier of the publisher.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"publisher_name": {
+											"description": "Display name of the publisher.",
+											"type": "string"
+										},
+										"status": {
+											"description": "A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.",
+											"type": "string",
+											"enum": [
+												"awaiting_cf",
+												"awaiting_pub",
+												"accepted",
+												"rejected_cf",
+												"rejected_pub"
+											]
+										}
+									},
+									"required": [
+										"id",
+										"proposer",
+										"buyer_id",
+										"buyer_name",
+										"publisher_id",
+										"publisher_name",
+										"status",
+										"labels",
+										"prices",
+										"effective_at",
+										"expires_at",
+										"non_billable_since",
+										"created_at"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"type": "integer"
+										},
+										"page": {
+											"type": "integer"
+										},
+										"per_page": {
+											"type": "integer"
+										},
+										"total_count": {
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_deals"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.deals",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.deals",
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/pay-per-use/publishers": {
+		"operationId": "pay-per-crawl.listPPUPublisherCatalog",
+		"summary": "List the pay-per-use publisher catalog",
+		"description": "Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "Opaque, account-bound cursor returned by the previous page. Cursors expire after one hour; restart pagination without a cursor after receiving a 400 response for an expired cursor.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "Maximum number of publishers to return",
+				"schema": {
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Publisher catalog returned successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"cursor": {
+											"description": "Cursor of the next page, or null on the last page.",
+											"type": "string",
+											"nullable": true
+										},
+										"publishers": {
+											"description": "One page of publishers, ordered by name and then publisher_id.",
+											"type": "array",
+											"items": {
+												"description": "A publisher as the buyers' catalog shows it.",
+												"type": "object",
+												"properties": {
+													"description": {
+														"description": "The publisher's plain-text description of itself, at most 500 words. Null when it has none.",
+														"type": "string",
+														"maxLength": 5000,
+														"nullable": true
+													},
+													"domains": {
+														"description": "The domains the publisher covers, sorted. Informational; they do not restrict usage.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"labels": {
+														"description": "Labels Cloudflare classifies the publisher with, such as its category (category.news), sorted.",
+														"type": "array",
+														"items": {
+															"description": "Identifier of a label known to Cloudflare.",
+															"type": "string",
+															"maxLength": 64,
+															"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+														},
+														"maxItems": 50
+													},
+													"publisher_id": {
+														"description": "Stable pay-per-use publisher identifier, which deals and usage reports name.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"publisher_name": {
+														"description": "The publisher's display name.",
+														"type": "string"
+													},
+													"suggested_prices": {
+														"description": "The publisher's ordered, non-binding suggested prices.",
+														"type": "array",
+														"items": {
+															"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+															"type": "object",
+															"properties": {
+																"content_type": {
+																	"description": "Lowercase content-type label slug or publisher-defined content type.",
+																	"type": "string",
+																	"maxLength": 64,
+																	"minLength": 1
+																},
+																"description": {
+																	"description": "Optional explanation of publisher-defined dimensions.",
+																	"type": "string",
+																	"maxLength": 255,
+																	"minLength": 1
+																},
+																"price_usd_microcents": {
+																	"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+																	"type": "integer",
+																	"format": "int64",
+																	"maximum": 999999900000,
+																	"minimum": 100000,
+																	"multipleOf": 100
+																},
+																"unit": {
+																	"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+																	"type": "string",
+																	"maxLength": 64,
+																	"minLength": 1
+																}
+															},
+															"additionalProperties": false,
+															"required": [
+																"content_type",
+																"unit",
+																"price_usd_microcents"
+															]
+														},
+														"maxItems": 100
+													}
+												},
+												"required": [
+													"publisher_id",
+													"publisher_name",
+													"description",
+													"domains",
+													"suggested_prices",
+													"labels"
+												]
+											}
+										}
+									},
+									"required": [
+										"publishers",
+										"cursor"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Invalid or insufficiently scoped API token",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Publisher catalog could not be retrieved",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_deals"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.publishers",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.publishers",
+		"x-forge-method-name": "list",
+		"x-stability": "beta"
+	},
+	"POST /accounts/{account_id}/pay-per-use/deals": {
+		"operationId": "pay-per-crawl.postPPUDeal",
+		"summary": "Propose a pay-per-use deal",
+		"description": "Proposes the requesting buyer's deal with a publisher: up to 20 price agreements and the labels that describe it. Each price agreement says what it prices with labels, such as its content type and its unit, with a suggested_unit of the buyer's own and the description that says what it is, or with both. A buyer that doesn't know what to offer may propose no price agreements, or leave a price empty, and Cloudflare works the prices out with it: the deal stays awaiting_cf until it has price agreements that each have a price and a label, because Cloudflare cannot approve it before then. Labels must be known to Cloudflare, and the terms labels are refused, because they record an acceptance that only Cloudflare sets. A buyer has one open deal per publisher, even one with no prices; a second returns 409. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"labels": {
+								"description": "Labels that describe the deal. Each must be known to Cloudflare and listed once. The terms labels are refused, because they record an acceptance that only Cloudflare sets.",
+								"type": "array",
+								"items": {
+									"description": "Identifier of a label known to Cloudflare.",
+									"type": "string",
+									"maxLength": 64,
+									"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+								},
+								"maxItems": 50
+							},
+							"prices": {
+								"description": "0 to 20 price agreements. A deal with none, or with a price left empty, stays awaiting_cf until Cloudflare sets its prices, because Cloudflare cannot approve a deal before its price agreements each have a price and a label.",
+								"type": "array",
+								"items": {
+									"description": "A price agreement to propose. Labels say what it prices, such as its content type and its unit. A buyer that needs a unit no label names suggests one with suggested_unit and its description. It needs labels, a suggested_unit, or both.",
+									"type": "object",
+									"properties": {
+										"description": {
+											"description": "What the suggested unit is. Required with suggested_unit and not allowed without it. Surrounding whitespace is removed.",
+											"type": "string",
+											"maxLength": 255,
+											"minLength": 1
+										},
+										"labels": {
+											"description": "Labels that say what the price agreement prices, such as its content type and its unit. Each must be known to Cloudflare and listed once, and the terms labels are refused. They may be omitted when suggested_unit says what is priced.",
+											"type": "array",
+											"items": {
+												"description": "Identifier of a label known to Cloudflare.",
+												"type": "string",
+												"maxLength": 64,
+												"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+											},
+											"maxItems": 50,
+											"minItems": 1
+										},
+										"price_usd_microcents": {
+											"description": "Proposed price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Omit it or send null to leave the price open; the price agreement cannot be accepted until it has one.",
+											"type": "integer",
+											"format": "int64",
+											"maximum": 999999900000,
+											"minimum": 100000,
+											"multipleOf": 100,
+											"nullable": true
+										},
+										"suggested_unit": {
+											"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+											"type": "string",
+											"maxLength": 64,
+											"pattern": "^[a-z][a-z0-9_]{0,63}$"
+										}
+									}
+								},
+								"maxItems": 20
+							},
+							"publisher_id": {
+								"description": "Identifier of the publisher the deal is proposed to.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{32}$"
+							}
+						},
+						"required": [
+							"publisher_id"
+						]
+					}
+				}
+			},
+			"description": "Pay-per-use deal",
+			"required": true,
+			"x-auditable": true
+		},
+		"responses": {
+			"201": {
+				"description": "Created",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.POST /accounts/{account_id}/pay-per-use/deals.responses.201.content.application/json.schema.properties.errors.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.POST /accounts/{account_id}/pay-per-use/deals.responses.201.content.application/json.schema.properties.messages.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"description": "What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.",
+									"type": "object",
+									"properties": {
+										"buyer_id": {
+											"description": "Identifier of the buyer.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"buyer_name": {
+											"description": "Display name of the buyer. Empty while the buyer has not chosen one.",
+											"type": "string"
+										},
+										"cf_percentage_cut": {
+											"description": "Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.",
+											"type": "integer",
+											"maximum": 100,
+											"minimum": 0,
+											"readOnly": true
+										},
+										"created_at": {
+											"type": "string",
+											"format": "date-time"
+										},
+										"effective_at": {
+											"description": "Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"expires_at": {
+											"description": "Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"id": {
+											"description": "Stable pay-per-use deal identifier.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"labels": {
+											"description": "Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.",
+											"type": "array",
+											"items": {
+												"description": "Identifier of a label known to Cloudflare.",
+												"type": "string",
+												"maxLength": 64,
+												"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+											}
+										},
+										"non_billable_since": {
+											"description": "When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true,
+											"readOnly": true
+										},
+										"prices": {
+											"description": "The deal's price agreements, in the order they were proposed.",
+											"type": "array",
+											"items": {
+												"description": "A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.",
+												"type": "object",
+												"properties": {
+													"agreement_id": {
+														"description": "Stable identifier of the price agreement, which usage reports name.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"description": {
+														"description": "What the suggested unit is. Null for a price agreement without a suggested unit.",
+														"type": "string",
+														"maxLength": 255,
+														"minLength": 1,
+														"nullable": true
+													},
+													"effective_at": {
+														"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"expires_at": {
+														"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"labels": {
+														"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.",
+														"type": "array",
+														"items": {
+															"description": "Identifier of a label known to Cloudflare.",
+															"type": "string",
+															"maxLength": 64,
+															"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+														}
+													},
+													"price_usd_microcents": {
+														"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+														"type": "integer",
+														"format": "int64",
+														"maximum": 999999900000,
+														"minimum": 100000,
+														"multipleOf": 100,
+														"nullable": true
+													},
+													"status": {
+														"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+														"type": "string",
+														"enum": [
+															"proposed",
+															"accepted",
+															"rejected"
+														]
+													},
+													"suggested_unit": {
+														"description": "The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.",
+														"allOf": [
+															{
+																"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+																"type": "string",
+																"maxLength": 64,
+																"pattern": "^[a-z][a-z0-9_]{0,63}$"
+															}
+														],
+														"nullable": true
+													}
+												},
+												"required": [
+													"agreement_id",
+													"labels",
+													"suggested_unit",
+													"description",
+													"price_usd_microcents",
+													"status",
+													"effective_at",
+													"expires_at"
+												]
+											}
+										},
+										"proposer": {
+											"description": "The party that proposed the deal. Only buyers propose deals today.",
+											"type": "string",
+											"enum": [
+												"buyer",
+												"publisher"
+											]
+										},
+										"publisher_id": {
+											"description": "Identifier of the publisher.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"publisher_name": {
+											"description": "Display name of the publisher.",
+											"type": "string"
+										},
+										"status": {
+											"description": "A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.",
+											"type": "string",
+											"enum": [
+												"awaiting_cf",
+												"awaiting_pub",
+												"accepted",
+												"rejected_cf",
+												"rejected_pub"
+											]
+										}
+									},
+									"required": [
+										"id",
+										"proposer",
+										"buyer_id",
+										"buyer_name",
+										"publisher_id",
+										"publisher_name",
+										"status",
+										"labels",
+										"prices",
+										"effective_at",
+										"expires_at",
+										"non_billable_since",
+										"created_at"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"type": "integer"
+										},
+										"page": {
+											"type": "integer"
+										},
+										"per_page": {
+											"type": "integer"
+										},
+										"total_count": {
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"409": {
+				"description": "Conflict",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_deals"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.deals",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.deals",
+		"x-forge-method-name": "create",
+		"x-stability": "beta"
+	},
+	"POST /accounts/{account_id}/pay-per-use/deals/{deal_id}": {
+		"operationId": "pay-per-crawl.postPPUDealAction",
+		"summary": "Act on a pay-per-use deal",
+		"description": "Accepts a deal that awaits the requesting publisher. The account must hold the publisher entitlement and be the account attached to the deal's publisher. Acceptance atomically accepts the deal and every price agreement at the same effective date.",
+		"parameters": [
+			{
+				"description": "account id",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"x-auditable": true
+			},
+			{
+				"description": "Stable pay-per-use deal identifier.",
+				"in": "path",
+				"name": "deal_id",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 32,
+					"minLength": 32,
+					"pattern": "^[0-9a-f]{32}$"
+				},
+				"x-auditable": true
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"action": {
+								"description": "Publisher decision to accept the deal and all of its price agreements.",
+								"type": "string",
+								"enum": [
+									"accept"
+								]
+							}
+						},
+						"additionalProperties": false,
+						"required": [
+							"action"
+						]
+					}
+				}
+			},
+			"description": "Pay-per-use deal action",
+			"required": true,
+			"x-auditable": true
+		},
+		"responses": {
+			"200": {
+				"description": "OK",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.POST /accounts/{account_id}/pay-per-use/deals/{deal_id}.responses.200.content.application/json.schema.properties.errors.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error_chain": {
+												"type": "array",
+												"items": "[Circular ~.POST /accounts/{account_id}/pay-per-use/deals/{deal_id}.responses.200.content.application/json.schema.properties.messages.items]"
+											},
+											"message": {
+												"type": "string"
+											},
+											"meta": {
+												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
+												"type": "object",
+												"nullable": true
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"parameter": {
+														"description": "Parameter is a string indicating which URI query parameter caused the error.",
+														"type": "string"
+													},
+													"parameter_value_index": {
+														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
+														"type": "integer"
+													},
+													"pointer": {
+														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"description": "What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.",
+									"type": "object",
+									"properties": {
+										"buyer_id": {
+											"description": "Identifier of the buyer.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"buyer_name": {
+											"description": "Display name of the buyer. Empty while the buyer has not chosen one.",
+											"type": "string"
+										},
+										"cf_percentage_cut": {
+											"description": "Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.",
+											"type": "integer",
+											"maximum": 100,
+											"minimum": 0,
+											"readOnly": true
+										},
+										"created_at": {
+											"type": "string",
+											"format": "date-time"
+										},
+										"effective_at": {
+											"description": "Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"expires_at": {
+											"description": "Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true
+										},
+										"id": {
+											"description": "Stable pay-per-use deal identifier.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"labels": {
+											"description": "Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.",
+											"type": "array",
+											"items": {
+												"description": "Identifier of a label known to Cloudflare.",
+												"type": "string",
+												"maxLength": 64,
+												"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+											}
+										},
+										"non_billable_since": {
+											"description": "When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.",
+											"type": "string",
+											"format": "date-time",
+											"nullable": true,
+											"readOnly": true
+										},
+										"prices": {
+											"description": "The deal's price agreements, in the order they were proposed.",
+											"type": "array",
+											"items": {
+												"description": "A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.",
+												"type": "object",
+												"properties": {
+													"agreement_id": {
+														"description": "Stable identifier of the price agreement, which usage reports name.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{32}$"
+													},
+													"description": {
+														"description": "What the suggested unit is. Null for a price agreement without a suggested unit.",
+														"type": "string",
+														"maxLength": 255,
+														"minLength": 1,
+														"nullable": true
+													},
+													"effective_at": {
+														"description": "Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"expires_at": {
+														"description": "Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.",
+														"type": "string",
+														"format": "date-time",
+														"nullable": true
+													},
+													"labels": {
+														"description": "Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.",
+														"type": "array",
+														"items": {
+															"description": "Identifier of a label known to Cloudflare.",
+															"type": "string",
+															"maxLength": 64,
+															"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+														}
+													},
+													"price_usd_microcents": {
+														"description": "Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.",
+														"type": "integer",
+														"format": "int64",
+														"maximum": 999999900000,
+														"minimum": 100000,
+														"multipleOf": 100,
+														"nullable": true
+													},
+													"status": {
+														"description": "A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.",
+														"type": "string",
+														"enum": [
+															"proposed",
+															"accepted",
+															"rejected"
+														]
+													},
+													"suggested_unit": {
+														"description": "The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.",
+														"allOf": [
+															{
+																"description": "A unit of use the buyer suggests for a price agreement, when no label names it.",
+																"type": "string",
+																"maxLength": 64,
+																"pattern": "^[a-z][a-z0-9_]{0,63}$"
+															}
+														],
+														"nullable": true
+													}
+												},
+												"required": [
+													"agreement_id",
+													"labels",
+													"suggested_unit",
+													"description",
+													"price_usd_microcents",
+													"status",
+													"effective_at",
+													"expires_at"
+												]
+											}
+										},
+										"proposer": {
+											"description": "The party that proposed the deal. Only buyers propose deals today.",
+											"type": "string",
+											"enum": [
+												"buyer",
+												"publisher"
+											]
+										},
+										"publisher_id": {
+											"description": "Identifier of the publisher.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{32}$"
+										},
+										"publisher_name": {
+											"description": "Display name of the publisher.",
+											"type": "string"
+										},
+										"status": {
+											"description": "A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.",
+											"type": "string",
+											"enum": [
+												"awaiting_cf",
+												"awaiting_pub",
+												"accepted",
+												"rejected_cf",
+												"rejected_pub"
+											]
+										}
+									},
+									"required": [
+										"id",
+										"proposer",
+										"buyer_id",
+										"buyer_name",
+										"publisher_id",
+										"publisher_name",
+										"status",
+										"labels",
+										"prices",
+										"effective_at",
+										"expires_at",
+										"non_billable_since",
+										"created_at"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"type": "integer"
+										},
+										"page": {
+											"type": "integer"
+										},
+										"per_page": {
+											"type": "integer"
+										},
+										"total_count": {
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			},
+			"409": {
+				"description": "Conflict",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"documentation_url": {
+												"type": "string"
+											},
+											"error": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										}
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"ppu_deals"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "pay-per-use.deals",
+		"x-fern-sdk-method-name": "accept",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "pay-per-use.deals",
+		"x-forge-method-name": "accept",
+		"x-stability": "beta"
+	}
+}
