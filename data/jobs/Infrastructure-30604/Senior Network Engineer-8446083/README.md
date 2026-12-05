@@ -3,42 +3,40 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: <span class="collapsed-field-text">Austin - TX (Austin Only)</span></strong></p>
-<p>About Engineering at Cloudflare</p>
-<p>Cloudflare’s Engineers build and operate the software that helps power 25+ million Internet properties and millions of businesses around the world. Across our engineering organizations, we have opportunities for high caliber, curious and empathetic people to take on big challenges and build some of the best skills in the industry. We’re looking for talented team members to help build high-growth products, help scale our expanding network, build tools to improve availability, performance, uptime, and response times, and make systems failure-resistant and ready-to-scale.</p>
-<p>Cloudflare is a system spanning the globe, on a mission to make the Internet better, safer, and more powerful every day. As a Software Engineer at Cloudflare, you’ll work on the code that runs close to the end user, runs at a massive scale, and is deployed to <a href="https://www.cloudflare.com/network/">330+ cities</a> around the world.</p>
-<p><strong>Role Summary&nbsp;</strong></p>
-<p>We are looking for a talented Systems Engineer to join the Load Balancing team. You will work on a range of microservices written mainly in Go. Technologies we use include Docker, Go, PostgreSQL, Redis, gRPC, Kafka, Clickhouse and the usual Unix/Linux tools and workflows. We strive to build reliable, fault-tolerant systems that can operate at Cloudflare’s scale. You will join a team of bright, hard-working, and supportive engineers who are passionate about their craft, and you will be comfortable operating in a fast-paced but sane work environment.</p>
-<p>You can learn more about our product and the work our engineers do on our blog:</p>
-<p><a href="https://blog.cloudflare.com/eliminating-hardware-with-load-balancing-and-cloudflare-one/">https://blog.cloudflare.com/eliminating-hardware-with-load-balancing-and-cloudflare-one/</a></p>
-<p><a href="https://blog.cloudflare.com/extending-local-traffic-management-load-balancing-to-layer-4-with-spectrum/">https://blog.cloudflare.com/extending-local-traffic-management-load-balancing-to-layer-4-with-spectrum/</a></p>
-<p><a href="https://blog.cloudflare.com/load-balancing-monitor-groups-multi-service-health-checks-for-resilient/">https://blog.cloudflare.com/load-balancing-monitor-groups-multi-service-health-checks-for-resilient/</a></p>
-<p><strong>Role Responsibilities&nbsp;</strong></p>
+<p><strong>Available Location: Sydney</strong></p>
+<p><strong>Role Summary</strong></p>
+<p>Cloudflare operates one of the world's largest and most interconnected networks, spanning 335+ cities across every region of the globe. We are looking for a Senior Network Engineer to join our Edge Network &amp; Backbone team — someone who brings deep operational experience, an AI-first mindset, and the instinct to mentor and lift the engineers around them. In your first year, this role is deliberately hands-on: you'll be in the operational trenches, owning complex faults, driving capacity work, and setting the standard for how we run the network. Beyond that, you'll help shape how the team works — building AI-enabled tooling and agents that reduce toil, accelerate troubleshooting, and make the whole team more effective. This is a North American based role, but you'll be joining one global team: the sun never sets on Cloudflare, and our engineers hand off work across every time zone to keep the network running around the clock.</p>
+<p><strong>Role Responsibilities</strong></p>
 <ul>
-	<li>Design, implement, and maintain the software systems that comprise Cloudflare’s Load Balancing product.</li>
-	<li>Participate in all stages of the software development lifecycle, from designing and documenting systems to writing code, automated tests, and monitoring production deployments.</li>
-	<li>Collaborate with internal teams, including security, network engineering, SRE, and product management, to design scalable solutions to difficult technical problems.</li>
-	<li>Review work from your peers throughout all stages of the development lifecycle to ensure high-quality, maintainable code.</li>
-	<li>Mentor team members and work with support teams to ensure customer delight and bring out the best in everyone.</li>
-	<li>Debug issues in complex systems and contribute to the maintenance and improvement of operational health.</li>
-	<li>Work with a wide range of technologies and programming languages, including Go, Rust, and Typescript, as well as various databases (SQL and No-SQL), Docker, and Kubernetes.</li>
+	<li>Own the technical operation, engineering, and architecture of Cloudflare's global network, including planning, installation, and day-to-day management of hardware and software across the edge and backbone.</li>
+	<li>Serve as a hands-on operational anchor for the team — diagnosing and resolving complex network faults, owning incident response end-to-end including on-call rotation, and contributing to post-incident reviews to drive continuous improvement.</li>
+	<li>Build production AI agents for network operations. Design, ship, and own LLM-powered tools that integrate with our operational systems of record via tool calling. Ship them with evals, observability of agent decisions, cost tracking, and human-in-the-loop checkpoints where autonomous action carries blast radius.</li>
+	<li>Apply AI to accelerate troubleshooting. Use and extend our internal AI platform (Workers AI, AI Gateway) to speed up root cause analysis, pattern recognition across faults, and operational decision-making under pressure.</li>
+	<li>Architect network improvements that lower latency, reduce packet loss, and increase scale — optimising end user experience across Cloudflare's global infrastructure.</li>
+	<li>Mentor and develop junior engineers on the team, setting technical standards, conducting structured troubleshooting sessions, and building a culture of operational excellence and continuous learning.</li>
+	<li>Collaborate with internal teams on cross-functional network projects, contributing to design documentation, SOPs, and knowledge base articles that outlast any individual contributor.</li>
 </ul>
-<p><strong>Role Requirements&nbsp;</strong></p>
+<p><strong>Role Requirements (Must-Have Skills)</strong></p>
 <ul>
-	<li>First and foremost curiosity and critical thinking</li>
-	<li>3+ years of relevant professional experience with a technology company</li>
-	<li>Strong programming skills in Go, Rust, C++, or a similar systems-level language</li>
-	<li>Experience building and operating distributed systems</li>
-	<li>Experience with modern Unix/Linux development and runtime environments</li>
-	<li>Experience with monitoring, alerting and debugging high volume production systems</li>
-	<li>Experience with databases (we use PostgreSQL and Clickhouse)</li>
-	<li>Experience with monitoring and logging tools like Prometheus and Grafana.</li>
-	<li>Experience with containerization and orchestration technologies, such as Docker and Kubernetes.</li>
-	<li>Strong interpersonal and communication skills, demonstrating empathy, teamwork and a sense of ownership.</li>
+	<li>Proven track record in large-scale network engineering and operations.</li>
+	<li>Proficiency in Python and/or TypeScript and/or Go sufficient to build, debug, and maintain agent code, not just to glue scripts together.</li>
+	<li>Working knowledge of agent integration patterns: function/tool calling, MCP or equivalent, retrieval over operational corpora (runbooks, postmortems, change history), and prompt iteration with evals.</li>
+	<li>Experience reasoning about agent failure modes in production: hallucination guards, fallback paths, rollback, blast-radius control.</li>
+	<li>Deep expertise in BGP and anycast routing, with the ability to diagnose and resolve complex routing issues in a production environment.</li>
+	<li>Strong understanding of MPLS and Segment Routing.</li>
+	<li>Proficiency across multiple network vendor operating systems (Juniper, Cisco, Arista, or similar).</li>
+	<li>Experience with network automation frameworks such as SaltStack, Ansible, or equivalent, and a strong instinct for solving operational problems through code.</li>
+	<li>Ability to prioritise effectively and lead calmly when faced with high-pressure scenarios.</li>
+	<li>An effective communicator who can adapt their style to any audience — whether guiding a junior engineer through a fault or presenting a network architecture decision to senior leadership.</li>
 </ul>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location and level.</p>
-<p>(This role is aligned with an L3 level)</p>
+<p><strong>Nice-to-Have Skills</strong></p>
+<ul>
+	<li>Shipped LLM-powered tooling into production use by a team other than your own, with measurable operational impact.</li>
+	<li>Professional-level network certification (JNCIP, CCNP, or equivalent or higher).</li>
+	<li>Experience with optical transport technologies such as CWDM and DWDM.</li>
+	<li>Linux system administration.</li>
+	<li>Experience writing network configuration and design documentation at an architectural level.</li>
+</ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

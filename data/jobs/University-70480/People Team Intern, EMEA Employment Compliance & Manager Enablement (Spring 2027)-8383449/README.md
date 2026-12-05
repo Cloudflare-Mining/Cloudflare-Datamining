@@ -23,9 +23,9 @@
 <p><strong>Examples of desirable skills, knowledge and experience</strong></p>
 <ul>
 	<li>Currently studying law (ideally with an interest in employment law), or a business or HR degree with a focus on compliance or employment regulation.</li>
-	<li><strong>Exceptional Organisation:</strong> You are the person who has a spreadsheet for everything. You can juggle multiple projects without dropping the ball.</li>
+	<li><strong>Exceptional Organisation:</strong> You are the person who has a spreadsheet for everything. You can juggle multiple projects without dropping the ball, and are curious do thorough, detailed and accurate research</li>
 	<li><strong>Detail-Oriented Mindset:</strong> You catch the issues others miss and care deeply about the "small things" that matter.</li>
-	<li><strong>AI Fluency:</strong> You are familiar with AI tools and how they can be applied to improve business processes and team efficiency. Experience with LLMs or automation tools is a major plus.</li>
+	<li><strong>AI Fluency:</strong> You are familiar with AI tools including building tools such as chatbots, dashboards or interactive training, and how they can be applied to improve business processes and team efficiency. Experience with LLMs or automation tools is a major plus.</li>
 	<li><strong>Adaptability and Stakeholder Empathy:</strong> You thrive in a fast-paced environment and are comfortable working with colleagues across countries and teams.</li>
 	<li><strong>Communication:</strong> Strong written and verbal skills, with the ability to explain complex processes simply.</li>
 	<li>Ability to commit to a full-time (40 hours/week) for a minimum 6-month internship.</li>
