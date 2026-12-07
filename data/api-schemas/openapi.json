@@ -180686,6 +180686,24 @@
 				"default": false,
 				"x-auditable": true
 			},
+			"zero-trust-gateway_compatible_filters": {
+				"description": "The filters the profile is compatible with, derived from the expression.",
+				"type": "array",
+				"items": {
+					"enum": [
+						"http",
+						"dns",
+						"dns_resolver",
+						"l4",
+						"egress"
+					],
+					"example": "http",
+					"type": "string",
+					"x-auditable": true
+				},
+				"readOnly": true,
+				"x-stainless-terraform-configurability": "computed"
+			},
 			"zero-trust-gateway_contents": {
 				"description": "Actual contents of the PAC file",
 				"type": "string",
@@ -180849,6 +180867,13 @@
 				"example": "PAC file for Devops team",
 				"x-auditable": true
 			},
+			"zero-trust-gateway_description-5": {
+				"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+				"type": "string",
+				"example": "Matches corporate HTTP traffic.",
+				"default": "",
+				"x-auditable": true
+			},
 			"zero-trust-gateway_description_item": {
 				"description": "Provide the list item description (optional).",
 				"type": "string",
@@ -180856,7 +180881,7 @@
 				"minimum": 0
 			},
 			"zero-trust-gateway_device_posture": {
-				"description": "Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.",
+				"description": "Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(\"<profile_id>\"). The profile must belong to the same account and support the rule's filters.",
 				"type": "string",
 				"example": "any(device_posture.checks.passed[*] in {\"1308749e-fcfb-4ebc-b051-fe022b632644\"})",
 				"default": "",
@@ -181144,6 +181169,14 @@
 					"expires_at"
 				],
 				"x-stainless-terraform-configurability": "optional"
+			},
+			"zero-trust-gateway_expression": {
+				"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+				"type": "string",
+				"example": "http.request.host == \"example.com\"",
+				"maxLength": 4096,
+				"minLength": 1,
+				"x-auditable": true
 			},
 			"zero-trust-gateway_extended-email-matching": {
 				"description": "Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers.",
@@ -181518,7 +181551,7 @@
 				"x-auditable": true
 			},
 			"zero-trust-gateway_identity": {
-				"description": "Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.",
+				"description": "Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(\"<profile_id>\"). The profile must belong to the same account and support the rule's filters.",
 				"type": "string",
 				"example": "any(identity.groups.name[*] in {\"finance\"})",
 				"default": "",
@@ -181965,6 +181998,14 @@
 				"example": "Devops team",
 				"x-auditable": true
 			},
+			"zero-trust-gateway_name-8": {
+				"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+				"type": "string",
+				"example": "Corporate HTTP profile",
+				"maxLength": 200,
+				"minLength": 1,
+				"x-auditable": true
+			},
 			"zero-trust-gateway_notification_settings": {
 				"description": "Configure the message the user's device shows during an antivirus scan.",
 				"type": "object",
@@ -182084,6 +182125,83 @@
 				"type": "integer",
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed_optional"
+			},
+			"zero-trust-gateway_profile": {
+				"type": "object",
+				"properties": {
+					"compatible_filters": {
+						"$ref": "#/components/schemas/zero-trust-gateway_compatible_filters"
+					},
+					"created_at": {
+						"description": "The date and time the profile was created.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/zero-trust-gateway_read_only_timestamp-2"
+							}
+						]
+					},
+					"description": {
+						"$ref": "#/components/schemas/zero-trust-gateway_description-5"
+					},
+					"expression": {
+						"$ref": "#/components/schemas/zero-trust-gateway_expression"
+					},
+					"id": {
+						"description": "The server-generated identifier of the profile.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+							}
+						],
+						"readOnly": true,
+						"x-stainless-terraform-configurability": "computed"
+					},
+					"name": {
+						"$ref": "#/components/schemas/zero-trust-gateway_name-8"
+					},
+					"referencing_count": {
+						"$ref": "#/components/schemas/zero-trust-gateway_referencing_count"
+					},
+					"section": {
+						"$ref": "#/components/schemas/zero-trust-gateway_section"
+					},
+					"updated_at": {
+						"description": "The date and time the profile was last updated.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/zero-trust-gateway_read_only_timestamp-2"
+							}
+						]
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"description",
+					"expression",
+					"section",
+					"compatible_filters",
+					"created_at",
+					"updated_at"
+				]
+			},
+			"zero-trust-gateway_profile-request": {
+				"type": "object",
+				"properties": {
+					"description": {
+						"$ref": "#/components/schemas/zero-trust-gateway_description-5"
+					},
+					"expression": {
+						"$ref": "#/components/schemas/zero-trust-gateway_expression"
+					},
+					"name": {
+						"$ref": "#/components/schemas/zero-trust-gateway_name-8"
+					}
+				},
+				"required": [
+					"name",
+					"expression"
+				]
 			},
 			"zero-trust-gateway_protocol-detection": {
 				"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
@@ -182252,6 +182370,88 @@
 				"example": "2014-01-01T05:20:00.12345Z",
 				"readOnly": true
 			},
+			"zero-trust-gateway_read_only_timestamp-2": {
+				"description": "A server-generated timestamp in RFC 3339 format.",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/zero-trust-gateway_timestamp"
+					}
+				],
+				"readOnly": true,
+				"x-stainless-terraform-configurability": "computed"
+			},
+			"zero-trust-gateway_references_response": {
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/zero-trust-gateway_api-response-single"
+					},
+					{
+						"properties": {
+							"result": {
+								"type": "object",
+								"properties": {
+									"referencing_rules": {
+										"description": "The rules that reference the profile and that the caller can read. Rules the caller cannot read are omitted.",
+										"type": "array",
+										"items": {
+											"$ref": "#/components/schemas/zero-trust-gateway_referencing_rule"
+										}
+									},
+									"total_referencing_count": {
+										"description": "The total number of rules that reference the profile, including rules the caller cannot read.",
+										"type": "integer",
+										"example": 2,
+										"minimum": 0,
+										"x-auditable": true
+									}
+								},
+								"required": [
+									"referencing_rules",
+									"total_referencing_count"
+								]
+							}
+						},
+						"type": "object"
+					}
+				]
+			},
+			"zero-trust-gateway_referencing_count": {
+				"description": "A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.",
+				"type": "object",
+				"properties": {
+					"rules": {
+						"description": "The number of Secure Web Gateway rules that reference the profile.",
+						"type": "integer",
+						"example": 2,
+						"minimum": 0,
+						"x-auditable": true
+					}
+				},
+				"readOnly": true,
+				"required": [
+					"rules"
+				],
+				"x-stainless-terraform-configurability": "computed"
+			},
+			"zero-trust-gateway_referencing_rule": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+					},
+					"name": {
+						"description": "The name of the referencing rule.",
+						"type": "string",
+						"example": "Block example.com",
+						"x-auditable": true
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				]
+			},
 			"zero-trust-gateway_region": {
 				"description": "Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.",
 				"type": "string",
@@ -182362,6 +182562,25 @@
 										"type": "number",
 										"example": 100
 									}
+								}
+							}
+						},
+						"type": "object"
+					}
+				]
+			},
+			"zero-trust-gateway_response_collection-11": {
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/zero-trust-gateway_api-response-common"
+					},
+					{
+						"properties": {
+							"result": {
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/zero-trust-gateway_profile"
 								}
 							}
 						},
@@ -183249,6 +183468,19 @@
 				"nullable": true,
 				"x-stainless-terraform-configurability": "optional"
 			},
+			"zero-trust-gateway_section": {
+				"description": "The section the profile's expression selects, derived from the expression.",
+				"type": "string",
+				"example": "traffic",
+				"enum": [
+					"traffic",
+					"identity",
+					"device_posture"
+				],
+				"readOnly": true,
+				"x-auditable": true,
+				"x-stainless-terraform-configurability": "computed"
+			},
 			"zero-trust-gateway_settings": {
 				"type": "object",
 				"properties": {
@@ -183385,6 +183617,22 @@
 					}
 				]
 			},
+			"zero-trust-gateway_single_response-8": {
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/zero-trust-gateway_api-response-single"
+					},
+					{
+						"properties": {
+							"result": {
+								"$ref": "#/components/schemas/zero-trust-gateway_profile"
+							}
+						},
+						"type": "object"
+					}
+				]
+			},
 			"zero-trust-gateway_single_response_with_list_items": {
 				"type": "object",
 				"allOf": [
@@ -183492,7 +183740,7 @@
 				"x-stainless-terraform-configurability": "optional"
 			},
 			"zero-trust-gateway_traffic": {
-				"description": "Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.",
+				"description": "Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(\"<profile_id>\"). The profile must belong to the same account and support the rule's filters.",
 				"type": "string",
 				"example": "http.request.uri matches \".*a/partial/uri.*\" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10",
 				"default": "",
@@ -183572,6 +183820,13 @@
 			},
 			"zero-trust-gateway_uuid-5": {
 				"description": "Identify the seed ID.",
+				"type": "string",
+				"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+				"maxLength": 36,
+				"x-auditable": true
+			},
+			"zero-trust-gateway_uuid-6": {
+				"description": "Identify the resource with a UUID.",
 				"type": "string",
 				"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
 				"maxLength": 36,
@@ -471013,6 +471268,517 @@
 				"x-forge-group-name": "zero-trust.gateway.pacfiles",
 				"x-forge-method-name": "update",
 				"x-forge-oauth-scopes": [
+					"teams.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/gateway/profiles": {
+			"get": {
+				"operationId": "zero-trust-gateway-profiles-list-profiles",
+				"summary": "List Zero Trust Gateway profiles",
+				"description": "List the Zero Trust Gateway profiles the caller can read in an account.\nReturns all matching profiles in a single response.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					},
+					{
+						"name": "filter",
+						"in": "query",
+						"description": "Filter the returned profiles by one or more `field:value` pairs.\nRepeat the parameter to apply multiple filters; they are combined with\nlogical AND (a profile must satisfy every filter to be returned).\n\nSupported fields and their matching behaviour:\n  * `name` — case-insensitive substring match on the profile name.\n  * `id` — substring match on the profile ID (UUID), with or without dashes.\n  * `section` — exact match on the profile section. The value must be one of\n    `traffic`, `identity`, or `device_posture`; any other value returns `400`.\n  * `expression` — case-insensitive substring match on the profile expression.\n\nEach entry must match one of the per-field patterns below: the field must be\none of `name`, `id`, `section`, or `expression`; all accept a free-form value\n(`section` values are validated server-side against the known sections).\n\nLimits: each filter value may be at most **1024 bytes**, and at most **32**\nfilter clauses may be supplied per request. Exceeding either limit returns `400`.",
+						"schema": {
+							"type": "array",
+							"items": {
+								"anyOf": [
+									{
+										"pattern": "^name:.*$",
+										"type": "string"
+									},
+									{
+										"pattern": "^id:.*$",
+										"type": "string"
+									},
+									{
+										"pattern": "^section:.*$",
+										"type": "string"
+									},
+									{
+										"pattern": "^expression:.*$",
+										"type": "string"
+									}
+								],
+								"type": "string"
+							},
+							"maxItems": 32
+						},
+						"examples": {
+							"filterByNameAndSection": {
+								"summary": "Traffic-section profiles whose name contains \"prod\"",
+								"value": [
+									"name:prod",
+									"section:traffic"
+								]
+							},
+							"filterBySection": {
+								"summary": "Only traffic-section profiles",
+								"value": [
+									"section:traffic"
+								]
+							}
+						},
+						"explode": true,
+						"style": "form"
+					},
+					{
+						"name": "search",
+						"in": "query",
+						"description": "Case-insensitive substring match on the profile name or description. When\ncombined with `filter`, both must match (logical AND).\n\nThe search value may be at most **1024 bytes**; exceeding this limit returns `400`.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "order_by",
+						"in": "query",
+						"description": "Field to sort the returned profiles by. When omitted, results are ordered by\n`name` in ascending order. Supported values:\n  * `name` — sort alphabetically by profile name.\n  * `created_at` — sort by creation time; defaults to descending unless `direction` is set.\n  * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"name",
+								"created_at",
+								"updated_at"
+							]
+						}
+					},
+					{
+						"name": "direction",
+						"in": "query",
+						"description": "Sort direction. Applies to the field named in `order_by`; when `order_by`\nis omitted it applies to the default `name` ordering. When `direction` is\nomitted the default is field-specific: `created_at` and `updated_at`\ndefault to descending (newest first); `name` defaults to ascending.\n  * `asc` — ascending.\n  * `desc` — descending.",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"asc",
+								"desc"
+							]
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a list of profiles response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_response_collection-11"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List Zero Trust Gateway profiles response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"post": {
+				"operationId": "zero-trust-gateway-profiles-create-profile",
+				"summary": "Create a Zero Trust Gateway profile",
+				"description": "Create a reusable policy expression. The API derives its section and\ncompatible filters from the expression. Reference the returned profile ID\nin a rule with `expand(\"<profile_id>\")` in the matching `traffic`,\n`identity`, or `device_posture` field. Profile names must be unique\nwithin the account, ignoring case.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/zero-trust-gateway_profile-request"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Returns a created profile response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_single_response-8"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Create a Zero Trust Gateway profile response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "create",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/gateway/profiles/{profile_id}": {
+			"delete": {
+				"operationId": "zero-trust-gateway-profiles-delete-profile",
+				"summary": "Delete a Zero Trust Gateway profile",
+				"description": "Delete a profile. Remove all rule references first; deleting a profile\nthat is still referenced returns `409`.",
+				"parameters": [
+					{
+						"name": "profile_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a deleted profile response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Delete a Zero Trust Gateway profile response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "delete",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				],
+				"x-forge-require-confirmation": "Are you sure you want to delete this Zero Trust Gateway profile?"
+			},
+			"get": {
+				"operationId": "zero-trust-gateway-profiles-profile-details",
+				"summary": "Get a Zero Trust Gateway profile",
+				"description": "Get a single Zero Trust Gateway profile.",
+				"parameters": [
+					{
+						"name": "profile_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a profile response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_single_response-8"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Get Zero Trust Gateway profile details response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"put": {
+				"operationId": "zero-trust-gateway-profiles-update-profile",
+				"summary": "Update a Zero Trust Gateway profile",
+				"description": "Replace a profile's name, description, and expression. Supply both name\nand expression; omitting description clears it. Names must remain unique\nwithin the account, ignoring case.\n\nExpression changes apply to all rules referencing the profile. The API\nrejects changes that make any referencing rule invalid, and rejects\nchanges to the derived section while rules reference the profile.",
+				"parameters": [
+					{
+						"name": "profile_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/zero-trust-gateway_profile-request"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Returns an updated profile response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_single_response-8"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Update a Zero Trust Gateway profile response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "update",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "update",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/gateway/profiles/{profile_id}/references": {
+			"get": {
+				"operationId": "zero-trust-gateway-profiles-profile-references",
+				"summary": "List Zero Trust Gateway profile references",
+				"description": "List the rules that reference a profile and that the caller can read.\nThe total count includes all referencing rules, including rules the\ncaller cannot read, so it may exceed the returned array's length.",
+				"parameters": [
+					{
+						"name": "profile_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_uuid-6"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a profile references response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_references_response"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List Zero Trust Gateway profile references response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Gateway profiles"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+				"x-fern-sdk-method-name": "references",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.gateway.profiles",
+				"x-forge-method-name": "references",
+				"x-forge-oauth-scopes": [
+					"teams.read",
 					"teams.write"
 				]
 			}

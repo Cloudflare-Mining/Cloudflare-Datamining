@@ -1,0 +1,2112 @@
+{
+	"DELETE /accounts/{account_id}/gateway/profiles/{profile_id}": {
+		"operationId": "zero-trust-gateway-profiles-delete-profile",
+		"summary": "Delete a Zero Trust Gateway profile",
+		"description": "Delete a profile. Remove all rule references first; deleting a profile\nthat is still referenced returns `409`.",
+		"parameters": [
+			{
+				"name": "profile_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Identify the resource with a UUID.",
+					"type": "string",
+					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+					"maxLength": 36,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a deleted profile response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Indicate whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object"
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Delete a Zero Trust Gateway profile response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		],
+		"x-forge-require-confirmation": "Are you sure you want to delete this Zero Trust Gateway profile?"
+	},
+	"GET /accounts/{account_id}/gateway/profiles": {
+		"operationId": "zero-trust-gateway-profiles-list-profiles",
+		"summary": "List Zero Trust Gateway profiles",
+		"description": "List the Zero Trust Gateway profiles the caller can read in an account.\nReturns all matching profiles in a single response.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "filter",
+				"in": "query",
+				"description": "Filter the returned profiles by one or more `field:value` pairs.\nRepeat the parameter to apply multiple filters; they are combined with\nlogical AND (a profile must satisfy every filter to be returned).\n\nSupported fields and their matching behaviour:\n  * `name` — case-insensitive substring match on the profile name.\n  * `id` — substring match on the profile ID (UUID), with or without dashes.\n  * `section` — exact match on the profile section. The value must be one of\n    `traffic`, `identity`, or `device_posture`; any other value returns `400`.\n  * `expression` — case-insensitive substring match on the profile expression.\n\nEach entry must match one of the per-field patterns below: the field must be\none of `name`, `id`, `section`, or `expression`; all accept a free-form value\n(`section` values are validated server-side against the known sections).\n\nLimits: each filter value may be at most **1024 bytes**, and at most **32**\nfilter clauses may be supplied per request. Exceeding either limit returns `400`.",
+				"schema": {
+					"type": "array",
+					"items": {
+						"anyOf": [
+							{
+								"pattern": "^name:.*$",
+								"type": "string"
+							},
+							{
+								"pattern": "^id:.*$",
+								"type": "string"
+							},
+							{
+								"pattern": "^section:.*$",
+								"type": "string"
+							},
+							{
+								"pattern": "^expression:.*$",
+								"type": "string"
+							}
+						],
+						"type": "string"
+					},
+					"maxItems": 32
+				},
+				"examples": {
+					"filterByNameAndSection": {
+						"summary": "Traffic-section profiles whose name contains \"prod\"",
+						"value": [
+							"name:prod",
+							"section:traffic"
+						]
+					},
+					"filterBySection": {
+						"summary": "Only traffic-section profiles",
+						"value": [
+							"section:traffic"
+						]
+					}
+				},
+				"explode": true,
+				"style": "form"
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"description": "Case-insensitive substring match on the profile name or description. When\ncombined with `filter`, both must match (logical AND).\n\nThe search value may be at most **1024 bytes**; exceeding this limit returns `400`.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "order_by",
+				"in": "query",
+				"description": "Field to sort the returned profiles by. When omitted, results are ordered by\n`name` in ascending order. Supported values:\n  * `name` — sort alphabetically by profile name.\n  * `created_at` — sort by creation time; defaults to descending unless `direction` is set.\n  * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.",
+				"schema": {
+					"type": "string",
+					"enum": [
+						"name",
+						"created_at",
+						"updated_at"
+					]
+				}
+			},
+			{
+				"name": "direction",
+				"in": "query",
+				"description": "Sort direction. Applies to the field named in `order_by`; when `order_by`\nis omitted it applies to the default `name` ordering. When `direction` is\nomitted the default is field-specific: `created_at` and `updated_at`\ndefault to descending (newest first); `name` defaults to ascending.\n  * `asc` — ascending.\n  * `desc` — descending.",
+				"schema": {
+					"type": "string",
+					"enum": [
+						"asc",
+						"desc"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a list of profiles response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"success": {
+											"description": "Indicate whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"compatible_filters": {
+														"description": "The filters the profile is compatible with, derived from the expression.",
+														"type": "array",
+														"items": {
+															"enum": [
+																"http",
+																"dns",
+																"dns_resolver",
+																"l4",
+																"egress"
+															],
+															"example": "http",
+															"type": "string",
+															"x-auditable": true
+														},
+														"readOnly": true,
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"created_at": {
+														"description": "The date and time the profile was created.",
+														"allOf": [
+															{
+																"description": "A server-generated timestamp in RFC 3339 format.",
+																"allOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"example": "2014-01-01T05:20:00.12345Z"
+																	}
+																],
+																"readOnly": true,
+																"x-stainless-terraform-configurability": "computed"
+															}
+														]
+													},
+													"description": {
+														"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+														"type": "string",
+														"example": "Matches corporate HTTP traffic.",
+														"default": "",
+														"x-auditable": true
+													},
+													"expression": {
+														"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+														"type": "string",
+														"example": "http.request.host == \"example.com\"",
+														"maxLength": 4096,
+														"minLength": 1,
+														"x-auditable": true
+													},
+													"id": {
+														"description": "The server-generated identifier of the profile.",
+														"allOf": [
+															{
+																"description": "Identify the resource with a UUID.",
+																"type": "string",
+																"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+																"maxLength": 36,
+																"x-auditable": true
+															}
+														],
+														"readOnly": true,
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"name": {
+														"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+														"type": "string",
+														"example": "Corporate HTTP profile",
+														"maxLength": 200,
+														"minLength": 1,
+														"x-auditable": true
+													},
+													"referencing_count": {
+														"description": "A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.",
+														"type": "object",
+														"properties": {
+															"rules": {
+																"description": "The number of Secure Web Gateway rules that reference the profile.",
+																"type": "integer",
+																"example": 2,
+																"minimum": 0,
+																"x-auditable": true
+															}
+														},
+														"readOnly": true,
+														"required": [
+															"rules"
+														],
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"section": {
+														"description": "The section the profile's expression selects, derived from the expression.",
+														"type": "string",
+														"example": "traffic",
+														"enum": [
+															"traffic",
+															"identity",
+															"device_posture"
+														],
+														"readOnly": true,
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"updated_at": {
+														"description": "The date and time the profile was last updated.",
+														"allOf": [
+															{
+																"description": "A server-generated timestamp in RFC 3339 format.",
+																"allOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"example": "2014-01-01T05:20:00.12345Z"
+																	}
+																],
+																"readOnly": true,
+																"x-stainless-terraform-configurability": "computed"
+															}
+														]
+													}
+												},
+												"required": [
+													"id",
+													"name",
+													"description",
+													"expression",
+													"section",
+													"compatible_filters",
+													"created_at",
+													"updated_at"
+												]
+											}
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "List Zero Trust Gateway profiles response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"GET /accounts/{account_id}/gateway/profiles/{profile_id}": {
+		"operationId": "zero-trust-gateway-profiles-profile-details",
+		"summary": "Get a Zero Trust Gateway profile",
+		"description": "Get a single Zero Trust Gateway profile.",
+		"parameters": [
+			{
+				"name": "profile_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Identify the resource with a UUID.",
+					"type": "string",
+					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+					"maxLength": 36,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a profile response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Indicate whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"compatible_filters": {
+													"description": "The filters the profile is compatible with, derived from the expression.",
+													"type": "array",
+													"items": {
+														"enum": [
+															"http",
+															"dns",
+															"dns_resolver",
+															"l4",
+															"egress"
+														],
+														"example": "http",
+														"type": "string",
+														"x-auditable": true
+													},
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"created_at": {
+													"description": "The date and time the profile was created.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												},
+												"description": {
+													"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+													"type": "string",
+													"example": "Matches corporate HTTP traffic.",
+													"default": "",
+													"x-auditable": true
+												},
+												"expression": {
+													"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+													"type": "string",
+													"example": "http.request.host == \"example.com\"",
+													"maxLength": 4096,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"id": {
+													"description": "The server-generated identifier of the profile.",
+													"allOf": [
+														{
+															"description": "Identify the resource with a UUID.",
+															"type": "string",
+															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+															"maxLength": 36,
+															"x-auditable": true
+														}
+													],
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"name": {
+													"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+													"type": "string",
+													"example": "Corporate HTTP profile",
+													"maxLength": 200,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"referencing_count": {
+													"description": "A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.",
+													"type": "object",
+													"properties": {
+														"rules": {
+															"description": "The number of Secure Web Gateway rules that reference the profile.",
+															"type": "integer",
+															"example": 2,
+															"minimum": 0,
+															"x-auditable": true
+														}
+													},
+													"readOnly": true,
+													"required": [
+														"rules"
+													],
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"section": {
+													"description": "The section the profile's expression selects, derived from the expression.",
+													"type": "string",
+													"example": "traffic",
+													"enum": [
+														"traffic",
+														"identity",
+														"device_posture"
+													],
+													"readOnly": true,
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"updated_at": {
+													"description": "The date and time the profile was last updated.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"description",
+												"expression",
+												"section",
+												"compatible_filters",
+												"created_at",
+												"updated_at"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Get Zero Trust Gateway profile details response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"GET /accounts/{account_id}/gateway/profiles/{profile_id}/references": {
+		"operationId": "zero-trust-gateway-profiles-profile-references",
+		"summary": "List Zero Trust Gateway profile references",
+		"description": "List the rules that reference a profile and that the caller can read.\nThe total count includes all referencing rules, including rules the\ncaller cannot read, so it may exceed the returned array's length.",
+		"parameters": [
+			{
+				"name": "profile_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Identify the resource with a UUID.",
+					"type": "string",
+					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+					"maxLength": 36,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a profile references response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Indicate whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"referencing_rules": {
+													"description": "The rules that reference the profile and that the caller can read. Rules the caller cannot read are omitted.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"description": "Identify the resource with a UUID.",
+																"type": "string",
+																"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+																"maxLength": 36,
+																"x-auditable": true
+															},
+															"name": {
+																"description": "The name of the referencing rule.",
+																"type": "string",
+																"example": "Block example.com",
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id",
+															"name"
+														]
+													}
+												},
+												"total_referencing_count": {
+													"description": "The total number of rules that reference the profile, including rules the caller cannot read.",
+													"type": "integer",
+													"example": 2,
+													"minimum": 0,
+													"x-auditable": true
+												}
+											},
+											"required": [
+												"referencing_rules",
+												"total_referencing_count"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "List Zero Trust Gateway profile references response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "references",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "references",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"POST /accounts/{account_id}/gateway/profiles": {
+		"operationId": "zero-trust-gateway-profiles-create-profile",
+		"summary": "Create a Zero Trust Gateway profile",
+		"description": "Create a reusable policy expression. The API derives its section and\ncompatible filters from the expression. Reference the returned profile ID\nin a rule with `expand(\"<profile_id>\")` in the matching `traffic`,\n`identity`, or `device_posture` field. Profile names must be unique\nwithin the account, ignoring case.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"description": {
+								"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+								"type": "string",
+								"example": "Matches corporate HTTP traffic.",
+								"default": "",
+								"x-auditable": true
+							},
+							"expression": {
+								"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+								"type": "string",
+								"example": "http.request.host == \"example.com\"",
+								"maxLength": 4096,
+								"minLength": 1,
+								"x-auditable": true
+							},
+							"name": {
+								"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+								"type": "string",
+								"example": "Corporate HTTP profile",
+								"maxLength": 200,
+								"minLength": 1,
+								"x-auditable": true
+							}
+						},
+						"required": [
+							"name",
+							"expression"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Returns a created profile response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Indicate whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"compatible_filters": {
+													"description": "The filters the profile is compatible with, derived from the expression.",
+													"type": "array",
+													"items": {
+														"enum": [
+															"http",
+															"dns",
+															"dns_resolver",
+															"l4",
+															"egress"
+														],
+														"example": "http",
+														"type": "string",
+														"x-auditable": true
+													},
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"created_at": {
+													"description": "The date and time the profile was created.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												},
+												"description": {
+													"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+													"type": "string",
+													"example": "Matches corporate HTTP traffic.",
+													"default": "",
+													"x-auditable": true
+												},
+												"expression": {
+													"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+													"type": "string",
+													"example": "http.request.host == \"example.com\"",
+													"maxLength": 4096,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"id": {
+													"description": "The server-generated identifier of the profile.",
+													"allOf": [
+														{
+															"description": "Identify the resource with a UUID.",
+															"type": "string",
+															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+															"maxLength": 36,
+															"x-auditable": true
+														}
+													],
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"name": {
+													"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+													"type": "string",
+													"example": "Corporate HTTP profile",
+													"maxLength": 200,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"referencing_count": {
+													"description": "A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.",
+													"type": "object",
+													"properties": {
+														"rules": {
+															"description": "The number of Secure Web Gateway rules that reference the profile.",
+															"type": "integer",
+															"example": 2,
+															"minimum": 0,
+															"x-auditable": true
+														}
+													},
+													"readOnly": true,
+													"required": [
+														"rules"
+													],
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"section": {
+													"description": "The section the profile's expression selects, derived from the expression.",
+													"type": "string",
+													"example": "traffic",
+													"enum": [
+														"traffic",
+														"identity",
+														"device_posture"
+													],
+													"readOnly": true,
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"updated_at": {
+													"description": "The date and time the profile was last updated.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"description",
+												"expression",
+												"section",
+												"compatible_filters",
+												"created_at",
+												"updated_at"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Create a Zero Trust Gateway profile response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
+	},
+	"PUT /accounts/{account_id}/gateway/profiles/{profile_id}": {
+		"operationId": "zero-trust-gateway-profiles-update-profile",
+		"summary": "Update a Zero Trust Gateway profile",
+		"description": "Replace a profile's name, description, and expression. Supply both name\nand expression; omitting description clears it. Names must remain unique\nwithin the account, ignoring case.\n\nExpression changes apply to all rules referencing the profile. The API\nrejects changes that make any referencing rule invalid, and rejects\nchanges to the derived section while rules reference the profile.",
+		"parameters": [
+			{
+				"name": "profile_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Identify the resource with a UUID.",
+					"type": "string",
+					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+					"maxLength": 36,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Specify the Cloudflare account identifier.",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"x-auditable": true
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"description": {
+								"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+								"type": "string",
+								"example": "Matches corporate HTTP traffic.",
+								"default": "",
+								"x-auditable": true
+							},
+							"expression": {
+								"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+								"type": "string",
+								"example": "http.request.host == \"example.com\"",
+								"maxLength": 4096,
+								"minLength": 1,
+								"x-auditable": true
+							},
+							"name": {
+								"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+								"type": "string",
+								"example": "Corporate HTTP profile",
+								"maxLength": 200,
+								"minLength": 1,
+								"x-auditable": true
+							}
+						},
+						"required": [
+							"name",
+							"expression"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Returns an updated profile response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Indicate whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"compatible_filters": {
+													"description": "The filters the profile is compatible with, derived from the expression.",
+													"type": "array",
+													"items": {
+														"enum": [
+															"http",
+															"dns",
+															"dns_resolver",
+															"l4",
+															"egress"
+														],
+														"example": "http",
+														"type": "string",
+														"x-auditable": true
+													},
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"created_at": {
+													"description": "The date and time the profile was created.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												},
+												"description": {
+													"description": "A description of the profile. Defaults to an empty string when omitted on create or update.",
+													"type": "string",
+													"example": "Matches corporate HTTP traffic.",
+													"default": "",
+													"x-auditable": true
+												},
+												"expression": {
+													"description": "A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters\nconsume more than one byte; the API enforces this byte limit.\nAll selectors must belong to a single section (traffic, identity, or\ndevice posture), and the expression must be compatible with at least\none Gateway filter.\nProfiles cannot reference other profiles using expand().",
+													"type": "string",
+													"example": "http.request.host == \"example.com\"",
+													"maxLength": 4096,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"id": {
+													"description": "The server-generated identifier of the profile.",
+													"allOf": [
+														{
+															"description": "Identify the resource with a UUID.",
+															"type": "string",
+															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+															"maxLength": 36,
+															"x-auditable": true
+														}
+													],
+													"readOnly": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"name": {
+													"description": "Profile name, unique within the account ignoring case. Must be between\n1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;\nthe API enforces this byte limit.",
+													"type": "string",
+													"example": "Corporate HTTP profile",
+													"maxLength": 200,
+													"minLength": 1,
+													"x-auditable": true
+												},
+												"referencing_count": {
+													"description": "A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.",
+													"type": "object",
+													"properties": {
+														"rules": {
+															"description": "The number of Secure Web Gateway rules that reference the profile.",
+															"type": "integer",
+															"example": 2,
+															"minimum": 0,
+															"x-auditable": true
+														}
+													},
+													"readOnly": true,
+													"required": [
+														"rules"
+													],
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"section": {
+													"description": "The section the profile's expression selects, derived from the expression.",
+													"type": "string",
+													"example": "traffic",
+													"enum": [
+														"traffic",
+														"identity",
+														"device_posture"
+													],
+													"readOnly": true,
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"updated_at": {
+													"description": "The date and time the profile was last updated.",
+													"allOf": [
+														{
+															"description": "A server-generated timestamp in RFC 3339 format.",
+															"allOf": [
+																{
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2014-01-01T05:20:00.12345Z"
+																}
+															],
+															"readOnly": true,
+															"x-stainless-terraform-configurability": "computed"
+														}
+													]
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"description",
+												"expression",
+												"section",
+												"compatible_filters",
+												"created_at",
+												"updated_at"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Update a Zero Trust Gateway profile response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "object",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"type": "object",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Gateway profiles"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.gateway.profiles",
+		"x-fern-sdk-method-name": "update",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.gateway.profiles",
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
+	}
+}
