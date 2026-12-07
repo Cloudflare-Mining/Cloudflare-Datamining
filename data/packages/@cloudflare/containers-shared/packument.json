@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/containers-shared",
 	"dist-tags": {
-		"latest": "0.28.3"
+		"latest": "0.28.4"
 	},
 	"versions": {
 		"0.16.0": {
@@ -2110,8 +2110,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIGBSLWzpVFAuxclZzwV7Ru+x1AZTzYRMpdFMKKDpyCROAiEAvwecoq9KFGWiDb8LtSiskppCMrcYgLRiDUzvTc3JQXw="
+						"sig": "MEUCIGBSLWzpVFAuxclZzwV7Ru+x1AZTzYRMpdFMKKDpyCROAiEAvwecoq9KFGWiDb8LtSiskppCMrcYgLRiDUzvTc3JQXw=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2121,6 +2121,51 @@
 					}
 				},
 				"unpackedSize": 475276
+			},
+			"engines": {
+				"node": ">=22.0.0"
+			}
+		},
+		"0.28.4": {
+			"name": "@cloudflare/containers-shared",
+			"version": "0.28.4",
+			"dependencies": {
+				"@cloudflare/config": "1.0.0-rc.8",
+				"@cloudflare/workers-utils": "0.62.0",
+				"@cloudflare/build-output-utils": "1.0.0-rc.9",
+				"@cloudflare/cli-shared-helpers": "0.4.3"
+			},
+			"devDependencies": {
+				"ws": "8.23.1",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"@types/ws": "^8.5.7",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "bcb9279a04ef6dfe1a7c3a6a3d9797e513097de1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/containers-shared/-/containers-shared-0.28.4.tgz",
+				"fileCount": 5,
+				"integrity": "sha512-SjW7nRI1sDdBjvJFKz+V6bc89DZNgSn+MXNV6U+IVl4VumuFHpcMooEr4nsbC1BfADNVdnD5N9D38GN4BLLV9A==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDzY7jMke0QITJ5ssm+e6XQC6VvWPZv/Fb8d2Q3x2m0/wIhAII2CSk1m5qe8nbj4VeSlYV+R5m7xuVWmhg/Ui6K57Kp",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQC7nm72TH60BsNdQ5RKvPWG0ullwbF9cQwianomBR+hbwIhAPwJznKg3QzkCfZ+js7roeKSvgv2CMeekOBPEsDFVq5f"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcontainers-shared@0.28.4",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 455699
 			},
 			"engines": {
 				"node": ">=22.0.0"

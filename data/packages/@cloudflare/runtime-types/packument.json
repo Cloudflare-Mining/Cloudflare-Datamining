@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/runtime-types",
 	"dist-tags": {
-		"latest": "0.1.38"
+		"latest": "0.2.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -1529,8 +1529,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIA2xW+pIVBRGN2tMrnMG5Lq/rYSLwVzmt+Jd1h/a+KH6AiEAmJAmboQmJnQmgiiBWs9+EEbRHAtzgz2R1Xv9VsXrYsA="
+						"sig": "MEUCIA2xW+pIVBRGN2tMrnMG5Lq/rYSLwVzmt+Jd1h/a+KH6AiEAmJAmboQmJnQmgiiBWs9+EEbRHAtzgz2R1Xv9VsXrYsA=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1540,6 +1540,45 @@
 					}
 				},
 				"unpackedSize": 9296
+			}
+		},
+		"0.2.0": {
+			"name": "@cloudflare/runtime-types",
+			"version": "0.2.0",
+			"dependencies": {
+				"workerd": "1.20261203.1",
+				"miniflare": "5.20261203.0-beta"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@cloudflare/workers-utils": "0.62.0",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "e211725700a81febd4ce6e32c84a38b21af616f4",
+				"tarball": "https://registry.npmjs.org/@cloudflare/runtime-types/-/runtime-types-0.2.0.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-u86bRC4WD0elVNNwejjgGqfFGRd4ZAfqg6/dgeMzik6iKy1RhUM66M9JTbQWlWnRNsPSlvmGQPJENlUhWuCpfg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQD3heYg+2udr6WbvKEfGjg8aamVopxK4j8xGIA/ETTGgQIhAOhdAVrhIWBRfWsYVQD8L26aaZZhyTuur95Q+REXRWUe",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQC+cU6f/ztrhpo0w2spGPU+b9gmeN+dCa3ixKXWQ9xxPwIgTTF/lwX0m/vR2cwNWwGPXBedLDkEfrLgueKFPzJfmlY="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fruntime-types@0.2.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 11897
 			}
 		}
 	}
