@@ -1,0 +1,156 @@
+{
+	"POST /accounts/{account_id}/ai/v1/messages": {
+		"operationId": "workers-ai-post-anthropic-messages",
+		"summary": "Execute models using an Anthropic Messages-Compatible API",
+		"description": "Creates a message using an Anthropic Messages-compatible API backed by Workers AI and AI Gateway models. Supports both JSON and Server-Sent Events streaming responses.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account ID used for this AI model request.",
+				"required": true,
+				"schema": {
+					"description": "Cloudflare account ID used for this AI model request.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"max_tokens": {
+								"type": "number"
+							},
+							"messages": {
+								"type": "array",
+								"items": {
+									"type": "object"
+								}
+							},
+							"model": {
+								"type": "string"
+							},
+							"stream": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"model",
+							"messages",
+							"max_tokens"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Model response",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"example": "msg_1714650034256"
+								},
+								"model": {
+									"type": "string",
+									"example": "anthropic/claude-3-5-sonnet-20241022"
+								},
+								"role": {
+									"type": "string",
+									"example": "assistant"
+								},
+								"type": {
+									"type": "string",
+									"example": "message"
+								}
+							},
+							"required": [
+								"id",
+								"type",
+								"role",
+								"model"
+							]
+						}
+					},
+					"text/event-stream": {
+						"schema": {
+							"type": "string",
+							"format": "binary"
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Workers AI Anthropic Compatible"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.ai"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-ignore": true,
+		"x-forge-skip": true
+	}
+}

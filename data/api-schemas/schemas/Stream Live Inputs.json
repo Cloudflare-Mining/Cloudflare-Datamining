@@ -285,6 +285,7 @@
 																"type": "number",
 																"example": 45,
 																"minimum": 30,
+																"nullable": true,
 																"x-auditable": true
 															},
 															"enabled": {
@@ -621,6 +622,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {
@@ -1381,6 +1383,7 @@
 							"defaultCreator": {
 								"description": "Sets the creator ID asssociated with this live input.",
 								"type": "string",
+								"nullable": true,
 								"x-auditable": true
 							},
 							"deleteRecordingAfterDays": {
@@ -1388,6 +1391,7 @@
 								"type": "number",
 								"example": 45,
 								"minimum": 30,
+								"nullable": true,
 								"x-auditable": true
 							},
 							"enabled": {
@@ -1582,6 +1586,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {
@@ -2137,6 +2142,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {
@@ -2687,6 +2693,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {
@@ -3573,6 +3580,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {
@@ -4020,6 +4028,7 @@
 							"defaultCreator": {
 								"description": "Sets the creator ID asssociated with this live input.",
 								"type": "string",
+								"nullable": true,
 								"x-auditable": true
 							},
 							"deleteRecordingAfterDays": {
@@ -4027,6 +4036,7 @@
 								"type": "number",
 								"example": 45,
 								"minimum": 30,
+								"nullable": true,
 								"x-auditable": true
 							},
 							"enabled": {
@@ -4221,6 +4231,7 @@
 													"type": "number",
 													"example": 45,
 													"minimum": 30,
+													"nullable": true,
 													"x-auditable": true
 												},
 												"enabled": {

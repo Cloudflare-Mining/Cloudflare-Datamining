@@ -1,0 +1,781 @@
+{
+	"GET /radar/zero_wire/briefings": {
+		"operationId": "radar-get-zero-wire-briefings",
+		"summary": "List Zero Wire briefings",
+		"description": "Retrieves Cloudforce One's published Zero Wire vulnerability briefings, latest update first: what each threat is, why it matters and what to do. `totalCount` is how many briefings match the query and filters.",
+		"parameters": [
+			{
+				"name": "query",
+				"in": "query",
+				"description": "Searches briefings' text and tags by meaning and keywords, up to the 50 best matches, before the filters apply. They stay in latest-update order.",
+				"schema": {
+					"description": "Searches briefings' text and tags by meaning and keywords, up to the 50 best matches, before the filters apply. They stay in latest-update order.",
+					"type": "string",
+					"example": "remote code execution in php",
+					"maxLength": 200,
+					"minLength": 2
+				}
+			},
+			{
+				"name": "tag",
+				"in": "query",
+				"description": "Filters briefings by topic tag, by name or slug (`Node.js` or `node-js`). Keeps briefings with any of them.",
+				"schema": {
+					"description": "Filters briefings by topic tag, by name or slug (`Node.js` or `node-js`). Keeps briefings with any of them.",
+					"type": "array",
+					"items": {
+						"maxLength": 100,
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "rce"
+				}
+			},
+			{
+				"name": "cve",
+				"in": "query",
+				"description": "Filters briefings covering this CVE.",
+				"schema": {
+					"description": "Filters briefings covering this CVE.",
+					"type": "string",
+					"example": "CVE-2026-1234",
+					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+				}
+			},
+			{
+				"name": "mainAction",
+				"in": "query",
+				"description": "Filters briefings by the reader's main action.",
+				"schema": {
+					"description": "Filters briefings by the reader's main action.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"PATCH",
+							"ASSESS",
+							"UPDATE",
+							"REVIEW"
+						],
+						"type": "string"
+					},
+					"example": "PATCH"
+				}
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"description": "Limits the number of briefings returned, up to 100.",
+				"schema": {
+					"description": "Limits the number of briefings returned, up to 100.",
+					"type": "integer",
+					"example": 20,
+					"default": 20
+				}
+			},
+			{
+				"name": "offset",
+				"in": "query",
+				"description": "Skips the specified number of objects before fetching the results.",
+				"schema": {
+					"description": "Skips the specified number of objects before fetching the results.",
+					"type": "integer",
+					"example": 0,
+					"minimum": 0
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"briefings": {
+											"description": "A page of briefings, latest update first.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"cves": {
+														"description": "The CVEs the briefing covers.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"example": [
+															"CVE-2026-1234"
+														]
+													},
+													"dateModified": {
+														"description": "The latest update, or `lastReviewed` for a briefing without updates. Briefings are sorted by it, newest first.",
+														"type": "string",
+														"format": "date",
+														"example": "2026-12-01"
+													},
+													"datePublished": {
+														"description": "The first update, or `lastReviewed` for a briefing without updates.",
+														"type": "string",
+														"format": "date",
+														"example": "2026-12-01"
+													},
+													"lastReviewed": {
+														"description": "When the evidence was last reviewed.",
+														"type": "string",
+														"format": "date",
+														"example": "2026-12-01"
+													},
+													"mainAction": {
+														"description": "The reader's main action. Left out when the briefing sets none, or one this API doesn't know yet.",
+														"type": "string",
+														"enum": [
+															"PATCH",
+															"ASSESS",
+															"UPDATE",
+															"REVIEW"
+														]
+													},
+													"mitigationAvailable": {
+														"description": "Whether a Cloudflare product mitigates the threat.",
+														"type": "boolean"
+													},
+													"recommendedAction": {
+														"description": "The recommended action; the details have its steps. Plain text; paragraphs are separated by a blank line.",
+														"type": "string"
+													},
+													"risk": {
+														"description": "Why to act. Plain text; paragraphs are separated by a blank line.",
+														"type": "string"
+													},
+													"slug": {
+														"description": "The briefing's ID, which never changes once published.",
+														"type": "string",
+														"example": "exampleserver-remote-administration-rce"
+													},
+													"summary": {
+														"description": "The issue and its direct consequence. Plain text; paragraphs are separated by a blank line.",
+														"type": "string"
+													},
+													"tags": {
+														"description": "Topic tags; the CVEs are in `cves`.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"example": [
+															"RCE",
+															"ExampleServer"
+														]
+													},
+													"title": {
+														"description": "Names the affected product and the issue.",
+														"type": "string",
+														"example": "ExampleServer remote administration RCE"
+													}
+												},
+												"required": [
+													"slug",
+													"title",
+													"tags",
+													"cves",
+													"summary",
+													"risk",
+													"mitigationAvailable",
+													"lastReviewed",
+													"datePublished",
+													"dateModified",
+													"recommendedAction"
+												],
+												"type": "object"
+											}
+										},
+										"totalCount": {
+											"description": "Briefings matching the query and filters.",
+											"type": "integer",
+											"example": 14
+										}
+									},
+									"required": [
+										"briefings",
+										"totalCount"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar Zero Wire"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.zero-wire.briefings",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.zero-wire.briefings",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/zero_wire/briefings/{slug}": {
+		"operationId": "radar-get-zero-wire-briefing",
+		"summary": "Get a Zero Wire briefing",
+		"description": "Retrieves a published Zero Wire briefing: its risk, recommended steps, Cloudflare product coverage, dated updates and sources.",
+		"parameters": [
+			{
+				"name": "slug",
+				"in": "path",
+				"description": "The briefing's slug.",
+				"required": true,
+				"schema": {
+					"description": "The briefing's slug.",
+					"type": "string",
+					"example": "exampleserver-remote-administration-rce",
+					"maxLength": 200,
+					"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"briefing": {
+											"description": "The briefing.",
+											"type": "object",
+											"properties": {
+												"affectedDeployments": {
+													"description": "The deployments the issue affects. Plain text; paragraphs are separated by a blank line.",
+													"type": "string"
+												},
+												"blogPost": {
+													"description": "A related Cloudflare blog post.",
+													"type": "object",
+													"properties": {
+														"label": {
+															"description": "What the link opens.",
+															"type": "string",
+															"example": "Vendor advisory"
+														},
+														"url": {
+															"description": "The URL.",
+															"type": "string",
+															"example": "https://example.com/advisory"
+														}
+													},
+													"required": [
+														"label",
+														"url"
+													]
+												},
+												"cves": {
+													"description": "The CVEs the briefing covers.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"example": [
+														"CVE-2026-1234"
+													]
+												},
+												"dateModified": {
+													"description": "The latest update, or `lastReviewed` for a briefing without updates. Briefings are sorted by it, newest first.",
+													"type": "string",
+													"format": "date",
+													"example": "2026-12-01"
+												},
+												"datePublished": {
+													"description": "The first update, or `lastReviewed` for a briefing without updates.",
+													"type": "string",
+													"format": "date",
+													"example": "2026-12-01"
+												},
+												"details": {
+													"description": "The mechanism and affected scope. Plain text; paragraphs are separated by a blank line.",
+													"type": "string"
+												},
+												"lastReviewed": {
+													"description": "When the evidence was last reviewed.",
+													"type": "string",
+													"format": "date",
+													"example": "2026-12-01"
+												},
+												"mainAction": {
+													"description": "The reader's main action. Left out when the briefing sets none, or one this API doesn't know yet.",
+													"type": "string",
+													"enum": [
+														"PATCH",
+														"ASSESS",
+														"UPDATE",
+														"REVIEW"
+													]
+												},
+												"mitigationAvailable": {
+													"description": "Whether a Cloudflare product mitigates the threat.",
+													"type": "boolean"
+												},
+												"productCoverage": {
+													"description": "Left out when the briefing lists no coverage.",
+													"type": "object",
+													"properties": {
+														"callToAction": {
+															"type": "object",
+															"properties": {
+																"description": {
+																	"description": "What to check. Plain text; paragraphs are separated by a blank line.",
+																	"type": "string"
+																},
+																"links": {
+																	"description": "A link per action, such as a dashboard page.",
+																	"type": "array",
+																	"items": {
+																		"properties": {
+																			"label": {
+																				"description": "What the link opens.",
+																				"type": "string",
+																				"example": "Vendor advisory"
+																			},
+																			"url": {
+																				"description": "The URL.",
+																				"type": "string",
+																				"example": "https://example.com/advisory"
+																			}
+																		},
+																		"required": [
+																			"label",
+																			"url"
+																		],
+																		"type": "object"
+																	}
+																}
+															},
+															"required": [
+																"links"
+															]
+														},
+														"mitigations": {
+															"description": "Mitigations keyed by product; a product without any is left out.",
+															"type": "object",
+															"properties": {
+																"waf": {
+																	"type": "object",
+																	"properties": {
+																		"rules": {
+																			"type": "array",
+																			"items": {
+																				"properties": {
+																					"cves": {
+																						"description": "The CVEs the rule covers.",
+																						"type": "array",
+																						"items": {
+																							"type": "string"
+																						}
+																					},
+																					"defaultAction": {
+																						"description": "The rule's default action, when known.",
+																						"type": "string",
+																						"enum": [
+																							"BLOCK",
+																							"LOG"
+																						]
+																					},
+																					"name": {
+																						"description": "As named in the dashboard.",
+																						"type": "string"
+																					},
+																					"plans": {
+																						"description": "The plans whose ruleset includes the rule. Empty when unknown.",
+																						"type": "array",
+																						"items": {
+																							"enum": [
+																								"FREE",
+																								"PAID"
+																							],
+																							"type": "string"
+																						}
+																					}
+																				},
+																				"required": [
+																					"name",
+																					"plans",
+																					"cves"
+																				],
+																				"type": "object"
+																			}
+																		}
+																	},
+																	"required": [
+																		"rules"
+																	]
+																}
+															}
+														},
+														"text": {
+															"description": "How Cloudflare products cover the threat. Plain text; paragraphs are separated by a blank line.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"mitigations"
+													]
+												},
+												"recommendedAction": {
+													"type": "object",
+													"properties": {
+														"assessmentPrompt": {
+															"description": "A read-only assessment task for an AI agent. Plain text; paragraphs are separated by a blank line.",
+															"type": "string"
+														},
+														"description": {
+															"description": "The recommended action. Plain text; paragraphs are separated by a blank line.",
+															"type": "string"
+														},
+														"steps": {
+															"description": "The procedure, in order.",
+															"type": "array",
+															"items": {
+																"properties": {
+																	"links": {
+																		"description": "Sources for the step.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"label": {
+																					"description": "What the link opens.",
+																					"type": "string",
+																					"example": "Vendor advisory"
+																				},
+																				"url": {
+																					"description": "The URL.",
+																					"type": "string",
+																					"example": "https://example.com/advisory"
+																				}
+																			},
+																			"required": [
+																				"label",
+																				"url"
+																			],
+																			"type": "object"
+																		}
+																	},
+																	"text": {
+																		"description": "One step. Plain text; paragraphs are separated by a blank line.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"text",
+																	"links"
+																],
+																"type": "object"
+															}
+														}
+													},
+													"required": [
+														"description",
+														"steps"
+													]
+												},
+												"risk": {
+													"description": "Why to act. Plain text; paragraphs are separated by a blank line.",
+													"type": "string"
+												},
+												"serviceStatus": {
+													"description": "Cloudflare's approved statement on its own services. Plain text; paragraphs are separated by a blank line.",
+													"type": "string"
+												},
+												"slug": {
+													"description": "The briefing's ID, which never changes once published.",
+													"type": "string",
+													"example": "exampleserver-remote-administration-rce"
+												},
+												"sources": {
+													"description": "Advisories, CVE records and research behind the briefing.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "What the source shows. Plain text; paragraphs are separated by a blank line.",
+																"type": "string"
+															},
+															"links": {
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"label": {
+																			"description": "What the link opens.",
+																			"type": "string",
+																			"example": "Vendor advisory"
+																		},
+																		"url": {
+																			"description": "The URL.",
+																			"type": "string",
+																			"example": "https://example.com/advisory"
+																		}
+																	},
+																	"required": [
+																		"label",
+																		"url"
+																	],
+																	"type": "object"
+																}
+															},
+															"title": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"title",
+															"links"
+														],
+														"type": "object"
+													}
+												},
+												"summary": {
+													"description": "The issue and its direct consequence. Plain text; paragraphs are separated by a blank line.",
+													"type": "string"
+												},
+												"tags": {
+													"description": "Topic tags; the CVEs are in `cves`.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"example": [
+														"RCE",
+														"ExampleServer"
+													]
+												},
+												"title": {
+													"description": "Names the affected product and the issue.",
+													"type": "string",
+													"example": "ExampleServer remote administration RCE"
+												},
+												"updates": {
+													"description": "Meaningful changes, newest first.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"date": {
+																"description": "When the change happened.",
+																"type": "string",
+																"format": "date",
+																"example": "2026-12-01"
+															},
+															"links": {
+																"description": "In text order.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"text": {
+																			"description": "The exact phrase of the update's `text` the link is on.",
+																			"type": "string"
+																		},
+																		"url": {
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"text",
+																		"url"
+																	],
+																	"type": "object"
+																}
+															},
+															"text": {
+																"description": "What changed. Plain text; paragraphs are separated by a blank line.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"date",
+															"text",
+															"links"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"slug",
+												"title",
+												"tags",
+												"cves",
+												"summary",
+												"risk",
+												"mitigationAvailable",
+												"lastReviewed",
+												"datePublished",
+												"dateModified",
+												"recommendedAction",
+												"updates",
+												"sources"
+											]
+										}
+									},
+									"required": [
+										"briefing"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "No published briefing has this slug.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar Zero Wire"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.zero-wire.briefings",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.zero-wire.briefings",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	}
+}

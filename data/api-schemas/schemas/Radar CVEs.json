@@ -1,0 +1,4369 @@
+{
+	"GET /radar/cves": {
+		"operationId": "radar-get-cves",
+		"summary": "List CVEs",
+		"description": "Retrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KEV entries. Filters work as in the CVE stats, plus a lead CVSS score range and a published date range. `totalCount` is how many CVEs match.",
+		"parameters": [
+			{
+				"name": "query",
+				"in": "query",
+				"description": "Searches CVEs. An ID, its start or its number (`CVE-2021-44228`, `2021-442`, `44228`) match by ID, and a year (`2021`) matches its IDs; other text matches the title, description, products and weaknesses, up to the 50 best matches, before the filters and sort apply.",
+				"schema": {
+					"description": "Searches CVEs. An ID, its start or its number (`CVE-2021-44228`, `2021-442`, `44228`) match by ID, and a year (`2021`) matches its IDs; other text matches the title, description, products and weaknesses, up to the 50 best matches, before the filters and sort apply.",
+					"type": "string",
+					"example": "log4j",
+					"maxLength": 200,
+					"minLength": 2
+				}
+			},
+			{
+				"name": "severity",
+				"in": "query",
+				"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"CRITICAL",
+							"HIGH",
+							"MEDIUM",
+							"LOW",
+							"NONE",
+							"UNSCORED"
+						],
+						"type": "string"
+					},
+					"example": "CRITICAL"
+				}
+			},
+			{
+				"name": "state",
+				"in": "query",
+				"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+				"schema": {
+					"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"PUBLISHED",
+							"REJECTED"
+						],
+						"type": "string"
+					},
+					"example": "PUBLISHED"
+				}
+			},
+			{
+				"name": "kev",
+				"in": "query",
+				"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+				"schema": {
+					"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+					"type": "boolean",
+					"example": true
+				}
+			},
+			{
+				"name": "assigner",
+				"in": "query",
+				"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+				"schema": {
+					"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "GitHub, Inc."
+				}
+			},
+			{
+				"name": "cvssSource",
+				"in": "query",
+				"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "NIST"
+				}
+			},
+			{
+				"name": "scoreMin",
+				"in": "query",
+				"description": "Filters CVEs whose lead CVSS score is at least this, from 0 to 10. Leaves out unscored CVEs.",
+				"schema": {
+					"description": "Filters CVEs whose lead CVSS score is at least this, from 0 to 10. Leaves out unscored CVEs.",
+					"type": "number",
+					"example": 8,
+					"maximum": 10,
+					"minimum": 0
+				}
+			},
+			{
+				"name": "scoreMax",
+				"in": "query",
+				"description": "Filters CVEs whose lead CVSS score is at most this, from 0 to 10. Leaves out unscored CVEs.",
+				"schema": {
+					"description": "Filters CVEs whose lead CVSS score is at most this, from 0 to 10. Leaves out unscored CVEs.",
+					"type": "number",
+					"example": 10,
+					"maximum": 10,
+					"minimum": 0
+				}
+			},
+			{
+				"name": "dateRange",
+				"in": "query",
+				"description": "Filters CVEs published in a relative date range ending at the current time: `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Mutually exclusive with `dateStart`/`dateEnd`.",
+				"schema": {
+					"description": "Filters CVEs published in a relative date range ending at the current time: `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Mutually exclusive with `dateStart`/`dateEnd`.",
+					"type": "string",
+					"example": "7d",
+					"pattern": "^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$"
+				}
+			},
+			{
+				"name": "dateStart",
+				"in": "query",
+				"description": "Filters CVEs published at or after this time.",
+				"schema": {
+					"description": "Filters CVEs published at or after this time.",
+					"type": "string",
+					"format": "date-time",
+					"example": "2025-01-01T00:00:00Z"
+				}
+			},
+			{
+				"name": "dateEnd",
+				"in": "query",
+				"description": "Filters CVEs published before this time.",
+				"schema": {
+					"description": "Filters CVEs published before this time.",
+					"type": "string",
+					"format": "date-time",
+					"example": "2026-01-01T00:00:00Z"
+				}
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"description": "Sorts CVEs by when they were published or by their lead CVSS score. Sorting by score leaves out unscored CVEs.",
+				"schema": {
+					"description": "Sorts CVEs by when they were published or by their lead CVSS score. Sorting by score leaves out unscored CVEs.",
+					"type": "string",
+					"example": "SCORE",
+					"default": "PUBLISHED",
+					"enum": [
+						"PUBLISHED",
+						"SCORE"
+					]
+				}
+			},
+			{
+				"name": "sortOrder",
+				"in": "query",
+				"description": "Sort order.",
+				"schema": {
+					"description": "Sort order.",
+					"type": "string",
+					"example": "desc",
+					"enum": [
+						"ASC",
+						"DESC"
+					]
+				}
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"description": "Limits the number of CVEs returned, up to 100.",
+				"schema": {
+					"description": "Limits the number of CVEs returned, up to 100.",
+					"type": "integer",
+					"example": 20,
+					"default": 20
+				}
+			},
+			{
+				"name": "offset",
+				"in": "query",
+				"description": "Skips the specified number of CVEs, up to 1,000,000.",
+				"schema": {
+					"description": "Skips the specified number of CVEs, up to 1,000,000.",
+					"type": "integer",
+					"example": 0,
+					"minimum": 0
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"cves": {
+											"description": "A page of CVEs, sorted as requested.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"cvssVersion": {
+														"description": "The lead score's CVSS version.",
+														"type": "string",
+														"enum": [
+															"4.0",
+															"3.1",
+															"3.0",
+															"2.0"
+														]
+													},
+													"description": {
+														"description": "The CNA's description, in English.",
+														"type": "string"
+													},
+													"fixAvailable": {
+														"description": "`true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.",
+														"type": "boolean",
+														"enum": [
+															true
+														]
+													},
+													"id": {
+														"description": "The CVE ID.",
+														"type": "string",
+														"example": "CVE-2021-44228"
+													},
+													"kev": {
+														"description": "CISA's Known Exploited Vulnerabilities entry, when it lists the CVE: the details have the rest.",
+														"type": "object",
+														"properties": {
+															"dateAdded": {
+																"description": "When CISA added it to the catalog.",
+																"type": "string",
+																"format": "date"
+															}
+														},
+														"required": [
+															"dateAdded"
+														]
+													},
+													"published": {
+														"description": "When the CVE was published.",
+														"type": "string",
+														"format": "date-time",
+														"example": "2021-12-10T10:15:09.143Z"
+													},
+													"score": {
+														"description": "The lead CVSS score.",
+														"type": "number",
+														"example": 10,
+														"maximum": 10,
+														"minimum": 0
+													},
+													"severity": {
+														"description": "Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored.",
+														"type": "string",
+														"example": "CRITICAL",
+														"enum": [
+															"NONE",
+															"LOW",
+															"MEDIUM",
+															"HIGH",
+															"CRITICAL"
+														]
+													},
+													"state": {
+														"description": "CVE state.",
+														"type": "string",
+														"enum": [
+															"PUBLISHED",
+															"REJECTED"
+														]
+													},
+													"title": {
+														"description": "The CNA's title; many CVEs have none.",
+														"type": "string"
+													},
+													"updated": {
+														"description": "When the CVE was last updated.",
+														"type": "string",
+														"format": "date-time",
+														"example": "2025-02-04T14:25:34.416Z"
+													}
+												},
+												"required": [
+													"id",
+													"state",
+													"description",
+													"published",
+													"updated"
+												],
+												"type": "object"
+											}
+										},
+										"totalCount": {
+											"description": "CVEs matching the query and filters, read with the page in one snapshot. With the same filters and dates, it matches the CVE stats.",
+											"type": "integer",
+											"example": 1820
+										}
+									},
+									"required": [
+										"cves",
+										"totalCount"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/{cve_id}": {
+		"operationId": "radar-get-cve",
+		"summary": "Get CVE details",
+		"description": "Retrieves a CVE from the CVE List and NVD, with its CVSS scores, CWE weaknesses and their CAPEC attack patterns, affected products, references, CISA's KEV entry and SSVC decision, and FIRST's EPSS score. A CVE that isn't published here yet is a 404, whose `errors[0].state` is the CVE Program's state for the ID when known: `RESERVED` until its CNA publishes it, `PUBLISHED` until it is ingested, or `REJECTED`.",
+		"parameters": [
+			{
+				"name": "cve_id",
+				"in": "path",
+				"description": "CVE ID, in any case.",
+				"required": true,
+				"schema": {
+					"description": "CVE ID, in any case.",
+					"type": "string",
+					"example": "CVE-2021-44228",
+					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"cve": {
+											"description": "The CVE.",
+											"type": "object",
+											"properties": {
+												"affected": {
+													"description": "Products the CNA lists as affected.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"collectionURL": {
+																"description": "The package registry, for ecosystem packages, e.g. `https://pypi.org`.",
+																"type": "string"
+															},
+															"product": {
+																"description": "The product, or the package name for ecosystem packages.",
+																"type": "string"
+															},
+															"vendor": {
+																"description": "Missing for ecosystem packages, which have `collectionURL` instead.",
+																"type": "string"
+															},
+															"versions": {
+																"description": "Versions and ranges the CNA lists, with their status.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"lessThan": {
+																			"description": "The end of the range, exclusive.",
+																			"type": "string"
+																		},
+																		"lessThanOrEqual": {
+																			"description": "The end of the range, inclusive.",
+																			"type": "string"
+																		},
+																		"status": {
+																			"description": "As in the CVE record format.",
+																			"type": "string",
+																			"enum": [
+																				"affected",
+																				"unaffected",
+																				"unknown"
+																			]
+																		},
+																		"version": {
+																			"description": "A version, or the first of a range.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"version",
+																		"status"
+																	],
+																	"type": "object"
+																}
+															}
+														},
+														"required": [
+															"product",
+															"versions"
+														],
+														"type": "object"
+													}
+												},
+												"assigner": {
+													"description": "Who assigned the ID; left out when NVD doesn't say.",
+													"type": "object",
+													"properties": {
+														"id": {
+															"description": "An email or UUID, as NVD cites it.",
+															"type": "string",
+															"example": "security@apache.org"
+														},
+														"name": {
+															"description": "NVD's name for it.",
+															"type": "string",
+															"example": "Apache Software Foundation"
+														}
+													},
+													"required": [
+														"id"
+													]
+												},
+												"cna": {
+													"description": "Short name of the CNA that assigned the ID.",
+													"type": "string",
+													"example": "apache"
+												},
+												"cpes": {
+													"description": "Vulnerable CPE matches from NVD's analysis; empty until NVD analyzes it.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"criteria": {
+																"description": "The CPE 2.3 name matched.",
+																"type": "string",
+																"example": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*"
+															},
+															"versionEndExcluding": {
+																"description": "The first version not vulnerable: usually the fix.",
+																"type": "string"
+															},
+															"versionEndIncluding": {
+																"description": "The last vulnerable version, inclusive.",
+																"type": "string"
+															},
+															"versionStartExcluding": {
+																"description": "The version vulnerable ones come after, exclusive.",
+																"type": "string"
+															},
+															"versionStartIncluding": {
+																"description": "The first vulnerable version, inclusive.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"criteria"
+														],
+														"type": "object"
+													}
+												},
+												"cvss": {
+													"description": "CVSS scores, best first: newest version, then primary before secondary.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"score": {
+																"description": "The CVSS base score, 0 to 10.",
+																"type": "number",
+																"maximum": 10,
+																"minimum": 0
+															},
+															"severity": {
+																"description": "The score's severity.",
+																"type": "string",
+																"example": "CRITICAL",
+																"enum": [
+																	"NONE",
+																	"LOW",
+																	"MEDIUM",
+																	"HIGH",
+																	"CRITICAL"
+																]
+															},
+															"source": {
+																"description": "Who scored it.",
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"description": "An email or UUID, as NVD cites it.",
+																		"type": "string",
+																		"example": "security@apache.org"
+																	},
+																	"name": {
+																		"description": "NVD's name for it.",
+																		"type": "string",
+																		"example": "Apache Software Foundation"
+																	}
+																},
+																"required": [
+																	"id"
+																]
+															},
+															"type": {
+																"description": "`PRIMARY` is the scorer of record.",
+																"type": "string",
+																"enum": [
+																	"PRIMARY",
+																	"SECONDARY"
+																]
+															},
+															"vector": {
+																"description": "The CVSS vector string.",
+																"type": "string",
+																"example": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+															},
+															"version": {
+																"description": "The CVSS version.",
+																"type": "string",
+																"enum": [
+																	"4.0",
+																	"3.1",
+																	"3.0",
+																	"2.0"
+																]
+															}
+														},
+														"required": [
+															"version",
+															"vector",
+															"score",
+															"severity",
+															"source",
+															"type"
+														],
+														"type": "object"
+													}
+												},
+												"cvssVersion": {
+													"description": "The lead score's CVSS version.",
+													"type": "string",
+													"enum": [
+														"4.0",
+														"3.1",
+														"3.0",
+														"2.0"
+													]
+												},
+												"description": {
+													"description": "The CNA's description, in English.",
+													"type": "string"
+												},
+												"epss": {
+													"description": "FIRST's EPSS score, updated daily.",
+													"type": "object",
+													"properties": {
+														"date": {
+															"description": "The score date.",
+															"type": "string",
+															"format": "date"
+														},
+														"percentile": {
+															"description": "Share of scored CVEs with a lower score.",
+															"type": "number",
+															"maximum": 1,
+															"minimum": 0
+														},
+														"score": {
+															"description": "Probability of exploitation in the next 30 days.",
+															"type": "number",
+															"maximum": 1,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"score",
+														"percentile",
+														"date"
+													]
+												},
+												"fixAvailable": {
+													"description": "`true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.",
+													"type": "boolean",
+													"enum": [
+														true
+													]
+												},
+												"id": {
+													"description": "The CVE ID.",
+													"type": "string",
+													"example": "CVE-2021-44228"
+												},
+												"kev": {
+													"description": "CISA's Known Exploited Vulnerabilities entry.",
+													"type": "object",
+													"properties": {
+														"dateAdded": {
+															"description": "When CISA added it to the catalog.",
+															"type": "string",
+															"format": "date"
+														},
+														"dueDate": {
+															"description": "When US federal agencies must have acted on it.",
+															"type": "string",
+															"format": "date"
+														},
+														"forensicTriage": {
+															"description": "Whether CISA asks agencies to check for compromise, not only patch.",
+															"type": "boolean"
+														},
+														"name": {
+															"description": "CISA's name for the vulnerability.",
+															"type": "string"
+														},
+														"ransomware": {
+															"description": "Whether CISA knows of ransomware campaigns using it.",
+															"type": "boolean"
+														},
+														"requiredAction": {
+															"description": "What CISA requires agencies to do.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"name",
+														"dateAdded"
+													]
+												},
+												"published": {
+													"description": "When the CVE was published.",
+													"type": "string",
+													"format": "date-time",
+													"example": "2021-12-10T10:15:09.143Z"
+												},
+												"references": {
+													"description": "Advisories, patches and other links about the CVE.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"tags": {
+																"description": "NVD's tags, e.g. `Patch`, `Vendor Advisory`; the CNA's, lowercase, until NVD analyzes it.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"url": {
+																"description": "The reference URL.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"url"
+														],
+														"type": "object"
+													}
+												},
+												"score": {
+													"description": "The lead CVSS score.",
+													"type": "number",
+													"example": 10,
+													"maximum": 10,
+													"minimum": 0
+												},
+												"severity": {
+													"description": "Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored.",
+													"type": "string",
+													"example": "CRITICAL",
+													"enum": [
+														"NONE",
+														"LOW",
+														"MEDIUM",
+														"HIGH",
+														"CRITICAL"
+													]
+												},
+												"solutions": {
+													"description": "The CNA's fixes.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"sources": {
+													"description": "The record's sources: NVD and the CVE List.",
+													"type": "object",
+													"properties": {
+														"cvelist": {
+															"description": "The CVE List's record; left out when it wasn't read.",
+															"type": "object",
+															"properties": {
+																"dateUpdated": {
+																	"description": "When its CNA last updated it in the CVE List.",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"dateUpdated"
+															]
+														},
+														"nvd": {
+															"description": "NVD's entry; left out until NVD has it.",
+															"type": "object",
+															"properties": {
+																"lastModified": {
+																	"description": "When NVD last changed it.",
+																	"type": "string"
+																},
+																"status": {
+																	"description": "NVD's analysis status, e.g. `Analyzed` or `Awaiting Analysis`.",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"status",
+																"lastModified"
+															]
+														}
+													}
+												},
+												"ssvc": {
+													"description": "CISA's Stakeholder-Specific Vulnerability Categorization, from its Vulnrichment.",
+													"type": "object",
+													"properties": {
+														"assessed": {
+															"description": "When CISA assessed it.",
+															"type": "string"
+														},
+														"automatable": {
+															"description": "Whether an attacker can automate exploiting it.",
+															"type": "boolean"
+														},
+														"exploitation": {
+															"description": "`POC`: a public proof of concept exists; `ACTIVE`: exploited in the wild.",
+															"type": "string",
+															"enum": [
+																"NONE",
+																"POC",
+																"ACTIVE"
+															]
+														},
+														"technicalImpact": {
+															"description": "`TOTAL`: the attacker gets full control of the affected system.",
+															"type": "string",
+															"enum": [
+																"PARTIAL",
+																"TOTAL"
+															]
+														}
+													},
+													"required": [
+														"exploitation",
+														"automatable",
+														"technicalImpact"
+													]
+												},
+												"state": {
+													"description": "CVE state.",
+													"type": "string",
+													"enum": [
+														"PUBLISHED",
+														"REJECTED"
+													]
+												},
+												"title": {
+													"description": "The CNA's title; many CVEs have none.",
+													"type": "string"
+												},
+												"updated": {
+													"description": "When the CVE was last updated.",
+													"type": "string",
+													"format": "date-time",
+													"example": "2025-02-04T14:25:34.416Z"
+												},
+												"weaknesses": {
+													"description": "The CWEs the CVE cites, in NVD's order.",
+													"type": "array",
+													"items": {
+														"description": "A CWE the CVE cites, with MITRE's details. IDs MITRE doesn't list, such as `NVD-CWE-noinfo`, have only `id`. Up to 10 observed examples; `/cves/cwes/{cwe_id}` adds background details, technical nuance, notes, references and every example.",
+														"properties": {
+															"abstraction": {
+																"description": "MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.",
+																"type": "string"
+															},
+															"affectedResources": {
+																"description": "Resources it affects, e.g. `Memory`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"alternateTerms": {
+																"description": "Other names for it.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"description": {
+																			"description": "Where the name is used.",
+																			"type": "string"
+																		},
+																		"term": {
+																			"description": "Another name for it.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"term"
+																	],
+																	"type": "object"
+																}
+															},
+															"attackPatterns": {
+																"description": "CAPEC attack patterns that exploit it, most severe first (unknown severity last), then by ID.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"id": {
+																			"description": "The CAPEC ID.",
+																			"type": "string",
+																			"example": "CAPEC-586"
+																		},
+																		"likelihood": {
+																			"description": "Likelihood of attack.",
+																			"type": "string"
+																		},
+																		"name": {
+																			"description": "MITRE's name; left out for IDs its catalog doesn't list.",
+																			"type": "string"
+																		},
+																		"severity": {
+																			"description": "Typical severity.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"id"
+																	],
+																	"type": "object"
+																}
+															},
+															"consequences": {
+																"description": "What exploiting it can lead to.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"impacts": {
+																			"description": "How, e.g. `Read Memory`.",
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		},
+																		"likelihood": {
+																			"description": "MITRE's value, e.g. `High`, `Medium`, `Low`.",
+																			"type": "string"
+																		},
+																		"note": {
+																			"description": "More about the consequence.",
+																			"type": "string"
+																		},
+																		"scopes": {
+																			"description": "What it hits, e.g. `Confidentiality`.",
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		}
+																	},
+																	"required": [
+																		"scopes",
+																		"impacts"
+																	],
+																	"type": "object"
+																}
+															},
+															"description": {
+																"description": "MITRE's description.",
+																"type": "string"
+															},
+															"detectionMethods": {
+																"description": "Ways to detect it.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"description": {
+																			"description": "How it detects the weakness.",
+																			"type": "string"
+																		},
+																		"effectiveness": {
+																			"description": "MITRE's rating, e.g. `High`.",
+																			"type": "string"
+																		},
+																		"effectivenessNotes": {
+																			"description": "More about how effective it is.",
+																			"type": "string"
+																		},
+																		"method": {
+																			"description": "The method, e.g. `Automated Static Analysis`.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"method"
+																	],
+																	"type": "object"
+																}
+															},
+															"extendedDescription": {
+																"description": "MITRE's longer description.",
+																"type": "string"
+															},
+															"functionalAreas": {
+																"description": "Functional areas it shows up in, e.g. `Authentication`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"id": {
+																"description": "The CWE ID, or NVD's `NVD-CWE-noinfo` and `NVD-CWE-Other`.",
+																"type": "string",
+																"example": "CWE-502"
+															},
+															"introduction": {
+																"description": "When in the lifecycle it gets introduced.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"note": {
+																			"description": "How it gets introduced then.",
+																			"type": "string"
+																		},
+																		"phase": {
+																			"description": "The phase, e.g. `Implementation`.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"phase"
+																	],
+																	"type": "object"
+																}
+															},
+															"likelihoodOfExploit": {
+																"description": "MITRE's value, e.g. `High`, `Medium`, `Low`.",
+																"type": "string"
+															},
+															"mappingUsage": {
+																"description": "Whether CVEs should cite it.",
+																"type": "string"
+															},
+															"mitigations": {
+																"description": "Ways to prevent it or limit its impact.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"description": {
+																			"description": "What to do.",
+																			"type": "string"
+																		},
+																		"effectiveness": {
+																			"description": "MITRE's rating, e.g. `High`.",
+																			"type": "string"
+																		},
+																		"effectivenessNotes": {
+																			"description": "More about how effective it is.",
+																			"type": "string"
+																		},
+																		"phases": {
+																			"description": "When to apply it, e.g. `Implementation`.",
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		},
+																		"strategy": {
+																			"description": "The strategy, e.g. `Input Validation`.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"phases",
+																		"description"
+																	],
+																	"type": "object"
+																}
+															},
+															"modified": {
+																"description": "When MITRE last changed it, `YYYY-MM-DD`.",
+																"type": "string",
+																"example": "2025-04-03T00:00:00Z"
+															},
+															"name": {
+																"description": "MITRE's name; left out for IDs its catalog doesn't list.",
+																"type": "string",
+																"example": "Deserialization of Untrusted Data"
+															},
+															"observedExamples": {
+																"description": "Real vulnerabilities that show it.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"description": {
+																			"description": "How it shows the weakness.",
+																			"type": "string"
+																		},
+																		"reference": {
+																			"description": "The example, usually a CVE ID.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"reference",
+																		"description"
+																	],
+																	"type": "object"
+																}
+															},
+															"ordinalities": {
+																"description": "Whether it occurs on its own or results from another weakness.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"description": {
+																			"description": "When it applies.",
+																			"type": "string"
+																		},
+																		"ordinality": {
+																			"description": "`Primary`, `Resultant` or `Indirect`.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"ordinality"
+																	],
+																	"type": "object"
+																}
+															},
+															"parents": {
+																"description": "The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"id": {
+																			"description": "The parent's CWE ID.",
+																			"type": "string",
+																			"example": "CWE-913"
+																		},
+																		"name": {
+																			"description": "The parent's name.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"id"
+																	],
+																	"type": "object"
+																}
+															},
+															"platforms": {
+																"description": "Where it shows up, and how often.",
+																"type": "object",
+																"properties": {
+																	"architectures": {
+																		"description": "Hardware architectures.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"name": {
+																					"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																					"type": "string"
+																				},
+																				"prevalence": {
+																					"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"name"
+																			],
+																			"type": "object"
+																		}
+																	},
+																	"languages": {
+																		"description": "Programming languages.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"name": {
+																					"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																					"type": "string"
+																				},
+																				"prevalence": {
+																					"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"name"
+																			],
+																			"type": "object"
+																		}
+																	},
+																	"operatingSystems": {
+																		"description": "Operating systems.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"name": {
+																					"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																					"type": "string"
+																				},
+																				"prevalence": {
+																					"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"name"
+																			],
+																			"type": "object"
+																		}
+																	},
+																	"technologies": {
+																		"description": "Technologies, e.g. `Web Server`.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"name": {
+																					"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																					"type": "string"
+																				},
+																				"prevalence": {
+																					"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"name"
+																			],
+																			"type": "object"
+																		}
+																	}
+																}
+															},
+															"relatedWeaknesses": {
+																"description": "How it relates to other CWEs.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"id": {
+																			"description": "The related CWE's ID.",
+																			"type": "string",
+																			"example": "CWE-913"
+																		},
+																		"nature": {
+																			"description": "e.g. `ChildOf`, `CanPrecede`.",
+																			"type": "string"
+																		},
+																		"view": {
+																			"description": "The view the relationship is in, e.g. `1000`.",
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"id",
+																		"nature"
+																	],
+																	"type": "object"
+																}
+															},
+															"submitted": {
+																"description": "When MITRE added it, `YYYY-MM-DD`.",
+																"type": "string",
+																"example": "2006-07-19T00:00:00Z"
+															},
+															"taxonomyMappings": {
+																"description": "Entries in other taxonomies it maps to.",
+																"type": "array",
+																"items": {
+																	"properties": {
+																		"fit": {
+																			"description": "How well it fits, e.g. `Exact`, `CWE More Specific`.",
+																			"type": "string"
+																		},
+																		"id": {
+																			"description": "The entry's ID in it.",
+																			"type": "string",
+																			"example": "A1"
+																		},
+																		"name": {
+																			"description": "The entry's name in it.",
+																			"type": "string"
+																		},
+																		"taxonomy": {
+																			"description": "The taxonomy.",
+																			"type": "string",
+																			"example": "OWASP Top Ten 2004"
+																		}
+																	},
+																	"required": [
+																		"taxonomy"
+																	],
+																	"type": "object"
+																}
+															}
+														},
+														"required": [
+															"id"
+														],
+														"type": "object"
+													}
+												},
+												"workarounds": {
+													"description": "The CNA's workarounds.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												}
+											},
+											"required": [
+												"id",
+												"state",
+												"description",
+												"published",
+												"updated",
+												"cvss",
+												"weaknesses",
+												"affected",
+												"cpes",
+												"references",
+												"sources"
+											]
+										}
+									},
+									"required": [
+										"cve"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "The CVE isn't published here.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "`7003`, as other not found errors.",
+												"type": "integer"
+											},
+											"message": {
+												"description": "What went wrong.",
+												"type": "string"
+											},
+											"state": {
+												"description": "The CVE Program's state for the ID; left out when it isn't assigned or the lookup fails.",
+												"type": "string",
+												"enum": [
+													"RESERVED",
+													"PUBLISHED",
+													"REJECTED"
+												]
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/{cve_id}/epss": {
+		"operationId": "radar-get-cve-epss",
+		"summary": "Get CVE EPSS history",
+		"description": "Retrieves FIRST's EPSS score and percentile for a CVE over time, since FIRST's history starts (2021-04-14), updated daily. Rather than a point per day, `scores` has the points where the score or percentile changed: each holds until the next one. `events` marks days FIRST changed every score at once, with a new model or a broad shift.",
+		"parameters": [
+			{
+				"name": "cve_id",
+				"in": "path",
+				"description": "CVE ID, in any case.",
+				"required": true,
+				"schema": {
+					"description": "CVE ID, in any case.",
+					"type": "string",
+					"example": "CVE-2021-44228",
+					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+				}
+			},
+			{
+				"name": "dateRange",
+				"in": "query",
+				"description": "Filters the history by a relative range of whole UTC days ending today: `<n>d` for the last n days, today included (up to `364d`; today has no score until FIRST publishes it, see `until`), or `<n>w` for weeks (up to `52w`). Append `control` for the previous period, as in other `dateRange` parameters. Mutually exclusive with `dateStart`/`dateEnd`; without any of them, the whole history is returned.",
+				"schema": {
+					"description": "Filters the history by a relative range of whole UTC days ending today: `<n>d` for the last n days, today included (up to `364d`; today has no score until FIRST publishes it, see `until`), or `<n>w` for weeks (up to `52w`). Append `control` for the previous period, as in other `dateRange` parameters. Mutually exclusive with `dateStart`/`dateEnd`; without any of them, the whole history is returned.",
+					"type": "string",
+					"example": "28d",
+					"pattern": "^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$"
+				}
+			},
+			{
+				"name": "dateStart",
+				"in": "query",
+				"description": "The first day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the start of the history.",
+				"schema": {
+					"description": "The first day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the start of the history.",
+					"type": "string",
+					"format": "date",
+					"example": "2025-01-01"
+				}
+			},
+			{
+				"name": "dateEnd",
+				"in": "query",
+				"description": "The last day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the latest day.",
+				"schema": {
+					"description": "The last day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the latest day.",
+					"type": "string",
+					"format": "date",
+					"example": "2025-12-31"
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"cveId": {
+											"description": "The CVE ID.",
+											"type": "string",
+											"example": "CVE-2024-3400"
+										},
+										"events": {
+											"description": "Days in the range when FIRST changed all scores at once, oldest first.",
+											"type": "array",
+											"items": {
+												"description": "A day FIRST's scores moved for every CVE, not for this one: a jump that day isn't news about the CVE.",
+												"properties": {
+													"changed": {
+														"description": "The share of scored CVEs whose score changed from the day before, 0 to 1; `SHIFT` only.",
+														"type": "number",
+														"example": 0.5
+													},
+													"date": {
+														"description": "The day, `YYYY-MM-DD`.",
+														"type": "string",
+														"example": "2025-03-17T00:00:00Z"
+													},
+													"model": {
+														"description": "The new model's version, as FIRST names it; `MODEL` only.",
+														"type": "string",
+														"example": "v2025.03.14"
+													},
+													"type": {
+														"description": "`MODEL`: FIRST released a new model. `SHIFT`: at least a quarter of all scores changed that day.",
+														"type": "string",
+														"enum": [
+															"MODEL",
+															"SHIFT"
+														]
+													}
+												},
+												"required": [
+													"type",
+													"date"
+												],
+												"type": "object"
+											}
+										},
+										"scores": {
+											"description": "Points where the score or percentile changed, oldest first. Each holds from its `date` until the next point, or `until` for the last, so draw them as steps. The first is the one in effect at `dateStart`, dated `dateStart`. Empty for CVEs FIRST never scored.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"date": {
+														"description": "The day the score and percentile took effect, `YYYY-MM-DD`.",
+														"type": "string",
+														"example": "2024-04-13T00:00:00Z"
+													},
+													"percentile": {
+														"description": "Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.",
+														"type": "number",
+														"example": 0.99953,
+														"maximum": 1,
+														"minimum": 0,
+														"nullable": true
+													},
+													"score": {
+														"description": "Probability of exploitation in the next 30 days, 0 to 1. `null` from a day FIRST stopped scoring the CVE.",
+														"type": "number",
+														"example": 0.94358,
+														"maximum": 1,
+														"minimum": 0,
+														"nullable": true
+													}
+												},
+												"required": [
+													"date",
+													"score",
+													"percentile"
+												],
+												"type": "object"
+											}
+										},
+										"until": {
+											"description": "The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.",
+											"type": "string",
+											"example": "2026-11-26T00:00:00Z",
+											"nullable": true
+										}
+									},
+									"required": [
+										"cveId",
+										"until",
+										"scores",
+										"events"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves.epss",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves.epss",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/capecs/{capec_id}": {
+		"operationId": "radar-get-cve-capec",
+		"summary": "Get CAPEC attack pattern details",
+		"description": "Retrieves everything MITRE's CAPEC catalog says about an attack pattern, synced weekly. Fields MITRE gives nothing for are left out.",
+		"parameters": [
+			{
+				"name": "capec_id",
+				"in": "path",
+				"description": "CAPEC ID, with or without its `CAPEC-` prefix.",
+				"required": true,
+				"schema": {
+					"description": "CAPEC ID, with or without its `CAPEC-` prefix.",
+					"type": "string",
+					"example": "CAPEC-586",
+					"pattern": "^(CAPEC-)?\\d+$/i"
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"capec": {
+											"description": "MITRE's CAPEC entry.",
+											"type": "object",
+											"properties": {
+												"alternateTerms": {
+													"description": "Other names for it.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "Where the name is used.",
+																"type": "string"
+															},
+															"term": {
+																"description": "Another name for it.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"term"
+														],
+														"type": "object"
+													}
+												},
+												"attackTechniques": {
+													"description": "MITRE ATT&CK techniques it maps to.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"id": {
+																"description": "The ATT&CK technique ID.",
+																"type": "string",
+																"example": "T1574.010"
+															},
+															"name": {
+																"description": "The technique's name.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id"
+														],
+														"type": "object"
+													}
+												},
+												"consequences": {
+													"description": "What a successful attack leads to.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"impacts": {
+																"description": "How, e.g. `Modify Data`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"likelihood": {
+																"description": "MITRE's likelihood, e.g. `High`.",
+																"type": "string"
+															},
+															"note": {
+																"description": "More about the consequence.",
+																"type": "string"
+															},
+															"scopes": {
+																"description": "What it hits, e.g. `Confidentiality`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															}
+														},
+														"required": [
+															"scopes",
+															"impacts"
+														],
+														"type": "object"
+													}
+												},
+												"description": {
+													"description": "MITRE's description.",
+													"type": "string"
+												},
+												"examples": {
+													"description": "Example attacks.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"executionFlow": {
+													"description": "The steps of the attack, in order.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "What the attacker does.",
+																"type": "string"
+															},
+															"phase": {
+																"description": "`Explore`, `Experiment` or `Exploit`.",
+																"type": "string"
+															},
+															"step": {
+																"description": "The step number.",
+																"type": "integer"
+															},
+															"techniques": {
+																"description": "Ways to do it.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															}
+														},
+														"type": "object"
+													}
+												},
+												"extendedDescription": {
+													"description": "MITRE's longer description.",
+													"type": "string"
+												},
+												"id": {
+													"description": "The CAPEC ID.",
+													"type": "string",
+													"example": "CAPEC-586"
+												},
+												"indicators": {
+													"description": "Signs an attack is under way.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"likelihood": {
+													"description": "Likelihood of attack.",
+													"type": "string"
+												},
+												"mitigations": {
+													"description": "Ways to prevent it.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"modified": {
+													"description": "When MITRE last changed it, `YYYY-MM-DD`.",
+													"type": "string",
+													"example": "2025-04-03T00:00:00Z"
+												},
+												"name": {
+													"description": "MITRE's name.",
+													"type": "string",
+													"example": "Object Injection"
+												},
+												"notes": {
+													"description": "MITRE's notes.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"text": {
+																"description": "The note.",
+																"type": "string"
+															},
+															"type": {
+																"description": "e.g. `Relationship`, `Terminology`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"text"
+														],
+														"type": "object"
+													}
+												},
+												"prerequisites": {
+													"description": "What must be true for the attack to work.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"references": {
+													"description": "Sources MITRE cites.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"authors": {
+																"description": "The authors.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"id": {
+																"description": "MITRE's reference ID.",
+																"type": "string",
+																"example": "REF-6"
+															},
+															"publication": {
+																"description": "Where it was published.",
+																"type": "string"
+															},
+															"publisher": {
+																"description": "The publisher.",
+																"type": "string"
+															},
+															"section": {
+																"description": "Where in the source, e.g. `Chapter 10`.",
+																"type": "string"
+															},
+															"title": {
+																"description": "The title.",
+																"type": "string"
+															},
+															"url": {
+																"description": "Where to read it.",
+																"type": "string"
+															},
+															"year": {
+																"description": "The year it was published.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"title"
+														],
+														"type": "object"
+													}
+												},
+												"relatedPatterns": {
+													"description": "How it relates to other attack patterns.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"id": {
+																"description": "The related pattern's CAPEC ID.",
+																"type": "string",
+																"example": "CAPEC-248"
+															},
+															"nature": {
+																"description": "e.g. `ChildOf`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"nature"
+														],
+														"type": "object"
+													}
+												},
+												"relatedWeaknesses": {
+													"description": "CWEs it exploits.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"resources": {
+													"description": "What an attacker needs to have.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"severity": {
+													"description": "Typical severity.",
+													"type": "string"
+												},
+												"skills": {
+													"description": "What an attacker needs to know, and how well.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "The skill.",
+																"type": "string"
+															},
+															"level": {
+																"description": "MITRE's level, e.g. `High`, `Medium`, `Low`.",
+																"type": "string"
+															}
+														},
+														"type": "object"
+													}
+												},
+												"status": {
+													"description": "MITRE's status, e.g. `Draft`.",
+													"type": "string"
+												},
+												"submitted": {
+													"description": "When MITRE added it, `YYYY-MM-DD`.",
+													"type": "string",
+													"example": "2006-07-19T00:00:00Z"
+												},
+												"taxonomyMappings": {
+													"description": "Entries in other taxonomies it maps to.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"fit": {
+																"description": "How well it fits, e.g. `Exact`, `CWE More Specific`.",
+																"type": "string"
+															},
+															"id": {
+																"description": "The entry's ID in it.",
+																"type": "string",
+																"example": "A1"
+															},
+															"name": {
+																"description": "The entry's name in it.",
+																"type": "string"
+															},
+															"taxonomy": {
+																"description": "The taxonomy.",
+																"type": "string",
+																"example": "OWASP Top Ten 2004"
+															}
+														},
+														"required": [
+															"taxonomy"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"status"
+											]
+										}
+									},
+									"required": [
+										"capec"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves.capecs",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves.capecs",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/cwes/{cwe_id}": {
+		"operationId": "radar-get-cve-cwe",
+		"summary": "Get CWE details",
+		"description": "Retrieves everything MITRE's CWE catalog keeps about a weakness, category, grouping or view, synced weekly: what CVE details show, plus background details, technical nuance, notes, references and every observed example. Fields MITRE gives nothing for are left out.",
+		"parameters": [
+			{
+				"name": "cwe_id",
+				"in": "path",
+				"description": "CWE ID, with or without its `CWE-` prefix.",
+				"required": true,
+				"schema": {
+					"description": "CWE ID, with or without its `CWE-` prefix.",
+					"type": "string",
+					"example": "CWE-502",
+					"pattern": "^(CWE-)?\\d+$/i"
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"cwe": {
+											"description": "MITRE's CWE entry.",
+											"type": "object",
+											"properties": {
+												"abstraction": {
+													"description": "MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.",
+													"type": "string"
+												},
+												"affectedResources": {
+													"description": "Resources it affects, e.g. `Memory`.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"alternateTerms": {
+													"description": "Other names for it.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "Where the name is used.",
+																"type": "string"
+															},
+															"term": {
+																"description": "Another name for it.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"term"
+														],
+														"type": "object"
+													}
+												},
+												"attackPatterns": {
+													"description": "IDs of CAPEC attack patterns that exploit it.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"backgroundDetails": {
+													"description": "Background to understand it.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"consequences": {
+													"description": "What exploiting it can lead to.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"impacts": {
+																"description": "How, e.g. `Read Memory`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"likelihood": {
+																"description": "MITRE's value, e.g. `High`, `Medium`, `Low`.",
+																"type": "string"
+															},
+															"note": {
+																"description": "More about the consequence.",
+																"type": "string"
+															},
+															"scopes": {
+																"description": "What it hits, e.g. `Confidentiality`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															}
+														},
+														"required": [
+															"scopes",
+															"impacts"
+														],
+														"type": "object"
+													}
+												},
+												"description": {
+													"description": "MITRE's description.",
+													"type": "string"
+												},
+												"detectionMethods": {
+													"description": "Ways to detect it.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "How it detects the weakness.",
+																"type": "string"
+															},
+															"effectiveness": {
+																"description": "MITRE's rating, e.g. `High`.",
+																"type": "string"
+															},
+															"effectivenessNotes": {
+																"description": "More about how effective it is.",
+																"type": "string"
+															},
+															"method": {
+																"description": "The method, e.g. `Automated Static Analysis`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"method"
+														],
+														"type": "object"
+													}
+												},
+												"extendedDescription": {
+													"description": "MITRE's longer description.",
+													"type": "string"
+												},
+												"functionalAreas": {
+													"description": "Functional areas it shows up in, e.g. `Authentication`.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"id": {
+													"description": "The CWE ID.",
+													"type": "string",
+													"example": "CWE-502"
+												},
+												"introduction": {
+													"description": "When in the lifecycle it gets introduced.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"note": {
+																"description": "How it gets introduced then.",
+																"type": "string"
+															},
+															"phase": {
+																"description": "The phase, e.g. `Implementation`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"phase"
+														],
+														"type": "object"
+													}
+												},
+												"kind": {
+													"description": "What the entry is in MITRE's catalog.",
+													"type": "string",
+													"enum": [
+														"WEAKNESS",
+														"CATEGORY",
+														"GROUPING",
+														"VIEW"
+													]
+												},
+												"likelihoodOfExploit": {
+													"description": "MITRE's value, e.g. `High`, `Medium`, `Low`.",
+													"type": "string"
+												},
+												"mappingUsage": {
+													"description": "Whether CVEs should cite it.",
+													"type": "string"
+												},
+												"mitigations": {
+													"description": "Ways to prevent it or limit its impact.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "What to do.",
+																"type": "string"
+															},
+															"effectiveness": {
+																"description": "MITRE's rating, e.g. `High`.",
+																"type": "string"
+															},
+															"effectivenessNotes": {
+																"description": "More about how effective it is.",
+																"type": "string"
+															},
+															"phases": {
+																"description": "When to apply it, e.g. `Implementation`.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"strategy": {
+																"description": "The strategy, e.g. `Input Validation`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"phases",
+															"description"
+														],
+														"type": "object"
+													}
+												},
+												"modified": {
+													"description": "When MITRE last changed it, `YYYY-MM-DD`.",
+													"type": "string",
+													"example": "2025-04-03T00:00:00Z"
+												},
+												"name": {
+													"description": "MITRE's name.",
+													"type": "string",
+													"example": "Deserialization of Untrusted Data"
+												},
+												"notes": {
+													"description": "MITRE's notes.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"text": {
+																"description": "The note.",
+																"type": "string"
+															},
+															"type": {
+																"description": "e.g. `Relationship`, `Terminology`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"text"
+														],
+														"type": "object"
+													}
+												},
+												"observedExamples": {
+													"description": "Real vulnerabilities that show it.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "How it shows the weakness.",
+																"type": "string"
+															},
+															"reference": {
+																"description": "The example, usually a CVE ID.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"reference",
+															"description"
+														],
+														"type": "object"
+													}
+												},
+												"ordinalities": {
+													"description": "Whether it occurs on its own or results from another weakness.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"description": {
+																"description": "When it applies.",
+																"type": "string"
+															},
+															"ordinality": {
+																"description": "`Primary`, `Resultant` or `Indirect`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"ordinality"
+														],
+														"type": "object"
+													}
+												},
+												"parents": {
+													"description": "The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"id": {
+																"description": "The parent's CWE ID.",
+																"type": "string",
+																"example": "CWE-913"
+															},
+															"name": {
+																"description": "The parent's name.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id"
+														],
+														"type": "object"
+													}
+												},
+												"platforms": {
+													"description": "Where it shows up, and how often.",
+													"type": "object",
+													"properties": {
+														"architectures": {
+															"description": "Hardware architectures.",
+															"type": "array",
+															"items": {
+																"properties": {
+																	"name": {
+																		"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																		"type": "string"
+																	},
+																	"prevalence": {
+																		"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"name"
+																],
+																"type": "object"
+															}
+														},
+														"languages": {
+															"description": "Programming languages.",
+															"type": "array",
+															"items": {
+																"properties": {
+																	"name": {
+																		"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																		"type": "string"
+																	},
+																	"prevalence": {
+																		"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"name"
+																],
+																"type": "object"
+															}
+														},
+														"operatingSystems": {
+															"description": "Operating systems.",
+															"type": "array",
+															"items": {
+																"properties": {
+																	"name": {
+																		"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																		"type": "string"
+																	},
+																	"prevalence": {
+																		"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"name"
+																],
+																"type": "object"
+															}
+														},
+														"technologies": {
+															"description": "Technologies, e.g. `Web Server`.",
+															"type": "array",
+															"items": {
+																"properties": {
+																	"name": {
+																		"description": "MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.",
+																		"type": "string"
+																	},
+																	"prevalence": {
+																		"description": "MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"name"
+																],
+																"type": "object"
+															}
+														}
+													}
+												},
+												"references": {
+													"description": "Sources MITRE cites.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"authors": {
+																"description": "The authors.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"id": {
+																"description": "MITRE's reference ID.",
+																"type": "string",
+																"example": "REF-6"
+															},
+															"publication": {
+																"description": "Where it was published.",
+																"type": "string"
+															},
+															"publisher": {
+																"description": "The publisher.",
+																"type": "string"
+															},
+															"section": {
+																"description": "Where in the source, e.g. `Chapter 10`.",
+																"type": "string"
+															},
+															"title": {
+																"description": "The title.",
+																"type": "string"
+															},
+															"url": {
+																"description": "Where to read it.",
+																"type": "string"
+															},
+															"year": {
+																"description": "The year it was published.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"title"
+														],
+														"type": "object"
+													}
+												},
+												"relatedWeaknesses": {
+													"description": "How it relates to other CWEs.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"id": {
+																"description": "The related CWE's ID.",
+																"type": "string",
+																"example": "CWE-913"
+															},
+															"nature": {
+																"description": "e.g. `ChildOf`, `CanPrecede`.",
+																"type": "string"
+															},
+															"view": {
+																"description": "The view the relationship is in, e.g. `1000`.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"nature"
+														],
+														"type": "object"
+													}
+												},
+												"status": {
+													"description": "MITRE's status, e.g. `Draft`.",
+													"type": "string"
+												},
+												"submitted": {
+													"description": "When MITRE added it, `YYYY-MM-DD`.",
+													"type": "string",
+													"example": "2006-07-19T00:00:00Z"
+												},
+												"taxonomyMappings": {
+													"description": "Entries in other taxonomies it maps to.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"fit": {
+																"description": "How well it fits, e.g. `Exact`, `CWE More Specific`.",
+																"type": "string"
+															},
+															"id": {
+																"description": "The entry's ID in it.",
+																"type": "string",
+																"example": "A1"
+															},
+															"name": {
+																"description": "The entry's name in it.",
+																"type": "string"
+															},
+															"taxonomy": {
+																"description": "The taxonomy.",
+																"type": "string",
+																"example": "OWASP Top Ten 2004"
+															}
+														},
+														"required": [
+															"taxonomy"
+														],
+														"type": "object"
+													}
+												},
+												"technicalNuance": {
+													"description": "Technical subtleties of it.",
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"kind",
+												"status"
+											]
+										}
+									},
+									"required": [
+										"cwe"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves.cwes",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves.cwes",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/summary/{dimension}": {
+		"operationId": "radar-get-cves-summary",
+		"summary": "Get CVEs summary",
+		"description": "Retrieves the distribution of CVEs published in the date range by the specified dimension. Single-valued dimensions group the rest under `other`. `meta.totals` has the CVEs each series counts, what percentages divide by. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters.",
+		"parameters": [
+			{
+				"name": "dimension",
+				"in": "path",
+				"description": "Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.",
+				"required": true,
+				"schema": {
+					"description": "Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.",
+					"type": "string",
+					"enum": [
+						"severity",
+						"state",
+						"assigner",
+						"kev",
+						"cvss_source",
+						"cwe",
+						"vendor",
+						"cvss_version"
+					]
+				}
+			},
+			{
+				"name": "name",
+				"in": "query",
+				"description": "Array of names used to label the series in the response.",
+				"schema": {
+					"description": "Array of names used to label the series in the response.",
+					"type": "array",
+					"items": {
+						"example": "main_series",
+						"type": "string"
+					}
+				}
+			},
+			{
+				"name": "dateRange",
+				"in": "query",
+				"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+				"schema": {
+					"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+					"type": "array",
+					"items": {
+						"example": "7d",
+						"pattern": "^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$",
+						"type": "string"
+					},
+					"example": "7d"
+				}
+			},
+			{
+				"name": "dateStart",
+				"in": "query",
+				"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "dateEnd",
+				"in": "query",
+				"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "severity",
+				"in": "query",
+				"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"CRITICAL",
+							"HIGH",
+							"MEDIUM",
+							"LOW",
+							"NONE",
+							"UNSCORED"
+						],
+						"type": "string"
+					},
+					"example": "CRITICAL"
+				}
+			},
+			{
+				"name": "state",
+				"in": "query",
+				"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+				"schema": {
+					"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"PUBLISHED",
+							"REJECTED"
+						],
+						"type": "string"
+					},
+					"example": "PUBLISHED"
+				}
+			},
+			{
+				"name": "kev",
+				"in": "query",
+				"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+				"schema": {
+					"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+					"type": "boolean",
+					"example": true
+				}
+			},
+			{
+				"name": "assigner",
+				"in": "query",
+				"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+				"schema": {
+					"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "GitHub, Inc."
+				}
+			},
+			{
+				"name": "cvssSource",
+				"in": "query",
+				"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "NIST"
+				}
+			},
+			{
+				"name": "limitPerGroup",
+				"in": "query",
+				"description": "Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.",
+				"schema": {
+					"description": "Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.",
+					"type": "integer",
+					"example": 10
+				}
+			},
+			{
+				"name": "normalization",
+				"in": "query",
+				"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+				"schema": {
+					"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+					"type": "string",
+					"example": "RAW_VALUES",
+					"default": "RAW_VALUES",
+					"enum": [
+						"RAW_VALUES",
+						"PERCENTAGE"
+					]
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"additionalProperties": {
+										"additionalProperties": {
+											"description": "CVEs, or their share in percent, for each item of the dimension.",
+											"example": "10",
+											"pattern": "^-?\\d+(\\.\\d+)?$",
+											"type": "string"
+										},
+										"example": {
+											"CRITICAL": "1820",
+											"HIGH": "6532"
+										},
+										"type": "object"
+									},
+									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"confidenceInfo": {
+													"type": "object",
+													"properties": {
+														"annotations": {
+															"type": "array",
+															"items": {
+																"description": "Annotation associated with the result (e.g. outage or other type of event).",
+																"properties": {
+																	"dataSource": {
+																		"description": "Data source for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"ALL",
+																			"AI_BOTS",
+																			"AI_GATEWAY",
+																			"BGP",
+																			"BOTS",
+																			"CONNECTION_ANOMALY",
+																			"CT",
+																			"DNS",
+																			"DNS_MAGNITUDE",
+																			"DNS_AS112",
+																			"DOS",
+																			"EMAIL_ROUTING",
+																			"EMAIL_SECURITY",
+																			"FW",
+																			"FW_PG",
+																			"HTTP",
+																			"HTTP_CONTROL",
+																			"HTTP_CRAWLER_REFERER",
+																			"HTTP_ORIGINS",
+																			"IQI",
+																			"LEAKED_CREDENTIALS",
+																			"NET",
+																			"ROBOTS_TXT",
+																			"SPEED",
+																			"WORKERS_AI"
+																		]
+																	},
+																	"description": {
+																		"type": "string",
+																		"example": "Cable cut in Tonga"
+																	},
+																	"endDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"eventType": {
+																		"description": "Event type for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"GENERAL",
+																			"OUTAGE",
+																			"PARTIAL_PROJECTION",
+																			"PIPELINE",
+																			"TRAFFIC_ANOMALY"
+																		]
+																	},
+																	"isInstantaneous": {
+																		"description": "Whether event is a single point in time or a time range.",
+																		"type": "boolean"
+																	},
+																	"linkedUrl": {
+																		"type": "string",
+																		"format": "uri"
+																	},
+																	"startDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"tags": {
+																		"type": "array",
+																		"items": {
+																			"example": "BOT_CLASS",
+																			"type": "string"
+																		}
+																	}
+																},
+																"required": [
+																	"dataSource",
+																	"eventType",
+																	"description",
+																	"startDate",
+																	"endDate",
+																	"linkedUrl",
+																	"isInstantaneous"
+																],
+																"type": "object"
+															}
+														},
+														"level": {
+															"description": "Provides an indication of how much confidence Cloudflare has in the data.",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"level",
+														"annotations"
+													]
+												},
+												"dateRange": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"endTime": {
+																"description": "Adjusted end of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-17T10:22:57.555Z"
+															},
+															"startTime": {
+																"description": "Adjusted start of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-16T10:22:57.555Z"
+															}
+														},
+														"required": [
+															"startTime",
+															"endTime"
+														],
+														"type": "object"
+													}
+												},
+												"labels": {
+													"description": "Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names.",
+													"type": "object",
+													"example": {
+														"CWE-79": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+														"microsoft": "Microsoft"
+													},
+													"additionalProperties": {
+														"type": "string"
+													}
+												},
+												"lastUpdated": {
+													"description": "Timestamp of the last dataset update.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true
+												},
+												"normalization": {
+													"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+													"type": "string",
+													"enum": [
+														"PERCENTAGE",
+														"MIN0_MAX",
+														"MIN_MAX",
+														"RAW_VALUES",
+														"PERCENTAGE_CHANGE",
+														"ROLLING_AVERAGE",
+														"OVERLAPPED_PERCENTAGE",
+														"RATIO"
+													]
+												},
+												"totals": {
+													"description": "CVEs matching the filters, by series.",
+													"type": "object",
+													"example": {
+														"summary_0": "17075"
+													},
+													"additionalProperties": {
+														"description": "A numeric string.",
+														"example": "10",
+														"pattern": "^-?\\d+(\\.\\d+)?$",
+														"type": "string"
+													}
+												},
+												"units": {
+													"description": "Measurement units for the results.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"name": {
+																"type": "string",
+																"example": "*"
+															},
+															"value": {
+																"type": "string",
+																"example": "requests"
+															}
+														},
+														"required": [
+															"name",
+															"value"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"dateRange",
+												"normalization",
+												"lastUpdated",
+												"units",
+												"confidenceInfo",
+												"totals"
+											]
+										}
+									},
+									"required": [
+										"meta"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves",
+		"x-fern-sdk-method-name": "summary",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves",
+		"x-forge-method-name": "summary",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/timeseries": {
+		"operationId": "radar-get-cves-timeseries",
+		"summary": "Get CVEs time series",
+		"description": "Retrieves the number of CVEs published over time, by publication date (UTC). Counts published CVEs unless filtered by state. `1h` intervals cover up to the last 7 days.",
+		"parameters": [
+			{
+				"name": "aggInterval",
+				"in": "query",
+				"description": "Aggregation interval of the results, in UTC. Weeks start on Monday. `1h` is only available for time series of up to 7 days. When omitted, it is selected from the date range.",
+				"schema": {
+					"description": "Aggregation interval of the results, in UTC. Weeks start on Monday. `1h` is only available for time series of up to 7 days. When omitted, it is selected from the date range.",
+					"type": "string",
+					"example": "1d",
+					"enum": [
+						"1h",
+						"1d",
+						"1w",
+						"1M",
+						"1y"
+					]
+				}
+			},
+			{
+				"name": "name",
+				"in": "query",
+				"description": "Array of names used to label the series in the response.",
+				"schema": {
+					"description": "Array of names used to label the series in the response.",
+					"type": "array",
+					"items": {
+						"example": "main_series",
+						"type": "string"
+					}
+				}
+			},
+			{
+				"name": "dateRange",
+				"in": "query",
+				"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+				"schema": {
+					"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+					"type": "array",
+					"items": {
+						"example": "7d",
+						"pattern": "^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$",
+						"type": "string"
+					},
+					"example": "7d"
+				}
+			},
+			{
+				"name": "dateStart",
+				"in": "query",
+				"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "dateEnd",
+				"in": "query",
+				"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "severity",
+				"in": "query",
+				"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"CRITICAL",
+							"HIGH",
+							"MEDIUM",
+							"LOW",
+							"NONE",
+							"UNSCORED"
+						],
+						"type": "string"
+					},
+					"example": "CRITICAL"
+				}
+			},
+			{
+				"name": "state",
+				"in": "query",
+				"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+				"schema": {
+					"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"PUBLISHED",
+							"REJECTED"
+						],
+						"type": "string"
+					},
+					"example": "PUBLISHED"
+				}
+			},
+			{
+				"name": "kev",
+				"in": "query",
+				"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+				"schema": {
+					"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+					"type": "boolean",
+					"example": true
+				}
+			},
+			{
+				"name": "assigner",
+				"in": "query",
+				"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+				"schema": {
+					"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "GitHub, Inc."
+				}
+			},
+			{
+				"name": "cvssSource",
+				"in": "query",
+				"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "NIST"
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"additionalProperties": {
+										"example": {
+											"timestamps": [
+												"2026-11-01T00:00:00Z"
+											],
+											"values": [
+												"512"
+											]
+										},
+										"properties": {
+											"timestamps": {
+												"description": "Start of each interval, in UTC.",
+												"type": "array",
+												"items": {
+													"format": "date-time",
+													"type": "string"
+												}
+											},
+											"values": {
+												"description": "CVEs published in each interval.",
+												"type": "array",
+												"items": {
+													"description": "A numeric string.",
+													"example": "10",
+													"pattern": "^-?\\d+(\\.\\d+)?$",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"timestamps",
+											"values"
+										],
+										"type": "object"
+									},
+									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"aggInterval": {
+													"description": "Aggregation interval of the results.",
+													"type": "string",
+													"enum": [
+														"ONE_HOUR",
+														"ONE_DAY",
+														"ONE_WEEK",
+														"ONE_MONTH",
+														"ONE_YEAR"
+													]
+												},
+												"confidenceInfo": {
+													"type": "object",
+													"properties": {
+														"annotations": {
+															"type": "array",
+															"items": {
+																"description": "Annotation associated with the result (e.g. outage or other type of event).",
+																"properties": {
+																	"dataSource": {
+																		"description": "Data source for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"ALL",
+																			"AI_BOTS",
+																			"AI_GATEWAY",
+																			"BGP",
+																			"BOTS",
+																			"CONNECTION_ANOMALY",
+																			"CT",
+																			"DNS",
+																			"DNS_MAGNITUDE",
+																			"DNS_AS112",
+																			"DOS",
+																			"EMAIL_ROUTING",
+																			"EMAIL_SECURITY",
+																			"FW",
+																			"FW_PG",
+																			"HTTP",
+																			"HTTP_CONTROL",
+																			"HTTP_CRAWLER_REFERER",
+																			"HTTP_ORIGINS",
+																			"IQI",
+																			"LEAKED_CREDENTIALS",
+																			"NET",
+																			"ROBOTS_TXT",
+																			"SPEED",
+																			"WORKERS_AI"
+																		]
+																	},
+																	"description": {
+																		"type": "string",
+																		"example": "Cable cut in Tonga"
+																	},
+																	"endDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"eventType": {
+																		"description": "Event type for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"GENERAL",
+																			"OUTAGE",
+																			"PARTIAL_PROJECTION",
+																			"PIPELINE",
+																			"TRAFFIC_ANOMALY"
+																		]
+																	},
+																	"isInstantaneous": {
+																		"description": "Whether event is a single point in time or a time range.",
+																		"type": "boolean"
+																	},
+																	"linkedUrl": {
+																		"type": "string",
+																		"format": "uri"
+																	},
+																	"startDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"tags": {
+																		"type": "array",
+																		"items": {
+																			"example": "BOT_CLASS",
+																			"type": "string"
+																		}
+																	}
+																},
+																"required": [
+																	"dataSource",
+																	"eventType",
+																	"description",
+																	"startDate",
+																	"endDate",
+																	"linkedUrl",
+																	"isInstantaneous"
+																],
+																"type": "object"
+															}
+														},
+														"level": {
+															"description": "Provides an indication of how much confidence Cloudflare has in the data.",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"level",
+														"annotations"
+													]
+												},
+												"dateRange": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"endTime": {
+																"description": "Adjusted end of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-17T10:22:57.555Z"
+															},
+															"startTime": {
+																"description": "Adjusted start of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-16T10:22:57.555Z"
+															}
+														},
+														"required": [
+															"startTime",
+															"endTime"
+														],
+														"type": "object"
+													}
+												},
+												"lastUpdated": {
+													"description": "Timestamp of the last dataset update.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true
+												},
+												"normalization": {
+													"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+													"type": "string",
+													"enum": [
+														"PERCENTAGE",
+														"MIN0_MAX",
+														"MIN_MAX",
+														"RAW_VALUES",
+														"PERCENTAGE_CHANGE",
+														"ROLLING_AVERAGE",
+														"OVERLAPPED_PERCENTAGE",
+														"RATIO"
+													]
+												},
+												"units": {
+													"description": "Measurement units for the results.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"name": {
+																"type": "string",
+																"example": "*"
+															},
+															"value": {
+																"type": "string",
+																"example": "requests"
+															}
+														},
+														"required": [
+															"name",
+															"value"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"dateRange",
+												"normalization",
+												"lastUpdated",
+												"units",
+												"confidenceInfo",
+												"aggInterval"
+											]
+										}
+									},
+									"required": [
+										"meta"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves",
+		"x-fern-sdk-method-name": "timeseries",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves",
+		"x-forge-method-name": "timeseries",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	},
+	"GET /radar/cves/timeseries_groups/{dimension}": {
+		"operationId": "radar-get-cves-timeseries-groups",
+		"summary": "Get CVEs time series grouped by dimension",
+		"description": "Retrieves the distribution of CVEs published over time by the specified dimension, for the dimension’s top items in the date range. Single-valued dimensions group the rest under `other`; percentages divide by the CVEs published in each interval. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters.",
+		"parameters": [
+			{
+				"name": "dimension",
+				"in": "path",
+				"description": "Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.",
+				"required": true,
+				"schema": {
+					"description": "Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.",
+					"type": "string",
+					"enum": [
+						"severity",
+						"state",
+						"assigner",
+						"kev",
+						"cvss_source",
+						"cwe",
+						"vendor",
+						"cvss_version"
+					]
+				}
+			},
+			{
+				"name": "aggInterval",
+				"in": "query",
+				"description": "Aggregation interval of the results, in UTC. Weeks start on Monday. When omitted, it is selected from the date range.",
+				"schema": {
+					"description": "Aggregation interval of the results, in UTC. Weeks start on Monday. When omitted, it is selected from the date range.",
+					"type": "string",
+					"example": "1d",
+					"enum": [
+						"1d",
+						"1w",
+						"1M",
+						"1y"
+					]
+				}
+			},
+			{
+				"name": "name",
+				"in": "query",
+				"description": "Array of names used to label the series in the response.",
+				"schema": {
+					"description": "Array of names used to label the series in the response.",
+					"type": "array",
+					"items": {
+						"example": "main_series",
+						"type": "string"
+					}
+				}
+			},
+			{
+				"name": "dateRange",
+				"in": "query",
+				"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+				"schema": {
+					"description": "Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).",
+					"type": "array",
+					"items": {
+						"example": "7d",
+						"pattern": "^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$",
+						"type": "string"
+					},
+					"example": "7d"
+				}
+			},
+			{
+				"name": "dateStart",
+				"in": "query",
+				"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "dateEnd",
+				"in": "query",
+				"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+				"schema": {
+					"description": "End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.",
+					"type": "array",
+					"items": {
+						"format": "date-time",
+						"type": "string"
+					},
+					"example": "2023-09-01T11:41:33.782Z"
+				}
+			},
+			{
+				"name": "severity",
+				"in": "query",
+				"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"CRITICAL",
+							"HIGH",
+							"MEDIUM",
+							"LOW",
+							"NONE",
+							"UNSCORED"
+						],
+						"type": "string"
+					},
+					"example": "CRITICAL"
+				}
+			},
+			{
+				"name": "state",
+				"in": "query",
+				"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+				"schema": {
+					"description": "Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.",
+					"type": "array",
+					"items": {
+						"enum": [
+							"PUBLISHED",
+							"REJECTED"
+						],
+						"type": "string"
+					},
+					"example": "PUBLISHED"
+				}
+			},
+			{
+				"name": "kev",
+				"in": "query",
+				"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+				"schema": {
+					"description": "Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+					"type": "boolean",
+					"example": true
+				}
+			},
+			{
+				"name": "assigner",
+				"in": "query",
+				"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+				"schema": {
+					"description": "Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "GitHub, Inc."
+				}
+			},
+			{
+				"name": "cvssSource",
+				"in": "query",
+				"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+				"schema": {
+					"description": "Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.",
+					"type": "array",
+					"items": {
+						"minLength": 1,
+						"type": "string"
+					},
+					"example": "NIST"
+				}
+			},
+			{
+				"name": "limitPerGroup",
+				"in": "query",
+				"description": "Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.",
+				"schema": {
+					"description": "Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.",
+					"type": "integer",
+					"example": 10
+				}
+			},
+			{
+				"name": "normalization",
+				"in": "query",
+				"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+				"schema": {
+					"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+					"type": "string",
+					"example": "RAW_VALUES",
+					"default": "RAW_VALUES",
+					"enum": [
+						"RAW_VALUES",
+						"PERCENTAGE"
+					]
+				}
+			},
+			{
+				"name": "format",
+				"in": "query",
+				"description": "Format in which results will be returned.",
+				"schema": {
+					"description": "Format in which results will be returned.",
+					"type": "string",
+					"example": "json",
+					"enum": [
+						"JSON",
+						"CSV"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"additionalProperties": {
+										"additionalProperties": {
+											"description": "CVEs, or their share in percent, in each interval for an item of the dimension.",
+											"items": {
+												"description": "A numeric string.",
+												"example": "10",
+												"pattern": "^-?\\d+(\\.\\d+)?$",
+												"type": "string"
+											},
+											"type": "array"
+										},
+										"example": {
+											"CRITICAL": [
+												"61"
+											],
+											"HIGH": [
+												"218"
+											],
+											"timestamps": [
+												"2026-11-01T00:00:00Z"
+											]
+										},
+										"properties": {
+											"timestamps": {
+												"description": "Start of each interval, in UTC.",
+												"type": "array",
+												"items": {
+													"format": "date-time",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"timestamps"
+										],
+										"type": "object"
+									},
+									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"aggInterval": {
+													"description": "Aggregation interval of the results.",
+													"type": "string",
+													"enum": [
+														"ONE_HOUR",
+														"ONE_DAY",
+														"ONE_WEEK",
+														"ONE_MONTH",
+														"ONE_YEAR"
+													]
+												},
+												"confidenceInfo": {
+													"type": "object",
+													"properties": {
+														"annotations": {
+															"type": "array",
+															"items": {
+																"description": "Annotation associated with the result (e.g. outage or other type of event).",
+																"properties": {
+																	"dataSource": {
+																		"description": "Data source for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"ALL",
+																			"AI_BOTS",
+																			"AI_GATEWAY",
+																			"BGP",
+																			"BOTS",
+																			"CONNECTION_ANOMALY",
+																			"CT",
+																			"DNS",
+																			"DNS_MAGNITUDE",
+																			"DNS_AS112",
+																			"DOS",
+																			"EMAIL_ROUTING",
+																			"EMAIL_SECURITY",
+																			"FW",
+																			"FW_PG",
+																			"HTTP",
+																			"HTTP_CONTROL",
+																			"HTTP_CRAWLER_REFERER",
+																			"HTTP_ORIGINS",
+																			"IQI",
+																			"LEAKED_CREDENTIALS",
+																			"NET",
+																			"ROBOTS_TXT",
+																			"SPEED",
+																			"WORKERS_AI"
+																		]
+																	},
+																	"description": {
+																		"type": "string",
+																		"example": "Cable cut in Tonga"
+																	},
+																	"endDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"eventType": {
+																		"description": "Event type for annotations.",
+																		"type": "string",
+																		"enum": [
+																			"GENERAL",
+																			"OUTAGE",
+																			"PARTIAL_PROJECTION",
+																			"PIPELINE",
+																			"TRAFFIC_ANOMALY"
+																		]
+																	},
+																	"isInstantaneous": {
+																		"description": "Whether event is a single point in time or a time range.",
+																		"type": "boolean"
+																	},
+																	"linkedUrl": {
+																		"type": "string",
+																		"format": "uri"
+																	},
+																	"startDate": {
+																		"type": "string",
+																		"format": "date-time"
+																	},
+																	"tags": {
+																		"type": "array",
+																		"items": {
+																			"example": "BOT_CLASS",
+																			"type": "string"
+																		}
+																	}
+																},
+																"required": [
+																	"dataSource",
+																	"eventType",
+																	"description",
+																	"startDate",
+																	"endDate",
+																	"linkedUrl",
+																	"isInstantaneous"
+																],
+																"type": "object"
+															}
+														},
+														"level": {
+															"description": "Provides an indication of how much confidence Cloudflare has in the data.",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"level",
+														"annotations"
+													]
+												},
+												"dateRange": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"endTime": {
+																"description": "Adjusted end of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-17T10:22:57.555Z"
+															},
+															"startTime": {
+																"description": "Adjusted start of date range.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2022-09-16T10:22:57.555Z"
+															}
+														},
+														"required": [
+															"startTime",
+															"endTime"
+														],
+														"type": "object"
+													}
+												},
+												"labels": {
+													"description": "Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names.",
+													"type": "object",
+													"example": {
+														"CWE-79": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+														"microsoft": "Microsoft"
+													},
+													"additionalProperties": {
+														"type": "string"
+													}
+												},
+												"lastUpdated": {
+													"description": "Timestamp of the last dataset update.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true
+												},
+												"normalization": {
+													"description": "Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).",
+													"type": "string",
+													"enum": [
+														"PERCENTAGE",
+														"MIN0_MAX",
+														"MIN_MAX",
+														"RAW_VALUES",
+														"PERCENTAGE_CHANGE",
+														"ROLLING_AVERAGE",
+														"OVERLAPPED_PERCENTAGE",
+														"RATIO"
+													]
+												},
+												"units": {
+													"description": "Measurement units for the results.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"name": {
+																"type": "string",
+																"example": "*"
+															},
+															"value": {
+																"type": "string",
+																"example": "requests"
+															}
+														},
+														"required": [
+															"name",
+															"value"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"dateRange",
+												"normalization",
+												"lastUpdated",
+												"units",
+												"confidenceInfo",
+												"aggInterval"
+											]
+										}
+									},
+									"required": [
+										"meta"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": [],
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Radar CVEs"
+		],
+		"x-api-token-group": [
+			"User Details Write",
+			"User Details Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "radar.cves",
+		"x-fern-sdk-method-name": "timeseries-groups",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "radar.cves",
+		"x-forge-method-name": "timeseries-groups",
+		"x-forge-oauth-scopes": [
+			"user-details.read",
+			"user-details.write"
+		]
+	}
+}

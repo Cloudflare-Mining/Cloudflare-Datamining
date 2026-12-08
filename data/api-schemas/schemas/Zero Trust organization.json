@@ -5392,15 +5392,6 @@
 					"maxLength": 32,
 					"x-auditable": true
 				}
-			},
-			{
-				"name": "devices",
-				"in": "query",
-				"description": "When set to `true`, all devices associated with the user will be revoked.",
-				"schema": {
-					"type": "boolean"
-				},
-				"example": true
 			}
 		],
 		"requestBody": {
@@ -6529,15 +6520,6 @@
 					"maxLength": 32,
 					"x-auditable": true
 				}
-			},
-			{
-				"name": "devices",
-				"in": "query",
-				"description": "When set to `true`, all devices associated with the user will be revoked.",
-				"schema": {
-					"type": "boolean"
-				},
-				"example": true
 			}
 		],
 		"requestBody": {

@@ -1,0 +1,610 @@
+{
+	"POST /accounts/{account_id}/ai/v1/chat/completions": {
+		"operationId": "workers-ai-post-openai-chat",
+		"summary": "Execute Chat Models Using an OpenAI-Compatible API",
+		"description": "Creates a chat completion using an OpenAI-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account ID used for this AI model request.",
+				"required": true,
+				"schema": {
+					"description": "Cloudflare account ID used for this AI model request.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"messages": {
+								"type": "array",
+								"items": {
+									"properties": {
+										"content": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"items": {
+														"anyOf": [
+															{
+																"properties": {
+																	"text": {
+																		"type": "string"
+																	},
+																	"type": {
+																		"type": "string",
+																		"enum": [
+																			"text"
+																		]
+																	}
+																},
+																"required": [
+																	"type"
+																],
+																"type": "object"
+															},
+															{
+																"properties": {
+																	"image_url": {
+																		"type": "object",
+																		"properties": {
+																			"url": {
+																				"type": "string"
+																			}
+																		},
+																		"required": [
+																			"url"
+																		]
+																	},
+																	"type": {
+																		"type": "string",
+																		"enum": [
+																			"image_url"
+																		]
+																	}
+																},
+																"required": [
+																	"type",
+																	"image_url"
+																],
+																"type": "object"
+															},
+															{
+																"properties": {
+																	"type": {
+																		"type": "string",
+																		"enum": [
+																			"video_url"
+																		]
+																	},
+																	"video_url": {
+																		"type": "object",
+																		"properties": {
+																			"url": {
+																				"type": "string"
+																			}
+																		},
+																		"required": [
+																			"url"
+																		]
+																	}
+																},
+																"required": [
+																	"type",
+																	"video_url"
+																],
+																"type": "object"
+															}
+														]
+													},
+													"type": "array"
+												}
+											],
+											"nullable": true
+										},
+										"role": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"role"
+									],
+									"type": "object"
+								}
+							},
+							"model": {
+								"type": "string"
+							},
+							"stream": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"model",
+							"messages"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Model response",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"choices": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"finish_reason": {
+												"type": "string",
+												"example": "stop"
+											},
+											"index": {
+												"type": "number"
+											},
+											"logprobs": {
+												"type": "string"
+											},
+											"message": {
+												"type": "object",
+												"properties": {
+													"content": {
+														"example": "response",
+														"type": "string"
+													},
+													"role": {
+														"type": "string",
+														"example": "assistant"
+													}
+												},
+												"required": [
+													"role",
+													"content"
+												]
+											}
+										},
+										"required": [
+											"index",
+											"message",
+											"finish_reason"
+										],
+										"type": "object"
+									}
+								},
+								"created": {
+									"type": "number",
+									"example": 1714650034
+								},
+								"id": {
+									"type": "string",
+									"example": "id-1714650034256"
+								},
+								"model": {
+									"type": "string",
+									"example": "@cf/meta/llama-2-7b-chat-int8"
+								},
+								"object": {
+									"type": "string",
+									"example": "chat.completion"
+								}
+							},
+							"required": [
+								"id",
+								"object",
+								"created",
+								"model",
+								"choices"
+							]
+						}
+					},
+					"text/event-stream": {
+						"schema": {
+							"type": "string",
+							"format": "binary"
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Workers AI OpenAI Compatible"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.ai"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-ignore": true,
+		"x-forge-skip": true
+	},
+	"POST /accounts/{account_id}/ai/v1/embeddings": {
+		"operationId": "workers-ai-post-openai-embeddings",
+		"summary": "Execute Embeddings Models Using an OpenAI-Compatible API",
+		"description": "Generates vector embeddings for the provided input text using an OpenAI-compatible API backed by Workers AI models.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account ID used for this AI model request.",
+				"required": true,
+				"schema": {
+					"description": "Cloudflare account ID used for this AI model request.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"input": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									}
+								]
+							},
+							"model": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"model",
+							"input"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Model response",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"data": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"embedding": {
+												"type": "array",
+												"items": {
+													"example": 0.0023064255,
+													"type": "number"
+												}
+											},
+											"index": {
+												"type": "number"
+											},
+											"object": {
+												"type": "string",
+												"example": "embedding"
+											}
+										},
+										"required": [
+											"object",
+											"embedding",
+											"index"
+										],
+										"type": "object"
+									}
+								},
+								"model": {
+									"type": "string",
+									"example": "@cf/baai/bge-base-en-v1.5"
+								},
+								"object": {
+									"type": "string",
+									"example": "list"
+								}
+							},
+							"required": [
+								"object",
+								"data",
+								"model"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Workers AI OpenAI Compatible"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.ai"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-ignore": true,
+		"x-forge-skip": true
+	},
+	"POST /accounts/{account_id}/ai/v1/responses": {
+		"operationId": "workers-ai-post-openai-response",
+		"summary": "Generate model responses using an OpenAI-Compatible API",
+		"description": "Creates a model response using an OpenAI Responses-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account ID used for this AI model request.",
+				"required": true,
+				"schema": {
+					"description": "Cloudflare account ID used for this AI model request.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"input": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"items": {
+											"type": "object"
+										},
+										"type": "array"
+									}
+								]
+							},
+							"model": {
+								"type": "string"
+							},
+							"previous_response_id": {
+								"type": "string"
+							},
+							"store": {
+								"type": "boolean"
+							},
+							"stream": {
+								"type": "boolean"
+							}
+						}
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Model response",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"created": {
+									"type": "number",
+									"example": 1714650034
+								},
+								"id": {
+									"type": "string",
+									"example": "id-1714650034256"
+								},
+								"model": {
+									"type": "string",
+									"example": "@cf/meta/llama-2-7b-chat-int8"
+								},
+								"object": {
+									"type": "string",
+									"example": "response"
+								}
+							},
+							"required": [
+								"id",
+								"object",
+								"created",
+								"model"
+							]
+						}
+					},
+					"text/event-stream": {
+						"schema": {
+							"type": "string",
+							"format": "binary"
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object"
+								},
+								"success": {
+									"type": "boolean",
+									"example": false
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Workers AI OpenAI Compatible"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.ai"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-ignore": true,
+		"x-forge-skip": true
+	}
+}

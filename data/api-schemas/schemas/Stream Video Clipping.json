@@ -85,6 +85,7 @@
 								"type": "string",
 								"format": "date-time",
 								"example": "2014-01-02T02:20:00Z",
+								"nullable": true,
 								"x-auditable": true
 							},
 							"startTimeSeconds": {
@@ -422,6 +423,7 @@
 													"type": "string",
 													"format": "date-time",
 													"example": "2014-01-02T02:20:00Z",
+													"nullable": true,
 													"x-auditable": true
 												},
 												"size": {
