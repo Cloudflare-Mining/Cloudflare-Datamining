@@ -2,7 +2,7 @@
 	"name": "@vinext/cloudflare",
 	"dist-tags": {
 		"beta": "1.0.0-beta.0",
-		"latest": "1.5.0"
+		"latest": "1.5.1"
 	},
 	"versions": {
 		"0.0.1": {
@@ -1355,8 +1355,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIGKTjjNeos4Vc+sCrO0ng3Jcu8QqPD2gnU/XECKbzd+OAiEAqWghp/Vvs1IqTeCUAQ8ZkgVC7RqpVoAga6dgpjMOvSQ="
+						"sig": "MEUCIGKTjjNeos4Vc+sCrO0ng3Jcu8QqPD2gnU/XECKbzd+OAiEAqWghp/Vvs1IqTeCUAQ8ZkgVC7RqpVoAga6dgpjMOvSQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1366,6 +1366,56 @@
 					}
 				},
 				"unpackedSize": 488313
+			},
+			"engines": {
+				"node": ">=22"
+			}
+		},
+		"1.5.1": {
+			"name": "@vinext/cloudflare",
+			"version": "1.5.1",
+			"dependencies": {
+				"@cloudflare/workers-response-store": "1.2.1"
+			},
+			"devDependencies": {
+				"cf": "1.0.0-beta.29",
+				"vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+				"vinext": "1.4.8",
+				"miniflare": "5.20260730.0-alpha",
+				"vite-plus": "1.7.0",
+				"@types/node": "^25.9.2"
+			},
+			"peerDependencies": {
+				"cf": "*",
+				"vinext": "^1.4.8",
+				"@cloudflare/vite-plugin": "*"
+			},
+			"bin": {
+				"vinext-cloudflare": "dist/cli.js",
+				"@vinext/cloudflare": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "40f1e1670e770c5a037148266ec342f6a251d581",
+				"tarball": "https://registry.npmjs.org/@vinext/cloudflare/-/cloudflare-1.5.1.tgz",
+				"fileCount": 93,
+				"integrity": "sha512-g7Uh9sRlCyF70YaA25R9WDiCz2xDbfIaH2lEmKS+Qx0N8Ht+1iWAVVKumBXLBtZ/jIBq18YD6zRZ33t4+zTkeQ==",
+				"signatures": [
+					{
+						"sig": "MEUCIA6Dj7r4t9l5GgTe39p/8E6RLKNLosW9HgwWtZ93koEJAiEA2Nq9yqXn6ibMY5jmeNamhMcey8lyaVRuKmXB03iuGIc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQC3w2vG0GoMZxRzMGOARLRssQtZ1BSRCJyLua1XL6PnEAIhAJ6T7SW+qlFO855zWsxqr1wqpfCXOJObo1+cYfumwqMY"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@vinext%2fcloudflare@1.5.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 489895
 			},
 			"engines": {
 				"node": ">=22"

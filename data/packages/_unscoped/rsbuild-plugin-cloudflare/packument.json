@@ -1,7 +1,7 @@
 {
 	"name": "rsbuild-plugin-cloudflare",
 	"dist-tags": {
-		"latest": "0.0.10"
+		"latest": "0.0.11"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -549,8 +549,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCcC48XYBGOanHceqYoGEEtnps8hn3b1/L5xBaHTjSbLAIhAMKg58anPC9yMtM5DAe5kAgcvnDCFJEJwJYoUuGAZnT1"
+						"sig": "MEYCIQCcC48XYBGOanHceqYoGEEtnps8hn3b1/L5xBaHTjSbLAIhAMKg58anPC9yMtM5DAe5kAgcvnDCFJEJwJYoUuGAZnT1",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -560,6 +560,58 @@
 					}
 				},
 				"unpackedSize": 4393304
+			}
+		},
+		"0.0.11": {
+			"name": "rsbuild-plugin-cloudflare",
+			"version": "0.0.11",
+			"dependencies": {
+				"ws": "8.23.1",
+				"unenv": "2.0.0-rc.24",
+				"miniflare": "5.20261203.0-beta",
+				"@cloudflare/config": "1.0.0-rc.8",
+				"@cloudflare/unenv-preset": "2.16.2",
+				"@cloudflare/runtime-types": "0.2.0",
+				"@cloudflare/build-output-utils": "1.0.0-rc.9"
+			},
+			"devDependencies": {
+				"cf": "1.0.0-rc.6",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"get-port": "^7.2.0",
+				"picocolors": "^1.1.1",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@rsbuild/core": "^2.3.8",
+				"@cloudflare/workers-types": "5.20261203.1",
+				"@cloudflare/workers-utils": "link:../../workers-sdk/packages/workers-utils",
+				"@cloudflare/workers-tsconfig": "link:../../workers-sdk/packages/workers-tsconfig"
+			},
+			"peerDependencies": {
+				"@rsbuild/core": "^2.2.10"
+			},
+			"dist": {
+				"shasum": "53d5ca9bca84518b677f64a2e4721175585c412a",
+				"tarball": "https://registry.npmjs.org/rsbuild-plugin-cloudflare/-/rsbuild-plugin-cloudflare-0.0.11.tgz",
+				"fileCount": 28,
+				"integrity": "sha512-d3IxzQEu4hDRjWbK7iriFrSe7AXeiYIszrHXbsDrsnD+Z5X8W4COTJp+4qzkIrVLnra6ySHNOMExVVYhk0qLCA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQD27+7dyrC9xUT8q29+gxcIglUUHug6kW97cS53/4NgkQIgfNakiYZmjsG7DBy1265zsSAjjxarw2dKVSST8ZgdqWg=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIBBvAzjHGiwV+i9QOHOeW7ZIWRwyVU0r63kfs7XyKwDeAiBFftmlJZWGGsUwCVAp/lCXWzih8DS88c/CEMD9dE7MQA=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/rsbuild-plugin-cloudflare@0.0.11",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 4403303
 			}
 		}
 	}
