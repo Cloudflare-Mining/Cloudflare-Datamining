@@ -496,7 +496,7 @@
 		"enabled": true
 	},
 	"billing-unified-checkout-hipaa-baa": {
-		"enabled": false
+		"enabled": true
 	},
 	"billing-unified-checkout-images": {
 		"enabled": true
@@ -749,6 +749,9 @@
 	},
 	"connect-with-artifacts": {
 		"enabled": true
+	},
+	"connect-with-artifacts-create": {
+		"enabled": false
 	},
 	"connect-with-cursor-origin": {
 		"enabled": true
@@ -1108,6 +1111,9 @@
 	"deseng-home": {
 		"enabled": true
 	},
+	"deseng-join-invite-v2": {
+		"enabled": true
+	},
 	"deseng-kumo-user-dropdown-menu": {
 		"enabled": true
 	},
@@ -1128,6 +1134,9 @@
 	},
 	"deseng-logout-on-403-from-must-succeed-endpoints": {
 		"enabled": false
+	},
+	"deseng-magic-connector-ha-status": {
+		"enabled": true
 	},
 	"deseng-members-ui": {
 		"enabled": true
@@ -1848,6 +1857,9 @@
 	},
 	"lb-custom-rules-changes": {
 		"enabled": true
+	},
+	"lb-dynamic-load-shedding": {
+		"enabled": false
 	},
 	"lb-health-events-graphql": {
 		"enabled": true
@@ -2702,6 +2714,9 @@
 	"r2-migration-dashboard": {
 		"enabled": false
 	},
+	"r2-pricing-change-banner": {
+		"enabled": false
+	},
 	"r2-request-latency-metrics": {
 		"enabled": true
 	},
@@ -3251,6 +3266,9 @@
 		"enabled": false
 	},
 	"turnstile-enable-table-widgets": {
+		"enabled": true
+	},
+	"turnstile-enhance-30-days-analytics": {
 		"enabled": true
 	},
 	"turnstile-selection-widget-table-enabled": {

@@ -272,6 +272,9 @@
 	"billing-unified-checkout-cache-reserve": {
 		"true": 100
 	},
+	"billing-unified-checkout-hipaa-baa": {
+		"true": 100
+	},
 	"billing-unified-checkout-images": {
 		"true": 100
 	},
@@ -525,6 +528,9 @@
 		"true": 100
 	},
 	"deseng-load-balancing-ui": {
+		"false": 100
+	},
+	"deseng-magic-connector-ha-status": {
 		"false": 100
 	},
 	"deseng-members-ui": {
@@ -1380,6 +1386,9 @@
 	"turnstile-enable-table-widgets": {
 		"true": 100
 	},
+	"turnstile-enhance-30-days-analytics": {
+		"false": 100
+	},
 	"turnstile-widgets-china-region": {
 		"true": 100
 	},
@@ -1486,7 +1495,7 @@
 		"false": 100
 	},
 	"zaraz-rum-managed-component": {
-		"true": 100
+		"false": 100
 	},
 	"zone-analytics-dns-cta": {
 		"variant-b": 100
