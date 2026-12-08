@@ -45,16 +45,41 @@ async function fetchText(url, tries = 3) {
 
 const isFallbackHtml = text => /^\s*<!doctype/i.test(text) || /^\s*<html[\s>]/i.test(text);
 
+// Build-time chunk name -> deployed name, from the index's import map. The deploy
+// rehashes every chunk after the build, so the index and chunk code reference
+// names that only resolve through this map; fetched directly they hit the SPA fallback.
+function parseImportMap(html) {
+	const importMap = new Map();
+	const match = /<script[^>]*type=["']?importmap["']?[^>]*>([\S\s]*?)<\/script>/i.exec(html);
+	if (!match) {
+		return importMap;
+	}
+	let imports;
+	try {
+		imports = JSON.parse(match[1]).imports;
+	} catch {
+		return importMap;
+	}
+	for (const [from, to] of Object.entries(imports || {})) {
+		if (typeof to === 'string' && from.startsWith('/assets/') && to.startsWith('/assets/')) {
+			importMap.set(from.slice('/assets/'.length), to.slice('/assets/'.length));
+		}
+	}
+	return importMap;
+}
+
 // Crawl the ESM chunk graph from the index's entry scripts, following both
 // static (`from"./x.js"`) and dynamic (`import("./x.js")`) references. Returns
-// a Map of chunk filename -> code.
+// a Map of chunk filename -> code, plus the index HTML.
 async function crawlChunks() {
 	const { text: indexHtml } = await fetchText(staticDashURL);
-	const seeds = [...new Set([...indexHtml.matchAll(/\/assets\/([\w.-]+\.js)\b/g)].map(match => match[1]))];
+	const importMap = parseImportMap(indexHtml);
+	const resolve = name => importMap.get(name) ?? name;
+	const seeds = [...new Set([...indexHtml.matchAll(/\/assets\/([\w.-]+\.js)\b/g)].map(match => resolve(match[1])))];
 	if (seeds.length === 0) {
 		throw new Error('No /assets/*.js entry scripts found in index');
 	}
-	console.log(`Found ${seeds.length} entry scripts`);
+	console.log(`Found ${seeds.length} entry scripts (${importMap.size} import map entries)`);
 
 	const refRegex = /(?:\.\/|assets\/)([\w.-]+\.js)/g;
 	const chunks = new Map();
@@ -70,9 +95,10 @@ async function crawlChunks() {
 		}
 		chunks.set(name, text);
 		for (const match of text.matchAll(refRegex)) {
-			if (!seen.has(match[1])) {
-				seen.add(match[1]);
-				queue.push(match[1]);
+			const ref = resolve(match[1]);
+			if (!seen.has(ref)) {
+				seen.add(ref);
+				queue.push(ref);
 			}
 		}
 	};
@@ -85,7 +111,7 @@ async function crawlChunks() {
 	}
 	clearInterval(logProgress);
 	console.log(`Fetched ${chunks.size} chunks`);
-	return chunks;
+	return { chunks, indexHtml };
 }
 
 // --- static literal evaluation (strings/templates/numbers/null/objects) ------
@@ -208,7 +234,22 @@ function extractInlineTranslations(code, namespace) {
 	return prefixed;
 }
 
-// --- globalThis.build ---------------------------------------------------------
+// --- build info ---------------------------------------------------------------
+// Current builds publish the metadata as JSON in the index instead of a JS literal.
+function buildInfoFromIndex(html) {
+	const match = /<script[^>]*id=["']dash-build-metadata["'][^>]*>([\S\s]*?)<\/script>/i.exec(html);
+	if (!match) {
+		return null;
+	}
+	try {
+		const build = JSON.parse(match[1]);
+		return build?.dashVersion ? build : null;
+	} catch {
+		return null;
+	}
+}
+
+// Older builds baked it into a chunk as `globalThis.build = {…}` or a factory fn.
 function extractBuildInfo(code) {
 	if (!code.includes('dashVersion') || !code.includes('builtAt')) {
 		return null;
@@ -332,7 +373,7 @@ async function run() {
 	await fs.ensureDir(dashboardDir);
 	await fs.ensureDir(translationsDir);
 
-	const chunks = await crawlChunks();
+	const { chunks, indexHtml } = await crawlChunks();
 
 	// accumulators
 	const regexes = new Set();
@@ -340,7 +381,7 @@ async function run() {
 	const colos = new Set();
 	const apiReqs = [];
 	const translationsByNs = new Map(); // namespace -> { score, obj }
-	let buildInfo = null;
+	let buildInfo = buildInfoFromIndex(indexHtml);
 
 	console.log('Analysing chunks...');
 	let processed = 0;
@@ -514,9 +555,9 @@ async function run() {
 			});
 			await fs.writeFile(versionsFile, JSON.stringify(allVersions, null, '\t'));
 		}
-		console.log(`Build: dashVersion=${buildInfo.dashVersion} node=${buildInfo.versions?.node} bundler=${buildInfo.bundler}`);
+		console.log(`Build: dashVersion=${buildInfo.dashVersion} node=${buildInfo.versions?.node} builtAt=${new Date(buildInfo.builtAt).toISOString()}`);
 	} else {
-		console.warn('globalThis.build not found in any chunk');
+		console.warn('build info not found in the index or any chunk');
 	}
 
 	console.log('Pushing!');
