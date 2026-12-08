@@ -4704,7 +4704,8 @@
 					"name": "rpcDisposeCancelsCall",
 					"annotations": {
 						"compatEnableFlag": "rpc_dispose_cancels_call",
-						"experimental": true
+						"compatDisableFlag": "no_rpc_dispose_cancels_call",
+						"compatEnableDate": "2027-01-12"
 					},
 					"type": "Bool"
 				},
@@ -4776,6 +4777,14 @@
 						"compatEnableFlag": "webcrypto_ed25519_spec_verify",
 						"compatDisableFlag": "no_webcrypto_ed25519_spec_verify",
 						"compatEnableDate": "2027-01-12"
+					},
+					"type": "Bool"
+				},
+				{
+					"name": "internalNewHttpClient",
+					"annotations": {
+						"compatEnableFlag": "internal_new_http_client",
+						"experimental": true
 					},
 					"type": "Bool"
 				}
