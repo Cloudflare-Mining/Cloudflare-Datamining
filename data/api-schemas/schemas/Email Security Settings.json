@@ -24332,12 +24332,18 @@
 		"tags": [
 			"Email Security Settings"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.allow-policies",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.allow-policies",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/email-security/settings/block_senders/{pattern_id}": {
@@ -24781,12 +24787,18 @@
 		"tags": [
 			"Email Security Settings"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.block-senders",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.block-senders",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/email-security/settings/domains/{domain_id}": {
@@ -25422,12 +25434,18 @@
 		"tags": [
 			"Email Security Settings"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.domains",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.domains",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/email-security/settings/trusted_domains/{trusted_domain_id}": {
@@ -25856,12 +25874,18 @@
 		"tags": [
 			"Email Security Settings"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.trusted-domains",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.trusted-domains",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-stability": "beta"
 	}
 }

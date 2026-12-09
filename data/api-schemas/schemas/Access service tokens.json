@@ -4205,12 +4205,20 @@
 		"tags": [
 			"Access service tokens"
 		],
+		"x-api-token-group": [
+			"Access: Service Tokens Write",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.service-tokens",
 		"x-fern-sdk-method-name": "rotate",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.service-tokens",
-		"x-forge-method-name": "rotate"
+		"x-forge-method-name": "rotate",
+		"x-forge-oauth-scopes": [
+			"access-service-token.write",
+			"teams.write"
+		]
 	},
 	"PUT /{account_or_zone}/{account_or_zone_id}/access/service_tokens/{service_token_id}": {
 		"operationId": "generated:put:/account_or_zone/account_or_zone_id/access/service_tokens/service_token_id",

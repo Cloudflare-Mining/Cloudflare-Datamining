@@ -61,7 +61,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -71,6 +72,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.domain-queries",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -135,7 +137,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -145,6 +148,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -211,7 +215,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.logos",
@@ -220,6 +225,7 @@
 		"x-forge-group-name": "brand-protection.logos",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -284,7 +290,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -294,6 +301,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -369,7 +377,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -379,6 +388,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -681,7 +691,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.matches",
@@ -690,7 +702,9 @@
 		"x-forge-group-name": "brand-protection.matches",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -979,7 +993,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.queries",
@@ -988,7 +1004,9 @@
 		"x-forge-group-name": "brand-protection.queries",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -1082,7 +1100,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1092,7 +1112,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -1189,7 +1211,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1199,7 +1223,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -1298,7 +1324,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1308,7 +1336,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "examples",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -1485,7 +1515,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.logo-matches",
@@ -1494,7 +1526,9 @@
 		"x-forge-group-name": "brand-protection.logo-matches",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -1596,7 +1630,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.logos",
@@ -1605,7 +1641,9 @@
 		"x-forge-group-name": "brand-protection.logos",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -1711,7 +1749,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1721,7 +1761,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -1827,7 +1869,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1837,7 +1881,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -1928,7 +1974,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -1938,7 +1986,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -2032,7 +2082,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -2042,7 +2094,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -2108,7 +2162,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -2118,7 +2174,9 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "get-pdf",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -2176,7 +2234,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection",
@@ -2185,7 +2245,9 @@
 		"x-forge-group-name": "brand-protection",
 		"x-forge-method-name": "url-info",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -2325,7 +2387,9 @@
 		],
 		"x-api-token-group": [
 			"Cloudforce One Write",
-			"Cloudforce One Read"
+			"Cloudforce One Read",
+			"Intel Write",
+			"Intel Read"
 		],
 		"x-fern-availability": "deprecated",
 		"x-fern-sdk-group-name": "brand-protection.urls",
@@ -2334,7 +2398,9 @@
 		"x-forge-group-name": "brand-protection.urls",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
+			"intel.read",
 			"cloudforce-one.read",
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-sunset": {
@@ -2467,7 +2533,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -2477,6 +2544,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.domain-queries",
 		"x-forge-method-name": "update",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -2669,7 +2737,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.matches",
@@ -2678,6 +2747,7 @@
 		"x-forge-group-name": "brand-protection.matches",
 		"x-forge-method-name": "bulk-dismiss",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -2795,7 +2865,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -2805,6 +2876,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.domain-queries",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -2926,7 +2998,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.trial",
@@ -2935,6 +3008,7 @@
 		"x-forge-group-name": "brand-protection.trial",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -3174,7 +3248,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -3184,6 +3259,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "generate",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -3304,7 +3380,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -3314,6 +3391,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -3410,7 +3488,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.logos",
@@ -3419,6 +3498,7 @@
 		"x-forge-group-name": "brand-protection.logos",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -3567,7 +3647,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection",
@@ -3576,6 +3657,7 @@
 		"x-forge-group-name": "brand-protection",
 		"x-forge-method-name": "submit",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -3670,7 +3752,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.queries",
@@ -3679,6 +3762,7 @@
 		"x-forge-group-name": "brand-protection.queries",
 		"x-forge-method-name": "dismiss",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -3773,7 +3857,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "brand-protection.queries",
@@ -3782,6 +3867,7 @@
 		"x-forge-group-name": "brand-protection.queries",
 		"x-forge-method-name": "undismiss",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		]
 	},
@@ -3921,7 +4007,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -3931,6 +4018,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -4097,7 +4185,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -4107,6 +4196,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-letters",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -4268,7 +4358,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -4278,6 +4369,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "lookup",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -4425,7 +4517,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "deprecated",
 		"x-fern-sdk-group-name": "brand-protection.urls",
@@ -4434,6 +4527,7 @@
 		"x-forge-group-name": "brand-protection.urls",
 		"x-forge-method-name": "submit",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-sunset": {
@@ -4562,7 +4656,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -4572,6 +4667,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.letter-templates",
 		"x-forge-method-name": "update",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true
@@ -4721,7 +4817,8 @@
 			"Brand Protection"
 		],
 		"x-api-token-group": [
-			"Cloudforce One Write"
+			"Cloudforce One Write",
+			"Intel Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
@@ -4731,6 +4828,7 @@
 		"x-forge-group-name": "cloudforce-one.stakeout.takedown-notices",
 		"x-forge-method-name": "update",
 		"x-forge-oauth-scopes": [
+			"intel.write",
 			"cloudforce-one.write"
 		],
 		"x-forge-skip": true

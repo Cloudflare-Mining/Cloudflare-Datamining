@@ -2221,12 +2221,24 @@
 		"tags": [
 			"Tunnel Routing"
 		],
+		"x-api-token-group": [
+			"Cloudflare One Networks Write",
+			"Cloudflare One Networks Read",
+			"Cloudflare Tunnel Write",
+			"Cloudflare Tunnel Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "network.routes.cidr",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "network.routes.cidr",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"teams-networks.read",
+			"argotunnel.read",
+			"teams-networks.write",
+			"argotunnel.write"
+		]
 	},
 	"GET /accounts/{account_id}/teamnet/routes/ip/{ip}": {
 		"operationId": "tunnel-route-get-tunnel-route-by-ip",

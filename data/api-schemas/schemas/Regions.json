@@ -544,7 +544,11 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regions",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"dls.read",
+			"dls.write"
+		]
 	},
 	"GET /accounts/{account_id}/dls/regions/{region_id}": {
 		"operationId": "publicGetRegion",
@@ -1066,6 +1070,10 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regions",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"dls.read",
+			"dls.write"
+		]
 	}
 }

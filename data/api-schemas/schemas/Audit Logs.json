@@ -4576,9 +4576,8 @@
 			"Audit Logs"
 		],
 		"x-api-token-group": [
-			"Audit Logs Read",
-			"Account Settings Write",
-			"Account Settings Read"
+			"User Details Write",
+			"User Details Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -4593,9 +4592,8 @@
 		"x-forge-group-name": "user.audit-logs",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"audit-logs.read",
-			"account-settings.read",
-			"account-settings.write"
+			"user-details.read",
+			"user-details.write"
 		]
 	}
 }

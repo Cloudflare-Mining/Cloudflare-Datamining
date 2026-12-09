@@ -267,6 +267,7 @@
 		],
 		"x-api-token-group": [
 			"Workers Admin",
+			"Individual Workers Editor",
 			"Individual Workers Admin",
 			"Workers Scripts Write"
 		],
@@ -2512,6 +2513,13 @@
 		"tags": [
 			"Previews"
 		],
+		"x-api-token-group": [
+			"Workers Editor",
+			"Workers Admin",
+			"Individual Workers Editor",
+			"Individual Workers Admin",
+			"Workers Scripts Write"
+		],
 		"x-fern-audiences": [
 			"sdk"
 		],
@@ -2520,7 +2528,12 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "workers.previews",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	},
 	"POST /accounts/{account_id}/workers/workers/{worker_id}/previews": {
 		"operationId": "workers.previews.create",
@@ -3303,6 +3316,13 @@
 		"tags": [
 			"Previews"
 		],
+		"x-api-token-group": [
+			"Workers Editor",
+			"Workers Admin",
+			"Individual Workers Editor",
+			"Individual Workers Admin",
+			"Workers Scripts Write"
+		],
 		"x-fern-audiences": [
 			"sdk"
 		],
@@ -3311,7 +3331,12 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "workers.previews",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	},
 	"PUT /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}": {
 		"operationId": "workers.previews.update",

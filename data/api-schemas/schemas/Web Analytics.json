@@ -506,6 +506,9 @@
 		"tags": [
 			"Web Analytics"
 		],
+		"x-api-token-group": [
+			"Account Settings Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -517,7 +520,10 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "rum.rules",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		]
 	},
 	"GET /accounts/{account_id}/rum/site_info/{site_id}": {
 		"operationId": "web-analytics-get-site",
@@ -2366,6 +2372,9 @@
 		"tags": [
 			"Web Analytics"
 		],
+		"x-api-token-group": [
+			"Account Settings Read"
+		],
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -2377,7 +2386,10 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "rum.rules",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-settings.read"
+		]
 	},
 	"GET /zones/{zone_id}/settings/rum": {
 		"operationId": "web-analytics-get-rum-status",
@@ -3619,6 +3631,9 @@
 		"tags": [
 			"Web Analytics"
 		],
+		"x-api-token-group": [
+			"Account Settings Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -3630,7 +3645,10 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "rum.rules",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		]
 	},
 	"POST /accounts/{account_id}/rum/v2/{ruleset_id}/rules": {
 		"operationId": "web-analytics-modify-rules",
@@ -4754,6 +4772,9 @@
 		"tags": [
 			"Web Analytics"
 		],
+		"x-api-token-group": [
+			"Account Settings Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -4765,6 +4786,9 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "rum.rules",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		]
 	}
 }

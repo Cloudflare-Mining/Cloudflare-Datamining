@@ -506,12 +506,20 @@
 		"tags": [
 			"Approvals"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.approvals",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.approvals",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/approvals/{id}": {
 		"operationId": "cloudforce-one-get-rule-approval",
@@ -1362,12 +1370,20 @@
 		"tags": [
 			"Approvals"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.approvals",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.approvals",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/cancel": {
 		"operationId": "cloudforce-one-cancel-rule-approval",
@@ -1486,12 +1502,18 @@
 		"tags": [
 			"Approvals"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.approvals",
 		"x-fern-sdk-method-name": "cancel",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.approvals",
-		"x-forge-method-name": "cancel"
+		"x-forge-method-name": "cancel",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/resubmit": {
 		"operationId": "cloudforce-one-resubmit-rule-approval",
@@ -1687,11 +1709,17 @@
 		"tags": [
 			"Approvals"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.approvals",
 		"x-fern-sdk-method-name": "resubmit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.approvals",
-		"x-forge-method-name": "resubmit"
+		"x-forge-method-name": "resubmit",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	}
 }

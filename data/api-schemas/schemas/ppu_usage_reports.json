@@ -490,10 +490,16 @@
 		"tags": [
 			"ppu_usage_reports"
 		],
+		"x-api-token-group": [
+			"Account Settings Write"
+		],
 		"x-fern-sdk-group-name": "pay-per-use.usage-reports",
 		"x-fern-sdk-method-name": "submit",
 		"x-forge-group-name": "pay-per-use.usage-reports",
 		"x-forge-method-name": "submit",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		],
 		"x-stability": "beta"
 	}
 }

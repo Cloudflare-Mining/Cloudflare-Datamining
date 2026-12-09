@@ -390,12 +390,22 @@
 		"tags": [
 			"Access IdP federation grants"
 		],
+		"x-api-token-group": [
+			"Access: Identity Providers Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.identity-providers.federation-grants",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"access-idp.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/access/idp_federation_grants": {
 		"operationId": "access-idp-federation-grants-list",
@@ -729,12 +739,28 @@
 		"tags": [
 			"Access IdP federation grants"
 		],
+		"x-api-token-group": [
+			"Access: Identity Providers Write",
+			"Access: Identity Providers Read",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write",
+			"Access: Organizations, Identity Providers, and Groups Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"access-idp.read",
+			"access-idp.write",
+			"access-acct.read",
+			"access-acct.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}": {
@@ -1157,12 +1183,28 @@
 		"tags": [
 			"Access IdP federation grants"
 		],
+		"x-api-token-group": [
+			"Access: Identity Providers Write",
+			"Access: Identity Providers Read",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write",
+			"Access: Organizations, Identity Providers, and Groups Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"access-idp.read",
+			"access-idp.write",
+			"access-acct.read",
+			"access-acct.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/access/idp_federation_grants": {
@@ -1481,12 +1523,22 @@
 		"tags": [
 			"Access IdP federation grants"
 		],
+		"x-api-token-group": [
+			"Access: Identity Providers Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.identity-providers.federation-grants",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"access-idp.write",
+			"access-acct.write",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	}
 }

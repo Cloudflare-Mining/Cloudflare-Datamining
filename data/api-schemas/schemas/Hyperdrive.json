@@ -4941,9 +4941,14 @@
 			"Hyperdrive"
 		],
 		"x-api-token-group": [
-			"Account: SSL and Certificates Read",
-			"Account: SSL and Certificates Write"
+			"Hyperdrive Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.edge.hyperdrive.database.update",
+				"com.cloudflare.api.account.ssl.mtls-certificates.read"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "hyperdrive.mtls",
 		"x-fern-sdk-method-name": "bind",
@@ -4951,8 +4956,7 @@
 		"x-forge-group-name": "hyperdrive.mtls",
 		"x-forge-method-name": "bind",
 		"x-forge-oauth-scopes": [
-			"account-ssl-and-certificates.read",
-			"account-ssl-and-certificates.write"
+			"query-cache.write"
 		]
 	},
 	"PUT /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}": {

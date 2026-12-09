@@ -379,7 +379,11 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.rules",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"zone-observability.write",
+			"observability.write"
+		]
 	},
 	"DELETE /zones/{zone_id}/observability/tracing/settings": {
 		"operationId": "zone.observability.tracing.settings.delete",
@@ -752,7 +756,11 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.settings",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"zone-observability.write",
+			"observability.write"
+		]
 	},
 	"GET /accounts/{account_id}/observability/usage/limit": {
 		"operationId": "observability.usage_limit.get",
@@ -1126,12 +1134,26 @@
 		"tags": [
 			"Observability"
 		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "observability.usage-limit",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.usage-limit",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		]
 	},
 	"GET /zones/{zone_id}/observability/tracing/rules": {
 		"operationId": "zone.observability.tracing.rules.get",
@@ -1514,7 +1536,13 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.rules",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"zone-observability.read",
+			"zone-observability.write",
+			"observability.read",
+			"observability.write"
+		]
 	},
 	"GET /zones/{zone_id}/observability/tracing/settings": {
 		"operationId": "zone.observability.tracing.settings.get",
@@ -1888,7 +1916,13 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.settings",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"zone-observability.read",
+			"zone-observability.write",
+			"observability.read",
+			"observability.write"
+		]
 	},
 	"PATCH /zones/{zone_id}/observability/tracing/settings": {
 		"operationId": "zone.observability.tracing.settings.update",
@@ -2313,7 +2347,11 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.settings",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"zone-observability.write",
+			"observability.write"
+		]
 	},
 	"PUT /zones/{zone_id}/observability/tracing/rules": {
 		"operationId": "zone.observability.tracing.rules.update",
@@ -2763,6 +2801,10 @@
 		],
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "observability.tracing.rules",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"zone-observability.write",
+			"observability.write"
+		]
 	}
 }

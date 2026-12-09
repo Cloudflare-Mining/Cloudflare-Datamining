@@ -1303,12 +1303,20 @@
 		"tags": [
 			"CWS Deployments"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write",
+			"Cloud Workload Security Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.deployments",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.deployments",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"cws.read",
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/cws/deployments/{deployment_id}": {
@@ -1958,12 +1966,20 @@
 		"tags": [
 			"CWS Deployments"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write",
+			"Cloud Workload Security Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.deployments",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.deployments",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cws.read",
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/cws/deployments": {
@@ -2688,12 +2704,18 @@
 		"tags": [
 			"CWS Deployments"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.deployments",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.deployments",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/cws/deployments/{deployment_id}": {

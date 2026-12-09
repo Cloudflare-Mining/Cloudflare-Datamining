@@ -248,12 +248,18 @@
 		"tags": [
 			"Email Security"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.bulk-actions",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.bulk-actions",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-forge-require-confirmation": "This operation permanently deletes the completed, cancelled, or failed bulk action job from all list and detail endpoints.",
 		"x-stability": "beta"
 	},
@@ -10521,12 +10527,18 @@
 		"tags": [
 			"Email Security"
 		],
+		"x-api-token-group": [
+			"Cloud Email Security: Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "email-security.submissions",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "email-security.submissions",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cloud-email-security.write"
+		],
 		"x-stability": "beta"
 	}
 }

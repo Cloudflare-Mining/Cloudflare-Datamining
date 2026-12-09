@@ -410,12 +410,20 @@
 		"tags": [
 			"AI Security for Apps"
 		],
+		"x-api-token-group": [
+			"Firewall for AI Write",
+			"Firewall for AI Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "ai-security.custom-topics",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-security.custom-topics",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"firewall-for-ai.read",
+			"firewall-for-ai.write"
+		]
 	},
 	"GET /zones/{zone_id}/ai-security/settings": {
 		"operationId": "ai-security-settings-get",
@@ -786,12 +794,20 @@
 		"tags": [
 			"AI Security for Apps"
 		],
+		"x-api-token-group": [
+			"Firewall for AI Write",
+			"Firewall for AI Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "ai-security",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-security",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"firewall-for-ai.read",
+			"firewall-for-ai.write"
+		]
 	},
 	"PUT /zones/{zone_id}/ai-security/custom-topics": {
 		"operationId": "ai-security-custom-topics-put",
@@ -1243,12 +1259,18 @@
 		"tags": [
 			"AI Security for Apps"
 		],
+		"x-api-token-group": [
+			"Firewall for AI Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "ai-security.custom-topics",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-security.custom-topics",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"firewall-for-ai.write"
+		],
 		"x-forge-require-confirmation": "This operation overwrites the AI Security for Apps custom topics for a zone."
 	},
 	"PUT /zones/{zone_id}/ai-security/settings": {
@@ -1638,12 +1660,18 @@
 		"tags": [
 			"AI Security for Apps"
 		],
+		"x-api-token-group": [
+			"Firewall for AI Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "ai-security",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-security",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"firewall-for-ai.write"
+		],
 		"x-forge-require-confirmation": "This operation toggles AI Security for Apps for a zone."
 	}
 }

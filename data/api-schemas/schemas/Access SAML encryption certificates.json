@@ -388,12 +388,20 @@
 		"tags": [
 			"Access SAML encryption certificates"
 		],
+		"x-api-token-group": [
+			"Access: SAML Certificates Write",
+			"Access: SAML Certificates Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.saml-encryption-certificates",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.saml-encryption-certificates",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"access-saml-certificate.read",
+			"access-saml-certificate.write"
+		]
 	},
 	"GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}": {
 		"operationId": "access-saml-certificates-get-certificate-set",
@@ -842,12 +850,20 @@
 		"tags": [
 			"Access SAML encryption certificates"
 		],
+		"x-api-token-group": [
+			"Access: SAML Certificates Write",
+			"Access: SAML Certificates Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.saml-encryption-certificates",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.saml-encryption-certificates",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"access-saml-certificate.read",
+			"access-saml-certificate.write"
+		]
 	},
 	"GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/pem": {
 		"operationId": "access-saml-certificates-get-pem",
@@ -1139,12 +1155,20 @@
 		"tags": [
 			"Access SAML encryption certificates"
 		],
+		"x-api-token-group": [
+			"Access: SAML Certificates Write",
+			"Access: SAML Certificates Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.saml-encryption-certificates",
 		"x-fern-sdk-method-name": "get-pem",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.saml-encryption-certificates",
-		"x-forge-method-name": "get-pem"
+		"x-forge-method-name": "get-pem",
+		"x-forge-oauth-scopes": [
+			"access-saml-certificate.read",
+			"access-saml-certificate.write"
+		]
 	},
 	"POST /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/rotate": {
 		"operationId": "access-saml-certificates-rotate-certificate",
@@ -1593,11 +1617,17 @@
 		"tags": [
 			"Access SAML encryption certificates"
 		],
+		"x-api-token-group": [
+			"Access: SAML Certificates Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.saml-encryption-certificates",
 		"x-fern-sdk-method-name": "rotate",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.saml-encryption-certificates",
-		"x-forge-method-name": "rotate"
+		"x-forge-method-name": "rotate",
+		"x-forge-oauth-scopes": [
+			"access-saml-certificate.write"
+		]
 	}
 }

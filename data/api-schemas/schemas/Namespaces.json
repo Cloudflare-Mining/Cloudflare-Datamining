@@ -581,12 +581,18 @@
 		"tags": [
 			"Namespaces"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "list-namespaces",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "list-namespaces"
+		"x-forge-method-name": "list-namespaces",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}": {
 		"operationId": "agent-memory-namespace-get",
@@ -862,12 +868,18 @@
 		"tags": [
 			"Namespaces"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "get-namespace",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "get-namespace"
+		"x-forge-method-name": "get-namespace",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"POST /accounts/{account_id}/agent-memory/namespaces": {
 		"operationId": "agent-memory-namespace-create",
@@ -1151,11 +1163,17 @@
 		"tags": [
 			"Namespaces"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "create-namespace",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "create-namespace"
+		"x-forge-method-name": "create-namespace",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	}
 }

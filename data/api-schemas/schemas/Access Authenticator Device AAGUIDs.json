@@ -319,11 +319,31 @@
 		"tags": [
 			"Access Authenticator Device AAGUIDs"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Access: Organizations Revoke",
+			"Access: Organizations Read",
+			"Access: Organizations, Identity Providers, and Groups Revoke",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write",
+			"Access: Organizations, Identity Providers, and Groups Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.mfa.authenticator-catalog",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.mfa.authenticator-catalog",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"access-org.read",
+			"access-acct.revoke",
+			"access-org.revoke",
+			"access-org.write",
+			"access-acct.read",
+			"access-acct.write",
+			"teams.read",
+			"teams.write"
+		]
 	}
 }

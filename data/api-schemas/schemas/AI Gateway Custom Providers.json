@@ -392,9 +392,6 @@
 			"AI Gateway Custom Providers"
 		],
 		"x-api-token-group": [
-			"AI Gateway Metadata Read",
-			"AI Search Index Engine",
-			"Auto Rag Write Run Engine",
 			"AI Gateway Write",
 			"AI Gateway Read"
 		],
@@ -416,11 +413,8 @@
 		"x-forge-group-name": "ai-gateway.custom-providers",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"aig.metadata_read",
 			"aig.read",
-			"aig.write",
-			"ai-search.index",
-			"rag.run"
+			"aig.write"
 		]
 	},
 	"GET /accounts/{account_id}/ai-gateway/custom-providers/{id}": {
@@ -1152,8 +1146,6 @@
 			"AI Gateway Custom Providers"
 		],
 		"x-api-token-group": [
-			"AI Search Index Engine",
-			"Auto Rag Write Run Engine",
 			"AI Gateway Write"
 		],
 		"x-cfPermissionsRequired": {
@@ -1174,9 +1166,7 @@
 		"x-forge-group-name": "ai-gateway.custom-providers",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
-			"aig.write",
-			"ai-search.index",
-			"rag.run"
+			"aig.write"
 		],
 		"x-forge-params": {
 			"beta": {

@@ -2876,6 +2876,11 @@
 		"x-api-token-group": [
 			"Email Routing Account Rules Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.email.routing.rule.list"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,

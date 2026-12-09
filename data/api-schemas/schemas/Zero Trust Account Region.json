@@ -259,12 +259,18 @@
 		"tags": [
 			"Zero Trust Account Region"
 		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.region",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.region",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		],
 		"x-forge-require-confirmation": "This operation removes the account's active region for Cloudflare One."
 	},
 	"GET /accounts/{account_id}/zerotrust/region": {
@@ -527,12 +533,20 @@
 		"tags": [
 			"Zero Trust Account Region"
 		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.region",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.region",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/zerotrust/regions": {
 		"operationId": "zero-trust-accounts-list-regions",
@@ -796,12 +810,20 @@
 		"tags": [
 			"Zero Trust Account Region"
 		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.regions",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.regions",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"PUT /accounts/{account_id}/zerotrust/region": {
 		"operationId": "zero-trust-accounts-update-region",
@@ -1087,11 +1109,17 @@
 		"tags": [
 			"Zero Trust Account Region"
 		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.region",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.region",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
 	}
 }

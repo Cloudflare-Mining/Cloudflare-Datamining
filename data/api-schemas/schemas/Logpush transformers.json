@@ -407,7 +407,11 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"GET /accounts/{account_id}/logpush/transformers": {
 		"operationId": "get-accounts-account_id-logpush-transformers",
@@ -754,7 +758,13 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-logs.read",
+			"observability.read",
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"GET /accounts/{account_id}/logpush/transformers/{transformer_id}": {
 		"operationId": "get-accounts-account_id-logpush-transformers-transformer_id",
@@ -1115,7 +1125,13 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-logs.read",
+			"observability.read",
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"GET /accounts/{account_id}/logpush/transformers/{transformer_id}/content": {
 		"operationId": "get-accounts-account_id-logpush-transformers-transformer_id-content",
@@ -1417,7 +1433,13 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers.content",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-logs.read",
+			"observability.read",
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"GET /accounts/{account_id}/logpush/transformers/{transformer_id}/versions": {
 		"operationId": "get-accounts-account_id-logpush-transformers-transformer_id-versions",
@@ -1733,7 +1755,13 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers.versions",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-logs.read",
+			"observability.read",
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"POST /accounts/{account_id}/logpush/transformers": {
 		"operationId": "post-accounts-account_id-logpush-transformers",
@@ -2119,7 +2147,11 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"POST /accounts/{account_id}/logpush/transformers/preview": {
 		"operationId": "post-accounts-account_id-logpush-transformers-preview",
@@ -2439,7 +2471,11 @@
 		"x-fern-sdk-method-name": "preview",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "preview"
+		"x-forge-method-name": "preview",
+		"x-forge-oauth-scopes": [
+			"account-logs.write",
+			"observability.write"
+		]
 	},
 	"PUT /accounts/{account_id}/logpush/transformers/{transformer_id}": {
 		"operationId": "put-accounts-account_id-logpush-transformers-transformer_id",
@@ -2836,6 +2872,10 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "logpush.transformers",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"account-logs.write",
+			"observability.write"
+		]
 	}
 }

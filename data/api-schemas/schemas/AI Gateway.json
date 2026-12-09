@@ -8263,6 +8263,12 @@
 		"tags": [
 			"AI Gateway"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Workers AI Write",
+			"Workers AI Read"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.ai"
@@ -8279,6 +8285,12 @@
 		"x-fern-sdk-method-name": "websearch",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai",
-		"x-forge-method-name": "websearch"
+		"x-forge-method-name": "websearch",
+		"x-forge-oauth-scopes": [
+			"ai.read",
+			"ai.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	}
 }

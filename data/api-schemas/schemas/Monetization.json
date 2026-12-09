@@ -384,12 +384,18 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "delete-all",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "delete-all",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.write"
+		],
 		"x-forge-require-confirmation": "This operation deletes every Monetization Gateway rule for the zone.",
 		"x-stability": "beta"
 	},
@@ -850,12 +856,18 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.write"
+		],
 		"x-forge-require-confirmation": "This operation deletes the selected Monetization Gateway rule.",
 		"x-stability": "beta"
 	},
@@ -1480,9 +1492,97 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Account Security Insights Partner Integrations Write",
+			"Account Security Insights Partner Integrations Read",
+			"Workers Metadata Read-Only",
+			"Workers Editor",
+			"Workers Content Read-Only",
+			"Workers Admin",
+			"Account Abuse Protection PII Read",
+			"Workers R2 Storage Metadata Read",
+			"AI Search Index Engine",
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read",
+			"Auto Rag Write Run Engine",
+			"Trust and Safety Write",
+			"Trust and Safety Read",
+			"DNS View Write",
+			"DNS View Read",
+			"SCIM Provisioning",
+			"Load Balancers Account Write",
+			"Load Balancers Account Read",
+			"Zero Trust: PII Read",
+			"DDoS Botnet Feed Write",
+			"DDoS Botnet Feed Read",
+			"Workers R2 Storage Write",
+			"Workers R2 Storage Read",
+			"DDoS Protection Write",
+			"DDoS Protection Read",
+			"Workers Tail Read",
+			"Workers KV Storage Write",
+			"Workers KV Storage Read",
+			"Workers Scripts Write",
+			"Workers Scripts Read",
+			"Load Balancing: Monitors and Pools Write",
+			"Load Balancing: Monitors and Pools Read",
+			"Account Firewall Access Rules Write",
+			"Account Firewall Access Rules Read",
+			"DNS Firewall Write",
+			"DNS Firewall Read",
+			"Billing Write",
+			"Billing Read",
+			"Account Settings Write",
+			"Account Settings Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"workers-r2.metadata_read",
+			"account-firewall-access-rules.read",
+			"account-security-center-partner-integrations.read",
+			"dns-view.read",
+			"load-balancers-account.read",
+			"workers-r2.read",
+			"ddos-botnet-feed.read",
+			"account-security-center-partner-integrations.write",
+			"dns-firewall.read",
+			"fraud-detection-pii.read",
+			"account-firewall-access-rules.write",
+			"ddos-botnet-feed.write",
+			"dns-view.write",
+			"load-balancers-account.write",
+			"ddos-protection.read",
+			"workers-kv-storage.read",
+			"workers-r2.write",
+			"dns-firewall.write",
+			"teams-pii.read",
+			"account-security-center-insights.read",
+			"scim-provisioning.write",
+			"load-balancing-monitors-and-pools.read",
+			"trust-and-safety.read",
+			"workers-tail.read",
+			"workers-kv-storage.write",
+			"ddos-protection.write",
+			"account-security-center-insights.write",
+			"trust-and-safety.write",
+			"observability.read",
+			"account-settings.read",
+			"load-balancing-monitors-and-pools.write",
+			"workers-scripts.read",
+			"ai-search.index",
+			"rag.run",
+			"observability.write",
+			"account-settings.write",
+			"workers-scripts.write",
+			"workers-scripts.content_read",
+			"workers-scripts.metadata_read",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -1785,9 +1885,17 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write",
+			"Payments Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.read",
+			"payments-gateway.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -2236,12 +2344,20 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write",
+			"Payments Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.read",
+			"payments-gateway.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /zones/{zone_id}/monetization/rules/{rule_id}": {
@@ -2688,12 +2804,20 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write",
+			"Payments Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.read",
+			"payments-gateway.write"
+		],
 		"x-stability": "beta"
 	},
 	"PATCH /zones/{zone_id}/monetization/rules/{rule_id}": {
@@ -3268,12 +3392,18 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /{account_or_zone}/{account_or_zone_id}/monetization": {
@@ -3825,9 +3955,15 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Account Settings Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -4086,9 +4222,15 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -4691,12 +4833,18 @@
 		"tags": [
 			"Monetization"
 		],
+		"x-api-token-group": [
+			"Payments Gateway Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "monetization.rules",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "monetization.rules",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"payments-gateway.write"
+		],
 		"x-stability": "beta"
 	}
 }

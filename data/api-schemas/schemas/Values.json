@@ -905,7 +905,10 @@
 		],
 		"x-api-token-group": [
 			"Observability Write",
-			"Workers Observability Write"
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "observability.telemetry",
@@ -922,8 +925,11 @@
 		"x-forge-group-name": "observability.telemetry",
 		"x-forge-method-name": "values",
 		"x-forge-oauth-scopes": [
+			"workers-observability.read",
 			"workers-observability.write",
-			"observability.write"
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
 		]
 	}
 }

@@ -3315,8 +3315,13 @@
 			"Zone"
 		],
 		"x-api-token-group": [
-			"Zone Versioning Write"
+			"Cache Purge"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#cache_purge:edit"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cache",
 		"x-fern-sdk-method-name": "invalidate-environment",
@@ -3324,7 +3329,7 @@
 		"x-forge-group-name": "cache",
 		"x-forge-method-name": "invalidate-environment",
 		"x-forge-oauth-scopes": [
-			"zone-versioning.write"
+			"cache.purge"
 		],
 		"x-forge-require-confirmation": "This operation marks the selected content in the environment's cache as stale."
 	},
@@ -4398,12 +4403,23 @@
 		"tags": [
 			"Zone"
 		],
+		"x-api-token-group": [
+			"Cache Purge"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#cache_purge:edit"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cache",
 		"x-fern-sdk-method-name": "invalidate",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cache",
 		"x-forge-method-name": "invalidate",
+		"x-forge-oauth-scopes": [
+			"cache.purge"
+		],
 		"x-forge-require-confirmation": "This operation marks the selected content in the zone's cache as stale."
 	},
 	"POST /zones/{zone_id}/purge_cache": {

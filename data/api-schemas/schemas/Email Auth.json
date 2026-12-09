@@ -746,12 +746,24 @@
 		"tags": [
 			"Email Auth"
 		],
+		"x-api-token-group": [
+			"Email Security DMARC Reports Write",
+			"Email Security DMARC Reports Read",
+			"Zone Settings Write",
+			"Zone Settings Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "email-auth.dmarc-reports",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "email-auth.dmarc-reports",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"email-security-dmarcreports.read",
+			"email-security-dmarcreports.write",
+			"zone-settings.read",
+			"zone-settings.write"
+		]
 	},
 	"GET /zones/{zone_id}/email/auth/spf/inspect": {
 		"operationId": "inspect_spf",
@@ -1137,12 +1149,24 @@
 		"tags": [
 			"Email Auth"
 		],
+		"x-api-token-group": [
+			"Email Security DMARC Reports Write",
+			"Email Security DMARC Reports Read",
+			"Zone Settings Write",
+			"Zone Settings Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "email-auth.spf",
 		"x-fern-sdk-method-name": "inspect",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "email-auth.spf",
-		"x-forge-method-name": "inspect"
+		"x-forge-method-name": "inspect",
+		"x-forge-oauth-scopes": [
+			"email-security-dmarcreports.read",
+			"email-security-dmarcreports.write",
+			"zone-settings.read",
+			"zone-settings.write"
+		]
 	},
 	"PATCH /zones/{zone_id}/email/auth/dmarc-reports": {
 		"operationId": "configure_dmarc_reports",
@@ -1916,11 +1940,19 @@
 		"tags": [
 			"Email Auth"
 		],
+		"x-api-token-group": [
+			"Email Security DMARC Reports Write",
+			"Zone Settings Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "email-auth.dmarc-reports",
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "email-auth.dmarc-reports",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"email-security-dmarcreports.write",
+			"zone-settings.write"
+		]
 	}
 }

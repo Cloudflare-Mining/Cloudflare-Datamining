@@ -40539,12 +40539,22 @@
 		"tags": [
 			"Access identity providers"
 		],
+		"x-api-token-group": [
+			"Access: Identity Providers Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.identity-providers.saml-certificate",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.identity-providers.saml-certificate",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"access-idp.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	},
 	"PUT /{account_or_zone}/{account_or_zone_id}/access/identity_providers/{identity_provider_id}": {
 		"operationId": "generated:put:/account_or_zone/account_or_zone_id/access/identity_providers/identity_provider_id",

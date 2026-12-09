@@ -468,6 +468,9 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "analytics.query.data-security.content-findings",
 		"x-forge-method-name": "top-n",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/analytics/query/data-security/findings/summary": {
@@ -975,6 +978,9 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "analytics.query.data-security.findings",
 		"x-forge-method-name": "summary",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/analytics/query/data-security/findings/timeseries": {
@@ -1477,6 +1483,9 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "analytics.query.data-security.findings",
 		"x-forge-method-name": "timeseries",
+		"x-forge-oauth-scopes": [
+			"account-settings.write"
+		],
 		"x-stability": "beta"
 	}
 }

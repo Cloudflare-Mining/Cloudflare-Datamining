@@ -1765,12 +1765,20 @@
 		"tags": [
 			"Zero Trust Subnets"
 		],
+		"x-api-token-group": [
+			"Cloudflare One Networks Write",
+			"Cloudflare One Networks Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "network.subnets.cloudflare-source",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "network.subnets.cloudflare-source",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"teams-networks.read",
+			"teams-networks.write"
+		]
 	},
 	"GET /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}": {
 		"operationId": "zero-trust-networks-subnet-get-initial-resolved-ip",
@@ -5047,11 +5055,17 @@
 		"tags": [
 			"Zero Trust Subnets"
 		],
+		"x-api-token-group": [
+			"Cloudflare One Networks Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "network.subnets.initial-resolved-ip",
 		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "network.subnets.initial-resolved-ip",
-		"x-forge-method-name": "replace"
+		"x-forge-method-name": "replace",
+		"x-forge-oauth-scopes": [
+			"teams-networks.write"
+		]
 	}
 }

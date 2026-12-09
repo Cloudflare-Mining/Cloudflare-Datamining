@@ -236,6 +236,9 @@
 		"tags": [
 			"Endpoint Health Checks"
 		],
+		"x-api-token-group": [
+			"Magic Transit Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -247,7 +250,10 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "diagnostics.endpoint-healthchecks",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"magic-transit.write"
+		]
 	},
 	"GET /accounts/{account_id}/diagnostics/endpoint-healthchecks": {
 		"operationId": "diagnostics-endpoint-healthcheck-list",
@@ -1533,6 +1539,9 @@
 		"tags": [
 			"Endpoint Health Checks"
 		],
+		"x-api-token-group": [
+			"Magic Transit Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -1544,6 +1553,9 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "diagnostics.endpoint-healthchecks",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"magic-transit.write"
+		]
 	}
 }

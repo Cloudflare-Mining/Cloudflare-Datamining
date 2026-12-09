@@ -760,6 +760,9 @@
 		"tags": [
 			"Spend Policies"
 		],
+		"x-api-token-group": [
+			"Billing Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies",
 		"x-fern-sdk-method-name": "delete",
@@ -1508,6 +1511,15 @@
 		"tags": [
 			"Spend Policies"
 		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#billing:read"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies",
 		"x-fern-sdk-method-name": "list",
@@ -2273,6 +2285,10 @@
 		"tags": [
 			"Spend Policies"
 		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies",
 		"x-fern-sdk-method-name": "get",
@@ -2974,6 +2990,10 @@
 		],
 		"tags": [
 			"Spend Policies"
+		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
 		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies.audit",
@@ -4000,6 +4020,10 @@
 		"tags": [
 			"Spend Policies"
 		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies.activity",
 		"x-fern-sdk-method-name": "list",
@@ -4936,6 +4960,14 @@
 		"tags": [
 			"Spend Policies"
 		],
+		"x-api-token-group": [
+			"Billing Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#billing:edit"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies",
 		"x-fern-sdk-method-name": "create",
@@ -6002,6 +6034,9 @@
 		],
 		"tags": [
 			"Spend Policies"
+		],
+		"x-api-token-group": [
+			"Billing Write"
 		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "billing.spend-policies",

@@ -12609,8 +12609,7 @@
 			"AI Search Instances"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Run"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -12630,8 +12629,7 @@
 		"x-forge-group-name": "ai-search",
 		"x-forge-method-name": "chat-completions",
 		"x-forge-oauth-scopes": [
-			"rag.write",
-			"ai-search.write"
+			"ai-search.run"
 		],
 		"x-forge-params": {
 			"id": {
@@ -13571,8 +13569,7 @@
 			"AI Search Instances"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Run"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -13592,8 +13589,7 @@
 		"x-forge-group-name": "ai-search",
 		"x-forge-method-name": "search",
 		"x-forge-oauth-scopes": [
-			"rag.write",
-			"ai-search.write"
+			"ai-search.run"
 		],
 		"x-forge-params": {
 			"id": {

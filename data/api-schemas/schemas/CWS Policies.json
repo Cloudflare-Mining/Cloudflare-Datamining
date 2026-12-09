@@ -1302,12 +1302,20 @@
 		"tags": [
 			"CWS Policies"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write",
+			"Cloud Workload Security Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.policies",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.policies",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"cws.read",
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/cws/policies/{policy_id}": {
@@ -1935,12 +1943,20 @@
 		"tags": [
 			"CWS Policies"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write",
+			"Cloud Workload Security Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.policies",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.policies",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cws.read",
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/cws/policies": {
@@ -2793,12 +2809,18 @@
 		"tags": [
 			"CWS Policies"
 		],
+		"x-api-token-group": [
+			"Cloud Workload Security Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.cws.policies",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.cws.policies",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cws.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/cws/policies/{policy_id}": {

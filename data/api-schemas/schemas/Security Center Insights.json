@@ -5322,9 +5322,17 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /accounts/{account_id}/security-center/insights/{issue_id}/context": {
@@ -5582,12 +5590,20 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "security-insights.context",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "security-insights.context",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		]
 	},
 	"GET /accounts/{account_id}/security-center/insights/class": {
 		"operationId": "get-security-center-insight-counts-by-class",
@@ -6050,9 +6066,17 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /accounts/{account_id}/security-center/insights/partner-count": {
@@ -6323,9 +6347,17 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /accounts/{account_id}/security-center/insights/severity": {
@@ -6789,9 +6821,17 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /accounts/{account_id}/security-center/insights/type": {
@@ -7255,9 +7295,17 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /accounts/{account_id}/security-center/state": {
@@ -7525,12 +7573,20 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write",
+			"Account Security Center Insights Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "security-insights.state",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "security-insights.state",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.read",
+			"account-security-center-insights.write"
+		]
 	},
 	"GET /zones/{zone_id}/security-center/insights": {
 		"operationId": "get-zone-security-center-insights",
@@ -10449,9 +10505,15 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.write"
+		],
 		"x-forge-skip": true
 	},
 	"PATCH /zones/{zone_id}/security-center/insights/{issue_id}/classification": {
@@ -10735,9 +10797,15 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"zone-settings.write"
+		],
 		"x-forge-skip": true
 	},
 	"PUT /{account_or_zone}/{account_or_zone_id}/security-center/insights/{issue_id}/dismiss": {
@@ -11584,9 +11652,15 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-forge-availability": "generally-available",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.write"
+		],
 		"x-forge-params": {
 			"dismiss": {
 				"default": null
@@ -11879,12 +11953,18 @@
 		"tags": [
 			"Security Center Insights"
 		],
+		"x-api-token-group": [
+			"Account Security Center Insights Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "security-insights.state",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "security-insights.state",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"account-security-center-insights.write"
+		]
 	},
 	"PUT /zones/{zone_id}/security-center/insights/{issue_id}/dismiss": {
 		"operationId": "archive-zone-security-center-insight",

@@ -2032,27 +2032,56 @@
 														"x-auditable": true
 													},
 													"settings": {
+														"description": "Delivery and message retention settings for the queue.",
 														"type": "object",
-														"properties": {
-															"delivery_delay": {
-																"description": "Number of seconds to delay delivery of all messages to consumers.",
-																"type": "number",
-																"example": 5,
-																"x-auditable": true
-															},
-															"delivery_paused": {
-																"description": "Indicates if message delivery to consumers is currently paused.",
-																"type": "boolean",
-																"example": true,
-																"x-auditable": true
-															},
-															"message_retention_period": {
-																"description": "Number of seconds after which an unconsumed message will be delayed.",
-																"type": "number",
-																"example": 345600,
-																"x-auditable": true
+														"allOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"delivery_delay": {
+																		"type": "integer",
+																		"allOf": [
+																			{
+																				"description": "Number of seconds to delay delivery of all messages to consumers.",
+																				"type": "integer",
+																				"example": 5,
+																				"maximum": 86400,
+																				"minimum": 0,
+																				"x-auditable": true
+																			}
+																		],
+																		"x-stainless-terraform-configurability": "computed_optional"
+																	},
+																	"delivery_paused": {
+																		"type": "boolean",
+																		"allOf": [
+																			{
+																				"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																				"type": "boolean",
+																				"example": false,
+																				"x-auditable": true
+																			}
+																		],
+																		"x-stainless-terraform-configurability": "computed_optional"
+																	},
+																	"message_retention_period": {
+																		"type": "integer",
+																		"allOf": [
+																			{
+																				"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																				"type": "integer",
+																				"example": 345600,
+																				"maximum": 1209600,
+																				"minimum": 60,
+																				"x-auditable": true
+																			}
+																		],
+																		"x-stainless-terraform-configurability": "computed_optional"
+																	}
+																}
 															}
-														}
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													}
 												}
 											}
@@ -2531,27 +2560,56 @@
 													"x-auditable": true
 												},
 												"settings": {
+													"description": "Delivery and message retention settings for the queue.",
 													"type": "object",
-													"properties": {
-														"delivery_delay": {
-															"description": "Number of seconds to delay delivery of all messages to consumers.",
-															"type": "number",
-															"example": 5,
-															"x-auditable": true
-														},
-														"delivery_paused": {
-															"description": "Indicates if message delivery to consumers is currently paused.",
-															"type": "boolean",
-															"example": true,
-															"x-auditable": true
-														},
-														"message_retention_period": {
-															"description": "Number of seconds after which an unconsumed message will be delayed.",
-															"type": "number",
-															"example": 345600,
-															"x-auditable": true
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"delivery_delay": {
+																	"type": "integer",
+																	"allOf": [
+																		{
+																			"description": "Number of seconds to delay delivery of all messages to consumers.",
+																			"type": "integer",
+																			"example": 5,
+																			"maximum": 86400,
+																			"minimum": 0,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"delivery_paused": {
+																	"type": "boolean",
+																	"allOf": [
+																		{
+																			"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																			"type": "boolean",
+																			"example": false,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"message_retention_period": {
+																	"type": "integer",
+																	"allOf": [
+																		{
+																			"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																			"type": "integer",
+																			"example": 345600,
+																			"maximum": 1209600,
+																			"minimum": 60,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																}
+															}
 														}
-													}
+													],
+													"x-stainless-terraform-configurability": "computed_optional"
 												}
 											}
 										}
@@ -3634,6 +3692,11 @@
 			"Workers Scripts Write",
 			"Workers Scripts Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.edge.worker.queue.read"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "queues.metrics",
 		"x-fern-sdk-method-name": "get",
@@ -4678,27 +4741,56 @@
 								"x-auditable": true
 							},
 							"settings": {
+								"description": "Delivery and message retention settings for the queue.",
 								"type": "object",
-								"properties": {
-									"delivery_delay": {
-										"description": "Number of seconds to delay delivery of all messages to consumers.",
-										"type": "number",
-										"example": 5,
-										"x-auditable": true
-									},
-									"delivery_paused": {
-										"description": "Indicates if message delivery to consumers is currently paused.",
-										"type": "boolean",
-										"example": true,
-										"x-auditable": true
-									},
-									"message_retention_period": {
-										"description": "Number of seconds after which an unconsumed message will be delayed.",
-										"type": "number",
-										"example": 345600,
-										"x-auditable": true
+								"allOf": [
+									{
+										"type": "object",
+										"properties": {
+											"delivery_delay": {
+												"type": "integer",
+												"allOf": [
+													{
+														"description": "Number of seconds to delay delivery of all messages to consumers.",
+														"type": "integer",
+														"example": 5,
+														"maximum": 86400,
+														"minimum": 0,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"delivery_paused": {
+												"type": "boolean",
+												"allOf": [
+													{
+														"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+														"type": "boolean",
+														"example": false,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"message_retention_period": {
+												"type": "integer",
+												"allOf": [
+													{
+														"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+														"type": "integer",
+														"example": 345600,
+														"maximum": 1209600,
+														"minimum": 60,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											}
+										}
 									}
-								}
+								],
+								"x-stainless-terraform-configurability": "computed_optional"
 							}
 						}
 					}
@@ -5009,27 +5101,56 @@
 															"x-auditable": true
 														},
 														"settings": {
+															"description": "Delivery and message retention settings for the queue.",
 															"type": "object",
-															"properties": {
-																"delivery_delay": {
-																	"description": "Number of seconds to delay delivery of all messages to consumers.",
-																	"type": "number",
-																	"example": 5,
-																	"x-auditable": true
-																},
-																"delivery_paused": {
-																	"description": "Indicates if message delivery to consumers is currently paused.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"message_retention_period": {
-																	"description": "Number of seconds after which an unconsumed message will be delayed.",
-																	"type": "number",
-																	"example": 345600,
-																	"x-auditable": true
+															"allOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"delivery_delay": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to delay delivery of all messages to consumers.",
+																					"type": "integer",
+																					"example": 5,
+																					"maximum": 86400,
+																					"minimum": 0,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"delivery_paused": {
+																			"type": "boolean",
+																			"allOf": [
+																				{
+																					"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																					"type": "boolean",
+																					"example": false,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"message_retention_period": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																					"type": "integer",
+																					"example": 345600,
+																					"maximum": 1209600,
+																					"minimum": 60,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		}
+																	}
 																}
-															}
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														}
 													}
 												}
@@ -5894,20 +6015,47 @@
 								"type": "object",
 								"properties": {
 									"delivery_delay": {
-										"description": "Number of seconds to delay delivery of all messages to consumers.",
 										"type": "integer",
-										"example": 5,
-										"maximum": 86400,
-										"minimum": 0
+										"allOf": [
+											{
+												"description": "Number of seconds to delay delivery of all messages to consumers.",
+												"type": "integer",
+												"example": 5,
+												"maximum": 86400,
+												"minimum": 0,
+												"x-auditable": true
+											}
+										],
+										"x-stainless-terraform-configurability": "computed_optional"
+									},
+									"delivery_paused": {
+										"type": "boolean",
+										"allOf": [
+											{
+												"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+												"type": "boolean",
+												"example": false,
+												"x-auditable": true
+											}
+										],
+										"x-stainless-terraform-configurability": "computed_optional"
 									},
 									"message_retention_period": {
-										"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
 										"type": "integer",
-										"example": 3600,
-										"maximum": 1209600,
-										"minimum": 60
+										"allOf": [
+											{
+												"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+												"type": "integer",
+												"example": 345600,
+												"maximum": 1209600,
+												"minimum": 60,
+												"x-auditable": true
+											}
+										],
+										"x-stainless-terraform-configurability": "computed_optional"
 									}
-								}
+								},
+								"x-stainless-terraform-configurability": "computed_optional"
 							}
 						},
 						"required": [
@@ -6218,27 +6366,56 @@
 													"x-auditable": true
 												},
 												"settings": {
+													"description": "Delivery and message retention settings for the queue.",
 													"type": "object",
-													"properties": {
-														"delivery_delay": {
-															"description": "Number of seconds to delay delivery of all messages to consumers.",
-															"type": "number",
-															"example": 5,
-															"x-auditable": true
-														},
-														"delivery_paused": {
-															"description": "Indicates if message delivery to consumers is currently paused.",
-															"type": "boolean",
-															"example": true,
-															"x-auditable": true
-														},
-														"message_retention_period": {
-															"description": "Number of seconds after which an unconsumed message will be delayed.",
-															"type": "number",
-															"example": 345600,
-															"x-auditable": true
+													"allOf": [
+														{
+															"type": "object",
+															"properties": {
+																"delivery_delay": {
+																	"type": "integer",
+																	"allOf": [
+																		{
+																			"description": "Number of seconds to delay delivery of all messages to consumers.",
+																			"type": "integer",
+																			"example": 5,
+																			"maximum": 86400,
+																			"minimum": 0,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"delivery_paused": {
+																	"type": "boolean",
+																	"allOf": [
+																		{
+																			"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																			"type": "boolean",
+																			"example": false,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"message_retention_period": {
+																	"type": "integer",
+																	"allOf": [
+																		{
+																			"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																			"type": "integer",
+																			"example": 345600,
+																			"maximum": 1209600,
+																			"minimum": 60,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																}
+															}
 														}
-													}
+													],
+													"x-stainless-terraform-configurability": "computed_optional"
 												}
 											}
 										}
@@ -8145,6 +8322,11 @@
 			"Workers Scripts Read"
 		],
 		"x-auditable": false,
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.edge.worker.queue.peek"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "queues.messages",
 		"x-fern-sdk-method-name": "peek",
@@ -8404,7 +8586,6 @@
 			"Workers Editor",
 			"Workers Content Read-Only",
 			"Workers Admin",
-			"Queues Metadata Read",
 			"Queues Write",
 			"Queues Read",
 			"Workers Scripts Write",
@@ -8424,7 +8605,6 @@
 		"x-forge-group-name": "queues.messages",
 		"x-forge-method-name": "preview",
 		"x-forge-oauth-scopes": [
-			"queues.metadata_read",
 			"queues.read",
 			"queues.write",
 			"workers-scripts.read",
@@ -9229,6 +9409,11 @@
 			"Workers Scripts Write"
 		],
 		"x-auditable": false,
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.edge.worker.queue.ack"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "queues.messages",
 		"x-fern-sdk-method-name": "purge",
@@ -9596,27 +9781,56 @@
 															"x-auditable": true
 														},
 														"settings": {
+															"description": "Delivery and message retention settings for the queue.",
 															"type": "object",
-															"properties": {
-																"delivery_delay": {
-																	"description": "Number of seconds to delay delivery of all messages to consumers.",
-																	"type": "number",
-																	"example": 5,
-																	"x-auditable": true
-																},
-																"delivery_paused": {
-																	"description": "Indicates if message delivery to consumers is currently paused.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"message_retention_period": {
-																	"description": "Number of seconds after which an unconsumed message will be delayed.",
-																	"type": "number",
-																	"example": 345600,
-																	"x-auditable": true
+															"allOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"delivery_delay": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to delay delivery of all messages to consumers.",
+																					"type": "integer",
+																					"example": 5,
+																					"maximum": 86400,
+																					"minimum": 0,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"delivery_paused": {
+																			"type": "boolean",
+																			"allOf": [
+																				{
+																					"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																					"type": "boolean",
+																					"example": false,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"message_retention_period": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																					"type": "integer",
+																					"example": 345600,
+																					"maximum": 1209600,
+																					"minimum": 60,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		}
+																	}
 																}
-															}
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														}
 													}
 												}
@@ -10000,27 +10214,56 @@
 								"x-auditable": true
 							},
 							"settings": {
+								"description": "Delivery and message retention settings for the queue.",
 								"type": "object",
-								"properties": {
-									"delivery_delay": {
-										"description": "Number of seconds to delay delivery of all messages to consumers.",
-										"type": "number",
-										"example": 5,
-										"x-auditable": true
-									},
-									"delivery_paused": {
-										"description": "Indicates if message delivery to consumers is currently paused.",
-										"type": "boolean",
-										"example": true,
-										"x-auditable": true
-									},
-									"message_retention_period": {
-										"description": "Number of seconds after which an unconsumed message will be delayed.",
-										"type": "number",
-										"example": 345600,
-										"x-auditable": true
+								"allOf": [
+									{
+										"type": "object",
+										"properties": {
+											"delivery_delay": {
+												"type": "integer",
+												"allOf": [
+													{
+														"description": "Number of seconds to delay delivery of all messages to consumers.",
+														"type": "integer",
+														"example": 5,
+														"maximum": 86400,
+														"minimum": 0,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"delivery_paused": {
+												"type": "boolean",
+												"allOf": [
+													{
+														"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+														"type": "boolean",
+														"example": false,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"message_retention_period": {
+												"type": "integer",
+												"allOf": [
+													{
+														"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+														"type": "integer",
+														"example": 345600,
+														"maximum": 1209600,
+														"minimum": 60,
+														"x-auditable": true
+													}
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											}
+										}
 									}
-								}
+								],
+								"x-stainless-terraform-configurability": "computed_optional"
 							}
 						}
 					}
@@ -10331,27 +10574,56 @@
 															"x-auditable": true
 														},
 														"settings": {
+															"description": "Delivery and message retention settings for the queue.",
 															"type": "object",
-															"properties": {
-																"delivery_delay": {
-																	"description": "Number of seconds to delay delivery of all messages to consumers.",
-																	"type": "number",
-																	"example": 5,
-																	"x-auditable": true
-																},
-																"delivery_paused": {
-																	"description": "Indicates if message delivery to consumers is currently paused.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"message_retention_period": {
-																	"description": "Number of seconds after which an unconsumed message will be delayed.",
-																	"type": "number",
-																	"example": 345600,
-																	"x-auditable": true
+															"allOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"delivery_delay": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to delay delivery of all messages to consumers.",
+																					"type": "integer",
+																					"example": 5,
+																					"maximum": 86400,
+																					"minimum": 0,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"delivery_paused": {
+																			"type": "boolean",
+																			"allOf": [
+																				{
+																					"description": "Indicates if this queue will attempt delivery of messages to any attached consumers.",
+																					"type": "boolean",
+																					"example": false,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"message_retention_period": {
+																			"type": "integer",
+																			"allOf": [
+																				{
+																					"description": "Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.",
+																					"type": "integer",
+																					"example": 345600,
+																					"maximum": 1209600,
+																					"minimum": 60,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		}
+																	}
 																}
-															}
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														}
 													}
 												}

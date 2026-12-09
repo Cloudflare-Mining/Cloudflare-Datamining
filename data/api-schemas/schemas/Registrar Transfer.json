@@ -502,12 +502,20 @@
 		"tags": [
 			"Registrar Transfer"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "get-transfer-status",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "get-transfer-status"
+		"x-forge-method-name": "get-transfer-status",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"POST /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in": {
 		"operationId": "registrar-domain-transfer-in-create",

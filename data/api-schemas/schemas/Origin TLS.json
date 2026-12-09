@@ -286,6 +286,15 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write",
+			"Zone Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -297,7 +306,11 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zones.origin-tls-compliance-modes",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"zone.write",
+			"zone-settings.write"
+		]
 	},
 	"GET /zones/{zone_id}/settings/auto_origin_tls_kex": {
 		"operationId": "ssl-detector-auto-origin-tls-kex-get-enrollment",
@@ -575,6 +588,23 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Workers Metadata Read-Only",
+			"Workers Editor",
+			"Workers Content Read-Only",
+			"Workers Admin",
+			"Zone Settings Write",
+			"Zone Settings Read",
+			"Workers Routes Write",
+			"Workers Routes Read",
+			"SSL and Certificates Write",
+			"SSL and Certificates Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -586,7 +616,19 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ssl.auto-origin-tls-kex",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"ssl-and-certificates.read",
+			"workers-routes.read",
+			"zone-settings.read",
+			"ssl-and-certificates.write",
+			"workers-scripts.content_read",
+			"workers-scripts.metadata_read",
+			"workers-routes.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin",
+			"zone-settings.write"
+		]
 	},
 	"GET /zones/{zone_id}/settings/origin_tls_compliance_modes": {
 		"operationId": "zone-cache-settings-get-origin-tls-compliance-modes-setting",
@@ -909,6 +951,17 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write",
+			"Zone Settings Read",
+			"Zone Read",
+			"Zone Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -920,7 +973,13 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zones.origin-tls-compliance-modes",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"zone.read",
+			"zone.write",
+			"zone-settings.read",
+			"zone-settings.write"
+		]
 	},
 	"PATCH /zones/{zone_id}/settings/auto_origin_tls_kex": {
 		"operationId": "ssl-detector-auto-origin-tls-kex-patch-enrollment",
@@ -1219,6 +1278,17 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write",
+			"Workers Routes Write",
+			"SSL and Certificates Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:read",
+				"#zone_settings:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -1230,7 +1300,12 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ssl.auto-origin-tls-kex",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"ssl-and-certificates.write",
+			"workers-routes.write",
+			"zone-settings.write"
+		]
 	},
 	"PATCH /zones/{zone_id}/settings/origin_tls_compliance_modes": {
 		"operationId": "zone-cache-settings-change-origin-tls-compliance-modes-setting",
@@ -1584,6 +1659,15 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write",
+			"Zone Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -1595,7 +1679,11 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zones.origin-tls-compliance-modes",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"zone.write",
+			"zone-settings.write"
+		]
 	},
 	"PUT /zones/{zone_id}/settings/origin_tls_compliance_modes": {
 		"operationId": "zone-cache-settings-replace-origin-tls-compliance-modes-setting",
@@ -1949,6 +2037,15 @@
 		"tags": [
 			"Origin TLS"
 		],
+		"x-api-token-group": [
+			"Zone Settings Write",
+			"Zone Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#zone_settings:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -1960,6 +2057,10 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zones.origin-tls-compliance-modes",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"zone.write",
+			"zone-settings.write"
+		]
 	}
 }

@@ -169,7 +169,6 @@
 			"AI Gateway Provider Configs"
 		],
 		"x-api-token-group": [
-			"Secrets Store Write",
 			"AI Gateway Write"
 		],
 		"x-cfPermissionsRequired": {
@@ -190,7 +189,6 @@
 		"x-forge-group-name": "ai-gateway.gateways.providers",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
-			"secrets-store.write",
 			"aig.write"
 		],
 		"x-forge-require-confirmation": "This deletes the stored provider key and its Secrets Store secret. Requests that rely on this key will stop authenticating with it."
@@ -378,6 +376,10 @@
 		"tags": [
 			"AI Gateway Provider Configs"
 		],
+		"x-api-token-group": [
+			"AI Gateway Write",
+			"AI Gateway Read"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.aig"
@@ -394,7 +396,11 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-gateway.gateways.providers",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"aig.read",
+			"aig.write"
+		]
 	},
 	"GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}": {
 		"operationId": "aig-config-fetch-providers",
@@ -565,6 +571,10 @@
 		"tags": [
 			"AI Gateway Provider Configs"
 		],
+		"x-api-token-group": [
+			"AI Gateway Write",
+			"AI Gateway Read"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.aig"
@@ -581,7 +591,11 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai-gateway.gateways.providers",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"aig.read",
+			"aig.write"
+		]
 	},
 	"POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs": {
 		"operationId": "aig-config-create-providers",
@@ -795,7 +809,6 @@
 			"AI Gateway Provider Configs"
 		],
 		"x-api-token-group": [
-			"Secrets Store Write",
 			"AI Gateway Write"
 		],
 		"x-cfPermissionsRequired": {
@@ -816,7 +829,6 @@
 		"x-forge-group-name": "ai-gateway.gateways.providers",
 		"x-forge-method-name": "create",
 		"x-forge-oauth-scopes": [
-			"secrets-store.write",
 			"aig.write"
 		]
 	},
@@ -1061,7 +1073,6 @@
 			"AI Gateway Provider Configs"
 		],
 		"x-api-token-group": [
-			"Secrets Store Write",
 			"AI Gateway Write"
 		],
 		"x-cfPermissionsRequired": {
@@ -1082,7 +1093,6 @@
 		"x-forge-group-name": "ai-gateway.gateways.providers",
 		"x-forge-method-name": "test",
 		"x-forge-oauth-scopes": [
-			"secrets-store.write",
 			"aig.write"
 		]
 	},
@@ -1324,7 +1334,6 @@
 			"AI Gateway Provider Configs"
 		],
 		"x-api-token-group": [
-			"Secrets Store Write",
 			"AI Gateway Write"
 		],
 		"x-cfPermissionsRequired": {
@@ -1345,7 +1354,6 @@
 		"x-forge-group-name": "ai-gateway.gateways.providers",
 		"x-forge-method-name": "update",
 		"x-forge-oauth-scopes": [
-			"secrets-store.write",
 			"aig.write"
 		]
 	}

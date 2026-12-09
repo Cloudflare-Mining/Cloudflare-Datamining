@@ -942,6 +942,14 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.delete"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -951,6 +959,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -1389,6 +1400,14 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.delete"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -1398,6 +1417,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -9200,6 +9222,15 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.list"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -9209,6 +9240,10 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -9607,6 +9642,15 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -9619,6 +9663,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "tags.keys",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/tags/resources": {
@@ -13590,6 +13638,15 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -13602,6 +13659,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "tags.resources",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/tags/summary": {
@@ -14032,6 +14093,10 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -14044,6 +14109,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "tags.summary",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/tags/values/{tag_key}": {
@@ -14509,6 +14578,15 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.list"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -14521,6 +14599,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "tags.values",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /zones/{zone_id}/tags": {
@@ -18386,6 +18468,15 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.list"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -18395,6 +18486,10 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -26675,6 +26770,14 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.update"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -26684,6 +26787,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -30764,6 +30870,14 @@
 		"tags": [
 			"Resource Tagging"
 		],
+		"x-api-token-group": [
+			"Tag Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#com.cloudflare.api.account.tag.update"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -30773,6 +30887,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"tag.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	}

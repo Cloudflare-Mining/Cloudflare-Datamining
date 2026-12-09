@@ -342,6 +342,12 @@
 			"Precursor Write",
 			"Precursor Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.zone.precursor.update",
+				"com.cloudflare.api.account.zone.precursor.read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -841,6 +847,11 @@
 		"x-api-token-group": [
 			"Precursor Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.zone.precursor.update"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,

@@ -12636,7 +12636,12 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "workers",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	},
 	"POST /accounts/{account_id}/builds/workers": {
 		"operationId": "createWorkerBuild",

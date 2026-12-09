@@ -268,17 +268,6 @@
 		"tags": [
 			"SSL/TLS Mode Recommendation"
 		],
-		"x-api-token-group": [
-			"Zone Settings Write",
-			"Zone Settings Read",
-			"SSL and Certificates Write",
-			"SSL and Certificates Read"
-		],
-		"x-cfPermissionsRequired": {
-			"enum": [
-				"#ssl:read"
-			]
-		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -291,12 +280,6 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ssl.recommendations",
 		"x-forge-method-name": "get",
-		"x-forge-oauth-scopes": [
-			"ssl-and-certificates.read",
-			"zone-settings.read",
-			"ssl-and-certificates.write",
-			"zone-settings.write"
-		],
 		"x-stainless-deprecation-message": "SSL/TLS Recommender has been decommissioned in favor of Automatic SSL/TLS"
 	}
 }

@@ -292,8 +292,7 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -313,7 +312,6 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "delete",
 		"x-forge-oauth-scopes": [
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -761,11 +759,8 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Metadata Read",
 			"AI Search Write",
-			"AI Search Read",
-			"Auto Rag Write",
-			"Auto Rag Read"
+			"AI Search Read"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -785,10 +780,7 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"ai-search.metadata_read",
-			"rag.read",
 			"ai-search.read",
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -1075,11 +1067,8 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Metadata Read",
 			"AI Search Write",
-			"AI Search Read",
-			"Auto Rag Write",
-			"Auto Rag Read"
+			"AI Search Read"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1099,10 +1088,7 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"ai-search.metadata_read",
-			"rag.read",
 			"ai-search.read",
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -1435,11 +1421,8 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Metadata Read",
 			"AI Search Write",
-			"AI Search Read",
-			"Auto Rag Write",
-			"Auto Rag Read"
+			"AI Search Read"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1459,10 +1442,7 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "chunks",
 		"x-forge-oauth-scopes": [
-			"ai-search.metadata_read",
-			"rag.read",
 			"ai-search.read",
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -1799,11 +1779,8 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Metadata Read",
 			"AI Search Write",
-			"AI Search Read",
-			"Auto Rag Write",
-			"Auto Rag Read"
+			"AI Search Read"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1823,10 +1800,7 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "download",
 		"x-forge-oauth-scopes": [
-			"ai-search.metadata_read",
-			"rag.read",
 			"ai-search.read",
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -2141,11 +2115,8 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Metadata Read",
 			"AI Search Write",
-			"AI Search Read",
-			"Auto Rag Write",
-			"Auto Rag Read"
+			"AI Search Read"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -2165,10 +2136,7 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "logs",
 		"x-forge-oauth-scopes": [
-			"ai-search.metadata_read",
-			"rag.read",
 			"ai-search.read",
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -2623,8 +2591,7 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -2644,7 +2611,6 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "sync",
 		"x-forge-oauth-scopes": [
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -3367,8 +3333,7 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -3388,7 +3353,6 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "upload",
 		"x-forge-oauth-scopes": [
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {
@@ -3870,8 +3834,7 @@
 			"AI Search Instances Items"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -3891,7 +3854,6 @@
 		"x-forge-group-name": "ai-search.items",
 		"x-forge-method-name": "upsert",
 		"x-forge-oauth-scopes": [
-			"rag.write",
 			"ai-search.write"
 		],
 		"x-forge-params": {

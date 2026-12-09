@@ -637,12 +637,20 @@
 		"tags": [
 			"Domain Discovery"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "search",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "search"
+		"x-forge-method-name": "search",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar/domain-search": {
 		"operationId": "registrar-domain-discovery-search",
@@ -1282,12 +1290,20 @@
 		"tags": [
 			"Domain Discovery"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "search",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "search"
+		"x-forge-method-name": "search",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"POST /accounts/{account_id}/registrar-sandbox/domain-check": {
 		"operationId": "sandbox-registrar-domain-discovery-check",
@@ -1948,12 +1964,20 @@
 		"tags": [
 			"Domain Discovery"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "check",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
 		"x-forge-method-name": "check",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		],
 		"x-forge-params": {
 			"domains": {
 				"positional": true
@@ -2619,12 +2643,20 @@
 		"tags": [
 			"Domain Discovery"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "check",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
 		"x-forge-method-name": "check",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		],
 		"x-forge-params": {
 			"domains": {
 				"positional": true
@@ -3571,11 +3603,19 @@
 		"tags": [
 			"Domain Discovery"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "transfer-check",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "transfer-check"
+		"x-forge-method-name": "transfer-check",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	}
 }

@@ -1184,12 +1184,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "list-profiles",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "list-profiles"
+		"x-forge-method-name": "list-profiles",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories": {
 		"operationId": "agent-memory-memory-list",
@@ -1568,12 +1574,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "list-memories",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "list-memories"
+		"x-forge-method-name": "list-memories",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}": {
 		"operationId": "agent-memory-memory-get",
@@ -1900,12 +1912,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "get-memory",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "get-memory"
+		"x-forge-method-name": "get-memory",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/ingest": {
 		"operationId": "agent-memory-ingest",
@@ -2221,12 +2239,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "ingest",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "ingest"
+		"x-forge-method-name": "ingest",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/recall": {
 		"operationId": "agent-memory-recall",
@@ -2583,12 +2607,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "recall",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "recall"
+		"x-forge-method-name": "recall",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/remember": {
 		"operationId": "agent-memory-remember",
@@ -2929,12 +2959,18 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "remember",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "remember"
+		"x-forge-method-name": "remember",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	},
 	"POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary": {
 		"operationId": "agent-memory-summary",
@@ -3221,11 +3257,17 @@
 		"tags": [
 			"Memory"
 		],
+		"x-api-token-group": [
+			"Agent Memory Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "agent-memory",
 		"x-fern-sdk-method-name": "summary",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "agent-memory",
-		"x-forge-method-name": "summary"
+		"x-forge-method-name": "summary",
+		"x-forge-oauth-scopes": [
+			"agent-memory.write"
+		]
 	}
 }

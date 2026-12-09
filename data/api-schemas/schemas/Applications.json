@@ -1228,6 +1228,10 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"resource-library.write",
+			"teams.write"
+		],
 		"x-forge-require-confirmation": "This operation deletes the custom application and all of its versions. This action cannot be undone."
 	},
 	"GET /accounts/{account_id}/containers/applications": {
@@ -4522,12 +4526,24 @@
 		"tags": [
 			"Applications"
 		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.casb.applications",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.casb.applications",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/one/applications/{application_id}": {
@@ -4933,12 +4949,24 @@
 		"tags": [
 			"Applications"
 		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.casb.applications",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.casb.applications",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/one/applications/{application_id}/auth-methods": {
@@ -5215,12 +5243,24 @@
 		"tags": [
 			"Applications"
 		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.casb.applications.auth-methods",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.casb.applications.auth-methods",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/one/applications/{application_id}/setup-flows": {
@@ -5748,6 +5788,12 @@
 		"tags": [
 			"Applications"
 		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-ignore": true,
 		"x-fern-sdk-group-name": "zero-trust.casb.applications.setup-flows",
@@ -5755,6 +5801,12 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.casb.applications.setup-flows",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
 		"x-forge-skip": true,
 		"x-stability": "beta"
 	},
@@ -6638,7 +6690,13 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"resource-library.read",
+			"resource-library.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/resource-library/applications/{id}": {
 		"operationId": "getResourceLibraryApplicationById",
@@ -7190,7 +7248,13 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"resource-library.read",
+			"resource-library.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/resource-library/applications/{id}/references": {
 		"operationId": "getResourceLibraryApplicationReferences",
@@ -7716,7 +7780,13 @@
 		"x-fern-sdk-method-name": "references",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "references"
+		"x-forge-method-name": "references",
+		"x-forge-oauth-scopes": [
+			"resource-library.read",
+			"resource-library.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"PATCH /accounts/{account_id}/containers/applications/{application_id}": {
 		"operationId": "modifyApplication",
@@ -9924,7 +9994,11 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"resource-library.write",
+			"teams.write"
+		]
 	},
 	"POST /accounts/{account_id}/containers/applications": {
 		"operationId": "createApplication",
@@ -12491,7 +12565,11 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"resource-library.write",
+			"teams.write"
+		]
 	},
 	"POST /accounts/{account_id}/resource-library/applications/lookup": {
 		"operationId": "lookupResourceLibraryApplications",
@@ -13348,7 +13426,13 @@
 		"x-fern-sdk-method-name": "lookup",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "accounts.applications",
-		"x-forge-method-name": "lookup"
+		"x-forge-method-name": "lookup",
+		"x-forge-oauth-scopes": [
+			"resource-library.read",
+			"resource-library.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"PUT /accounts/{account_id}/resource-library/applications/{id}/tags": {
 		"operationId": "setResourceLibraryApplicationTags",

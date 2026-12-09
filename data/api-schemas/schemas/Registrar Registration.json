@@ -700,12 +700,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}": {
 		"operationId": "sandbox-registrar-domain-registration-get",
@@ -1104,12 +1112,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/registration-status": {
 		"operationId": "sandbox-registrar-domain-registration-get-status",
@@ -1622,12 +1638,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "get-registration-status",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "get-registration-status"
+		"x-forge-method-name": "get-registration-status",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status": {
 		"operationId": "sandbox-registrar-domain-registration-get-update-status",
@@ -2089,12 +2113,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Read",
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "get-update-status",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "get-update-status"
+		"x-forge-method-name": "get-update-status",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.read",
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar/registrations": {
 		"operationId": "registrar-domain-registration-list",
@@ -2797,12 +2829,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar/registrations/{domain_name}": {
 		"operationId": "registrar-domain-registration-get",
@@ -3201,12 +3241,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar/registrations/{domain_name}/registration-status": {
 		"operationId": "registrar-domain-registration-get-status",
@@ -3719,12 +3767,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "get-registration-status",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "get-registration-status"
+		"x-forge-method-name": "get-registration-status",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"GET /accounts/{account_id}/registrar/registrations/{domain_name}/update-status": {
 		"operationId": "registrar-domain-registration-get-update-status",
@@ -4186,12 +4242,20 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin",
+			"Registrar Domains Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "get-update-status",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "get-update-status"
+		"x-forge-method-name": "get-update-status",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.read",
+			"registrar-domains.admin"
+		]
 	},
 	"PATCH /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}": {
 		"operationId": "sandbox-registrar-domain-registration-update",
@@ -4923,12 +4987,18 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"PATCH /accounts/{account_id}/registrar/registrations/{domain_name}": {
 		"operationId": "registrar-domain-registration-update",
@@ -5660,12 +5730,18 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.admin"
+		]
 	},
 	"POST /accounts/{account_id}/registrar-sandbox/registrations": {
 		"operationId": "sandbox-registrar-domain-registration-create",
@@ -7041,12 +7117,18 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Sandbox Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar-sandbox.registrations",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar-sandbox.registrations",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"registrar-sandbox-domains.admin"
+		]
 	},
 	"POST /accounts/{account_id}/registrar/registrations": {
 		"operationId": "registrar-domain-registration-create",
@@ -8422,11 +8504,17 @@
 		"tags": [
 			"Registrar Registration"
 		],
+		"x-api-token-group": [
+			"Registrar Domains Admin"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "registrar.registrations",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "registrar.registrations",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"registrar-domains.admin"
+		]
 	}
 }

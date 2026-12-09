@@ -465,7 +465,10 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regional-services.prefix-bindings",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"dls.write"
+		]
 	},
 	"GET /accounts/{account_id}/dls/regional_services/prefix_bindings": {
 		"operationId": "publicListPrefixBindings",
@@ -989,7 +992,11 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regional-services.prefix-bindings",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"dls.read",
+			"dls.write"
+		]
 	},
 	"GET /accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}": {
 		"operationId": "publicGetPrefixBinding",
@@ -1499,7 +1506,11 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regional-services.prefix-bindings",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"dls.read",
+			"dls.write"
+		]
 	},
 	"PATCH /accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}": {
 		"operationId": "publicPatchPrefixBinding",
@@ -2116,7 +2127,10 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regional-services.prefix-bindings",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"dls.write"
+		]
 	},
 	"POST /accounts/{account_id}/dls/regional_services/prefix_bindings": {
 		"operationId": "publicCreatePrefixBinding",
@@ -2736,6 +2750,9 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "dls.regional-services.prefix-bindings",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"dls.write"
+		]
 	}
 }

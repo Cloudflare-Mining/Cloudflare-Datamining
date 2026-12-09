@@ -86,12 +86,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "delete-all",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
 		"x-forge-method-name": "delete-all",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		],
 		"x-forge-require-confirmation": "Are you sure you want to delete all rules in this account?"
 	},
 	"DELETE /accounts/{account_id}/cloudforce-one/rules/{id}": {
@@ -285,12 +291,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"DELETE /accounts/{account_id}/cloudforce-one/rules/exemptions": {
 		"operationId": "cloudforce-one-remove-account-exemptions",
@@ -459,12 +471,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.exemptions",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.exemptions",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"DELETE /accounts/{account_id}/cloudforce-one/rules/structured/{id}": {
 		"operationId": "cloudforce-one-delete-email-rule",
@@ -640,12 +658,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules": {
 		"operationId": "cloudforce-one-list-rules",
@@ -990,12 +1014,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/{id}": {
 		"operationId": "cloudforce-one-get-rule",
@@ -1250,12 +1282,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/exemptions": {
 		"operationId": "cloudforce-one-get-exemptions",
@@ -1388,12 +1428,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.exemptions",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.exemptions",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/managed": {
 		"operationId": "cloudforce-one-get-managed-rules",
@@ -1493,12 +1541,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.managed",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.managed",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/search": {
 		"operationId": "cloudforce-one-search-rules",
@@ -1980,12 +2036,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "search",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "search"
+		"x-forge-method-name": "search",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/stats": {
 		"operationId": "cloudforce-one-get-rule-stats",
@@ -2071,12 +2135,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.stats",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.stats",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/structured": {
 		"operationId": "cloudforce-one-list-email-rules",
@@ -2343,12 +2415,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/structured/{id}": {
 		"operationId": "cloudforce-one-get-email-rule",
@@ -2603,12 +2683,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/structured/schema": {
 		"operationId": "cloudforce-one-get-email-rule-schema",
@@ -2874,12 +2962,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email.schema",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email.schema",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"GET /accounts/{account_id}/cloudforce-one/rules/tree": {
 		"operationId": "cloudforce-one-get-rule-tree",
@@ -2975,12 +3071,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.tree",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.tree",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules": {
 		"operationId": "cloudforce-one-create-rule",
@@ -3413,12 +3517,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/exemptions": {
 		"operationId": "cloudforce-one-add-account-exemptions",
@@ -3587,12 +3697,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.exemptions",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.exemptions",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/structured": {
 		"operationId": "cloudforce-one-create-email-rule",
@@ -4206,12 +4322,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/structured/{id}/test": {
 		"operationId": "cloudforce-one-test-email-rule",
@@ -4340,12 +4462,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "test",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "test"
+		"x-forge-method-name": "test",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/structured/approvals/{id}/resubmit": {
 		"operationId": "cloudforce-one-resubmit-email-rule-approval",
@@ -4864,12 +4992,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email.approvals",
 		"x-fern-sdk-method-name": "resubmit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email.approvals",
-		"x-forge-method-name": "resubmit"
+		"x-forge-method-name": "resubmit",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/structured/validate": {
 		"operationId": "cloudforce-one-validate-email-rule",
@@ -5297,12 +5431,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules.email",
 		"x-fern-sdk-method-name": "validate",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules.email",
-		"x-forge-method-name": "validate"
+		"x-forge-method-name": "validate",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"POST /accounts/{account_id}/cloudforce-one/rules/validate": {
 		"operationId": "cloudforce-one-validate-rule",
@@ -5417,12 +5557,20 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write",
+			"Cloudforce One Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "validate",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "validate"
+		"x-forge-method-name": "validate",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.read",
+			"cloudforce-one.write"
+		]
 	},
 	"PUT /accounts/{account_id}/cloudforce-one/rules/{id}": {
 		"operationId": "cloudforce-one-update-rule",
@@ -5833,12 +5981,18 @@
 		"tags": [
 			"Rules"
 		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "cloudforce-one.rules",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "cloudforce-one.rules",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		]
 	},
 	"PUT /accounts/{account_id}/cloudforce-one/rules/exemptions": {
 		"operationId": "cloudforce-one-update-account-exemptions",

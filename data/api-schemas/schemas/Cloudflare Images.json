@@ -1701,9 +1701,7 @@
 			"Cloudflare Images"
 		],
 		"x-api-token-group": [
-			"Images Metadata Read",
-			"Images Read",
-			"Images Write"
+			"Images Read"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "images",
@@ -1712,9 +1710,7 @@
 		"x-forge-group-name": "images",
 		"x-forge-method-name": "get-blob",
 		"x-forge-oauth-scopes": [
-			"images.metadata_read",
-			"images.read",
-			"images.write"
+			"images.read"
 		]
 	},
 	"GET /accounts/{account_id}/images/v1/stats": {

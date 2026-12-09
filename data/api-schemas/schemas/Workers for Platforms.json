@@ -6723,7 +6723,6 @@
 			"workers-scripts.read",
 			"workers-scripts.write",
 			"workers-scripts.content_read",
-			"workers-scripts.metadata_read",
 			"workers-scripts.edit",
 			"workers-scripts.admin"
 		]
@@ -23024,7 +23023,12 @@
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "workers-for-platforms.dispatch-namespaces.scripts.tags",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	},
 	"POST /accounts/{account_id}/workers/dispatch/namespaces": {
 		"operationId": "namespace-worker-create",
@@ -23715,7 +23719,11 @@
 		"x-fern-sdk-method-name": "create-session",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "workers-for-platforms.dispatch-namespaces.scripts.assets.upload",
-		"x-forge-method-name": "create-session"
+		"x-forge-method-name": "create-session",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.admin"
+		]
 	},
 	"PUT /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}": {
 		"operationId": "namespace-worker-put-namespace",

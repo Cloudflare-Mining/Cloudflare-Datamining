@@ -285,6 +285,11 @@
 		"x-api-token-group": [
 			"Account Settings Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.custom-ns-set.delete"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "dns.settings.account.nameserver-sets",
 		"x-fern-sdk-method-name": "delete",
@@ -875,6 +880,11 @@
 			"Account Settings Write",
 			"Account Settings Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.custom-ns-set.list"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "dns.settings.account.nameserver-sets",
 		"x-fern-sdk-method-name": "list",
@@ -1419,6 +1429,11 @@
 			"Account Settings Write",
 			"Account Settings Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.custom-ns-set.read"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "dns.settings.account.nameserver-sets",
 		"x-fern-sdk-method-name": "get",
@@ -1984,6 +1999,11 @@
 		"x-api-token-group": [
 			"Account Settings Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.custom-ns-set.update"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "dns.settings.account.nameserver-sets",
 		"x-fern-sdk-method-name": "edit",
@@ -2582,6 +2602,11 @@
 		"x-api-token-group": [
 			"Account Settings Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.custom-ns-set.create"
+			]
+		},
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "dns.settings.account.nameserver-sets",
 		"x-fern-sdk-method-name": "create",

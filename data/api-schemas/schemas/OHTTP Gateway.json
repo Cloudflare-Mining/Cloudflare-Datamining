@@ -520,6 +520,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "ohttp-gateway.enablement",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"workers-routes.write",
+			"zone-settings.write"
+		],
 		"x-forge-require-confirmation": "This operation disables OHTTP Gateway for the zone.",
 		"x-stability": "beta"
 	},
@@ -1037,6 +1041,16 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "ohttp-gateway.enablement",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-routes.read",
+			"zone-settings.read",
+			"workers-scripts.content_read",
+			"workers-scripts.metadata_read",
+			"workers-routes.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin",
+			"zone-settings.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /zones/{zone_id}/settings/ohttp-gateway": {
@@ -1560,6 +1574,10 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "ohttp-gateway.enablement",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"workers-routes.write",
+			"zone-settings.write"
+		],
 		"x-stability": "beta"
 	}
 }

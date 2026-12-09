@@ -559,6 +559,16 @@
 											"nullable": true,
 											"x-auditable": true
 										},
+										"secret_name_format": {
+											"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+											"type": "string",
+											"enum": [
+												"id",
+												"internal_id"
+											],
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed"
+										},
 										"spend_limits": {
 											"type": "object",
 											"nullable": true,
@@ -761,6 +771,7 @@
 										"collect_logs",
 										"cache_ttl",
 										"cache_invalidate_on_update",
+										"secret_name_format",
 										"created_at",
 										"modified_at"
 									]
@@ -1478,6 +1489,16 @@
 												"nullable": true,
 												"x-auditable": true
 											},
+											"secret_name_format": {
+												"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+												"type": "string",
+												"enum": [
+													"id",
+													"internal_id"
+												],
+												"x-auditable": true,
+												"x-stainless-terraform-configurability": "computed"
+											},
 											"spend_limits": {
 												"type": "object",
 												"nullable": true,
@@ -1680,6 +1701,7 @@
 											"collect_logs",
 											"cache_ttl",
 											"cache_invalidate_on_update",
+											"secret_name_format",
 											"created_at",
 											"modified_at"
 										],
@@ -2496,6 +2518,16 @@
 											"nullable": true,
 											"x-auditable": true
 										},
+										"secret_name_format": {
+											"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+											"type": "string",
+											"enum": [
+												"id",
+												"internal_id"
+											],
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed"
+										},
 										"spend_limits": {
 											"type": "object",
 											"nullable": true,
@@ -2698,6 +2730,7 @@
 										"collect_logs",
 										"cache_ttl",
 										"cache_invalidate_on_update",
+										"secret_name_format",
 										"created_at",
 										"modified_at"
 									]
@@ -4081,6 +4114,16 @@
 											"nullable": true,
 											"x-auditable": true
 										},
+										"secret_name_format": {
+											"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+											"type": "string",
+											"enum": [
+												"id",
+												"internal_id"
+											],
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed"
+										},
 										"spend_limits": {
 											"type": "object",
 											"nullable": true,
@@ -4283,6 +4326,7 @@
 										"collect_logs",
 										"cache_ttl",
 										"cache_invalidate_on_update",
+										"secret_name_format",
 										"created_at",
 										"modified_at"
 									]
@@ -5628,6 +5672,16 @@
 											"nullable": true,
 											"x-auditable": true
 										},
+										"secret_name_format": {
+											"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+											"type": "string",
+											"enum": [
+												"id",
+												"internal_id"
+											],
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "computed"
+										},
 										"spend_limits": {
 											"type": "object",
 											"nullable": true,
@@ -5830,6 +5884,7 @@
 										"collect_logs",
 										"cache_ttl",
 										"cache_invalidate_on_update",
+										"secret_name_format",
 										"created_at",
 										"modified_at"
 									]

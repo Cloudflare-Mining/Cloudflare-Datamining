@@ -267,12 +267,18 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"moq.write"
+		],
 		"x-forge-require-confirmation": "Deleting this relay revokes every token issued for it, so publishers and subscribers can no longer connect. This cannot be undone.",
 		"x-stability": "beta"
 	},
@@ -542,12 +548,18 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays.tokens",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays.tokens",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"moq.write"
+		],
 		"x-forge-require-confirmation": "Revoking this token blocks new connections that present it. Sessions already connected with it stay up.",
 		"x-stability": "beta"
 	},
@@ -830,12 +842,20 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write",
+			"MoQ Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"moq.read",
+			"moq.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/moq/relays/{relay_id}": {
@@ -1173,12 +1193,20 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write",
+			"MoQ Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"moq.read",
+			"moq.write"
+		],
 		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/moq/relays/{relay_id}/tokens": {
@@ -1549,12 +1577,20 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write",
+			"MoQ Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays.tokens",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays.tokens",
 		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"moq.read",
+			"moq.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/moq/relays": {
@@ -2049,12 +2085,18 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"moq.write"
+		],
 		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/moq/relays/{relay_id}/tokens": {
@@ -2523,12 +2565,18 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays.tokens",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays.tokens",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"moq.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/moq/relays/{relay_id}": {
@@ -2922,12 +2970,18 @@
 		"tags": [
 			"MoQ Relays"
 		],
+		"x-api-token-group": [
+			"MoQ Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "realtime.moq.relays",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "realtime.moq.relays",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"moq.write"
+		],
 		"x-stability": "beta"
 	}
 }

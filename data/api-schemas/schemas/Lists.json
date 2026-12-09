@@ -654,9 +654,10 @@
 														"x-auditable": true
 													},
 													"num_referencing_filters": {
-														"description": "The number of [filters](/api/resources/filters/) referencing the list.",
+														"description": "Deprecated. Always returns 0. This field does not count Rulesets references.",
 														"type": "number",
-														"example": 2,
+														"example": 0,
+														"deprecated": true,
 														"readOnly": true,
 														"x-auditable": true
 													}
@@ -997,9 +998,10 @@
 													"x-auditable": true
 												},
 												"num_referencing_filters": {
-													"description": "The number of [filters](/api/resources/filters/) referencing the list.",
+													"description": "Deprecated. Always returns 0. This field does not count Rulesets references.",
 													"type": "number",
-													"example": 2,
+													"example": 0,
+													"deprecated": true,
 													"readOnly": true,
 													"x-auditable": true
 												}
@@ -2906,9 +2908,10 @@
 													"x-auditable": true
 												},
 												"num_referencing_filters": {
-													"description": "The number of [filters](/api/resources/filters/) referencing the list.",
+													"description": "Deprecated. Always returns 0. This field does not count Rulesets references.",
 													"type": "number",
-													"example": 2,
+													"example": 0,
+													"deprecated": true,
 													"readOnly": true,
 													"x-auditable": true
 												}
@@ -3693,9 +3696,10 @@
 													"x-auditable": true
 												},
 												"num_referencing_filters": {
-													"description": "The number of [filters](/api/resources/filters/) referencing the list.",
+													"description": "Deprecated. Always returns 0. This field does not count Rulesets references.",
 													"type": "number",
-													"example": 2,
+													"example": 0,
+													"deprecated": true,
 													"readOnly": true,
 													"x-auditable": true
 												}

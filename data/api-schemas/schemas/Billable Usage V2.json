@@ -450,6 +450,15 @@
 		"tags": [
 			"Billable Usage V2"
 		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#billing:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,
@@ -747,6 +756,10 @@
 		],
 		"tags": [
 			"Billable Usage V2"
+		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1812,6 +1825,15 @@
 		"tags": [
 			"Billable Usage V2"
 		],
+		"x-api-token-group": [
+			"Billing Write",
+			"Billing Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#billing:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": true,
 			"enterprise": true,

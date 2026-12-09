@@ -216,12 +216,29 @@
 		"tags": [
 			"Account Settings"
 		],
+		"x-api-token-group": [
+			"Workers Editor",
+			"Workers Admin",
+			"Individual Workers Editor",
+			"Individual Workers Admin",
+			"Workers Scripts Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#worker:edit"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "accounts.transformations.workers",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.transformations.workers",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		],
 		"x-forge-require-confirmation": "This removes the Worker's Image Transformations setting, so the zone-level settings apply again."
 	},
 	"GET /accounts/{account_id}/settings/transformations": {
@@ -755,11 +772,19 @@
 			"Workers Editor",
 			"Workers Content Read-Only",
 			"Workers Admin",
-			"Zone Settings Write",
-			"Zone Settings Read",
-			"Workers Routes Write",
-			"Workers Routes Read"
+			"Individual Workers Metadata Read-Only",
+			"Individual Workers Editor",
+			"Individual Workers Content Read-Only",
+			"Individual Workers Admin",
+			"Workers Tail Read",
+			"Workers Scripts Write",
+			"Workers Scripts Read"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#worker:read"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "accounts.transformations.workers",
 		"x-fern-sdk-method-name": "get",
@@ -767,14 +792,13 @@
 		"x-forge-group-name": "accounts.transformations.workers",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"workers-routes.read",
-			"zone-settings.read",
+			"workers-tail.read",
+			"workers-scripts.read",
+			"workers-scripts.write",
 			"workers-scripts.content_read",
 			"workers-scripts.metadata_read",
-			"workers-routes.write",
 			"workers-scripts.edit",
-			"workers-scripts.admin",
-			"zone-settings.write"
+			"workers-scripts.admin"
 		]
 	},
 	"GET /accounts/{account_id}/settings/ut-billing": {
@@ -1673,11 +1697,28 @@
 		"tags": [
 			"Account Settings"
 		],
+		"x-api-token-group": [
+			"Workers Editor",
+			"Workers Admin",
+			"Individual Workers Editor",
+			"Individual Workers Admin",
+			"Workers Scripts Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#worker:edit"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "accounts.transformations.workers",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "accounts.transformations.workers",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	}
 }

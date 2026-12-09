@@ -360,12 +360,18 @@
 		"tags": [
 			"Email Sending suppressions"
 		],
+		"x-api-token-group": [
+			"Email Sending Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "email-sending.suppressions",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "email-sending.suppressions",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"email-sending.write"
+		],
 		"x-forge-require-confirmation": "This operation removes an Email Sending suppression and may allow email delivery to resume for the address."
 	},
 	"GET /accounts/{account_id}/email/sending/suppressions": {
@@ -1347,12 +1353,18 @@
 		"tags": [
 			"Email Sending suppressions"
 		],
+		"x-api-token-group": [
+			"Email Sending Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "email-sending.suppressions",
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "email-sending.suppressions",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"email-sending.write"
+		]
 	},
 	"POST /accounts/{account_id}/email/sending/suppressions": {
 		"operationId": "post_publicCreateSendingSuppression",

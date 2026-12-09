@@ -435,12 +435,18 @@
 		"tags": [
 			"Scans"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.scans",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.scans",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		],
 		"x-forge-require-confirmation": "This operation permanently deletes the completed or failed scan and all associated scan data."
 	},
 	"GET /accounts/{account_id}/cloudforce-one/banner/{config_id}": {
@@ -2003,12 +2009,20 @@
 		"tags": [
 			"Scans"
 		],
+		"x-api-token-group": [
+			"Account API Gateway",
+			"Account API Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.scans",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.scans",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.read",
+			"account-api-gateway.write"
+		]
 	},
 	"GET /accounts/{account_id}/vuln_scanner/scans/{scan_id}": {
 		"operationId": "get-scan",
@@ -2776,12 +2790,20 @@
 		"tags": [
 			"Scans"
 		],
+		"x-api-token-group": [
+			"Account API Gateway",
+			"Account API Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.scans",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.scans",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.read",
+			"account-api-gateway.write"
+		]
 	},
 	"PATCH /accounts/{account_id}/cloudforce-one/scans/config/{config_id}": {
 		"operationId": "post_ConfigUpdate",
@@ -4296,11 +4318,17 @@
 		"tags": [
 			"Scans"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.scans",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.scans",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		]
 	}
 }

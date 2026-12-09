@@ -938,12 +938,18 @@
 		"tags": [
 			"Snapshots"
 		],
+		"x-api-token-group": [
+			"Workers Containers Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "containers.snapshots",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "containers.snapshots",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"containers.write"
+		],
 		"x-forge-require-confirmation": "This operation permanently deletes the snapshot and its data. It can't be undone."
 	},
 	"GET /accounts/{account_id}/containers/snapshots": {
@@ -2516,11 +2522,19 @@
 		"tags": [
 			"Snapshots"
 		],
+		"x-api-token-group": [
+			"Workers Containers Write",
+			"Workers Containers Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "containers.snapshots",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "containers.snapshots",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"containers.read",
+			"containers.write"
+		]
 	}
 }

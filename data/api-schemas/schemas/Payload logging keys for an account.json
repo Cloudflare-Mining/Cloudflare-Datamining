@@ -483,6 +483,14 @@
 		"tags": [
 			"Payload logging keys for an account"
 		],
+		"x-api-token-group": [
+			"Account WAF Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -492,6 +500,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"account-waf.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key": {
@@ -978,6 +989,15 @@
 		"tags": [
 			"Payload logging keys for an account"
 		],
+		"x-api-token-group": [
+			"Account WAF Write",
+			"Account WAF Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -987,6 +1007,10 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"account-waf.read",
+			"account-waf.write"
+		],
 		"x-forge-skip": true
 	},
 	"PUT /{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key": {
@@ -1517,6 +1541,14 @@
 		"tags": [
 			"Payload logging keys for an account"
 		],
+		"x-api-token-group": [
+			"Account WAF Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -1526,6 +1558,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"account-waf.write"
+		],
 		"x-forge-skip": true
 	}
 }

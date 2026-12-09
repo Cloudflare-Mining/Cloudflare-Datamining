@@ -271,6 +271,12 @@
 		"tags": [
 			"Magic BGP Settings"
 		],
+		"x-api-token-group": [
+			"Magic WAN Write",
+			"Magic WAN Read",
+			"Magic Transit Read",
+			"Magic Transit Write"
+		],
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -283,6 +289,12 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "magic-transit.bgp-settings",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"magic-wan.read",
+			"magic-transit.read",
+			"magic-wan.write",
+			"magic-transit.write"
+		],
 		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/magic/bgp/settings": {
@@ -590,6 +602,15 @@
 		"tags": [
 			"Magic BGP Settings"
 		],
+		"x-api-token-group": [
+			"Magic WAN Write",
+			"Magic Transit Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#organization:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -602,6 +623,10 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "magic-transit.bgp-settings",
 		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"magic-wan.write",
+			"magic-transit.write"
+		],
 		"x-stability": "beta"
 	}
 }

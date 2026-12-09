@@ -97,6 +97,11 @@
 		"tags": [
 			"Workers AI Finetune"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Workers AI Write"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.ai"
@@ -113,7 +118,12 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "ai.finetunes",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"ai.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	},
 	"GET /accounts/{account_id}/ai/finetunes": {
 		"operationId": "workers-ai-list-finetunes",

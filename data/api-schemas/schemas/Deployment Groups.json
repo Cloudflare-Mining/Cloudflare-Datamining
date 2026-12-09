@@ -169,13 +169,19 @@
 		"tags": [
 			"Deployment Groups"
 		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
 		"x-auditable": true,
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.devices.deployment-groups",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.devices.deployment-groups",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/devices/deployment-groups": {
 		"operationId": "list-deployment-groups",
@@ -1017,13 +1023,19 @@
 		"tags": [
 			"Deployment Groups"
 		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
 		"x-auditable": true,
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.devices.deployment-groups",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.devices.deployment-groups",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
 	},
 	"POST /accounts/{account_id}/devices/deployment-groups": {
 		"operationId": "create-deployment-group",
@@ -1309,12 +1321,18 @@
 		"tags": [
 			"Deployment Groups"
 		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
 		"x-auditable": true,
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "zero-trust.devices.deployment-groups",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "zero-trust.devices.deployment-groups",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
 	}
 }

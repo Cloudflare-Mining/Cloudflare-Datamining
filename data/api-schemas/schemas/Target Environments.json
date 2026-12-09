@@ -237,12 +237,18 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		],
 		"x-forge-require-confirmation": "This operation permanently deletes the target environment from Vulnerability Scanner."
 	},
 	"GET /accounts/{account_id}/vuln_scanner/target_environments": {
@@ -601,12 +607,20 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway",
+			"Account API Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.read",
+			"account-api-gateway.write"
+		]
 	},
 	"GET /accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}": {
 		"operationId": "get-target-environment",
@@ -902,12 +916,20 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway",
+			"Account API Gateway Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.read",
+			"account-api-gateway.write"
+		]
 	},
 	"PATCH /accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}": {
 		"operationId": "edit-target-environment",
@@ -1260,12 +1282,18 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "edit",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
-		"x-forge-method-name": "edit"
+		"x-forge-method-name": "edit",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		]
 	},
 	"POST /accounts/{account_id}/vuln_scanner/target_environments": {
 		"operationId": "create-target-environment",
@@ -1621,12 +1649,18 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		]
 	},
 	"PUT /accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}": {
 		"operationId": "update-target-environment",
@@ -1983,11 +2017,17 @@
 		"tags": [
 			"Target Environments"
 		],
+		"x-api-token-group": [
+			"Account API Gateway"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "api-security.vulnerability-scanner.target-environments",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "api-security.vulnerability-scanner.target-environments",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"account-api-gateway.write"
+		]
 	}
 }

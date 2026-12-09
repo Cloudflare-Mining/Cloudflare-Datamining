@@ -2793,7 +2793,6 @@
 			"workers-scripts.read",
 			"workers-scripts.write",
 			"workers-scripts.content_read",
-			"workers-scripts.metadata_read",
 			"workers-scripts.edit",
 			"workers-scripts.admin"
 		]
@@ -2995,7 +2994,6 @@
 			"workers-scripts.read",
 			"workers-scripts.write",
 			"workers-scripts.content_read",
-			"workers-scripts.metadata_read",
 			"workers-scripts.edit",
 			"workers-scripts.admin"
 		]
@@ -11378,7 +11376,12 @@
 		"x-fern-sdk-method-name": "bulk-edit",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "workers.secrets",
-		"x-forge-method-name": "bulk-edit"
+		"x-forge-method-name": "bulk-edit",
+		"x-forge-oauth-scopes": [
+			"workers-scripts.write",
+			"workers-scripts.edit",
+			"workers-scripts.admin"
+		]
 	},
 	"PATCH /accounts/{account_id}/workers/scripts/{script_name}/settings": {
 		"operationId": "worker-script-patch-settings",

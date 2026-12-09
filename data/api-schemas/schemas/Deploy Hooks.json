@@ -316,18 +316,12 @@
 		"tags": [
 			"Deploy Hooks"
 		],
-		"x-api-token-group": [
-			"Workers CI Write"
-		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.deploy-hooks",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "builds.deploy-hooks",
 		"x-forge-method-name": "delete",
-		"x-forge-oauth-scopes": [
-			"workers-ci.write"
-		],
 		"x-forge-require-confirmation": "This operation deletes the deploy hook. Requests to its URL will no longer start builds."
 	},
 	"GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks": {
@@ -583,9 +577,7 @@
 			"Deploy Hooks"
 		],
 		"x-api-token-group": [
-			"Workers Metadata Read-Only",
-			"Workers CI Write",
-			"Workers CI Read"
+			"Workers CI Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.deploy-hooks",
@@ -594,9 +586,7 @@
 		"x-forge-group-name": "builds.deploy-hooks",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"workers-ci.read",
-			"workers-ci.write",
-			"workers-scripts.metadata_read"
+			"workers-ci.write"
 		]
 	},
 	"GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}": {
@@ -917,9 +907,7 @@
 			"Deploy Hooks"
 		],
 		"x-api-token-group": [
-			"Workers Metadata Read-Only",
-			"Workers CI Write",
-			"Workers CI Read"
+			"Workers CI Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.deploy-hooks",
@@ -928,9 +916,7 @@
 		"x-forge-group-name": "builds.deploy-hooks",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"workers-ci.read",
-			"workers-ci.write",
-			"workers-scripts.metadata_read"
+			"workers-ci.write"
 		]
 	},
 	"POST /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks": {
@@ -1401,18 +1387,12 @@
 		"tags": [
 			"Deploy Hooks"
 		],
-		"x-api-token-group": [
-			"Workers CI Write"
-		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.deploy-hooks",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "builds.deploy-hooks",
-		"x-forge-method-name": "create",
-		"x-forge-oauth-scopes": [
-			"workers-ci.write"
-		]
+		"x-forge-method-name": "create"
 	},
 	"POST /workers/builds/deploy_hooks/{deploy_hook_uuid}": {
 		"operationId": "triggerDeployHook",
@@ -2189,17 +2169,11 @@
 		"tags": [
 			"Deploy Hooks"
 		],
-		"x-api-token-group": [
-			"Workers CI Write"
-		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "builds.deploy-hooks",
 		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "builds.deploy-hooks",
-		"x-forge-method-name": "replace",
-		"x-forge-oauth-scopes": [
-			"workers-ci.write"
-		]
+		"x-forge-method-name": "replace"
 	}
 }

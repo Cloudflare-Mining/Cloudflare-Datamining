@@ -1702,8 +1702,7 @@
 			"AI Search Account Search"
 		],
 		"x-api-token-group": [
-			"AI Search Write",
-			"Auto Rag Write"
+			"AI Search Run"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1723,8 +1722,7 @@
 		"x-forge-group-name": "ai-search",
 		"x-forge-method-name": "multi-search",
 		"x-forge-oauth-scopes": [
-			"rag.write",
-			"ai-search.write"
+			"ai-search.run"
 		],
 		"x-forge-params": {
 			"name": {

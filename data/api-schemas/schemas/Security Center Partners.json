@@ -281,12 +281,20 @@
 		"tags": [
 			"Security Center Partners"
 		],
+		"x-api-token-group": [
+			"Account Security Insights Partner Integrations Write",
+			"Account Security Insights Partner Integrations Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "security-insights.partners.settings",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "security-insights.partners.settings",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"account-security-center-partner-integrations.read",
+			"account-security-center-partner-integrations.write"
+		]
 	},
 	"GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones": {
 		"operationId": "get-security-center-partner-shadow-zones",
@@ -690,12 +698,20 @@
 		"tags": [
 			"Security Center Partners"
 		],
+		"x-api-token-group": [
+			"Account Security Insights Partner Integrations Write",
+			"Account Security Insights Partner Integrations Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "security-insights.partners.shadow-zones",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "security-insights.partners.shadow-zones",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-security-center-partner-integrations.read",
+			"account-security-center-partner-integrations.write"
+		]
 	},
 	"GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones/{domain}/hosts": {
 		"operationId": "get-security-center-partner-shadow-zone-hosts",
@@ -1142,12 +1158,20 @@
 		"tags": [
 			"Security Center Partners"
 		],
+		"x-api-token-group": [
+			"Account Security Insights Partner Integrations Write",
+			"Account Security Insights Partner Integrations Read"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "security-insights.partners.shadow-zone-hosts",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "security-insights.partners.shadow-zone-hosts",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"account-security-center-partner-integrations.read",
+			"account-security-center-partner-integrations.write"
+		]
 	},
 	"GET /zones/{zone_id}/security-center/partners/{partner}/shadow-hosts": {
 		"operationId": "get-zone-security-center-partner-shadow-hosts",
@@ -1891,11 +1915,17 @@
 		"tags": [
 			"Security Center Partners"
 		],
+		"x-api-token-group": [
+			"Account Security Insights Partner Integrations Write"
+		],
 		"x-fern-availability": "beta",
 		"x-fern-sdk-group-name": "security-insights.partners.settings",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "security-insights.partners.settings",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"account-security-center-partner-integrations.write"
+		]
 	}
 }

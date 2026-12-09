@@ -228,6 +228,14 @@
 		"tags": [
 			"Payload logging keys for a zone"
 		],
+		"x-api-token-group": [
+			"Firewall Services Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -237,6 +245,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"firewall-services.write"
+		],
 		"x-forge-skip": true
 	},
 	"GET /zones/{zone_id}/firewall/payload_logging/key": {
@@ -468,6 +479,15 @@
 		"tags": [
 			"Payload logging keys for a zone"
 		],
+		"x-api-token-group": [
+			"Firewall Services Write",
+			"Firewall Services Read"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:read"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -477,6 +497,10 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"firewall-services.read",
+			"firewall-services.write"
+		],
 		"x-forge-skip": true
 	},
 	"PUT /zones/{zone_id}/firewall/payload_logging/key": {
@@ -730,6 +754,14 @@
 		"tags": [
 			"Payload logging keys for a zone"
 		],
+		"x-api-token-group": [
+			"Firewall Services Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#waf:edit"
+			]
+		},
 		"x-cfPlanAvailability": {
 			"business": false,
 			"enterprise": true,
@@ -739,6 +771,9 @@
 		"x-fern-availability": "beta",
 		"x-fern-ignore": true,
 		"x-forge-availability": "beta",
+		"x-forge-oauth-scopes": [
+			"firewall-services.write"
+		],
 		"x-forge-skip": true
 	}
 }

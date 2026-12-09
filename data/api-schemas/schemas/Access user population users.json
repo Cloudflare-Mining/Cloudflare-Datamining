@@ -168,12 +168,22 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"access-org.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/access/user_populations/{user_population_id}/users": {
 		"operationId": "access-user-populations-list-users",
@@ -602,12 +612,32 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Access: Organizations Revoke",
+			"Access: Organizations Read",
+			"Access: Organizations, Identity Providers, and Groups Revoke",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write",
+			"Access: Organizations, Identity Providers, and Groups Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"access-org.read",
+			"access-acct.revoke",
+			"access-org.revoke",
+			"access-org.write",
+			"access-acct.read",
+			"access-acct.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"GET /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}": {
 		"operationId": "access-user-populations-get-user",
@@ -988,12 +1018,32 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Access: Organizations Revoke",
+			"Access: Organizations Read",
+			"Access: Organizations, Identity Providers, and Groups Revoke",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write",
+			"Access: Organizations, Identity Providers, and Groups Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"access-org.read",
+			"access-acct.revoke",
+			"access-org.revoke",
+			"access-org.write",
+			"access-acct.read",
+			"access-acct.write",
+			"teams.read",
+			"teams.write"
+		]
 	},
 	"PATCH /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}": {
 		"operationId": "access-user-populations-update-user",
@@ -1513,12 +1563,22 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "update",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "update"
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"access-org.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	},
 	"POST /accounts/{account_id}/access/user_populations/{user_population_id}/users": {
 		"operationId": "access-user-populations-create-user",
@@ -2069,12 +2129,22 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"access-org.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	},
 	"PUT /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}": {
 		"operationId": "access-user-populations-replace-user",
@@ -2634,11 +2704,21 @@
 		"tags": [
 			"Access user population users"
 		],
+		"x-api-token-group": [
+			"Access: Organizations Write",
+			"Zero Trust Write",
+			"Access: Organizations, Identity Providers, and Groups Write"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.user-populations.users",
 		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.user-populations.users",
-		"x-forge-method-name": "replace"
+		"x-forge-method-name": "replace",
+		"x-forge-oauth-scopes": [
+			"access-org.write",
+			"access-acct.write",
+			"teams.write"
+		]
 	}
 }

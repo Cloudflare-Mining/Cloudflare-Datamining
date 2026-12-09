@@ -211,6 +211,11 @@
 		"tags": [
 			"brapi"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Browser Run Write"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.brapi.read"
@@ -228,7 +233,12 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "browser-run.crawl",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"browser-rendering.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	},
 	"DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}": {
 		"operationId": "brapi-delete_DevtoolsBrowserDelete",
@@ -294,6 +304,11 @@
 		"tags": [
 			"brapi"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Browser Run Write"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.brapi.read"
@@ -311,7 +326,12 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "browser-run.devtools.browser",
-		"x-forge-method-name": "delete"
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"browser-rendering.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	},
 	"GET /accounts/{account_id}/browser-rendering/crawl/{job_id}": {
 		"operationId": "brapi-get_CrawlResult",
@@ -1035,8 +1055,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1057,7 +1076,6 @@
 		"x-forge-group-name": "browser-run.devtools.json",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -1252,8 +1270,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1274,7 +1291,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser.targets",
 		"x-forge-method-name": "activate",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -1469,8 +1485,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1491,7 +1506,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser.targets",
 		"x-forge-method-name": "close",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -1677,8 +1691,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1699,7 +1712,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser.targets",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -1920,8 +1932,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -1942,7 +1953,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser.targets",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -2161,8 +2171,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -2183,7 +2192,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser",
 		"x-forge-method-name": "protocol",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -2353,8 +2361,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -2375,7 +2382,6 @@
 		"x-forge-group-name": "browser-run.devtools.browser",
 		"x-forge-method-name": "version",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -2634,8 +2640,7 @@
 		"x-api-token-group": [
 			"AI Search Index Engine",
 			"Auto Rag Write Run Engine",
-			"Browser Run Write",
-			"Browser Run Read"
+			"Browser Run Write"
 		],
 		"x-cfPermissionsRequired": {
 			"enum": [
@@ -2656,7 +2661,6 @@
 		"x-forge-group-name": "browser-run.devtools.session",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"browser-rendering.read",
 			"browser-rendering.write",
 			"ai-search.index",
 			"rag.run"
@@ -7374,11 +7378,6 @@
 		"tags": [
 			"brapi"
 		],
-		"x-api-token-group": [
-			"AI Search Index Engine",
-			"Auto Rag Write Run Engine",
-			"Browser Run Write"
-		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.api.account.brapi.read"
@@ -7396,12 +7395,7 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "browser-run.devtools.browser.live-view",
-		"x-forge-method-name": "create",
-		"x-forge-oauth-scopes": [
-			"browser-rendering.write",
-			"ai-search.index",
-			"rag.run"
-		]
+		"x-forge-method-name": "create"
 	},
 	"POST /accounts/{account_id}/browser-rendering/json": {
 		"operationId": "brapi-post_Json",

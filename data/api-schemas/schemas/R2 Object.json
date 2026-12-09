@@ -423,8 +423,14 @@
 		],
 		"x-api-token-group": [
 			"Auto Rag Write Run Engine",
+			"Workers R2 Storage Bucket Item Write",
 			"Workers R2 Storage Write"
 		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.edge.r2.bucket.delete"
+			]
+		},
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "r2.objects",
 		"x-fern-sdk-method-name": "bulk-delete",
@@ -432,6 +438,7 @@
 		"x-forge-group-name": "r2.objects",
 		"x-forge-method-name": "bulk-delete",
 		"x-forge-oauth-scopes": [
+			"workers-r2-bucket-item.write",
 			"workers-r2.write",
 			"rag.run"
 		],
@@ -986,6 +993,14 @@
 		"tags": [
 			"R2 Object"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Workers R2 Storage Bucket Item Write",
+			"Workers R2 Storage Bucket Item Read",
+			"Workers R2 Storage Write",
+			"Workers R2 Storage Read"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.edge.r2.bucket.read"
@@ -996,7 +1011,15 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.objects",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"workers-r2-bucket-item.read",
+			"workers-r2-bucket-item.write",
+			"workers-r2.read",
+			"workers-r2.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	},
 	"GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}": {
 		"operationId": "r2-get-object",
@@ -1195,6 +1218,14 @@
 		"tags": [
 			"R2 Object"
 		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"Workers R2 Storage Bucket Item Write",
+			"Workers R2 Storage Bucket Item Read",
+			"Workers R2 Storage Write",
+			"Workers R2 Storage Read"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.edge.r2.bucket.read"
@@ -1205,7 +1236,15 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.objects",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-r2-bucket-item.read",
+			"workers-r2-bucket-item.write",
+			"workers-r2.read",
+			"workers-r2.write",
+			"ai-search.index",
+			"rag.run"
+		]
 	},
 	"PUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}": {
 		"operationId": "r2-put-object",
@@ -1482,6 +1521,11 @@
 		"tags": [
 			"R2 Object"
 		],
+		"x-api-token-group": [
+			"Auto Rag Write Run Engine",
+			"Workers R2 Storage Bucket Item Write",
+			"Workers R2 Storage Write"
+		],
 		"x-cfPermissionsRequired": {
 			"enum": [
 				"com.cloudflare.edge.r2.bucket.write"
@@ -1492,6 +1536,11 @@
 		"x-fern-sdk-method-name": "put",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "r2.objects",
-		"x-forge-method-name": "put"
+		"x-forge-method-name": "put",
+		"x-forge-oauth-scopes": [
+			"workers-r2-bucket-item.write",
+			"workers-r2.write",
+			"rag.run"
+		]
 	}
 }
