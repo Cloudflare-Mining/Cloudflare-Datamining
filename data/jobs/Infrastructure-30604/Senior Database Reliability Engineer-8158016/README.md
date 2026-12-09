@@ -3,40 +3,48 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Austin Texas or New York</strong></p>
-<p><strong>About the Role</strong><br>We are currently seeking a highly skilled and adaptable Floating Administrative Assistant to join our team. This individual will provide comprehensive backup administrative support to executives across various organizations as needed. You will step in as a vital reinforcement to the admin team to cover planned and unplanned absences (such as PTO, sick days, maternity/paternity leave, and sabbaticals) and provide overflow support during peak project periods.<br>The ideal candidate will possess a dynamic personality, demonstrating a genuine enthusiasm for engaging with different individuals, departments, and facets of our organization. With a minimum of 3-5 years of experience supporting VP-level executives, the successful candidate will be a "chameleon", able to seamlessly integrate into new workflows, ensure operational continuity, and provide invaluable assistance across diverse functions.<br><strong><br>Key Responsibilities</strong></p>
+<h3><strong>&nbsp;Available Locations: Austin, New York, San Francisco, Canada, Remote</strong></h3>
+<h3><strong>About the Team</strong></h3>
+<p>We manage an internal, multi-region PostgreSQL platform that enables engineers to rapidly build, deploy, and operate services. Our mission is to provide a highly available, stable, and self-service platform with clear operational visibility. As a Systems Engineer, you will collaborate with database engineers, developers, and infrastructure teams to evolve our database architecture and automation. You will be instrumental in scaling our PostgreSQL infrastructure and enhancing database reliability. If you are passionate about PostgreSQL, automation, reliability, and database tooling, let's connect!</p>
+<p><strong>Role Responsibilities</strong></p>
 <ul>
-	<li><strong>Seamless Coverage:</strong> Provide comprehensive backup administrative support to executives during EA absences, demonstrating rapid proficiency in their specific calendar management, domestic and international travel arrangements, and expense reporting.</li>
-	<li><strong>Adaptable Prioritization:</strong> Exhibit exceptional multitasking abilities and adeptness in prioritizing tasks within a fast-paced environment, while maintaining meticulous attention to detail, accuracy, and adherence to deadlines.</li>
-	<li><strong>Cross-Functional Communication:</strong> Serve as a reliable liaison between executives and internal/external stakeholders, facilitating effective communication and collaboration across all levels of the organization.</li>
-	<li><strong>Project &amp; Overflow Support:</strong> Handle ad hoc projects, event coordination, and operational assignments with professionalism and efficiency, demonstrating flexibility and resourcefulness in addressing evolving priorities.</li>
-	<li><strong>Process Improvement:</strong> Contribute to the efficiency of office operations by anticipating needs, proactively identifying solutions, and implementing streamlined processes for hand-offs and coverage.</li>
-	<li><strong>Confidentiality:</strong> Handle highly sensitive and confidential information with the utmost discretion and professionalism at all times.</li>
+	<li>Build, deploy, and manage PostgreSQL database clusters in production environments.&nbsp;</li>
+	<li>Develop and maintain database tooling for automation, monitoring and performance tuning.</li>
+	<li>Implement high availability, backup and disaster recovery solutions.&nbsp;</li>
+	<li>Work closely with Infrastructure and Applications teams to integrate database tools.&nbsp;</li>
+	<li>Implement proactive solutions using observability tools to monitor database health.&nbsp;</li>
+	<li>Optimize database performance, indexing strategies, and query tuning.&nbsp;</li>
 </ul>
-<p>Requirements</p>
+<p><strong>Role Requirements (Must-Have Skills)</strong></p>
+<p><strong>Must-Have Skills</strong></p>
 <ul>
-	<li><strong>Experience:</strong> 3+ years of experience as an Administrative Assistant or Executive Assistant supporting leadership-level executives.</li>
-	<li><strong>Adaptability:</strong> Proven ability to quickly learn and adapt to different executives' working styles, preferences, and internal processes without missing a beat.</li>
-	<li><strong>Emotional Intelligence:</strong> High EQ with a strong ability to build trust rapidly with new teams and maintain a calm, solutions-oriented demeanor under pressure.</li>
-	<li><strong>Communication:</strong> Exceptional written and verbal communication skills.</li>
-	<li><strong>Organization:</strong> Strong organizational skills, meticulous attention to detail, and a strong sense of urgency and proactiveness.</li>
-	<li><strong>Project Skills:</strong> Proven experience assisting with or managing ad-hoc operational or administrative projects.</li>
+	<li>Experience with building, scaling, and managing large-scale multi-tenant PostgreSQL database clusters, encompassing high availability failover, and disaster recovery strategies.</li>
+	<li>Experience with infrastructure-as-code (Terraform, Ansible or Salt) .</li>
+	<li>Experience in scripting languages (Python, Bash) for automation.&nbsp;</li>
+	<li>Experience building and maintaining database tooling for automation and monitoring.</li>
+	<li>Experience with containerization technologies like Docker and Kubernetes.</li>
+	<li>Experience optimizing database performance and query tuning.</li>
+	<li>Experience with alerting and monitoring tools such as Prometheus, Grafana, and Kibana.</li>
 </ul>
-<p>Bonus Points</p>
+<p><strong>Nice-to-Have Skills</strong></p>
 <ul>
-	<li><strong>AI Experience:</strong> Familiarity with using AI tools to streamline administrative tasks and increase efficiency.</li>
-	<li><strong>Hospitality Background:</strong> Experience in hospitality, guest relations, or luxury client services is highly valued.</li>
-	<li><strong>Google Workspace:</strong> Strong proficiency with Google Workspace (Gmail, Calendar, Docs, and Sheets).</li>
-	<li><strong>Navan Experience:</strong> Prior experience using Navan for booking travel and managing expenses.</li>
+	<li>Experience developing software in Go, Ruby or C/C++</li>
+	<li>Contributions to PostgreSQL or relevant open-source projects.</li>
+	<li>Expertise in database schema migrations and automation using tools like Flyway, Liquibase or goose.&nbsp;</li>
+	<li>Experience with connection pooling solutions such as PgBouncer, HAProxy.</li>
+	<li>Experience with non-relational data stores such as Distributed &amp; time-series databases (ex. Cassandra, Timescale) and key-value stores (eg., Redis)&nbsp;</li>
 </ul>
-<p><strong>Compensation</strong></p>
+<h2>Compensation</h2>
 <p>Compensation may be adjusted depending on work location.</p>
-<p>New York Estimated Base salary $84,000 - $116,000.</p>
-<p><strong>Equity</strong></p>
+<ul>
+	<li>For Bay Area based hires: Estimated annual salary of $195,000 - $240,000</li>
+	<li><span data-sheets-root="1">For New York based hires: Estimated annual salary of $185,000 - $230,000&nbsp;</span></li>
+</ul>
+<h3>Equity</h3>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p><strong>Benefits</strong></p>
+<h3>Benefits</h3>
 <p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p><strong>Health &amp; Welfare Benefits</strong></p>
+<h3>Health &amp; Welfare Benefits</h3>
 <ul>
 	<li>Medical/Rx Insurance</li>
 	<li>Dental Insurance</li>
@@ -47,14 +55,14 @@
 	<li>On-demand mental health support and Employee Assistance Program</li>
 	<li>Global Travel Medical Insurance</li>
 </ul>
-<p><strong>Financial Benefits</strong></p>
+<h3>Financial Benefits</h3>
 <ul>
 	<li>Short and Long Term Disability Insurance</li>
 	<li>Life &amp; Accident Insurance</li>
 	<li>401(k) Retirement Savings Plan</li>
 	<li>Employee Stock Participation Plan</li>
 </ul>
-<p><strong>Time Off</strong></p>
+<h3>Time Off</h3>
 <ul>
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>

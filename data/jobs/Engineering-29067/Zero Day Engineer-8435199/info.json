@@ -25,10 +25,13 @@
 			"id": 8654220,
 			"name": "Job Posting Location",
 			"value": [
+				"Atlanta, GA",
 				"Austin, TX",
 				"Denver, CO",
 				"New York, NY",
-				"San Francisco, CA"
+				"San Francisco, CA",
+				"Seattle, WA",
+				"Washington DC, US"
 			],
 			"value_type": "multi_select"
 		},
@@ -42,7 +45,7 @@
 		}
 	],
 	"id": 8435199,
-	"updated_at": "2026-12-04T14:24:15-05:00",
+	"updated_at": "2026-12-08T18:21:43-05:00",
 	"requisition_id": null,
 	"title": "Zero Day Engineer",
 	"company_name": "Cloudflare",
@@ -80,9 +83,30 @@
 			"parent_id": 48752
 		},
 		{
+			"id": 19994,
+			"name": "Washington, DC",
+			"location": "Washington, DC, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
 			"id": 65527,
 			"name": "Denver, CO",
 			"location": "Denver, Colorado, United States",
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 66815,
+			"name": "Atlanta, GA",
+			"location": null,
+			"child_ids": [],
+			"parent_id": 48752
+		},
+		{
+			"id": 72960,
+			"name": "Seattle, WA",
+			"location": null,
 			"child_ids": [],
 			"parent_id": 48752
 		}

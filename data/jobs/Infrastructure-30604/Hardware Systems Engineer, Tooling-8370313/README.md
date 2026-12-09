@@ -3,7 +3,7 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong>Austin, Texas | New York City | Lisbon, Portugal | London, UK</p>
+<p><strong>Available Locations: </strong>Austin, TX | New York City | San Francisco, CA | Lisbon, Portugal | London, UK</p>
 <p><strong>About The Department</strong></p>
 <p>Cloudflare’s Infrastructure group is responsible for building our global network. Our Hardware Engineering team helps research, develop, test, and deploy new equipment enabling 20% of the world’s internet traffic to be served smoothly. Deployd across 330 cities in 120+ countries, the hardware we select helps improve the security, reliability, and performance of the Internet.</p>
 <h4>About the Role</h4>
@@ -43,6 +43,7 @@
 <ul>
 	<li><span data-sheets-root="1">For Lisbon based hires: Estimated annual salary of €54,000 - 68,000</span></li>
 	<li><span data-sheets-root="1">For New York City based hires: Estimated annual salary of $150,000 - $206,000</span></li>
+	<li><span data-sheets-root="1">For Bay Area based hires: Estimated annual salary of $157,000 - $216,000</span></li>
 </ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
