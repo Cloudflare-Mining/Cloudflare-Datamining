@@ -3,40 +3,58 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Remote, US</strong></p>
-<h2><strong>About the Role</strong></h2>
-<p>Cloudflare’s Americas Marketing Team is searching for Demand &amp; Field Marketing Leader to partner directly with our US Major Accounts segment. Aligning with sales leadership, sales operations, partner marketing and GTM counterparts you will design and drive high-impact pipeline generation programs, events and account focused marketing leading to pipeline creation and closed-won bookings across Global 2000 accounts.</p>
-<p>In this role, you will lead Majors Demand Marketing utilizing historical performance, data analytics, and intent intelligence to inform quarterly strategies and drive growth. You will hold end-to-end responsibility for developing and coordinating a comprehensive, omnichannel marketing approach for US Major Accounts. Your scope will encompass hosted field events, Account-Based Marketing (ABM), VIP and executive C-level events while providing strategic inputs for full-funnel digital programs (paid search/social, webinars, web strategy).</p>
-<h2><strong>Key Responsibilities</strong></h2>
+<h4>Available Locations: London or Lisbon</h4>
+<h3><strong>Role summary</strong></h3>
+<p>Cloudflare sits between millions of websites and their visitors, which gives us an unusual view of how the web performs and a unique place to improve it. We're looking for a senior engineering manager to lead teams that build Cloudflare Zaraz and our tag gateway products, and that measure web performance.</p>
+<p><strong>Zaraz</strong> is Cloudflare's tag manager. It lets website owners run their analytics, advertising and marketing tags through Cloudflare's network instead of the visitor's browser. Pages get faster, measurement gets more accurate, and customers get more control over what data leaves their visitors' browsers. Our <strong>tag gateway</strong> products build on the same approach. Google tag gateway serves Google's measurement tags from the customer's own domain and is used by Google's customers worldwide, and more partner integrations are in progress. Zaraz and tag gateways have far more potential than they achieve today: together they can become a platform that a growing list of partners build on.</p>
+<p>Alongside Zaraz, you'll lead our web performance measurement products:</p>
 <ul>
-	<li><strong>Strategic Planning &amp; Execution:</strong> Develop and execute multi-channel marketing plans that align directly with US Major Accounts sales and pipeline targets, holding ownership of budget management, execution, and reporting.</li>
-	<li><strong>Sales &amp; BDR Partnership:</strong> Partner closely with enterprise sales leaders, account executives, and Business Development Rep (BDR) leadership to establish shared SLAs, conduct joint pipeline reviews, and enable sellers with high-converting account engagement programs.</li>
-	<li><strong>Full-Funnel Digital Demand Generation:</strong> Direct enterprise-focused digital marketing strategy working with our Digital Marketing team—ie. LinkedIn advertising, programmatic display, executive webinar series—to capture, engage, and nurture high-intent enterprise accounts.</li>
-	<li><strong>ABM:</strong> 1:1 ABM strategies opportunistically for our strategic accounts segment within Majors.</li>
-	<li><strong>VIP Field Events &amp; Executive Experiences:</strong> lead the strategy, budget, vendor management, and execution for high-touch field programs, including C-suite dinners, regional roundtables.</li>
-	<li><strong>Partner &amp; Ecosystem Marketing:</strong> Coordinate with the Partner Marketing team to align efforts as required for co-marketing initiatives, and alignment for strategic partner marketing plans.</li>
+	<li><strong>Real User Monitoring (RUM)</strong> collects performance data, including Core Web Vitals, from real visitors' browsers. Customers use it to see how fast their sites are for real visitors. We use it to prove which of our performance features make sites faster, and to catch any that make them slower.</li>
+	<li><strong>Network Error Logging (NEL)</strong> uses browsers' built-in reporting to show customers, and us, where visitors fail to reach a site at all.</li>
+	<li><strong>BEACON</strong>, the Cloudflare Open Web Performance Dataset, publishes anonymised performance data from across the web so that developers, browser makers and researchers can see how the web really performs.</li>
 </ul>
-<p><strong>&nbsp;</strong></p>
-<h2><strong>Qualifications &amp; Requirements</strong></h2>
+<p>Tagging and measurement have a lot in common: browser-side collection, high-volume data pipelines, privacy and consent, and a need to show their value with trustworthy data. We're investing significantly in both areas. You'll build a new Zaraz and tag gateway team, and help grow and shape the existing measurement team, with engineers in Europe and on the US East Coast.</p>
+<p>You'll be accountable for delivery and for the reliability of every system your teams run. You'll work closely with product management, with partner engineering teams, and with the Cloudflare teams who depend on your data to make customers faster.</p>
+<h3><strong>Role responsibilities</strong></h3>
 <ul>
-	<li>Minimum 10 years in enterprise B2B field marketing, demand generation, or account-based marketing in a $1B+ technology organization (cybersecurity, cloud, or networking preferred); minimum 5 years field marketing experience.</li>
-	<li>Location Requirement: Remote - NYC, Atlanta, Austin, SF/Bay Area recommended</li>
-	<li>Proven track record supporting sales teams focused on Global 2000 / Fortune 1000 enterprise accounts and driving quantifiable pipeline and conversion.</li>
-	<li>Omnichannel Digital &amp; Campaign Expertise: Experience across full-funnel digital strategy, paid &amp; earned media.&nbsp;</li>
-	<li>Tech Stack &amp; ABM Proficiency: Advanced skills with enterprise CRM (Salesforce), analytics platforms, and ABM/intent intelligence platforms (6sense, Demandbase).</li>
-	<li>Thorough knowledge and understanding of enterprise lead-management processes, revenue attribution models, and marketing SLAs.</li>
-	<li>Demonstrated ability to manage budget with strong financial accountability and ROI optimization.</li>
-	<li>Strong cross-functional collaboration skills with the ability to build relationships and operate effectively across organizational boundaries.</li>
-	<li>BA/BS degree in Marketing, Business, Communications, Engineering, or a related field.</li>
+	<li>Build the Zaraz and tag gateway team, and help grow and shape the measurement team as we invest in both: hire, onboard, and support each engineer's career growth.</li>
+	<li>Design the organisation as it grows: how the teams are structured and how work is divided between them. Develop technical leads, and grow the team as needed.</li>
+	<li>Set a multi-year strategy and roadmap for Zaraz, tag gateways and measurement with product leadership, and represent the area across Cloudflare and to partners.</li>
+	<li>Operate and improve the RUM and NEL platforms (ingestion, storage and alerting), so they scale with traffic and keep the history customers expect.</li>
+	<li>Make RUM into the way Cloudflare proves performance changes. That means controlled comparisons with and without each optimisation, which other teams use to expand what works and roll back what doesn't.</li>
+	<li>Grow BEACON into a widely used, trusted public source of web performance data, published reliably and with the privacy protections it needs.</li>
+	<li>Set technical direction with your engineers. This includes consolidating overlapping analytics across RUM and Zaraz, modernising how third-party components are isolated and run, and extending the gateway model to new partners without over-building.</li>
+	<li>Balance day-to-day work (customer escalations, bug triage, release safety, open-source maintenance) against longer-term improvements.</li>
+	<li>Organise your teams to provide effective escalation support for critical incidents, including outside normal working hours when needed.</li>
+	<li>Keep communication clear with other managers, with leadership, and with the product, support and partner teams who depend on your teams.</li>
 </ul>
-<p>&nbsp;</p>
+<p>This is primarily a leadership role. You'll still need to be technical enough to read code, review designs, and get into the detail during incidents and architectural decisions.</p>
+<h3><strong>Role requirements (must-have skills)</strong></h3>
+<ul>
+	<li>At least 5 years' experience in engineering management, including leading multiple teams and growing an organisation through significant hiring.</li>
+	<li>Significant experience as a hands-on engineer on backend or distributed systems. Our services are written in Go, Rust and TypeScript. We use AI heavily, but understanding the fundamentals is still critical.</li>
+	<li>Experience building or running high-volume data systems, such as telemetry or event ingestion pipelines and analytical data stores, with attention to data quality.</li>
+	<li>Domain knowledge of either web performance measurement (how browsers measure performance, Core Web Vitals, RUM versus synthetic testing) or the web tagging and analytics ecosystem (what tags do for marketers and the trade-offs between client-side and server-side approaches), and the ability to get up to speed on the other quickly.</li>
+	<li>Experience taking ownership of production systems and running them reliably, including on-call, incident management and safe release practices.</li>
+	<li>Strong at planning and overseeing execution, so teams meet commitments to customers or partners and deliver predictably.</li>
+	<li>A track record of managing a diverse team, including hiring, onboarding and professional development. You inspire your team to reach higher and to get there by collaborating. You're as good at explaining "why" as you are "how".</li>
+	<li>Experience setting strategy across teams, influencing senior stakeholders, and keeping communication clear across and up an organisation.</li>
+</ul>
+<h3><strong>Nice-to-have skills</strong></h3>
+<ul>
+	<li>Experience managing multiple sub-teams and technical leads, and leading teams split across time zones.</li>
+	<li>Experience with RUM, analytics or observability products, or with columnar analytics databases such as ClickHouse.</li>
+	<li>Hands-on experience with tag management or customer data platforms (for example Google Tag Manager, or server-side tagging), or with advertising and analytics measurement such as conversion APIs.</li>
+	<li>Involvement with the W3C Web Performance Working Group, or with publishing public or open datasets.</li>
+	<li>Familiarity with privacy and consent requirements that affect measurement (for example GDPR and consent management).</li>
+	<li>Experience with Cloudflare Workers or other edge or serverless platforms.</li>
+	<li>Experience maintaining or managing an open-source project.</li>
+	<li>Experience managing technical relationships with large partners or enterprise customers, including difficult conversations.</li>
+</ul>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li>For Colorado, Illinois, Maryland and Minnesota based hires: Estimated annual salary of $120,000 - $169,000.</li>
-	<li>For New York City, Washington, Washington D.C. and California (excluding Bay Area) based hires: Estimated annual salary of $132,000 - $186,000.</li>
-	<li>For Bay Area based hires: Estimated annual salary of $138,000 - $195,000</li>
-	<li>Application Deadline: ~January 2027</li>
+	<li><span data-sheets-root="1">For Lisbon based hires: Estimated annual salary of <span class="rQesXe MPyX">€89</span>,000 - <span class="rQesXe MPyX">€111,000</span></span></li>
 </ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
@@ -65,6 +83,8 @@
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
 </ul>
+<h1>&nbsp;</h1>
+<p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

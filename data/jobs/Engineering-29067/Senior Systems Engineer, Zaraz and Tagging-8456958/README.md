@@ -3,40 +3,73 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Lisbon, Portugal&nbsp;</strong></p>
-<p><strong>About the Role:</strong></p>
-<p><strong>&nbsp;</strong>Do you thrive in a high performance role, solving complex problems and interacting with people? Are you passionate about helping customers and are a standout colleague? Cloudflare is seeking a Technical Support Engineer to join our team PAYGO. You will work with our customers on a variety of technical support issues as well as the Technical Operations team that is responsible for running our global distributed network. This is a position where you will learn the inner workings of Cloudflare's technology and gain a deeper understanding of internet technologies. You will provide support on our Application Performance and Developer Platform products.&nbsp;</p>
-<p><strong>&nbsp;</strong><strong>Examples of desirable skills, knowledge and experience:</strong></p>
+<h4>Available Locations: Lisbon or London</h4>
+<h3><strong>Role summary</strong></h3>
+<p><strong>Zaraz</strong> is Cloudflare's tag manager. It lets website owners run their analytics, advertising and marketing tags through Cloudflare's network instead of the visitor's browser. Pages get faster, measurement gets more accurate, and customers get more control over what data leaves their visitors' browsers. Our <strong>tag gateway</strong> products build on the same approach. Google tag gateway serves Google's measurement tags from the customer's own domain and is used by Google's customers worldwide, and more partner integrations are in progress.</p>
+<p>We're investing significantly in Zaraz and tag gateways, and building a new team to own and grow them. You'll own the implementation, deliver features that partners depend on, and help turn Zaraz and tag gateways into a platform that many partners can build on. You'll work closely with product management, with partners' engineering teams, and with our web performance measurement teams, whose data shows the effect of what you ship.</p>
+<h3><strong>Role responsibilities</strong></h3>
 <ul>
-	<li>You thrive in a high performing team environment</li>
-	<li>You take ownership and make sure you solve the customers issues.&nbsp;</li>
-	<li>You drive the case to the finish line.</li>
-	<li>You are familiar with Developer Platform products</li>
-	<li>You have previous experience working as part of a team in a customer-facing role</li>
-	<li>You have experience solving HTTP, DNS, SSL, Cache and other networking-related problems</li>
-	<li>You understand how the Internet works</li>
-	<li>You have a solid grasp of problem-solving with command line tools (curl/dig/traceroute/tcpdump)</li>
-	<li>You have experience working in a support role.</li>
-	<li>You are comfortable communicating through various support channels and always put the customer first (Emails, Live Chats, Phone calls and virtual meetings)</li>
-	<li>You are a motivated self-starter and always looking to expand your existing skill set<br><br></li>
+	<li>Build, run and improve the Zaraz and tag gateway services. That services writting in Go, Rust and Typescript that process events and serve and modify tags, and the dashboard customers use to configure them.</li>
+	<li>Deliver partner features on committed timelines, working directly with partners' engineering teams to agree technical details.</li>
+	<li>Keep the services fast and available: they sit on the critical path of customers' page loads, so find and fix latency and resource bottlenecks, and plan capacity as traffic grows.</li>
+	<li>Take part in the team's on-call rotation, triage bugs, and resolve customer escalations.</li>
+	<li>Make releases safer, with automated testing, CI/CD, staged rollouts and fast rollback. Build tooling and automation that reduces repetitive operational work.</li>
+	<li>Maintain and improve our open-source Managed Components library of tool integrations.</li>
+	<li>Help modernise the platform: how third-party components are isolated and run, consolidating overlapping analytics with our RUM product, and extending the gateway model to new partners without over-building. Work with Security and Privacy teams on how third-party code and visitor data are handled.</li>
 </ul>
-<p><strong>Bonus Points</strong></p>
+<h3><strong>Role requirements (must-have skills)</strong></h3>
 <ul>
-	<li>You are fluent in German, Japanese, French, Spanish, Portuguese or Mandarin</li>
-	<li>You are familiar with Cloudflare and have a site actively using our platform</li>
-	<li>You are familiar with Nginx, Apache, IIS or any other web servers</li>
-	<li>You are committed to gaining a deeper understanding of the following technologies: DNS / CDN - Cache / SSL / Cloudflare Workers</li>
-	<li>You have worked with PostgreSQL, MySQL, MS SQL or other database servers</li>
-	<li>You have experience with Cloudflare Workers and/or JavaScript</li>
-	<li>You have experience with Video encoding and streaming solutions</li>
+	<li>Demonstrable professional experience building and operating production backend or distributed systems.</li>
+	<li>Proficiency in at least one of Go, Rust or TypeScript, a track record of writing clean, maintainable code, and willingness to work across all three.</li>
+	<li>Strong knowledge of HTTP and of how browsers load and run JavaScript, including proxying, headers, cookies and first-party versus third-party contexts.</li>
+	<li>Experience operating services in production: monitoring, incident response and on-call, with a methodical approach to diagnosing complex failures.</li>
+	<li>Competence in front-end development (TypeScript and a modern UI framework) to maintain a customer dashboard. Expertise isn't required.</li>
+	<li>Clear written and spoken communication, including with customers and partners' engineers.</li>
+	<li>Strong curiosity, a desire to learn new things, and to teach others.</li>
+</ul>
+<h3><strong>Nice-to-have skills</strong></h3>
+<ul>
+	<li>An understanding of the web tagging and analytics ecosystem: what problems tags solve for marketers, how tags work, and the trade-offs between client-side, server-side and first-party approaches.</li>
+	<li>Experience with tag management or customer data platforms (for example Google Tag Manager, server-side tagging, Segment or Tealium), or with advertising and analytics measurement such as conversion APIs.</li>
+	<li>Experience with Cloudflare Workers or other edge or serverless platforms.</li>
+	<li>Familiarity with privacy and consent requirements that affect measurement (for example GDPR, consent modes and consent management platforms).</li>
+	<li>Experience sandboxing or isolating untrusted code.</li>
+	<li>Contributions to, or maintenance of, open-source projects.</li>
+	<li>Knowledge of web performance and how third-party scripts affect it.</li>
 </ul>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li><span data-sheets-root="1">For Portugal based hires: Estimated annual salary of €28,000-39,000.&nbsp;</span></li>
+	<li><span data-sheets-root="1">For Lisbon based hires: Estimated annual salary of <span class="rQesXe MPyX">€66</span>,000 - <span class="rQesXe MPyX">€83,000</span></span></li>
 </ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
+<p><strong>Benefits</strong></p>
+<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
+<p><strong>Health &amp; Welfare Benefits</strong></p>
+<ul>
+	<li>Medical/Rx Insurance</li>
+	<li>Dental Insurance</li>
+	<li>Vision Insurance</li>
+	<li>Flexible Spending Accounts</li>
+	<li>Commuter Spending Accounts</li>
+	<li>Fertility &amp; Family Forming Benefits</li>
+	<li>On-demand mental health support and Employee Assistance Program</li>
+	<li>Global Travel Medical Insurance</li>
+</ul>
+<p><strong>Financial Benefits</strong></p>
+<ul>
+	<li>Short and Long Term Disability Insurance</li>
+	<li>Life &amp; Accident Insurance</li>
+	<li>401(k) Retirement Savings Plan</li>
+	<li>Employee Stock Participation Plan</li>
+</ul>
+<p><strong>Time Off</strong></p>
+<ul>
+	<li>Flexible paid time off covering vacation and sick leave</li>
+	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
+</ul>
+<h1>&nbsp;</h1>
 <p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
