@@ -4799,7 +4799,6 @@
 	"/^https:/",
 	"/^https:\\/\\/([A-Za-z0-9-]{1,63}\\.)+([A-Za-z]{2,6}(?::\\d{1,6})?)\\/services\\/collector(?:\\/raw$|\\/event$|$)/",
 	"/^https:\\/\\//",
-	"/^https:\\/\\//i",
 	"/^https:\\/\\/[^ \"]+$/",
 	"/^https:\\/\\/[a-zA-Z0-9]{3}\\.(datadoghq|ddog-gov)\\.(com|eu)\\/api\\/v1\\/events/",
 	"/^https:\\/\\/api\\.(.*\\.)?opsgenie\\.com\\/v2\\/alerts/",
