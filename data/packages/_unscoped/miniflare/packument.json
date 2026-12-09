@@ -6,8 +6,8 @@
 		"next": "0.0.0-f7c347a67",
 		"legacy-beta": "0.0.0-b0a40729a",
 		"legacy": "3.20250718.3",
-		"latest": "4.20260730.0",
-		"beta": "5.20261203.0-beta"
+		"beta": "5.20261203.0-beta",
+		"latest": "5.20261207.1"
 	},
 	"versions": {
 		"0.1.0": {
@@ -130513,22 +130513,216 @@
 			"name": "miniflare",
 			"version": "5.20261203.0-beta",
 			"dependencies": {
-				"@cspotcode/source-map-support": "0.8.1",
+				"ws": "8.23.1",
 				"sharp": "0.35.5",
+				"youch": "4.1.0-beta.10",
 				"undici": "7.30.2",
 				"workerd": "1.20261203.1",
+				"@cspotcode/source-map-support": "0.8.1"
+			},
+			"devDependencies": {
+				"zod": "4.6.6",
+				"hono": "^4.13.16",
+				"mime": "^3.0.0",
+				"acorn": "8.16.0",
+				"kleur": "^4.1.5",
+				"which": "^2.0.2",
+				"mdream": "2.1.0",
+				"vitest": "5.0.4",
+				"capnweb": "0.12.0",
+				"ci-info": "4.4.0",
+				"devalue": "^5.9.4",
+				"esbuild": "0.28.2",
+				"capnp-es": "0.0.17",
+				"chokidar": "^4.0.1",
+				"get-port": "^7.1.0",
+				"@types/ws": "^8.5.7",
+				"stoppable": "1.1.0",
+				"ts-dedent": "^2.2.0",
+				"acorn-walk": "8.3.5",
+				"source-map": "^0.6.1",
+				"typescript": "6.0.3",
+				"@types/mime": "^3.0.4",
+				"@types/node": "22.15.17",
+				"expect-type": "^0.15.0",
+				"postal-mime": "^2.4.3",
+				"proxy-agent": "^8.0.2",
+				"@types/debug": "^4.1.7",
+				"@types/which": "^2.0.1",
+				"concurrently": "^8.2.2",
+				"jsonc-parser": "3.2.0",
+				"pretty-bytes": "^6.0.0",
+				"@types/estree": "^1.0.0",
+				"fast-xml-parser": "^5.11.2",
+				"@types/stoppable": "^1.1.1",
+				"fast-xml-builder": "^1.3.1",
+				"devtools-protocol": "^0.0.1182435",
+				"@aws-sdk/client-s3": "^3.721.0",
+				"@cloudflare/config": "1.0.0-rc.8",
+				"fast-xml-validator": "^1.4.2",
+				"@hey-api/openapi-ts": "0.94.0",
+				"@puppeteer/browsers": "^3.2.6",
+				"acorn-import-phases": "^1.0.4",
+				"@smithy/signature-v4": "^4.2.4",
+				"http-cache-semantics": "^4.1.0",
+				"@aws-crypto/sha256-js": "^5.2.0",
+				"@cloudflare/puppeteer": "^2.0.1",
+				"@microsoft/api-extractor": "^7.52.8",
+				"@cloudflare/workers-types": "^5.20261203.1",
+				"@cloudflare/workers-utils": "0.62.0",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@types/http-cache-semantics": "^4.0.1",
+				"@cloudflare/kv-asset-handler": "0.5.1",
+				"@cloudflare/workflows-shared": "0.15.4",
+				"@aws-sdk/s3-request-presigner": "^3.721.0",
+				"@cloudflare/containers-shared": "0.28.4",
+				"@cloudflare/local-explorer-ui": "0.17.1",
+				"@cloudflare/cli-shared-helpers": "0.4.3"
+			},
+			"peerDependencies": {
+				"kerberos": "^2.0.0"
+			},
+			"dist": {
+				"shasum": "6fda1f49a7dca15f168483eafb39ddf02f720bbe",
+				"tarball": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261203.0-beta.tgz",
+				"fileCount": 162,
+				"integrity": "sha512-X40QLE3WRLbw4Cj3XoMQHCrNqQ3urpg86or4/jg2K6HIlCSGrs2Qq52IzQ7CrB++385GNll0gsdvFW0yfJG19A==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDtls2mcJe4zxp4lnpUsRyKX8XhUqAOdhNmzJut54jeLAIgCJ2072raBFxvPgHggRbISE7EK2nXuPCU4CwYw3SwYpI=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/miniflare@5.20261203.0-beta",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 11918141
+			},
+			"engines": {
+				"node": ">=22.12.0"
+			}
+		},
+		"5.20261207.0": {
+			"name": "miniflare",
+			"version": "5.20261207.0",
+			"dependencies": {
 				"ws": "8.23.1",
-				"youch": "4.1.0-beta.10"
+				"zod": "4.6.6",
+				"sharp": "0.35.5",
+				"youch": "4.1.0-beta.10",
+				"undici": "7.30.2",
+				"workerd": "1.20261207.1",
+				"@types/ws": "8.5.10",
+				"@cloudflare/workers-types": "5.20261207.1",
+				"@cspotcode/source-map-support": "0.8.1"
+			},
+			"devDependencies": {
+				"hono": "^4.13.16",
+				"mime": "^3.0.0",
+				"acorn": "8.16.0",
+				"kleur": "^4.1.5",
+				"which": "^2.0.2",
+				"mdream": "2.1.0",
+				"vitest": "5.0.4",
+				"capnweb": "0.12.0",
+				"ci-info": "4.4.0",
+				"devalue": "^5.9.4",
+				"esbuild": "0.28.2",
+				"capnp-es": "0.0.17",
+				"chokidar": "^4.0.1",
+				"get-port": "^7.1.0",
+				"stoppable": "1.1.0",
+				"ts-dedent": "^2.2.0",
+				"acorn-walk": "8.3.5",
+				"source-map": "^0.6.1",
+				"typescript": "6.0.3",
+				"@types/mime": "^3.0.4",
+				"@types/node": "22.15.17",
+				"expect-type": "^0.15.0",
+				"postal-mime": "^2.4.3",
+				"proxy-agent": "^8.0.2",
+				"@types/debug": "^4.1.7",
+				"@types/which": "^2.0.1",
+				"concurrently": "^8.2.2",
+				"jsonc-parser": "3.2.0",
+				"pretty-bytes": "^6.0.0",
+				"@types/estree": "^1.0.0",
+				"fast-xml-parser": "^5.11.2",
+				"@types/stoppable": "^1.1.1",
+				"fast-xml-builder": "^1.3.1",
+				"devtools-protocol": "^0.0.1182435",
+				"@aws-sdk/client-s3": "^3.721.0",
+				"@cloudflare/config": "1.0.0",
+				"fast-xml-validator": "^1.4.2",
+				"@hey-api/openapi-ts": "0.94.0",
+				"@puppeteer/browsers": "3.2.6",
+				"acorn-import-phases": "^1.0.4",
+				"@smithy/signature-v4": "^4.2.4",
+				"http-cache-semantics": "^4.1.0",
+				"@aws-crypto/sha256-js": "^5.2.0",
+				"@cloudflare/puppeteer": "^2.0.1",
+				"@microsoft/api-extractor": "^7.52.8",
+				"@cloudflare/workers-utils": "0.63.0",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@types/http-cache-semantics": "^4.0.1",
+				"@cloudflare/kv-asset-handler": "0.5.1",
+				"@cloudflare/workflows-shared": "0.15.4",
+				"@aws-sdk/s3-request-presigner": "^3.721.0",
+				"@cloudflare/containers-shared": "0.29.0",
+				"@cloudflare/local-explorer-ui": "0.17.1",
+				"@cloudflare/cli-shared-helpers": "0.4.4"
+			},
+			"peerDependencies": {
+				"kerberos": "^2.0.0"
+			},
+			"dist": {
+				"shasum": "5cea7111f47c8565413d50bae50f9cefdfc8522d",
+				"tarball": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261207.0.tgz",
+				"fileCount": 162,
+				"integrity": "sha512-3y9//Uy7zv87kvpmaZ1uenv0lpKrohsoYNYo/yHshHwZcdII359NPcnir+9iKGrEm4/2X5e3Coh8EO4ptweXQQ==",
+				"signatures": [
+					{
+						"sig": "MEUCICV0SMYJMywsYIybqZJXtqx98pQMQWtVStz24K+MWTTQAiEAxnNtmuH9aOnN2jNyv/8duniy9eSUKX1+fr2HHNKLEFQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/miniflare@5.20261207.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 11830463
+			},
+			"engines": {
+				"node": ">=22.12.0"
+			}
+		},
+		"5.20261207.1": {
+			"name": "miniflare",
+			"version": "5.20261207.1",
+			"dependencies": {
+				"@cloudflare/workers-types": "5.20261207.1",
+				"@cspotcode/source-map-support": "0.8.1",
+				"@types/ws": "8.5.10",
+				"sharp": "0.35.5",
+				"undici": "7.30.2",
+				"workerd": "1.20261207.1",
+				"ws": "8.23.1",
+				"youch": "4.1.0-beta.10",
+				"zod": "4.6.6"
 			},
 			"devDependencies": {
 				"@aws-crypto/sha256-js": "^5.2.0",
 				"@aws-sdk/client-s3": "^3.721.0",
 				"@aws-sdk/s3-request-presigner": "^3.721.0",
 				"@cloudflare/puppeteer": "^2.0.1",
-				"@cloudflare/workers-types": "^5.20261203.1",
 				"@hey-api/openapi-ts": "0.94.0",
 				"@microsoft/api-extractor": "^7.52.8",
-				"@puppeteer/browsers": "^3.2.6",
+				"@puppeteer/browsers": "3.2.6",
 				"@smithy/signature-v4": "^4.2.4",
 				"@types/debug": "^4.1.7",
 				"@types/estree": "^1.0.0",
@@ -130537,7 +130731,6 @@
 				"@types/node": "22.15.17",
 				"@types/stoppable": "^1.1.1",
 				"@types/which": "^2.0.1",
-				"@types/ws": "^8.5.7",
 				"acorn": "8.16.0",
 				"acorn-import-phases": "^1.0.4",
 				"acorn-walk": "8.3.5",
@@ -130569,27 +130762,26 @@
 				"typescript": "6.0.3",
 				"vitest": "5.0.4",
 				"which": "^2.0.2",
-				"zod": "4.6.6",
-				"@cloudflare/config": "1.0.0-rc.8",
-				"@cloudflare/cli-shared-helpers": "0.4.3",
-				"@cloudflare/containers-shared": "0.28.4",
+				"@cloudflare/cli-shared-helpers": "0.4.4",
+				"@cloudflare/config": "1.0.0",
 				"@cloudflare/kv-asset-handler": "0.5.1",
 				"@cloudflare/local-explorer-ui": "0.17.1",
+				"@cloudflare/containers-shared": "0.29.0",
 				"@cloudflare/workers-shared": "0.20.4",
-				"@cloudflare/workers-utils": "0.62.0",
+				"@cloudflare/workers-utils": "0.63.0",
 				"@cloudflare/workflows-shared": "0.15.4"
 			},
 			"peerDependencies": {
 				"kerberos": "^2.0.0"
 			},
 			"dist": {
-				"integrity": "sha512-X40QLE3WRLbw4Cj3XoMQHCrNqQ3urpg86or4/jg2K6HIlCSGrs2Qq52IzQ7CrB++385GNll0gsdvFW0yfJG19A==",
-				"shasum": "6fda1f49a7dca15f168483eafb39ddf02f720bbe",
-				"tarball": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261203.0-beta.tgz",
+				"integrity": "sha512-GnsYrwst8LwY15YjhY5T0+v/cZeLeSwXqlzqjbjluFjhIhuSFnFggaTEb5xBUX5Oa5zd2GZORSOiro114WRXkA==",
+				"shasum": "7762edf5f0ed8f58d210cf962b508c8ebb7d0d15",
+				"tarball": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261207.1.tgz",
 				"fileCount": 162,
-				"unpackedSize": 11918141,
+				"unpackedSize": 11833401,
 				"attestations": {
-					"url": "https://registry.npmjs.org/-/npm/v1/attestations/miniflare@5.20261203.0-beta",
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/miniflare@5.20261207.1",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
@@ -130597,7 +130789,7 @@
 				"signatures": [
 					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDtls2mcJe4zxp4lnpUsRyKX8XhUqAOdhNmzJut54jeLAIgCJ2072raBFxvPgHggRbISE7EK2nXuPCU4CwYw3SwYpI="
+						"sig": "MEUCIQDJYUVmVT93Q1vEIxzk4D8/i9IQyf2sVuOijLGc/R9lTgIgFKNUSNi3GeCRa7pnmSxbn2a95LJVlgw/W5It120N0i0="
 					}
 				]
 			},

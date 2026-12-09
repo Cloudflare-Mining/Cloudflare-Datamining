@@ -3,7 +3,8 @@
 	"dist-tags": {
 		"next": "0.0.4-1",
 		"beta": "0.0.0-be89144",
-		"latest": "1.4.0"
+		"latest": "1.4.1",
+		"v0-latest": "0.10.6"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2352,8 +2353,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCs+EC0Ap1KF0TIn8GGDuBziCJsRBrwfo5zbMilPfLpDwIgBVhGQ65yJpU2Vn8GV5nAt2gzVq+QtypyzXvX73Ecc3E="
+						"sig": "MEUCIQCs+EC0Ap1KF0TIn8GGDuBziCJsRBrwfo5zbMilPfLpDwIgBVhGQ65yJpU2Vn8GV5nAt2gzVq+QtypyzXvX73Ecc3E=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2363,6 +2364,83 @@
 					}
 				},
 				"unpackedSize": 497693
+			}
+		},
+		"0.10.6": {
+			"name": "@cloudflare/workers-oauth-provider",
+			"version": "0.10.6",
+			"devDependencies": {
+				"tsdown": "^0.18.1",
+				"vitest": "^4.1.8",
+				"prettier": "^3.7.4",
+				"wrangler": "^4.115.0",
+				"pkg-pr-new": "^0.0.62",
+				"typescript": "^5.9.3",
+				"@changesets/cli": "^2.29.8",
+				"@cloudflare/workers-types": "^5.20260730.1",
+				"@changesets/changelog-github": "^0.5.2"
+			},
+			"dist": {
+				"shasum": "f2f276f9221de70c71d0d4f5a73debe3ba285b67",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-oauth-provider/-/workers-oauth-provider-0.10.6.tgz",
+				"fileCount": 5,
+				"integrity": "sha512-ikIZwGyzRP6lRUx4/MBDZe4UpeqehgA05vtEoFpD+dnbG+JZjvw7gxJrr1RNA6Wp1hrZzAsPt+35kWCuguz4xA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCGAkpBRapA2A2pnW9Gjh0D8zeT1oeMke0is2A9q4YxwwIgJR4s5K/9yrNNrgBa68HJ4+TO0lfR2o8lEGpKOxW19LQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCICYPaBS7bOou2PzSu7CQ+/ClUmmeDBKD/3ywctHfbsCYAiEA/gSl75iEAqv6uGX8EAQTGeu1S7Rit2xe2su+BPPYC6s=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-oauth-provider@0.10.6",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 260167
+			}
+		},
+		"1.4.1": {
+			"name": "@cloudflare/workers-oauth-provider",
+			"version": "1.4.1",
+			"devDependencies": {
+				"tsdown": "^0.18.1",
+				"vitest": "^4.1.8",
+				"prettier": "^3.7.4",
+				"wrangler": "^4.115.0",
+				"pkg-pr-new": "^0.0.62",
+				"typescript": "^5.9.3",
+				"@changesets/cli": "^2.29.8",
+				"@cloudflare/workers-types": "^5.20260730.1",
+				"@changesets/changelog-github": "^0.5.2",
+				"@modelcontextprotocol/conformance": "0.2.0-alpha.12"
+			},
+			"dist": {
+				"shasum": "09401901bb0bda29a30bdd4cc3ecae518a2db2cf",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-oauth-provider/-/workers-oauth-provider-1.4.1.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-PRMxwkUxCRWg29lMv702hZ4yC0paYTM/iY5b1eTnhOyVL/hwnxZKR2x7HZ/3D+PR4cBOZn2VZUJwNwm64zmEYA==",
+				"signatures": [
+					{
+						"sig": "MEQCIFSkbI2n3q6EvmTVAm0SvEiwv2GwL336XFRQWJNFtlLnAiAOGOlsPfNxdk+ZsaXwegN9HauzjaqUfbR5KS+5VvOjaQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEMCHzhz14rHPlulSUCSlc837/xV2fSO4HSsyjswc2QmV0sCICuq6ZMyqFFmduYyHJWipTGe+9LUqLF1aTt9jgl10xec"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-oauth-provider@1.4.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 499682
 			}
 		}
 	}

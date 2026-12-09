@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/codemods",
 	"dist-tags": {
-		"latest": "0.11.3"
+		"latest": "0.12.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -1270,8 +1270,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCVPoq+0dYOkene0erAlXahwp8nxA7wg2xRWZd+D7do1QIgWUJcU5txYt1iTj3clhXvOqwBlz+t4hJwWU1xigMwkrk="
+						"sig": "MEUCIQCVPoq+0dYOkene0erAlXahwp8nxA7wg2xRWZd+D7do1QIgWUJcU5txYt1iTj3clhXvOqwBlz+t4hJwWU1xigMwkrk=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1281,6 +1281,49 @@
 					}
 				},
 				"unpackedSize": 4425755
+			}
+		},
+		"0.12.0": {
+			"name": "@cloudflare/codemods",
+			"version": "0.12.0",
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"esbuild": "0.28.2",
+				"tinyglobby": "0.2.16",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@cloudflare/autoconfig": "0.18.0",
+				"@cloudflare/workers-utils": "0.63.0",
+				"@cloudflare/workers-tsconfig": "0.0.0",
+				"@cloudflare/cli-shared-helpers": "0.4.4",
+				"@cloudflare/shared-ast-primitives": "1.1.0"
+			},
+			"bin": {
+				"cloudflare-codemods": "dist/bin.mjs"
+			},
+			"dist": {
+				"shasum": "ff8e05deb667a165c702a64261b51b79cdec42bb",
+				"tarball": "https://registry.npmjs.org/@cloudflare/codemods/-/codemods-0.12.0.tgz",
+				"fileCount": 8,
+				"integrity": "sha512-z63cZK9wvTM4O0zcs60z2oaf304QQtTTA3FZUO2boqLf7pH4QK0nJiyUREYMvry9U04ysUs6VT9Xb96Da+Zh+w==",
+				"signatures": [
+					{
+						"sig": "MEUCIG7BUGeNW/ym/KOzY0XhMnCxJhSJdyIR9PAixBzaLSAeAiEA4do1RiGUMRPfBG0+nbx/3Knw/9+kCByf34XUVARIvMQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDz6kR1PIgTOGkanAth7sbjT7UUvnCzB0IGb4X+uLVUvAIhAPG3kqAd9S+oN1FlnTs75HISSwHnisCm+0z669osgFr8"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcodemods@0.12.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 4431890
 			}
 		}
 	}
