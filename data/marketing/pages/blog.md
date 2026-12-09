@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 8, 2026 [<h2>Making sites using Cloudflare easier to find</h2>](https://blog.cloudflare.com/ai-discovery/)
+
+Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.
+
+![Matthew Conroy](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2PW1QZW47KMHA09RY62FC.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Jack Galilee](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KZA3MX64PMX25X6GHJWTCKYT.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Lara Cohen](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9BAJGETFA5SQQERZD8SJNPA.01M9BAJGPXC9DQP5W1ZJD8Q3NY.jpg&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Matthew Conroy](https://blog.cloudflare.com/author/matthew-conroy/),  [Jack Galilee](https://blog.cloudflare.com/author/jack-galilee/), and  [Lara Cohen](https://blog.cloudflare.com/author/lara-cohen/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9BARZNR2915GD421HBAZJQ5.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/ai-discovery/)
+
 December 3, 2026 [<h2>Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</h2>](https://blog.cloudflare.com/project-quantum-leap/)
 
 Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we've moved our deadline to be fully post-quantum from 2029 to 2027.
@@ -22,8 +32,6 @@ Cloudflare spent almost a decade helping push the industry to post-quantum crypt
 ![JP Aumasson](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8QHZ1S9AX4A8FRG0N86PCP9.01M8QHZ20N06CKEKCV6PA2CS6E.png&w=64&h=64&f=webp&fit=cover&position=center)![Mari Galicer](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW481GPW34N2TYBX476WQC8S.png&w=64&h=64&f=webp&fit=cover&position=center)![Sharon Goldberg](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW488S3YN4RV24QXC7PM57EC.png&w=64&h=64&f=webp&fit=cover&position=center)![John Graham-Cumming](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW47SEV81RPKWD16DDB0V03K.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [JP Aumasson](https://blog.cloudflare.com/author/jp-aumasson/),  [Mari Galicer](https://blog.cloudflare.com/author/mari/),  [Sharon Goldberg](https://blog.cloudflare.com/author/goldbe/), and  [John Graham-Cumming](https://blog.cloudflare.com/author/john-graham-cumming/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M8XW5ACYZGC7G61ZND6QJ3T2.01M8XW5AWP5A00KPWV22ZYWQX8.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/project-quantum-leap/)
 
 December 2, 2026 [<h2>Varlock is joining Cloudflare</h2>](https://blog.cloudflare.com/varlock-joins-cloudflare/)
 
@@ -160,14 +168,6 @@ Cryptographic protocols like Privacy Pass help keep web sites safe from abuse w
 ![Christopher Patton](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW471WT491ZC11M0S5HA34X3.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Tianyu Zhang](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M6PDD81NY8F4R6FG4RZ2S286.01M6PDD8JHSWE3HSFKM2421WPN.png&w=64&h=64&f=webp&fit=cover&position=center)![Bas Westerbaan](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46N3BWJ6WS6790KRRJ4RWD.png&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Christopher Patton](https://blog.cloudflare.com/author/christopher-patton/),  [Tianyu Zhang](https://blog.cloudflare.com/author/tianyu-zhang/), and  [Bas Westerbaan](https://blog.cloudflare.com/author/bas/)
-
-November 5, 2026 [<h2>Agents aren't humans (but they kinda are)</h2>](https://blog.cloudflare.com/trusted-agent-delegation/)
-
-AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this automated traffic.
-
-![Bryan Becker](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2PPX6Y9F64M9HHDMGBP2Q.jpg&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Bryan Becker](https://blog.cloudflare.com/author/bryan-becker/)
 
 Load more
 
