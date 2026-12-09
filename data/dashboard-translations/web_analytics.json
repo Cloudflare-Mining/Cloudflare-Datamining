@@ -73,10 +73,10 @@
 	"web_analytics.registration.invalid_selection": "Invalid selection",
 	"web_analytics.registration.enable": "Enable",
 	"web_analytics.registration.enable.description": "The JS Snippet will be automatically injected.",
-	"web_analytics.registration.enable_lite": "Enable, excluding visitor data in the EU",
-	"web_analytics.registration.enable_lite.description": "The JS Snippet will not be injected for visitors from the EU.",
+	"web_analytics.registration.enable_lite": "Enable, excluding visitor data in the EU (EEA, GB, CH)",
+	"web_analytics.registration.enable_lite.description": "The JS Snippet will not be injected for visitors from the European Economic Area, United Kingdom, or Switzerland.",
 	"web_analytics.registration.enable_manual": "Enable with JS Snippet installation",
-	"web_analytics.registration.enable_manual.description": "The JS Snippet needs to be installed manually.",
+	"web_analytics.registration.enable_manual.description": "You can install the JS Snippet manually or use Zaraz to load it.",
 	"web_analytics.registration.disable": "Disable",
 	"web_analytics.registration.disable.description": "The JS Snippet will not be injected and has been disabled.",
 	"web_analytics.registration.snippet.label": "JS Snippet",
@@ -351,5 +351,8 @@
 	"web_analytics.overview.banner.cta": "Go to Observatory",
 	"web_analytics.overview.banner.dismiss": "Not interested",
 	"web_analytics.overview.too_many_sites_error.title": "Queries for more than %{maxSites} sites are not supported",
-	"web_analytics.overview.too_many_sites_error.description": "Web Analytics cannot display data for more than %{maxSites} sites at once. Use the filter bar to select specific sites to view their analytics."
+	"web_analytics.overview.too_many_sites_error.description": "Web Analytics cannot display data for more than %{maxSites} sites at once. Use the filter bar to select specific sites to view their analytics.",
+	"web_analytics.zaraz_notice.title": "RUM is configured in Zaraz",
+	"web_analytics.zaraz_notice.description": "To use Zaraz to load RUM, select “%{snippetMode}” and then “%{update}” when you are ready to publish the tool.",
+	"web_analytics.zaraz_notice.manual_description": "You can use Zaraz to load RUM with “%{snippetMode}” selected."
 }
