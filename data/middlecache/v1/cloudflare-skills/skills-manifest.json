@@ -291,6 +291,14 @@
 			]
 		},
 		{
+			"name": "programmable-flow-protection",
+			"description": "Write, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, state, challenges, and parameter maps, and for custom UDP protocols, such as gaming or VoIP, that must survive spoofed floods.",
+			"files": [
+				"SKILL.md",
+				"references/skill-feedback.md"
+			]
+		},
+		{
 			"name": "sandbox-migrate-to-next",
 			"description": "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
 			"files": [
