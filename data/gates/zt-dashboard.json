@@ -119,9 +119,6 @@
 	"cross-account-warp-auth-device-posture": {
 		"enabled": true
 	},
-	"crowdstrike-endpoint-survey": {
-		"enabled": true
-	},
 	"custom-apps": {
 		"enabled": true
 	},
@@ -133,9 +130,6 @@
 	},
 	"dex-agg-by-device-test": {
 		"enabled": false
-	},
-	"dex-api-pool-recovery": {
-		"enabled": true
 	},
 	"dex-connection-metrics-over-time": {
 		"enabled": true
@@ -180,7 +174,7 @@
 		"enabled": true
 	},
 	"dex-radar-annotations-q2-2026": {
-		"enabled": true
+		"enabled": false
 	},
 	"dex-read-from-device-state-history": {
 		"enabled": true
@@ -491,7 +485,7 @@
 		"enabled": true
 	},
 	"ux-log-charts-q2-2026": {
-		"enabled": true
+		"enabled": false
 	},
 	"ux-new-table-header-q2-2025": {
 		"enabled": true
@@ -503,7 +497,7 @@
 		"enabled": true
 	},
 	"warp-fail-open-on-external-signal-q4-2025": {
-		"enabled": true
+		"enabled": false
 	},
 	"warp-granular-rbac-q1-2026": {
 		"enabled": true
@@ -518,9 +512,6 @@
 		"enabled": true
 	},
 	"warp-silent-auth-refresh-q4-2026": {
-		"enabled": true
-	},
-	"xos-network-settings-q1-2025": {
 		"enabled": true
 	},
 	"zt-access-global-policies": {
@@ -598,9 +589,6 @@
 	"zt-device-tags": {
 		"enabled": true
 	},
-	"zt-dlp-ces-rules": {
-		"enabled": true
-	},
 	"zt-dlp-context-awareness": {
 		"enabled": false
 	},
@@ -644,6 +632,9 @@
 		"enabled": true
 	},
 	"zt-dlp-risk-event-timeline-q4-2026": {
+		"enabled": true
+	},
+	"zt-dlp-tenant-control-logging-ui-q4-2026": {
 		"enabled": true
 	},
 	"zt-gartner-banner-2024-q1": {
@@ -707,7 +698,7 @@
 		"enabled": false
 	},
 	"zt-logs-filter-v2-q1-2026": {
-		"enabled": true
+		"enabled": false
 	},
 	"zt-logs-filter-v3-q2-2026": {
 		"enabled": false
@@ -728,7 +719,7 @@
 		"enabled": true
 	},
 	"zt-logs-ui-ia-q1-2026": {
-		"enabled": true
+		"enabled": false
 	},
 	"zt-logs-ui-network-q1-2026": {
 		"enabled": true
@@ -743,7 +734,7 @@
 		"enabled": true
 	},
 	"zt-new-egress-rule-builder-q2-2026": {
-		"enabled": true
+		"enabled": false
 	},
 	"zt-new-kumo-policies-table": {
 		"enabled": true
@@ -788,7 +779,7 @@
 		"enabled": true
 	},
 	"zt-ueba-ssf-outbound": {
-		"enabled": false
+		"enabled": true
 	},
 	"zt-unified-nav": {
 		"enabled": true
@@ -815,9 +806,6 @@
 		"enabled": true
 	},
 	"zt-warp-manage-vnet-availability-q12026": {
-		"enabled": true
-	},
-	"zt-warp-to-warp": {
 		"enabled": true
 	},
 	"zt-whitelabel-customization": {
