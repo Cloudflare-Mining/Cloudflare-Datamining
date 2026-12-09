@@ -15,6 +15,24 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 9, 2026 [<h2>Bringing consent-aware real user monitoring to Cloudflare Zaraz</h2>](https://blog.cloudflare.com/consent-aware-rum-zaraz/)
+
+Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.
+
+![Jonas Weichenhain](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M992BJ50QPYC3H6REZ1AXWHZ.01M992BJG70BQM6536XG213EB9.jpg&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Jonas Weichenhain](https://blog.cloudflare.com/author/jonas-weichenhain/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M992HZDMQKWFN9QSZVT937GV.png&w=1200&h=675&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/consent-aware-rum-zaraz/)
+
+December 9, 2026 [<h2>Why Cloudflare supports Freedom House's Freedom on the Net</h2>](https://blog.cloudflare.com/freedom-on-the-net/)
+
+Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House's Freedom on the Net report.
+
+![Patrick Day](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW48TYR5VCZ5TE2F5PZ2Z1X5.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Allie Funk](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW9WMNE1C77VPBNRVEJWBYMX.webp&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Patrick Day](https://blog.cloudflare.com/author/patrick-day/) and  [Allie Funk](https://blog.cloudflare.com/author/allie-funk/)
+
 December 8, 2026 [<h2>Making sites using Cloudflare easier to find</h2>](https://blog.cloudflare.com/ai-discovery/)
 
 Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.
@@ -22,8 +40,6 @@ Our pilot helped discover hundreds of millions of new pages using just 1% of our
 ![Matthew Conroy](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2PW1QZW47KMHA09RY62FC.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Jack Galilee](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KZA3MX64PMX25X6GHJWTCKYT.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Lara Cohen](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9BAJGETFA5SQQERZD8SJNPA.01M9BAJGPXC9DQP5W1ZJD8Q3NY.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Matthew Conroy](https://blog.cloudflare.com/author/matthew-conroy/),  [Jack Galilee](https://blog.cloudflare.com/author/jack-galilee/), and  [Lara Cohen](https://blog.cloudflare.com/author/lara-cohen/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9BARZNR2915GD421HBAZJQ5.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/ai-discovery/)
 
 December 3, 2026 [<h2>Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</h2>](https://blog.cloudflare.com/project-quantum-leap/)
 
@@ -152,22 +168,6 @@ Cloudflare is building an experimental consensus service using a never-before-de
 ![João Pedro Leite](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2Q3HR5NWBDTW5N6DCXWKT.webp&w=64&h=64&f=webp&fit=cover&position=center)![ Bob Halley](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KXJFYHRZYTBR06JDENDTQ12N.jpg&w=64&h=64&f=webp&fit=cover&position=center)![James Larisch](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW44C9J5HQA4MAD7AN1K285E.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [João Pedro Leite](https://blog.cloudflare.com/author/joao-pedro-leite/),  [Bob Halley](https://blog.cloudflare.com/author/bob-halley/), and  [James Larisch](https://blog.cloudflare.com/author/james-larisch/)
-
-November 9, 2026 [<h2>Launching the Vite Ecosystem Fund</h2>](https://blog.cloudflare.com/launching-vite-ecosystem-fund/)
-
-Cloudflare is distributing the first $301,300 of the Vite Ecosystem Fund to open source projects and maintainers. The recipients were chosen by a panel of Vite stack core team members, including maintainers not employed by Cloudflare.
-
-![Michael Dong](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M4EX7VKAAKSR7MZBFE5VQ9JZ.01M4EX7W0EXTB3MQ1C9BZZ5C38.webp&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Michael Dong](https://blog.cloudflare.com/author/michael-dong/)
-
-November 6, 2026 [<h2>The post-quantum future of web privacy</h2>](https://blog.cloudflare.com/vole-mole/)
-
-Cryptographic protocols like Privacy Pass help keep web sites safe from abuse while keeping their users private. This post looks at the quantum threat to these protocols, and some new post-quantum cryptography that may help close the gap.
-
-![Christopher Patton](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW471WT491ZC11M0S5HA34X3.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Tianyu Zhang](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M6PDD81NY8F4R6FG4RZ2S286.01M6PDD8JHSWE3HSFKM2421WPN.png&w=64&h=64&f=webp&fit=cover&position=center)![Bas Westerbaan](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46N3BWJ6WS6790KRRJ4RWD.png&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Christopher Patton](https://blog.cloudflare.com/author/christopher-patton/),  [Tianyu Zhang](https://blog.cloudflare.com/author/tianyu-zhang/), and  [Bas Westerbaan](https://blog.cloudflare.com/author/bas/)
 
 Load more
 
