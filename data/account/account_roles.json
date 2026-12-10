@@ -1,5 +1,43 @@
 [
 	{
+		"id": "c317ccbf0c1c0ab97769de02b682ad56",
+		"name": "Zero Trust Gateway Profiles Admin",
+		"description": "Can view and edit all Zero Trust Gateway Traffic Profiles.",
+		"permissions": {
+			"teams": {
+				"read": true,
+				"edit": true
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
+		"id": "f646ae399b8207db86396c2a9bc358dd",
+		"name": "Zero Trust Gateway Profiles Read",
+		"description": "Can view all Zero Trust Gateway Traffic Profiles.",
+		"permissions": {
+			"teams": {
+				"read": true,
+				"edit": false
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
 		"id": "bd1f0432eef85d63afc61a5e94718cb0",
 		"name": "Dashboards",
 		"description": "Can create, edit and delete custom dashboards, and view analytics",
@@ -1712,44 +1750,6 @@
 		"id": "9eef21266e31dac7a0553123bde80383",
 		"name": "Zero Trust Gateway Firewall Policies Admin",
 		"description": "Can view and edit all Zero Trust Gateway Firewall Policies, including DNS, HTTP and Network Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "619eb2e129aa3fafbc58c4b7a2ab5d45",
-		"name": "Zero Trust Gateway HTTP Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway HTTP Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "fbc579bd0be8a61ca12fc15c609aae40",
-		"name": "Zero Trust Gateway Network Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway Network Policies.",
 		"permissions": {
 			"teams": {
 				"read": true,
