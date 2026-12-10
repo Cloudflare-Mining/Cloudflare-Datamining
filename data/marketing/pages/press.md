@@ -24,7 +24,7 @@ Featured in
 
 ### Press releases
 
-[ Press release  Cloudflare Appoints Christian Smith as President of Revenue November 5, 2026 View release ](/press/press-releases/2026/cloudflare-appoints-christian-smith-as-president-of-revenue/)[ Press release  Cloudflare Announces Third Quarter 2026 Financial Results November 5, 2026 View release ](/press/press-releases/2026/cloudflare-announces-third-quarter-2026-financial-results/)[ Press release  More than 10 Million Developers Are Building on Cloudflare October 20, 2026 View release ](https://www.cloudflare.com/press/press-releases/2026/more-than-10-million-developers-are-building-on-cloudflare/) 
+[ Press release  Cloudflare Becomes Lead Sponsor of Freedom House's Freedom on the Net Report December 9, 2026 View release ](/press/press-releases/2026/cloudflare-becomes-lead-sponsor-of-freedom-houses-freedom-on-the-net-report/)[ Press release  Cloudflare and Nebius Partner to Simplify and Secure AI Production for Enterprises December 8, 2026 View release ](/press/press-releases/2026/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises/)[ Press release  Cloudflare Placed in 2026 Gartner® Magic Quadrant™ for Edge Distribution Platforms November 13, 2026 View release ](/press/press-releases/2026/cloudflare-placed-in-2026-gartner-r-magic-quadrant-tm-for-edge-distribution-platforms/) 
 
 [View press releases](/press/press-releases/) 
 

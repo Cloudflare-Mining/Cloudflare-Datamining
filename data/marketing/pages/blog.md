@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 9, 2026 [<h2>Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed</h2>](https://blog.cloudflare.com/new-security-audit-skill/)
+
+Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we've learned finding bugs at scale.
+
+![Dan Jones](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW47NPTFNWGMZXQMX2WDPGJS.webp&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Dan Jones](https://blog.cloudflare.com/author/dan-jones/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9E1GHQPFS2YHCMV16098QJY.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/new-security-audit-skill/)
+
 December 9, 2026 [<h2>Bringing consent-aware real user monitoring to Cloudflare Zaraz</h2>](https://blog.cloudflare.com/consent-aware-rum-zaraz/)
 
 Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.
@@ -22,8 +32,6 @@ Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect pe
 ![Jonas Weichenhain](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M992BJ50QPYC3H6REZ1AXWHZ.01M992BJG70BQM6536XG213EB9.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Jonas Weichenhain](https://blog.cloudflare.com/author/jonas-weichenhain/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M992HZDMQKWFN9QSZVT937GV.png&w=1200&h=675&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/consent-aware-rum-zaraz/)
 
 December 9, 2026 [<h2>Why Cloudflare supports Freedom House's Freedom on the Net</h2>](https://blog.cloudflare.com/freedom-on-the-net/)
 
@@ -160,14 +168,6 @@ Spend Management adds opt-in spending caps for Cloudflare Workers and Durable Ob
 ![Celso Martinho](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW45K1GG0634XMEFX9CSSGM2.png&w=64&h=64&f=webp&fit=cover&position=center)![Sid Chatterjee](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW47XJ0J0NXPCD8TWD8F0KKP.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Brendan Irvine-Broque](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49H9641F9RZN2BA8BPX7HK.JPG&w=64&h=64&f=webp&fit=cover&position=center)![Zunayed Ali](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KZ1X7VHNGDVK1WPDK7WS7DWR.webp&w=64&h=64&f=webp&fit=cover&position=center)![André Cruz](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46FAFHK5DDQ0GQPPQ92C3B.jpg&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Celso Martinho](https://blog.cloudflare.com/author/celso/),  [Sid Chatterjee](https://blog.cloudflare.com/author/sid/),  [Brendan Irvine-Broque](https://blog.cloudflare.com/author/brendan-irvine-broque/),  [Zunayed Ali](https://blog.cloudflare.com/author/zunayed-ali/), and  [André Cruz](https://blog.cloudflare.com/author/andre-cruz/)
-
-November 11, 2026 [<h2>Choosing QuePaxa, an unusual consensus algorithm</h2>](https://blog.cloudflare.com/choosing-quepaxa/)
-
-Cloudflare is building an experimental consensus service using a never-before-deployed consensus algorithm, QuePaxa. In this post we explain how QuePaxa works and why we chose it.
-
-![João Pedro Leite](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KWW2Q3HR5NWBDTW5N6DCXWKT.webp&w=64&h=64&f=webp&fit=cover&position=center)![ Bob Halley](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KXJFYHRZYTBR06JDENDTQ12N.jpg&w=64&h=64&f=webp&fit=cover&position=center)![James Larisch](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW44C9J5HQA4MAD7AN1K285E.jpg&w=64&h=64&f=webp&fit=cover&position=center)
-
-[João Pedro Leite](https://blog.cloudflare.com/author/joao-pedro-leite/),  [Bob Halley](https://blog.cloudflare.com/author/bob-halley/), and  [James Larisch](https://blog.cloudflare.com/author/james-larisch/)
 
 Load more
 
