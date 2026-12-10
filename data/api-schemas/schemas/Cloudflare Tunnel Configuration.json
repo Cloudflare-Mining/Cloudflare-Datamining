@@ -1173,8 +1173,8 @@
 	},
 	"GET /accounts/{account_id}/warp_connector/{tunnel_id}/configurations": {
 		"operationId": "cloudflare-tunnel-configuration-get-warp-connector-configuration",
-		"summary": "Get Mesh node HA configuration",
-		"description": "Gets the high-availability configuration for a Mesh node.",
+		"summary": "Get Mesh node configuration",
+		"description": "Gets the configuration for a Mesh node.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1204,7 +1204,7 @@
 		],
 		"responses": {
 			"200": {
-				"description": "Get Mesh node HA configuration response",
+				"description": "Get Mesh node configuration response",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -1389,6 +1389,10 @@
 													],
 													"x-auditable": true
 												},
+												"nat_mode": {
+													"description": "Whether source NAT is enabled.",
+													"type": "boolean"
+												},
 												"tunnel_id": {
 													"description": "UUID of the tunnel.",
 													"type": "string",
@@ -1410,6 +1414,7 @@
 												"tunnel_id",
 												"configuration_version",
 												"ha_mode",
+												"nat_mode",
 												"created_at"
 											]
 										}
@@ -1422,7 +1427,7 @@
 				}
 			},
 			"4XX": {
-				"description": "Get Mesh node HA configuration response failure",
+				"description": "Get Mesh node configuration response failure",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -2415,8 +2420,8 @@
 	},
 	"PUT /accounts/{account_id}/warp_connector/{tunnel_id}/configurations": {
 		"operationId": "cloudflare-tunnel-configuration-update-warp-connector-configuration",
-		"summary": "Update Mesh node HA configuration",
-		"description": "Adds or updates the high-availability configuration for a Mesh node.",
+		"summary": "Update Mesh node configuration",
+		"description": "Adds or updates the configuration for a Mesh node.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -2534,6 +2539,10 @@
 									"local"
 								],
 								"x-auditable": true
+							},
+							"nat_mode": {
+								"description": "Whether source NAT is enabled. If omitted, the existing value is left unchanged.",
+								"type": "boolean"
 							}
 						},
 						"required": [
@@ -2545,7 +2554,7 @@
 		},
 		"responses": {
 			"200": {
-				"description": "Update Mesh node HA configuration response",
+				"description": "Update Mesh node configuration response",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -2730,6 +2739,10 @@
 													],
 													"x-auditable": true
 												},
+												"nat_mode": {
+													"description": "Whether source NAT is enabled.",
+													"type": "boolean"
+												},
 												"tunnel_id": {
 													"description": "UUID of the tunnel.",
 													"type": "string",
@@ -2751,6 +2764,7 @@
 												"tunnel_id",
 												"configuration_version",
 												"ha_mode",
+												"nat_mode",
 												"created_at"
 											]
 										}
@@ -2763,7 +2777,7 @@
 				}
 			},
 			"4XX": {
-				"description": "Update Mesh node HA configuration response failure",
+				"description": "Update Mesh node configuration response failure",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -2897,10 +2911,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "mesh.nodes.configurations",
-		"x-fern-sdk-method-name": "update",
+		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "mesh.nodes.configurations",
-		"x-forge-method-name": "update",
+		"x-forge-method-name": "replace",
 		"x-forge-oauth-scopes": [
 			"teams-connector-warp.write",
 			"teams-connectors.write"

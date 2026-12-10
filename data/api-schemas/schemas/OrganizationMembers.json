@@ -384,7 +384,7 @@
 												}
 											},
 											"policies": {
-												"description": "Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.",
+												"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
 												"type": "array",
 												"items": {
 													"type": "object",
@@ -748,7 +748,7 @@
 											}
 										},
 										"policies": {
-											"description": "Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.",
+											"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
 											"type": "array",
 											"items": {
 												"type": "object",
@@ -1016,7 +1016,7 @@
 	"POST /organizations/{organization_id}/members": {
 		"operationId": "Members_create",
 		"summary": "Create organization member",
-		"description": "Create a membership that grants access to a specific Organization.",
+		"description": "Create a membership that grants access to a specific Organization.\n\nOn HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:\n\n- `EMAIL_REQUIRED`: supply an email.\n- `EMAIL_INVALID`: correct the email address.\n- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.\n- `SELF_INVITE`: remove the inviter's own address.\n- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.\n\n`EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present,\n`errors[].source.pointer` identifies the affected request field. For this operation, `/user/email`\nis relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use the\nhuman-readable `message` for guidance.\n\nExample response for an invalid email:\n\n```json\n{\n  \"success\": false,\n  \"errors\": [{\n    \"code\": 1425,\n    \"message\": \"Invalid member creation request: Email is not valid: not an email address\",\n    \"reason\": \"EMAIL_INVALID\",\n    \"source\": {\"pointer\": \"/user/email\"}\n  }],\n  \"messages\": [],\n  \"result\": null\n}\n```",
 		"parameters": [
 			{
 				"name": "organization_id",
@@ -1120,7 +1120,7 @@
 											}
 										},
 										"policies": {
-											"description": "Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.",
+											"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
 											"type": "array",
 											"items": {
 												"type": "object",
@@ -1259,6 +1259,20 @@
 											},
 											"message": {
 												"type": "string"
+											},
+											"reason": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"pointer"
+												]
 											}
 										},
 										"required": [
@@ -1388,7 +1402,7 @@
 	"POST /organizations/{organization_id}/members:batchCreate": {
 		"operationId": "Members_batchCreate",
 		"summary": "Batch create organization members",
-		"description": "Batch create multiple memberships that grant access to a specific Organization.",
+		"description": "Create multiple memberships in one organization.\n\nOn HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:\n\n- `EMAIL_REQUIRED`: supply an email.\n- `EMAIL_INVALID`: correct the email address.\n- `EMAIL_DUPLICATED_IN_REQUEST`: the same email string appears more than once (case-sensitive); remove the repeated entry.\n- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.\n- `SELF_INVITE`: remove the inviter's own address.\n- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.\n\nWhen present, `errors[].source.pointer` identifies the affected request field.\n`/members/1/user/email`, for example, identifies the second submitted email address. Indices are\nzero-based. Callers must tolerate absent and unfamiliar reasons and use the human-readable `message`\nfor guidance.\n\nIf any entry fails validation, no invitations are sent. Correct or remove the indicated entries, then\nresubmit the batch to invite the remaining users. One rejection can report multiple validation errors:\n\n```json\n{\n  \"success\": false,\n  \"errors\": [\n    {\n      \"code\": 1425,\n      \"message\": \"Invalid member creation request: Cannot invite self to organizations\",\n      \"reason\": \"SELF_INVITE\",\n      \"source\": {\"pointer\": \"/members/0/user/email\"}\n    },\n    {\n      \"code\": 1425,\n      \"message\": \"Invalid member creation request: No active user with email address of \\\"nobody@example.com\\\"\",\n      \"reason\": \"NO_ACTIVE_USER_FOR_EMAIL\",\n      \"source\": {\"pointer\": \"/members/1/user/email\"}\n    }\n  ],\n  \"messages\": [],\n  \"result\": null\n}\n```",
 		"parameters": [
 			{
 				"name": "organization_id",
@@ -1497,7 +1511,7 @@
 												}
 											},
 											"policies": {
-												"description": "Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.",
+												"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
 												"type": "array",
 												"items": {
 													"type": "object",
@@ -1637,6 +1651,20 @@
 											},
 											"message": {
 												"type": "string"
+											},
+											"reason": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"pointer"
+												]
 											}
 										},
 										"required": [

@@ -1406,7 +1406,7 @@
 	"GET /organizations/{organization_id}/accounts": {
 		"operationId": "Organizations_getAccounts",
 		"summary": "List organization accounts",
-		"description": "Retrieve the accounts immediately attached to a specific organization. Accounts\nattached to sub-organizations are not included. Use `page_token` and `page_size` for cursor\npagination. The default response uses Account fields;\n`Accept: application/json; legacy=true` requests the LegacyAccount representation.",
+		"description": "Retrieve the accounts attached to a specific organization. By default only accounts\nimmediately attached to the organization are returned and accounts attached to\nsub-organizations are not included. Set `include_descendants=true` to also return the\naccounts attached to every sub-organization below it, at any depth. Each account\ncarries `parent_organization_id`. Use `page_token` and `page_size` for cursor\npagination. The default response uses Account fields;\n`Accept: application/json; legacy=true` requests the LegacyAccount representation.",
 		"parameters": [
 			{
 				"name": "Accept",
@@ -1563,6 +1563,16 @@
 				"explode": false
 			},
 			{
+				"name": "include_descendants",
+				"in": "query",
+				"description": "When true, returns the accounts attached to the organization and to every\nsub-organization below it, at any depth. Use `parent_organization_id` on each\naccount to see where it is attached. Only active sub-organizations contribute\naccounts: the accounts attached directly to a deleted sub-organization are omitted,\neven with `status=deleted`, but active sub-organizations below it are still\nincluded. Page tokens from a subtree listing (`true`) cannot be used in a direct\nlisting (`false` or omitted), or the reverse. Does not apply to\n`GET /tenants/{tenant_id}/accounts`. Defaults to false.",
+				"schema": {
+					"type": "boolean",
+					"default": false
+				},
+				"explode": false
+			},
+			{
 				"description": "An opaque token returned from the last list response that when\nprovided will retrieve the next page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
 				"explode": false,
 				"in": "query",
@@ -1642,6 +1652,11 @@
 													"name": {
 														"type": "string",
 														"nullable": true
+													},
+													"parent_organization_id": {
+														"description": "ID of the organization the account is directly attached to. Not included in the\nLegacyAccount representation.",
+														"type": "string",
+														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
 													},
 													"provisioning_mode": {
 														"type": "string",

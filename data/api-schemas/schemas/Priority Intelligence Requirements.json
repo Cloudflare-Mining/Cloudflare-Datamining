@@ -2402,7 +2402,7 @@
 								]
 							},
 							"dataset_scope": {
-								"description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
+								"description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
 								"oneOf": [
 									{
 										"additionalProperties": false,
@@ -2512,6 +2512,14 @@
 														"maxItems": 50
 													}
 												}
+											},
+											"event_source": {
+												"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+												"type": "string",
+												"enum": [
+													"operational",
+													"analytics"
+												]
 											},
 											"mode": {
 												"type": "string",
@@ -3179,6 +3187,14 @@
 									{
 										"additionalProperties": false,
 										"properties": {
+											"event_source": {
+												"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+												"type": "string",
+												"enum": [
+													"operational",
+													"analytics"
+												]
+											},
 											"mode": {
 												"type": "string",
 												"enum": [
@@ -5675,7 +5691,7 @@
 	"POST /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/resolve": {
 		"operationId": "post_PirResolve",
 		"summary": "Resolve structured PIR answers without saving",
-		"description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
+		"description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -5759,6 +5775,14 @@
 														"maxItems": 50
 													}
 												}
+											},
+											"event_source": {
+												"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+												"type": "string",
+												"enum": [
+													"operational",
+													"analytics"
+												]
 											},
 											"mode": {
 												"type": "string",
@@ -6426,6 +6450,14 @@
 									{
 										"additionalProperties": false,
 										"properties": {
+											"event_source": {
+												"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+												"type": "string",
+												"enum": [
+													"operational",
+													"analytics"
+												]
+											},
 											"mode": {
 												"type": "string",
 												"enum": [
@@ -7139,7 +7171,7 @@
 								"type": "boolean"
 							},
 							"dataset_scope": {
-								"description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
+								"description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
 								"oneOf": [
 									{
 										"additionalProperties": false,
@@ -7252,6 +7284,14 @@
 																"maxItems": 50
 															}
 														}
+													},
+													"event_source": {
+														"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+														"type": "string",
+														"enum": [
+															"operational",
+															"analytics"
+														]
 													},
 													"mode": {
 														"type": "string",
@@ -7919,6 +7959,14 @@
 											{
 												"additionalProperties": false,
 												"properties": {
+													"event_source": {
+														"description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+														"type": "string",
+														"enum": [
+															"operational",
+															"analytics"
+														]
+													},
 													"mode": {
 														"type": "string",
 														"enum": [

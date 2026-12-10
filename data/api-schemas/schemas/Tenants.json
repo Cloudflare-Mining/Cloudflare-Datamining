@@ -2,7 +2,7 @@
 	"GET /tenants/{tenant_id}/accounts": {
 		"operationId": "Tenants_listAccounts",
 		"summary": "List tenant accounts",
-		"description": "Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account\nresponse shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts\nimmediately attached to a specific Organization using the modern Account response shape.\nUse `page_token` and `page_size` for cursor pagination.",
+		"description": "Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account\nresponse shape. Use `GET /organizations/{organization_id}/accounts` to list accounts\nimmediately attached to a specific Organization (or, with `include_descendants=true`,\nattached anywhere in its subtree) using the modern Account response shape.\n`include_descendants` does not apply to this endpoint.\nUse `page_token` and `page_size` for cursor pagination.",
 		"parameters": [
 			{
 				"name": "tenant_id",

@@ -852,7 +852,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -882,34 +881,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -2179,7 +2172,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -2209,34 +2201,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -2406,7 +2392,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -2436,34 +2421,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -2782,7 +2761,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -2812,34 +2790,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -3259,7 +3231,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -3289,34 +3260,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -5474,7 +5439,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -5504,34 +5468,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -5816,7 +5774,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -5846,34 +5803,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -8032,7 +7983,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -8062,34 +8012,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",
@@ -8602,7 +8546,6 @@
 									"type": "object",
 									"properties": {
 										"errors": {
-											"type": "object",
 											"example": [
 												{
 													"code": 7003,
@@ -8632,34 +8575,28 @@
 													"example": []
 												}
 											],
-											"minLength": 1
+											"minItems": 1
 										},
 										"messages": {
-											"type": "object",
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												}
-											]
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										},
 										"result": {
 											"type": "object",

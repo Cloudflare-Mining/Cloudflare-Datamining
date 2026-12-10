@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/access/organizations/trust_settings": {
 		"operationId": "zero-trust-organization-delete-trust-settings",
 		"summary": "Delete Zero Trust organization trust settings",
-		"description": "Resets the trust settings for your Zero Trust organization.",
+		"description": "Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1986,7 +1986,7 @@
 	"GET /accounts/{account_id}/access/organizations/trust_settings": {
 		"operationId": "zero-trust-organization-get-trust-settings",
 		"summary": "Get Zero Trust organization trust settings",
-		"description": "Returns the trust settings for your Zero Trust organization.",
+		"description": "Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -4134,7 +4134,7 @@
 	"PATCH /accounts/{account_id}/access/organizations/trust_settings": {
 		"operationId": "zero-trust-organization-update-trust-settings",
 		"summary": "Update Zero Trust organization trust settings",
-		"description": "Updates the trust settings for your Zero Trust organization.",
+		"description": "Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -9027,7 +9027,7 @@
 	"PUT /accounts/{account_id}/access/organizations/trust_settings": {
 		"operationId": "zero-trust-organization-replace-trust-settings",
 		"summary": "Replace Zero Trust organization trust settings",
-		"description": "Replaces the trust settings for your Zero Trust organization.",
+		"description": "Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
 		"parameters": [
 			{
 				"name": "account_id",

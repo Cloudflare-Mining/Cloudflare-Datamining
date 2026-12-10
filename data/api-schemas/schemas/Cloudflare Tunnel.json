@@ -2723,14 +2723,11 @@
 			"Cloudflare Tunnel Write",
 			"Cloudflare Tunnel Read"
 		],
-		"x-fern-audiences": [
-			"sdk"
-		],
 		"x-fern-availability": "generally-available",
-		"x-fern-sdk-group-name": "tunnel",
+		"x-fern-sdk-group-name": "tunnels",
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "generally-available",
-		"x-forge-group-name": "tunnel",
+		"x-forge-group-name": "tunnels",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
 			"teams-connector-cloudflared.read",
@@ -6461,10 +6458,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "tunnels",
-		"x-fern-sdk-method-name": "list",
+		"x-fern-sdk-method-name": "list-all",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "tunnels",
-		"x-forge-method-name": "list",
+		"x-forge-method-name": "list-all",
 		"x-forge-oauth-scopes": [
 			"teams-connector-cloudflared.read",
 			"teams-connectors.read",

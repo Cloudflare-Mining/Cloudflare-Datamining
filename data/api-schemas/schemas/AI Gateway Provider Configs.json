@@ -50,6 +50,53 @@
 										"alias": {
 											"type": "string"
 										},
+										"aws_role": {
+											"description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"oidc_audience": {
+													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_issuer": {
+													"description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_subject": {
+													"description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"role_arn": {
+													"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+													"type": "string",
+													"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+													"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+												},
+												"role_session_name": {
+													"description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"sts_region": {
+													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+													"type": "string",
+													"example": "us-east-1",
+													"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+												}
+											},
+											"required": [
+												"role_arn",
+												"sts_region",
+												"oidc_issuer",
+												"oidc_audience",
+												"oidc_subject",
+												"role_session_name"
+											]
+										},
 										"default_config": {
 											"type": "boolean"
 										},
@@ -257,6 +304,53 @@
 											"alias": {
 												"type": "string"
 											},
+											"aws_role": {
+												"description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+												"type": "object",
+												"additionalProperties": false,
+												"properties": {
+													"oidc_audience": {
+														"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+														"type": "string",
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"oidc_issuer": {
+														"description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+														"type": "string",
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"oidc_subject": {
+														"description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+														"type": "string",
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"role_arn": {
+														"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+														"type": "string",
+														"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+														"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+													},
+													"role_session_name": {
+														"description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+														"type": "string",
+														"x-stainless-terraform-configurability": "computed"
+													},
+													"sts_region": {
+														"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+														"type": "string",
+														"example": "us-east-1",
+														"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+													}
+												},
+												"required": [
+													"role_arn",
+													"sts_region",
+													"oidc_issuer",
+													"oidc_audience",
+													"oidc_subject",
+													"role_session_name"
+												]
+											},
 											"default_config": {
 												"type": "boolean"
 											},
@@ -453,6 +547,53 @@
 										"alias": {
 											"type": "string"
 										},
+										"aws_role": {
+											"description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"oidc_audience": {
+													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_issuer": {
+													"description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_subject": {
+													"description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"role_arn": {
+													"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+													"type": "string",
+													"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+													"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+												},
+												"role_session_name": {
+													"description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"sts_region": {
+													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+													"type": "string",
+													"example": "us-east-1",
+													"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+												}
+											},
+											"required": [
+												"role_arn",
+												"sts_region",
+												"oidc_issuer",
+												"oidc_audience",
+												"oidc_subject",
+												"role_session_name"
+											]
+										},
 										"default_config": {
 											"type": "boolean"
 										},
@@ -600,7 +741,7 @@
 	"POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs": {
 		"operationId": "aig-config-create-providers",
 		"summary": "Store a provider key",
-		"description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret.",
+		"description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -630,39 +771,100 @@
 			"content": {
 				"application/json": {
 					"schema": {
-						"type": "object",
-						"properties": {
-							"alias": {
-								"type": "string"
+						"anyOf": [
+							{
+								"additionalProperties": false,
+								"properties": {
+									"alias": {
+										"type": "string"
+									},
+									"aws_role": {
+										"description": "An IAM role in your AWS account for AI Gateway to assume, in place of a key.",
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"role_arn": {
+												"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+												"type": "string",
+												"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+												"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+											},
+											"sts_region": {
+												"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+												"type": "string",
+												"example": "us-east-1",
+												"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+											}
+										},
+										"required": [
+											"role_arn",
+											"sts_region"
+										]
+									},
+									"default_config": {
+										"type": "boolean"
+									},
+									"provider_slug": {
+										"type": "string",
+										"enum": [
+											"aws-bedrock"
+										]
+									},
+									"rate_limit": {
+										"type": "number"
+									},
+									"rate_limit_period": {
+										"type": "number",
+										"default": 60
+									}
+								},
+								"required": [
+									"provider_slug",
+									"default_config",
+									"alias",
+									"aws_role"
+								],
+								"title": "IAM role",
+								"type": "object"
 							},
-							"default_config": {
-								"type": "boolean"
-							},
-							"provider_slug": {
-								"type": "string"
-							},
-							"rate_limit": {
-								"type": "number"
-							},
-							"rate_limit_period": {
-								"type": "number",
-								"default": 60
-							},
-							"secret": {
-								"description": "Provider API key to store in the Secrets Store configured on the gateway.",
-								"type": "string",
-								"x-auditable": false,
-								"x-forge-sensitive": true,
-								"x-sensitive": true
-							},
-							"secret_id": {
-								"type": "string"
+							{
+								"additionalProperties": false,
+								"properties": {
+									"alias": {
+										"type": "string"
+									},
+									"default_config": {
+										"type": "boolean"
+									},
+									"provider_slug": {
+										"type": "string"
+									},
+									"rate_limit": {
+										"type": "number"
+									},
+									"rate_limit_period": {
+										"type": "number",
+										"default": 60
+									},
+									"secret": {
+										"description": "Provider API key to store in the Secrets Store configured on the gateway.",
+										"type": "string",
+										"x-auditable": false,
+										"x-forge-sensitive": true,
+										"x-sensitive": true
+									},
+									"secret_id": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"provider_slug",
+									"default_config",
+									"alias"
+								],
+								"title": "Stored key",
+								"type": "object"
 							}
-						},
-						"required": [
-							"provider_slug",
-							"default_config",
-							"alias"
 						]
 					}
 				}
@@ -681,6 +883,53 @@
 									"properties": {
 										"alias": {
 											"type": "string"
+										},
+										"aws_role": {
+											"description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"oidc_audience": {
+													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_issuer": {
+													"description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_subject": {
+													"description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"role_arn": {
+													"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+													"type": "string",
+													"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+													"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+												},
+												"role_session_name": {
+													"description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"sts_region": {
+													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+													"type": "string",
+													"example": "us-east-1",
+													"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+												}
+											},
+											"required": [
+												"role_arn",
+												"sts_region",
+												"oidc_issuer",
+												"oidc_audience",
+												"oidc_subject",
+												"role_session_name"
+											]
 										},
 										"default_config": {
 											"type": "boolean"
@@ -1167,6 +1416,53 @@
 									"properties": {
 										"alias": {
 											"type": "string"
+										},
+										"aws_role": {
+											"description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"oidc_audience": {
+													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_issuer": {
+													"description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"oidc_subject": {
+													"description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"role_arn": {
+													"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+													"type": "string",
+													"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+													"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+												},
+												"role_session_name": {
+													"description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed"
+												},
+												"sts_region": {
+													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+													"type": "string",
+													"example": "us-east-1",
+													"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+												}
+											},
+											"required": [
+												"role_arn",
+												"sts_region",
+												"oidc_issuer",
+												"oidc_audience",
+												"oidc_subject",
+												"role_session_name"
+											]
 										},
 										"default_config": {
 											"type": "boolean"
