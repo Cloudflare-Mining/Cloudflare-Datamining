@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 const OAuthGrantScope = eg.object({
   name: eg.string,

@@ -1,6 +1,8 @@
-import { Organization } from './organization';
 import { SupportedLocales } from '@cloudflare/intl-types';
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
+import { Organization } from './organization';
 
 export const User = eg.object({
   id: eg.string,
@@ -98,6 +100,4 @@ export const UserCommunicationPreferences = eg.object({
   updated_on: eg.string
 });
 
-export type UserCommunicationPreferences = TypeFromCodec<
-  typeof UserCommunicationPreferences
->;
+export type UserCommunicationPreferences = TypeFromCodec<typeof UserCommunicationPreferences>;

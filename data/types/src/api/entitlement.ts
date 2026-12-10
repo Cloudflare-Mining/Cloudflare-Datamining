@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const Interval = eg.object({
   min: eg.number,
@@ -7,15 +8,21 @@ export const Interval = eg.object({
 
 export type Interval = TypeFromCodec<typeof Interval>;
 
-export const Allocation = eg.object({
-  type: eg.union([
-    eg.literal('bool'),
-    eg.literal('range'),
-    eg.literal('max_count'),
-    eg.literal('enum_number')
-  ]),
-  value: eg.union([eg.boolean, eg.number, Interval, eg.array(eg.number)])
-});
+export const Allocation = eg.union([
+  eg.object({
+    type: eg.union([
+      eg.literal('bool'),
+      eg.literal('range'),
+      eg.literal('max_count'),
+      eg.literal('enum_number')
+    ]),
+    value: eg.union([eg.boolean, eg.number, Interval, eg.array(eg.number)])
+  }),
+  eg.object({
+    type: eg.literal('string'),
+    value: eg.string
+  })
+]);
 
 export type Allocation = TypeFromCodec<typeof Allocation>;
 

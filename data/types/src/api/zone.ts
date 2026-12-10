@@ -1,7 +1,8 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
-import { Frequency } from './subscription';
 import { PlanId } from './ratePlan';
+import { Frequency } from './subscription';
 
 export const ZoneMeta = eg.object({
   step: eg.number,
@@ -167,10 +168,8 @@ export const Zone = eg.object({
     website: eg.string
   }).optional,
   betas: eg.array(eg.string).optional,
-  deactivation_reason: eg.union([
-    eg.literal('abuse_violation'),
-    eg.literal('plan_limits_exceeded')
-  ]).optional, // Only appears when "status" is "deactivated"
+  deactivation_reason: eg.union([eg.literal('abuse_violation'), eg.literal('plan_limits_exceeded')])
+    .optional, // Only appears when "status" is "deactivated"
   jump_start: eg.boolean.optional, // This is only for PATCH request. When jump_start is true, this means that scanning is initiated as soon as the zone is created and the records will be auto-committed to prod_cf
   cname_suffix: eg.string.optional
 });

@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const AccountResource = eg.object({
   accountId: eg.string,
@@ -37,6 +38,8 @@ export const ApiToken = eg.object({
   modified_on: eg.string,
   last_used_on: eg.string || null,
   creation_type: eg.string.optional,
+  token_prefix: eg.string.optional,
+  token_suffix: eg.string.optional,
   scopes: eg.array(eg.string).optional,
   accountResources: eg.array(AccountResource).optional,
   userResources: eg.array(UserResource).optional,
@@ -97,8 +100,17 @@ export const PermissionGroup = eg.object({
   description: eg.string,
   scopes: eg.array(eg.string),
   label: eg.string,
+  category: eg.string.optional,
+  is_selectable: eg.boolean.optional,
+  // Preserve the API display name alongside the legacy resource-key `name`.
+  displayName: eg.string.optional,
   type: eg.string,
-  rowId: eg.number
+  rowId: eg.number,
+  meta: eg.object({
+    // Folded from the catalogue's top-level fields; cf-www emits only "true".
+    deprecated: eg.literal('true').optional,
+    eol_at: eg.string.optional
+  }).optional
 });
 
 export const PermissionGroupReq = eg.object({
@@ -117,9 +129,7 @@ export type ApiToken = TypeFromCodec<typeof ApiToken>;
 export type CreateToken = TypeFromCodec<typeof CreateToken>;
 export type ApiTokenFormValue = TypeFromCodec<typeof ApiTokenFormValue>;
 export type ApiTokensTemplate = TypeFromCodec<typeof ApiTokensTemplate>;
-export type ApiTokensAdhocTemplate = TypeFromCodec<
-  typeof ApiTokensAdhocTemplate
->;
+export type ApiTokensAdhocTemplate = TypeFromCodec<typeof ApiTokensAdhocTemplate>;
 export type PermissionGroup = TypeFromCodec<typeof PermissionGroup>;
 export type PermissionGroupReq = TypeFromCodec<typeof PermissionGroupReq>;
 export type PermissionGroups = TypeFromCodec<typeof PermissionGroups>;

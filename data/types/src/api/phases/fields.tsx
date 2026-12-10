@@ -26,6 +26,7 @@ export enum RulesetPhase {
   HttpRequestsSnippets = 'http_request_snippets',
   HttpRequestTransform = 'http_request_transform',
   HttpResponseCompression = 'http_response_compression',
+  HttpResponseFirewallCustom = 'http_response_firewall_custom',
   HttpResponseFirewallManaged = 'http_response_firewall_managed',
   HttpResponseTransform = 'http_response_headers_transform',
   L4DDoS = 'ddos_l4',

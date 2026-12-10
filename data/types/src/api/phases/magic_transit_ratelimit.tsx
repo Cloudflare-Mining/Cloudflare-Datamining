@@ -1,5 +1,4 @@
 import type { RulesetPhase, RulesetKind } from './fields';
-
 import type { ActionParameterSkip } from './http_request_firewall_managed';
 import type { AccountEntrypointType, RuleBase, RulesetBase } from './utils';
 
@@ -8,9 +7,7 @@ export enum RateLimitParamType {
   packets = 'packets'
 }
 
-export type MagicTransitRateLimitRules = RuleBase<
-  Omit<ActionParameterSkip, 'rules'>
-> & {
+export type MagicTransitRateLimitRules = RuleBase<Omit<ActionParameterSkip, 'rules'>> & {
   logging: { enabled: boolean };
   id: string;
   ratelimit: {
@@ -28,7 +25,7 @@ export type MagicTransitRateLimitRuleset = RulesetBase<
   RulesetPhase.MagicTransitRateLimit,
   RulesetKind.Root
 > & {
-  rules?: MagicTransitRateLimitRules[];
+  rules?: Array<MagicTransitRateLimitRules>;
   id: string;
 };
 

@@ -1,4 +1,6 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
 import { RatePlanId } from './ratePlan';
 
 export const SubscriptionZone = eg.object({
@@ -15,6 +17,7 @@ export type Currency = TypeFromCodec<typeof Currency>;
 export const Frequency = eg.union([
   eg.literal('not-applicable'),
   eg.literal('monthly'),
+  eg.literal('semi-annually'),
   eg.literal('yearly'),
   eg.literal('one-time'),
   eg.literal('')
@@ -22,11 +25,22 @@ export const Frequency = eg.union([
 
 export type Frequency = TypeFromCodec<typeof Frequency>;
 
+// Quarterly is response-only for new purchases; updates can preserve an existing cadence.
+// Daily and weekly remain intentionally excluded until observed in supported subscriptions.
+export const SubscriptionFrequency = eg.union([Frequency, eg.literal('quarterly')]);
+
+export type SubscriptionFrequency = TypeFromCodec<typeof SubscriptionFrequency>;
+
 // subscription.state. is a bug on backend (BILL-4697)
 export const SubscriptionState = eg.union([
   eg.literal('Paid'),
   eg.literal('Unpaid'),
   eg.literal('Expired'),
+  eg.literal('Cancelled'),
+  eg.literal('AwaitingPayment'),
+  eg.literal('Trial'),
+  eg.literal('Unknown'),
+  eg.literal('deleted'),
   eg.literal('subscription.state.')
 ]);
 export type SubscriptionState = TypeFromCodec<typeof SubscriptionState>;
@@ -51,6 +65,7 @@ export type SubscriptionSet = TypeFromCodec<typeof SubscriptionSet>;
 export const SubscriptionComponentName = eg.union([
   eg.literal('access_users_allowed'),
   eg.literal('automatic_platform_optimization'),
+  eg.literal('base'),
   eg.literal('dedicated_certificates'),
   eg.literal('dedicated_certificates_custom'),
   eg.literal('image_resizing_requests'),
@@ -80,9 +95,7 @@ export const SubscriptionComponentName = eg.union([
   eg.literal('queues_enabled')
 ]);
 
-export type SubscriptionComponentName = TypeFromCodec<
-  typeof SubscriptionComponentName
->;
+export type SubscriptionComponentName = TypeFromCodec<typeof SubscriptionComponentName>;
 
 export const SubscriptionProductName = eg.union([
   eg.literal('prod_cloudflare'),
@@ -113,15 +126,17 @@ export const SubscriptionProductName = eg.union([
   eg.literal('prod_queues'),
   eg.literal('calls'),
   eg.literal('prod_log_explorer'),
+  eg.literal('observability'),
+  eg.literal('prod_logpush'),
   eg.literal('prod_smart_shield'),
   eg.literal('prod_client_side_security'),
   eg.literal('prod_planetscale'),
-  eg.literal('planetscale')
+  eg.literal('planetscale'),
+  eg.literal('tunnel'),
+  eg.literal('hipaa_baa')
 ]);
 
-export type SubscriptionProductName = TypeFromCodec<
-  typeof SubscriptionProductName
->;
+export type SubscriptionProductName = TypeFromCodec<typeof SubscriptionProductName>;
 
 export const SubscriptionProductPublicName = eg.union([
   eg.literal('Argo'),
@@ -155,9 +170,7 @@ export const SubscriptionProductPublicName = eg.union([
   eg.literal('web3 IPFS')
 ]);
 
-export type SubscriptionProductPublicName = TypeFromCodec<
-  typeof SubscriptionProductPublicName
->;
+export type SubscriptionProductPublicName = TypeFromCodec<typeof SubscriptionProductPublicName>;
 
 export const SubscriptionCancellationReason = eg.object({
   reason_code: eg.array(eg.string),
@@ -165,22 +178,20 @@ export const SubscriptionCancellationReason = eg.object({
   jira: eg.string.optional
 });
 
-export type SubscriptionCancellationReason = TypeFromCodec<
-  typeof SubscriptionCancellationReason
->;
+export type SubscriptionCancellationReason = TypeFromCodec<typeof SubscriptionCancellationReason>;
 
 export const SubscriptionProduct = eg.object({
-  name: SubscriptionProductName,
+  name: eg.string,
   period: eg.string,
   billing: eg.string,
-  public_name: SubscriptionProductPublicName,
+  public_name: eg.string,
   duration: eg.number
 });
 
 export type SubscriptionProduct = TypeFromCodec<typeof SubscriptionProduct>;
 
 export const SubscriptionRatePlan = eg.object({
-  id: RatePlanId,
+  id: eg.string,
   public_name: eg.string,
   currency: Currency,
   scope: SubscriptionScope,
@@ -192,16 +203,23 @@ export const SubscriptionRatePlan = eg.object({
 
 export type SubscriptionRatePlan = TypeFromCodec<typeof SubscriptionRatePlan>;
 
+// Legacy pending plans set only id and public_name; other fields arrive as zero values and scope is omitted.
+export const SubscriptionPendingRatePlan = eg.object({
+  ...SubscriptionRatePlan.props,
+  currency: eg.union([Currency, eg.literal('')]),
+  scope: SubscriptionScope.optional
+});
+
+export type SubscriptionPendingRatePlan = TypeFromCodec<typeof SubscriptionPendingRatePlan>;
+
 export const SubscriptionComponentValue = eg.object({
-  name: SubscriptionComponentName,
+  name: eg.string,
   value: eg.number,
   default: eg.number.optional,
   price: eg.number.optional
 });
 
-export type SubscriptionComponentValue = TypeFromCodec<
-  typeof SubscriptionComponentValue
->;
+export type SubscriptionComponentValue = TypeFromCodec<typeof SubscriptionComponentValue>;
 
 export enum FreeTrialStatus {
   OFFERED = 'OFFERED',
@@ -209,7 +227,8 @@ export enum FreeTrialStatus {
   EXPIRED = 'EXPIRED',
   CANCELLED = 'CANCELLED',
   CONVERTED = 'CONVERTED',
-  COMPLETE = 'COMPLETE'
+  COMPLETE = 'COMPLETE',
+  NOT_ELIGIBLE = 'NOT_ELIGIBLE'
 }
 
 export enum FreeTrialGracePeriod {
@@ -228,6 +247,25 @@ export const SubscriptionTrial = eg.object({
 
 export type SubscriptionTrial = TypeFromCodec<typeof SubscriptionTrial>;
 
+export const SubscriptionNextRatePlan = eg.object({
+  app: eg.object({
+    install_id: eg.union([eg.string, eg.null])
+  }).optional,
+  id: eg.string.optional,
+  state: SubscriptionState.optional,
+  price: eg.number.optional,
+  currency: Currency.optional,
+  component_values: eg.array(SubscriptionComponentValue).optional,
+  product: SubscriptionProduct,
+  zone: SubscriptionZone.optional,
+  frequency: SubscriptionFrequency.optional,
+  rate_plan: SubscriptionPendingRatePlan,
+  current_period_end: eg.string.optional,
+  current_period_start: eg.string.optional
+});
+
+export type SubscriptionNextRatePlan = TypeFromCodec<typeof SubscriptionNextRatePlan>;
+
 export const Subscription = eg.object({
   app: eg.object({
     install_id: eg.union([eg.string, eg.null])
@@ -240,27 +278,12 @@ export const Subscription = eg.object({
   component_values: eg.array(SubscriptionComponentValue),
   product: SubscriptionProduct,
   zone: SubscriptionZone.optional,
-  frequency: Frequency,
+  frequency: SubscriptionFrequency,
   rate_plan: SubscriptionRatePlan,
   current_period_end: eg.string.optional,
   current_period_start: eg.string.optional,
   cancel_at_period_end: eg.boolean.optional,
-  next_rate_plan: eg.object({
-    app: eg.object({
-      install_id: eg.union([eg.string, eg.null])
-    }).optional,
-    id: eg.string,
-    state: SubscriptionState,
-    price: eg.number,
-    currency: Currency,
-    component_values: eg.array(SubscriptionComponentValue),
-    product: SubscriptionProduct,
-    zone: SubscriptionZone,
-    frequency: Frequency,
-    rate_plan: SubscriptionRatePlan,
-    current_period_end: eg.string.optional,
-    current_period_start: eg.string.optional
-  }).optional,
+  next_rate_plan: SubscriptionNextRatePlan.optional,
   payment_method_id: eg.union([eg.number, eg.string]).optional, // BILL-17536
   created_date: eg.string.optional,
   deleted_date: eg.string.optional,

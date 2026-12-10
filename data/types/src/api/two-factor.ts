@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const ClientPublicKeyCredential = eg.object({
   id: eg.string,
@@ -18,9 +19,7 @@ export const NameSecurityKeyBody = eg.object({
   custom_name: eg.string
 });
 
-export type ClientPublicKeyCredential = TypeFromCodec<
-  typeof ClientPublicKeyCredential
->;
+export type ClientPublicKeyCredential = TypeFromCodec<typeof ClientPublicKeyCredential>;
 
 export type passwordValidateBody = TypeFromCodec<typeof passwordValidateBody>;
 

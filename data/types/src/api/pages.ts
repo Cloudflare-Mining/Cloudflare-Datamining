@@ -1,5 +1,8 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
-import { enumerable, type TypeFromEnumerable } from '../utils/enumerable';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
+import { enumerable } from '../utils/enumerable';
+import type { TypeFromEnumerable } from '../utils/enumerable';
 
 export const PagesUploadFileResult = eg.object({
   id: eg.string
@@ -7,10 +10,7 @@ export const PagesUploadFileResult = eg.object({
 
 export type PagesUploadFileResult = TypeFromCodec<typeof PagesUploadFileResult>;
 
-export const Environment = eg.union([
-  eg.literal('preview'),
-  eg.literal('production')
-]);
+export const Environment = eg.union([eg.literal('preview'), eg.literal('production')]);
 export type Environment = TypeFromCodec<typeof Environment>;
 
 export const DeploymentStage = eg.object({
@@ -70,7 +70,8 @@ export type Provider = TypeFromCodec<typeof Provider>;
 export const Provider = eg.union([
   eg.literal('github'),
   eg.literal('gitlab'),
-  eg.literal('gitlab_internal')
+  eg.literal('gitlab_internal'),
+  eg.literal('origin')
 ]);
 
 export const ProjectSource = eg.object({
@@ -86,7 +87,8 @@ export const DeploymentSkipReason = eg.union([
   eg.literal('production_deployments_disabled'),
   eg.literal('path_config'),
   eg.literal('branch_config'),
-  eg.literal('pages_to_workers_conversion')
+  eg.literal('pages_to_workers_conversion'),
+  eg.literal('superseded_queued_build')
 ]);
 
 export type DeploymentSkipReason = TypeFromCodec<typeof DeploymentSkipReason>;
@@ -136,18 +138,14 @@ export const EnvironmentVariableBindingValue = eg.object({
   type: eg.union([PlainText, SecretText]).optional
 });
 
-export type EnvironmentVariableBindingValue = TypeFromCodec<
-  typeof EnvironmentVariableBindingValue
->;
+export type EnvironmentVariableBindingValue = TypeFromCodec<typeof EnvironmentVariableBindingValue>;
 
 export const EnvironmentVariableBindingMap = eg.record(
   eg.string,
   eg.union([EnvironmentVariableBindingValue, eg.null])
 );
 
-export type EnvironmentVariableBindingMap = TypeFromCodec<
-  typeof EnvironmentVariableBindingMap
->;
+export type EnvironmentVariableBindingMap = TypeFromCodec<typeof EnvironmentVariableBindingMap>;
 
 export const NamespaceBindingValue = eg.object({
   namespace_id: eg.string
@@ -176,8 +174,7 @@ export type ServiceBindingMap = TypeFromCodec<typeof ServiceBindingMap>;
 export const DeploymentConfigEnv = eg.object({
   env_vars: EnvironmentVariableBindingMap.optional,
   kv_namespaces: eg.record(eg.string, NamespaceBindingValue).optional,
-  durable_object_namespaces: eg.record(eg.string, NamespaceBindingValue)
-    .optional,
+  durable_object_namespaces: eg.record(eg.string, NamespaceBindingValue).optional,
   d1_databases: eg.record(eg.string, DatabaseBindingValue).optional,
   r2_buckets: eg.record(eg.string, BucketBindingValue).optional,
   services: ServiceBindingMap.optional,
@@ -186,11 +183,8 @@ export const DeploymentConfigEnv = eg.object({
   compatibility_flags: eg.array(eg.string).optional,
   always_use_latest_compatibility_date: eg.boolean.optional,
   build_image_major_version: eg.number.optional,
-  usage_model: eg.union([
-    eg.literal('bundled'),
-    eg.literal('unbound'),
-    eg.literal('standard')
-  ]).optional
+  usage_model: eg.union([eg.literal('bundled'), eg.literal('unbound'), eg.literal('standard')])
+    .optional
 });
 
 export type DeploymentConfigEnv = TypeFromCodec<typeof DeploymentConfigEnv>;
@@ -237,9 +231,7 @@ export const UnifiedDeploymentLogMessages = eg.object({
 });
 
 /** Persistent logs from funfetti */
-export type UnifiedDeploymentLogMessages = TypeFromCodec<
-  typeof UnifiedDeploymentLogMessages
->;
+export type UnifiedDeploymentLogMessages = TypeFromCodec<typeof UnifiedDeploymentLogMessages>;
 
 /** Live Logs jwt response from funfetti */
 export const DeploymentLiveLogsJWT = eg.object({
@@ -260,9 +252,7 @@ export const DeploymentLiveLogsJWTPayload = eg.object({
 });
 
 /** Live logs jwt payload for connecting to the live logs durable object */
-export type DeploymentLiveLogsJWTPayload = TypeFromCodec<
-  typeof DeploymentLiveLogsJWTPayload
->;
+export type DeploymentLiveLogsJWTPayload = TypeFromCodec<typeof DeploymentLiveLogsJWTPayload>;
 
 /** Response from Live Logs (api.pages.cloudflare.com/logs endpoint) to get existing logs over http */
 export const DeploymentExistingLiveLogs = eg.object({
@@ -271,9 +261,7 @@ export const DeploymentExistingLiveLogs = eg.object({
 });
 
 /** Response from Live Logs (api.pages.cloudflare.com/logs endpoint) to get existing logs over http */
-export type DeploymentExistingLiveLogs = TypeFromCodec<
-  typeof DeploymentExistingLiveLogs
->;
+export type DeploymentExistingLiveLogs = TypeFromCodec<typeof DeploymentExistingLiveLogs>;
 
 export const DirectUploadsJWT = eg.object({
   jwt: eg.string
@@ -287,18 +275,10 @@ export const UploadFileGroupPayload = eg.object({
   metadata: eg.object({ contentType: eg.string }),
   base64: eg.boolean
 });
-export type UploadFileGroupPayload = TypeFromCodec<
-  typeof UploadFileGroupPayload
->;
+export type UploadFileGroupPayload = TypeFromCodec<typeof UploadFileGroupPayload>;
 
-export const FunctionsUsageModel = enumerable([
-  'bundled',
-  'unbound',
-  'standard'
-]);
-export type FunctionsUsageModel = TypeFromEnumerable<
-  typeof FunctionsUsageModel
->;
+export const FunctionsUsageModel = enumerable(['bundled', 'unbound', 'standard']);
+export type FunctionsUsageModel = TypeFromEnumerable<typeof FunctionsUsageModel>;
 
 export const AccountSettingsResult = eg.object({
   default_usage_model: eg.string
@@ -315,13 +295,23 @@ export type PagesTailResult = TypeFromCodec<typeof PagesTail>;
 export const PlacementMode = eg.union([
   eg.literal('off'),
   eg.literal('smart'),
+  eg.literal('targeted'),
   eg.literal('')
 ]);
 
 export type PlacementMode = TypeFromCodec<typeof PlacementMode>;
 
+export const PlacementTarget = eg.object({
+  region: eg.string.optional,
+  hostname: eg.string.optional,
+  host: eg.string.optional
+});
+
+export type PlacementTarget = TypeFromCodec<typeof PlacementTarget>;
+
 export const Placement = eg.object({
-  mode: PlacementMode
+  mode: PlacementMode,
+  target: eg.array(PlacementTarget).optional
 });
 
 export type Placement = TypeFromCodec<typeof Placement>;

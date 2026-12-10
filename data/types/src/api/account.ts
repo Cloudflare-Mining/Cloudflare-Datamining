@@ -1,11 +1,13 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
 import { Permissions } from './permissions';
 import { MembershipsPolicy } from './policy';
 import { User } from './user';
 
 export type ElementType<T> =
   // is type T an array of elements of type U? If so, return U. Otherwise, return the "never" type (the input is not an array).
-  T extends (infer U)[] ? U : never;
+  T extends Array<infer U> ? U : never;
 
 export const AccountSettings = eg.object({
   access_approval_expiry: eg.union([eg.string, eg.null]),
@@ -29,9 +31,7 @@ export const AccountLegacyFlagStatus = eg.object({
   enabled: eg.boolean
 });
 
-export type AccountLegacyFlagStatus = TypeFromCodec<
-  typeof AccountLegacyFlagStatus
->;
+export type AccountLegacyFlagStatus = TypeFromCodec<typeof AccountLegacyFlagStatus>;
 
 export const AccountLegacyFlagEnterpriseZoneQuota = eg.object({
   maximum: eg.number,
@@ -44,12 +44,12 @@ export type AccountLegacyFlagEnterpriseZoneQuota = TypeFromCodec<
 >;
 
 export const AccountLegacyFlags = eg.object({
-  dns_firewall: AccountLegacyFlagStatus,
-  china_network_visible: AccountLegacyFlagStatus,
-  china_private_key_network_deployment: AccountLegacyFlagStatus,
-  cname_signup: AccountLegacyFlagStatus,
-  custom_pages: AccountLegacyFlagStatus,
-  enterprise_zone_quota: AccountLegacyFlagEnterpriseZoneQuota,
+  dns_firewall: AccountLegacyFlagStatus.optional,
+  china_network_visible: AccountLegacyFlagStatus.optional,
+  china_private_key_network_deployment: AccountLegacyFlagStatus.optional,
+  cname_signup: AccountLegacyFlagStatus.optional,
+  custom_pages: AccountLegacyFlagStatus.optional,
+  enterprise_zone_quota: AccountLegacyFlagEnterpriseZoneQuota.optional,
   zone_create_prohibited: eg.boolean.optional
 });
 
@@ -86,18 +86,14 @@ export const AccountMemberResourceGroup = eg.object({
   }).optional
 });
 
-export type AccountMemberResourceGroup = TypeFromCodec<
-  typeof AccountMemberResourceGroup
->;
+export type AccountMemberResourceGroup = TypeFromCodec<typeof AccountMemberResourceGroup>;
 
 export const AccountMemberPermissionGroup = eg.object({
   id: eg.string,
   name: eg.string.optional
 });
 
-export type AccountMemberPermissionGroup = TypeFromCodec<
-  typeof AccountMemberPermissionGroup
->;
+export type AccountMemberPermissionGroup = TypeFromCodec<typeof AccountMemberPermissionGroup>;
 
 export const AccountMemberPolicy = eg.array(
   eg.object({
@@ -120,11 +116,7 @@ export const AccountMember = eg.object({
     'email',
     'two_factor_authentication_enabled'
   ]),
-  status: eg.union([
-    eg.literal('accepted'),
-    eg.literal('pending'),
-    eg.literal('rejected')
-  ]),
+  status: eg.union([eg.literal('accepted'), eg.literal('pending'), eg.literal('rejected')]),
   api_access_enabled: eg.union([eg.boolean, eg.null]).optional,
   roles: eg.array(AccountRole),
   policies: eg.array(MembershipsPolicy).optional,
@@ -140,8 +132,7 @@ export const WebhookEvent = eg.object({
   'ssl.certificate.deployment.succeeded': eg.boolean,
   'ssl.certificate.renewal.failed': eg.boolean,
   'ssl.certificate.renewal.succeeded': eg.boolean,
-  'ssl.certificate.renewal.upcoming_certificate_expiration_notification':
-    eg.boolean,
+  'ssl.certificate.renewal.upcoming_certificate_expiration_notification': eg.boolean,
   'ssl.certificate.validation.failed': eg.boolean,
   'ssl.certificate.validation.succeeded': eg.boolean,
   'ssl.custom_hostname_certificate.validation.failed': eg.boolean,
@@ -175,12 +166,18 @@ export const Account = eg.object({
   id: eg.string,
   name: eg.string,
   type: eg.string.optional,
+  residency_mode: eg.string.optional,
+  provisioning_mode: eg.string.optional,
+  enterprise_provisioning_status: eg.string.optional,
   created_on: eg.string.optional,
   managed_by: eg.object({
     parent_org_id: eg.string.optional,
     parent_org_name: eg.string.optional,
     should_display_parent_orgs: eg.boolean.optional
   }).optional,
+  // GRM-1173: cf-www inlines tags on the account-list response; optional
+  // since /client/v4/accounts doesn't return it and older fixtures lack it.
+  tags: eg.record(eg.string, eg.string).optional,
   settings: AccountSettings,
   meta: AccountMeta,
   legacy_flags: AccountLegacyFlags
@@ -200,9 +197,7 @@ export const AccountSubscriptionType = eg.union([
   eg.literal('contract'),
   eg.literal('')
 ]);
-export type AccountSubscriptionType = TypeFromCodec<
-  typeof AccountSubscriptionType
->;
+export type AccountSubscriptionType = TypeFromCodec<typeof AccountSubscriptionType>;
 
 export const AccountLegoProduct = eg.union([
   eg.literal('access'),
@@ -269,17 +264,11 @@ export const RulesetOverrideHTTPApplication = eg.object({
   id: eg.string,
   name: eg.string,
   description: eg.string,
-  kind: eg.union([
-    eg.literal('root'),
-    eg.literal('managed'),
-    eg.literal('custom')
-  ]),
+  kind: eg.union([eg.literal('root'), eg.literal('managed'), eg.literal('custom')]),
   phase: eg.string.optional,
   version: eg.string,
   last_updated: eg.string,
   rules: eg.array(AccountFirewallRulesetHTTPApplication)
 });
 
-export type RulesetOverrideHTTPApplication = TypeFromCodec<
-  typeof RulesetOverrideHTTPApplication
->;
+export type RulesetOverrideHTTPApplication = TypeFromCodec<typeof RulesetOverrideHTTPApplication>;

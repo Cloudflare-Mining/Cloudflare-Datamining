@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 const HTTPApplication = eg.object({
   id: eg.string,
@@ -59,9 +60,7 @@ const CreateZoneVersionCompare = eg.object({
   second_version: eg.string
 });
 
-export type CreateZoneVersionCompare = TypeFromCodec<
-  typeof CreateZoneVersionCompare
->;
+export type CreateZoneVersionCompare = TypeFromCodec<typeof CreateZoneVersionCompare>;
 
 const CreateZoneVersion = eg.object({
   version: eg.number,

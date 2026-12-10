@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const SettingsId = eg.union([
   eg.literal('0rtt'),
@@ -6,6 +7,7 @@ export const SettingsId = eg.union([
   eg.literal('always_online'),
   eg.literal('always_use_https'),
   eg.literal('automatic_https_rewrites'),
+  eg.literal('avif'),
   eg.literal('brotli'),
   eg.literal('browser_cache_ttl'),
   eg.literal('browser_check'),
@@ -30,6 +32,7 @@ export const SettingsId = eg.union([
   eg.literal('opportunistic_onion'),
   eg.literal('origin_error_page_pass_thru'),
   eg.literal('origin_h2_max_streams'),
+  eg.literal('origin_max_http_version'),
   eg.literal('polish'),
   eg.literal('prefetch_preload'),
   eg.literal('pseudo_ipv4'),
@@ -37,6 +40,7 @@ export const SettingsId = eg.union([
   eg.literal('replace_insecure_js'),
   eg.literal('response_buffering'),
   eg.literal('rocket_loader'),
+  eg.literal('search_for_agents'),
   eg.literal('security_header'),
   eg.literal('security_level'),
   eg.literal('server_side_exclude'),

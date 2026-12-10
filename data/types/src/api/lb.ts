@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 //
 export const Origin = eg.object({
@@ -10,7 +11,7 @@ export const Origin = eg.object({
   enabled: eg.boolean.optional,
   weight: eg.number.optional,
   header: eg.object({
-    Host: eg.array(eg.string)
+    Host: eg.array(eg.string).optional
   }).optional,
   // When true (the default), the LB resolves the origin hostname to A/AAAA
   // records before answering DNS-only requests. When false, the original
@@ -44,8 +45,8 @@ export const LoadBalancerMonitor = eg.object({
   allow_insecure: eg.boolean,
   probe_zone: eg.string,
   path: eg.string,
-  port: eg.number.optional,
-  header: eg.any,
+  port: eg.union([eg.number, eg.null]).optional,
+  header: eg.any.optional,
   method: eg.string
 });
 
@@ -55,7 +56,7 @@ export const LoadBalancerPool = eg.object({
   id: eg.string,
   name: eg.string,
   description: eg.string.optional,
-  healthy: eg.boolean,
+  healthy: eg.boolean.optional,
   monitor: eg.union([LoadBalancerMonitor, eg.null]).optional,
   origins: eg.array(Origin).optional,
   weight: eg.number.optional,
@@ -67,20 +68,22 @@ export const LoadBalancerPool = eg.object({
   longitude: eg.number.optional,
   load_shedding: eg.object({
     default_percent: eg.number.optional,
-    default_policy: eg.union([eg.literal('hash'), eg.literal('random')])
-      .optional,
+    default_policy: eg.union([eg.literal('hash'), eg.literal('random')]).optional,
     session_percent: eg.number.optional,
-    session_policy: eg.union([eg.literal('hash'), eg.literal('random')])
-      .optional
+    session_policy: eg.union([eg.literal('hash'), eg.literal('random')]).optional
   }).optional,
-  origin_steering: eg.object({
-    policy: eg.union([
-      eg.literal('random'),
-      eg.literal('hash'),
-      eg.literal('least_outstanding_requests'),
-      eg.literal('least_connections')
-    ])
-  }).optional,
+  origin_steering: eg.union([
+    eg.object({
+      policy: eg.union([
+        eg.literal('random'),
+        eg.literal('hash'),
+        eg.literal('least_outstanding_requests'),
+        eg.literal('least_connections'),
+        eg.null
+      ]).optional
+    }),
+    eg.null
+  ]).optional,
   notification_email: eg.union([eg.string, eg.array(eg.string)]).optional,
   notification_filter: eg.object({
     pool: eg.object({
@@ -124,13 +127,12 @@ export const LoadBalancerRuleOverrides = eg.object({
   steering_policy: SteeringPolicy,
   fallback_pool: eg.string.optional,
   default_pools: eg.union([eg.null, eg.array(eg.string)]).optional,
+  pools: eg.array(eg.string).optional,
   country_pools: eg.record(eg.string, eg.array(eg.string)).optional,
   region_pools: eg.record(eg.string, eg.array(eg.string)).optional
 });
 
-export type LoadBalancerRuleOverrides = TypeFromCodec<
-  typeof LoadBalancerRuleOverrides
->;
+export type LoadBalancerRuleOverrides = TypeFromCodec<typeof LoadBalancerRuleOverrides>;
 
 export const LoadBalancerRule = eg.object({
   actions: eg.unknown.optional,
@@ -273,7 +275,7 @@ export interface MonitorGroupMember {
 export interface MonitorGroup {
   id: string;
   description: string;
-  members: MonitorGroupMember[];
+  members: Array<MonitorGroupMember>;
   created_on?: string;
   modified_on?: string;
 }

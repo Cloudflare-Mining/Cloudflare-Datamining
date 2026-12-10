@@ -1,6 +1,7 @@
-import type { AccountEntrypointType, RulesetPhaseType } from './utils';
-import type { RulesetPhase } from './fields';
 import type { ElementType } from '..';
+
+import type { RulesetPhase } from './fields';
+import type { AccountEntrypointType, RulesetPhaseType } from './utils';
 
 export type RedirectActionParameters = {
   id: string;

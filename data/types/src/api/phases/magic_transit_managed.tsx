@@ -1,28 +1,23 @@
-import type { RulesetKind, RulesetPhase } from './fields';
-
-import type {
-  ManagedExecuteRule,
-  ManagedSkipRule
-} from './http_request_firewall_managed';
-import type { AccountEntrypointType, RulesetBase } from './utils';
 import type { ElementType } from '..';
+
+import type { RulesetKind, RulesetPhase } from './fields';
+import type { ManagedExecuteRule, ManagedSkipRule } from './http_request_firewall_managed';
+import type { AccountEntrypointType, RulesetBase } from './utils';
 
 export type MagicManagedExecuteRuleset = RulesetBase<
   RulesetPhase.MagicManaged,
   RulesetKind.Managed
 > & {
-  rules?: ManagedExecuteRule[];
+  rules?: Array<ManagedExecuteRule>;
 };
 export type MagicManagedSkipRuleset = RulesetBase<
   RulesetPhase.MagicManaged,
   RulesetKind.Managed
 > & {
-  rules?: ManagedSkipRule[];
+  rules?: Array<ManagedSkipRule>;
 };
 
-export type MagicManagedRuleset =
-  | MagicManagedExecuteRuleset
-  | MagicManagedSkipRuleset;
+export type MagicManagedRuleset = MagicManagedExecuteRuleset | MagicManagedSkipRuleset;
 
 export type MagicManagedRule = ElementType<MagicManagedRuleset['rules']>;
 
@@ -31,6 +26,4 @@ export type MagicManagedEntrypoint = AccountEntrypointType<
   MagicManagedRule['action_parameters']
 >;
 
-export type MagicManagedEntrypointRule = ElementType<
-  MagicManagedEntrypoint['rules']
->;
+export type MagicManagedEntrypointRule = ElementType<MagicManagedEntrypoint['rules']>;

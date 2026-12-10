@@ -1,10 +1,8 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
-import {
-  SubscriptionComponentName,
-  SubscriptionSet,
-  Frequency
-} from './subscription';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
 import { PlanId } from './ratePlan';
+import { SubscriptionComponentName, SubscriptionSet, Frequency } from './subscription';
 
 export const PaymentGateway = eg.union([
   eg.literal('paypal'),
@@ -49,7 +47,7 @@ export type PaymentMethodType = TypeFromCodec<typeof PaymentMethodType>;
 export const PaymentMethod = eg.object({
   id: eg.string,
   type: PaymentMethodType.optional,
-  last_four: eg.string,
+  last_four: eg.string.optional,
   bank_name: eg.string.optional,
   payment_account_email: eg.string.optional,
   cashapp_cash_tag: eg.string.optional,
@@ -151,11 +149,11 @@ export const BillingAccountType = eg.union([
 export type BillingAccountType = TypeFromCodec<typeof BillingAccountType>;
 
 export const BillingAccount = eg.object({
-  account_type: BillingAccountType.optional,
+  account_type: eg.string.optional,
   status: eg.string,
   auto_retry_backup_pm: eg.boolean.optional,
   flags: eg.object({
-    async_tract: eg.boolean,
+    async_tract: eg.boolean.optional,
     banned: eg.boolean,
     pdf_invoices: eg.boolean,
     install_base_customer: eg.boolean,
@@ -196,7 +194,13 @@ export const BillingTransaction = eg.object({
   // string or absent from the payload. Currently the FE only branches
   // on `'bad_debt_proration'` (Honest Invoicing writes off unused
   // service at uncollectible time).
-  reason: eg.string.optional
+  reason: eg.string.optional,
+  // FINPE-2013: raw Stripe PaymentIntent status for the payment currently
+  // attached to this invoice. BE only populates it on `OPEN` Stripe rows and
+  // serializes with `omitempty`, so it is either a Stripe status string or
+  // absent. Note the invoice `status` stays `OPEN` while a payment is in
+  // flight -- this field is the only signal that money is already moving.
+  latest_payment_intent_status: eg.string.optional
 });
 
 export type BillingTransaction = TypeFromCodec<typeof BillingTransaction>;
@@ -279,16 +283,12 @@ export const BillableUsageTimeDelta = eg.union([
   eg.literal('year')
 ]);
 
-export type BillableUsageTimeDelta = TypeFromCodec<
-  typeof BillableUsageTimeDelta
->;
+export type BillableUsageTimeDelta = TypeFromCodec<typeof BillableUsageTimeDelta>;
 
 export const BillableUsage = eg.object({
   rows: eg.number,
-  data: eg.union([
-    eg.null,
-    eg.array(eg.object({ metrics: eg.array(eg.array(eg.number)) }))
-  ]).optional,
+  data: eg.union([eg.null, eg.array(eg.object({ metrics: eg.array(eg.array(eg.number)) }))])
+    .optional,
   data_lag: eg.number,
   min: eg.record(eg.string, eg.any),
   max: eg.record(eg.string, eg.any),
@@ -387,12 +387,11 @@ export type BillingRecord = TypeFromCodec<typeof BillingRecord>;
 export const BillableUsageSubscription = eg.object({
   id: eg.string,
   start_timestamp: eg.string,
-  billing_cycle_anchor_timestamp: eg.string
+  billing_cycle_anchor_timestamp: eg.string,
+  end_timestamp: eg.string.optional
 });
 
-export type BillableUsageSubscription = TypeFromCodec<
-  typeof BillableUsageSubscription
->;
+export type BillableUsageSubscription = TypeFromCodec<typeof BillableUsageSubscription>;
 
 export const BillableUsageInfo = eg.object({
   covered: eg.boolean,

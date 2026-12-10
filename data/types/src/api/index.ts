@@ -51,10 +51,7 @@ export * from './phases/override';
 export * from './phases/utils';
 export * from './phases/ddos_l4';
 
-export type APIResponse<
-  ExpectedData = {},
-  ExpectedResultInfo = PaginationInfo
-> = {
+export type APIResponse<ExpectedData = {}, ExpectedResultInfo = PaginationInfo> = {
   headers: Headers;
   status: number;
   body: APIResponseBody<ExpectedData, ExpectedResultInfo>;
@@ -75,14 +72,11 @@ export const ApiResponseBody = eg.object({
   result_info: eg.any.optional
 });
 
-export type APIResponseBody<
-  ExpectedData = {},
-  ExpectedResultInfo = PaginationInfo
-> = {
+export type APIResponseBody<ExpectedData = {}, ExpectedResultInfo = PaginationInfo> = {
   result: ExpectedData;
   success: boolean;
-  errors: APIResponseBodyError[];
-  messages: any[];
+  errors: Array<APIResponseBodyError>;
+  messages: Array<any>;
   result_info?: ExpectedResultInfo;
 };
 
@@ -125,6 +119,4 @@ export type PaginationData = {
 
 export type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
 
-export type XOR<T, U> = T | U extends object
-  ? (Without<T, U> & U) | (Without<U, T> & T)
-  : T | U;
+export type XOR<T, U> = T | U extends object ? (Without<T, U> & U) | (Without<U, T> & T) : T | U;

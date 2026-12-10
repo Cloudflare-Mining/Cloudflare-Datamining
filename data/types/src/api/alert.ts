@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 // NotificationMechanism is specifies how a notification is delivered -
 // via email, SMS, PagerDuty, etc
 // type INotificationMechanism = 'email' | 'sms' | 'pagerduty';
@@ -13,9 +14,7 @@ export const AlertIntegration = eg.object({
  * A connection request to Pager Duty that is created before we attempt to link
  * PagerDuty to this account
  */
-export type PagerDutyIntegrationRequest = TypeFromCodec<
-  typeof PagerDutyIntegrationRequest
->;
+export type PagerDutyIntegrationRequest = TypeFromCodec<typeof PagerDutyIntegrationRequest>;
 
 const PagerDutyIntegrationRequest = eg.object({
   id: eg.string
@@ -46,9 +45,7 @@ const AlertWebhookIntegration = eg.object({
   last_failure: eg.string.optional
 });
 
-export type AlertWebhookIntegration = TypeFromCodec<
-  typeof AlertWebhookIntegration
->;
+export type AlertWebhookIntegration = TypeFromCodec<typeof AlertWebhookIntegration>;
 
 export type AlertUpsertWebhook = Omit<
   AlertWebhookIntegration,
@@ -64,9 +61,7 @@ export const AlertEligibleIntegrations = eg.record(
     type: eg.string
   })
 );
-export type AlertEligibleIntegrations = TypeFromCodec<
-  typeof AlertEligibleIntegrations
->;
+export type AlertEligibleIntegrations = TypeFromCodec<typeof AlertEligibleIntegrations>;
 
 export const EmailParameters = eg.object({
   recipients: eg.array(eg.string)
@@ -75,9 +70,7 @@ export const EmailParameters = eg.object({
 export type EmailParameters = TypeFromCodec<typeof EmailParameters>;
 
 // ConditionFilter is pretty much just a condition.
-const ConditionFilter = eg.object({
-  '>=': eg.array(eg.any)
-});
+const ConditionFilter = eg.record(eg.string, eg.unknown);
 
 type ConditionFilter = TypeFromCodec<typeof ConditionFilter>;
 
@@ -93,8 +86,7 @@ export const AlertPolicy = eg.object({
   alert_type: eg.string,
   alert_interval: eg.string.optional,
   conditions: ConditionFilter.optional,
-  filters: eg.record(eg.string, eg.union([eg.array(eg.string), eg.null]))
-    .optional
+  filters: eg.record(eg.string, eg.union([eg.array(eg.string), eg.null])).optional
 });
 
 export type AlertPolicy = TypeFromCodec<typeof AlertPolicy>;
@@ -104,14 +96,9 @@ export const AlertDeliveryMechanism = eg.object({
   name: eg.string.optional
 });
 
-export type AlertDeliveryMechanism = TypeFromCodec<
-  typeof AlertDeliveryMechanism
->;
+export type AlertDeliveryMechanism = TypeFromCodec<typeof AlertDeliveryMechanism>;
 
-const AlertMechanismMap = eg.record(
-  eg.string,
-  eg.array(AlertDeliveryMechanism)
-);
+const AlertMechanismMap = eg.record(eg.string, eg.array(AlertDeliveryMechanism));
 type AlertMechanismMap = TypeFromCodec<typeof AlertMechanismMap>;
 
 export interface AlertSuccessResult {
@@ -124,8 +111,7 @@ export const AlertPolicyAPIV2 = eg.object({
   enabled: eg.boolean,
   conditions: ConditionFilter.optional,
   mechanisms: AlertMechanismMap,
-  filters: eg.record(eg.string, eg.union([eg.array(eg.string), eg.null]))
-    .optional,
+  filters: eg.record(eg.string, eg.union([eg.array(eg.string), eg.null])).optional,
   alert_type: eg.string,
   alert_interval: eg.string.optional
 });

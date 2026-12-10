@@ -37,9 +37,7 @@ export type ValueOf<T> = T[keyof T];
  * type Fn = (foo: string, bar: number) => void
  * type FnArguments = Arguments<Fn> // [string, number]
  */
-export type Arguments<F extends Function> = F extends (...args: infer A) => any
-  ? A
-  : never;
+export type Arguments<F extends Function> = F extends (...args: infer A) => any ? A : never;
 
 /**
  * Get type of array element
@@ -76,9 +74,9 @@ export type Overwrite<T1, T2> = {
  * type A = "hello" | 5
  * type IntersectionA = UnionToIntersection<A> = "hello" & 5
  */
-export type UnionToIntersection<U> = (
-  U extends any ? (k: U) => void : never
-) extends (k: infer I) => void
+export type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
+  k: infer I
+) => void
   ? I
   : never;
 
@@ -104,7 +102,7 @@ export type KeyOfUnion<Union> = keyof UnionToIntersection<Union>;
  * type NonReadonlyArray = NonReadonly<typeof ReadonlyArray>
  */
 export type NonReadonly<T extends ReadonlyArray<any>> =
-  T extends ReadonlyArray<infer X> ? X[] : never;
+  T extends ReadonlyArray<infer X> ? Array<X> : never;
 
 /**
  * Remove types from T that are assignable to U
@@ -124,12 +122,12 @@ export type Option<T> = T | undefined;
 /**
  * Given a tuple, get the type of the head of the tuple
  */
-export type Head<T extends any[]> = T extends [any, ...any[]] ? T[0] : never;
+export type Head<T extends Array<any>> = T extends [any, ...Array<any>] ? T[0] : never;
 
 /**
  * Given a tuple, return a new tuple without the head
  */
-export type Tail<T extends any[]> = ((...args: T) => any) extends (
+export type Tail<T extends Array<any>> = ((...args: T) => any) extends (
   arg: any,
   ...args: infer TT
 ) => any
@@ -139,7 +137,7 @@ export type Tail<T extends any[]> = ((...args: T) => any) extends (
 /**
  * Append T to R where R is a tuple
  */
-export type Prepend<T, R extends any[]> = ((t: T, ...rest: R) => any) extends (
+export type Prepend<T, R extends Array<any>> = ((t: T, ...rest: R) => any) extends (
   ...tt: infer TT
 ) => any
   ? TT
@@ -148,7 +146,7 @@ export type Prepend<T, R extends any[]> = ((t: T, ...rest: R) => any) extends (
 /**
  * Reverses the given tuple type.
  */
-export type Reverse<Tuple extends any[], Result extends any[] = []> = {
+export type Reverse<Tuple extends Array<any>, Result extends Array<any> = []> = {
   return: Result;
   recurse: Reverse<Tail<Tuple>, Prepend<Head<Tuple>, Result>>;
 }[Tuple extends [] ? 'return' : 'recurse'];
@@ -253,7 +251,7 @@ export type ReadonlyKeys<T, K extends keyof T = keyof T> = Omit<T, K> & {
  *  const KeysFromLocations = objectKeys(Locations)
  */
 export function objectKeys<T extends {}>(t: T) {
-  return Object.keys(t) as (keyof T)[];
+  return Object.keys(t) as Array<keyof T>;
 }
 
 /*

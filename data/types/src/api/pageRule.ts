@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const PageRuleMinifyValue = eg.object({
   html: eg.union([eg.literal('on'), eg.literal('off')]).optional,
@@ -13,9 +14,7 @@ export const PageRuleForwardingUrlValue = eg.object({
   url: eg.string
 });
 
-export type PageRuleForwardingUrlValue = TypeFromCodec<
-  typeof PageRuleForwardingUrlValue
->;
+export type PageRuleForwardingUrlValue = TypeFromCodec<typeof PageRuleForwardingUrlValue>;
 
 export type PageRuleTtlValue = number | 'no-cache' | 'no-store';
 
@@ -57,9 +56,7 @@ const PageRuleCacheKeyFieldsValue = eg.object({
   })
 });
 
-export type PageRuleCacheKeyFieldsValue = TypeFromCodec<
-  typeof PageRuleCacheKeyFieldsValue
->;
+export type PageRuleCacheKeyFieldsValue = TypeFromCodec<typeof PageRuleCacheKeyFieldsValue>;
 
 export const PageRuleValue = eg.union([
   eg.literal('on'),
@@ -114,9 +111,7 @@ export const PageRulesSettingToggle = eg.object({
   type: eg.literal('toggle')
 });
 
-export type PageRulesSettingToggle = TypeFromCodec<
-  typeof PageRulesSettingToggle
->;
+export type PageRulesSettingToggle = TypeFromCodec<typeof PageRulesSettingToggle>;
 
 export const PageRulesSettingRange = eg.object({
   name: eg.literal('value'),
@@ -136,9 +131,7 @@ export const PageRulesSettingSelect = eg.object({
   choices: eg.array(eg.string)
 });
 
-export type PageRulesSettingSelect = TypeFromCodec<
-  typeof PageRulesSettingSelect
->;
+export type PageRulesSettingSelect = TypeFromCodec<typeof PageRulesSettingSelect>;
 
 export const PageRulesSettingString = eg.object({
   name: eg.literal('value'),
@@ -146,9 +139,7 @@ export const PageRulesSettingString = eg.object({
   readonly: eg.boolean
 });
 
-export type PageRulesSettingString = TypeFromCodec<
-  typeof PageRulesSettingString
->;
+export type PageRulesSettingString = TypeFromCodec<typeof PageRulesSettingString>;
 
 export const PageRulesSettingCheckboxes = eg.object({
   name: eg.literal('value'),
@@ -158,9 +149,7 @@ export const PageRulesSettingCheckboxes = eg.object({
   choices: eg.array(eg.string)
 });
 
-export type PageRulesSettingCheckboxes = TypeFromCodec<
-  typeof PageRulesSettingCheckboxes
->;
+export type PageRulesSettingCheckboxes = TypeFromCodec<typeof PageRulesSettingCheckboxes>;
 
 export const PageRulesSettingStatusCode = eg.object({
   name: eg.literal('status_code'),
@@ -169,18 +158,14 @@ export const PageRulesSettingStatusCode = eg.object({
   choices: eg.array(eg.number)
 });
 
-export type PageRulesSettingStatusCode = TypeFromCodec<
-  typeof PageRulesSettingStatusCode
->;
+export type PageRulesSettingStatusCode = TypeFromCodec<typeof PageRulesSettingStatusCode>;
 
 export const PageRulesSettingForwardingUrl = eg.object({
   name: eg.literal('url'),
   type: eg.literal('forwardingUrl')
 });
 
-export type PageRulesSettingForwardingUrl = TypeFromCodec<
-  typeof PageRulesSettingForwardingUrl
->;
+export type PageRulesSettingForwardingUrl = TypeFromCodec<typeof PageRulesSettingForwardingUrl>;
 
 export const PageRuleProperty = eg.union([
   PageRulesSettingToggle,

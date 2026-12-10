@@ -5,12 +5,7 @@ export const JobOutcome = z.enum(['success', 'fail', 'skipped', 'cancelled']);
 
 export const JobStatusType = 'job_status' as const;
 export type JobStatus = z.infer<typeof JobStatus>;
-export const JobStatus = z.enum([
-  'queued',
-  'initializing',
-  'running',
-  'stopped'
-]);
+export const JobStatus = z.enum(['queued', 'initializing', 'running', 'stopped']);
 
 export const AgentType = z.enum(['builds_autofix', 'pages_conversion']);
 
@@ -81,31 +76,26 @@ const AutofixJob_BuildsAutofix = AutofixJobRecord.extend({
   job_metadata: AutofixJobMetadataBuildsAutofixRecord
 });
 
-export type AutofixJob_PagesConversionResponse = z.infer<
-  typeof AutofixJob_PagesConversionResponse
->;
-export const AutofixJob_PagesConversionResponse =
-  AutofixJob_PagesConversion.pick({
-    autofix_job_id: true,
-    status: true,
-    job_outcome: true,
-    job_outcome_details: true,
-    created_on: true,
-    modified_on: true,
-    job_type: true,
-    artifacts: true
-  }).merge(
-    z.object({
-      job_metadata: AutofixJob_PagesConversion.shape.job_metadata.pick({
-        pages_project_name: true,
-        build_token_uuid: true
-      })
+export type AutofixJob_PagesConversionResponse = z.infer<typeof AutofixJob_PagesConversionResponse>;
+export const AutofixJob_PagesConversionResponse = AutofixJob_PagesConversion.pick({
+  autofix_job_id: true,
+  status: true,
+  job_outcome: true,
+  job_outcome_details: true,
+  created_on: true,
+  modified_on: true,
+  job_type: true,
+  artifacts: true
+}).merge(
+  z.object({
+    job_metadata: AutofixJob_PagesConversion.shape.job_metadata.pick({
+      pages_project_name: true,
+      build_token_uuid: true
     })
-  );
+  })
+);
 
-export type AutofixJob_BuildsAutofixResponse = z.infer<
-  typeof AutofixJob_BuildsAutofixResponse
->;
+export type AutofixJob_BuildsAutofixResponse = z.infer<typeof AutofixJob_BuildsAutofixResponse>;
 export const AutofixJob_BuildsAutofixResponse = AutofixJob_BuildsAutofix.pick({
   autofix_job_id: true,
   status: true,
@@ -122,9 +112,7 @@ export const AutofixJob_BuildsAutofixResponse = AutofixJob_BuildsAutofix.pick({
   })
 );
 
-export type DetailedAutofixJobResponse = z.infer<
-  typeof DetailedAutofixJobResponse
->;
+export type DetailedAutofixJobResponse = z.infer<typeof DetailedAutofixJobResponse>;
 export const DetailedAutofixJobResponse = z.discriminatedUnion('job_type', [
   AutofixJob_PagesConversionResponse,
   AutofixJob_BuildsAutofixResponse

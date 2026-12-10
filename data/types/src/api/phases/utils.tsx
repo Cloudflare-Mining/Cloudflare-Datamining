@@ -1,11 +1,6 @@
 import type { Overwrite } from '../../utils';
 
-import type {
-  Actions,
-  SensitivityLevels,
-  RulesetPhase,
-  RulesetKind
-} from './fields';
+import type { Actions, SensitivityLevels, RulesetPhase, RulesetKind } from './fields';
 
 export type RulesetBase<PhaseType = RulesetPhase, KindType = RulesetKind> = {
   id: string;
@@ -18,10 +13,7 @@ export type RulesetBase<PhaseType = RulesetPhase, KindType = RulesetKind> = {
   phase: PhaseType;
 };
 
-export type RuleBase<
-  ActionParametersType = { id: string },
-  ActionType = Actions
-> = {
+export type RuleBase<ActionParametersType = { id: string }, ActionType = Actions> = {
   id: string;
   version: string;
   action: ActionType;
@@ -43,7 +35,7 @@ export type RulesetPhaseType<
   KindType = RulesetKind,
   RuleType = RuleBase<ActionParametersType, ActionType>
 > = RulesetBase<PhaseType, KindType> & {
-  rules: RuleType[];
+  rules: Array<RuleType>;
 };
 
 export type OverrideTypeRule = {
@@ -64,17 +56,17 @@ export type CategoryOverride = {
 export type OverrideType = {
   action: Actions;
   enabled: boolean;
-  categories: CategoryOverride[];
-  rules: OverrideTypeRule[];
+  categories: Array<CategoryOverride>;
+  rules: Array<OverrideTypeRule>;
   sensitivity_level: SensitivityLevels;
 };
 
 export type ActionParameterOverride = {
   id: string;
   ruleset: string;
-  rulesets: string[];
+  rulesets: Array<string>;
   rules?: {
-    [key: string]: string[];
+    [key: string]: Array<string>;
   };
   matched_data?: { public_key?: string };
   overrides?: Partial<OverrideType>;
@@ -93,13 +85,7 @@ export type AccountEntrypointType<
   ActionType = Actions,
   RuleType = RuleBase<ActionParameterType, ActionType>
 > = Overwrite<
-  RulesetPhaseType<
-    PhaseType,
-    ActionParameterType,
-    ActionType,
-    RulesetKind.Root,
-    RuleType
-  >,
+  RulesetPhaseType<PhaseType, ActionParameterType, ActionType, RulesetKind.Root, RuleType>,
   { id: string }
 >;
 

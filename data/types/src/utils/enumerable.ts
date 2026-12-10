@@ -6,13 +6,10 @@
 export function enumerable<T extends string>(
   keys: ReadonlyArray<T>
 ): Enumerable<(typeof keys)[number]> {
-  const result: Enumerable<(typeof keys)[number]> = keys.reduce(
-    (result, key) => {
-      result[key] = key;
-      return result;
-    },
-    {} as any
-  );
+  const result: Enumerable<(typeof keys)[number]> = keys.reduce((result, key) => {
+    result[key] = key;
+    return result;
+  }, {} as any);
 
   result.is = (k): k is T => k in result;
 

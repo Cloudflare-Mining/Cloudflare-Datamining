@@ -1,11 +1,11 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const AccountFlags = eg.object({
   access: eg.object({
     access_service_tokens: eg.boolean.optional,
     custom_auth_domain: eg.boolean.optional,
     disable_login_lockdown: eg.boolean.optional,
-    tls_client_auth: eg.boolean.optional,
     use_workers_kv: eg.boolean.optional,
     wildcard_subdomains: eg.boolean.optional,
     teams_casb_beta: eg.boolean.optional,

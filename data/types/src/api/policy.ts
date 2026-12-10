@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const ZoneLevelAccessPolicyScope = eg.object({
   accountId: eg.string.optional,
@@ -42,7 +43,10 @@ export const PolicyPermissionGroup = eg.object({
     label: eg.string,
     scopes: eg.string,
     visibility: eg.string.optional,
-    category: eg.string.optional
+    category: eg.string.optional,
+    // Gauss stores role attributes as strings and emits only "true".
+    deprecated: eg.literal('true').optional,
+    eol_at: eg.string.optional
   }),
   permissions: eg.array(MembershipsPermission).optional
 });
@@ -83,13 +87,9 @@ export const MembershipsPolicy = eg.object({
 });
 
 export type ZoneLevelAccessPolicy = TypeFromCodec<typeof ZoneLevelAccessPolicy>;
-export type ZoneLevelAccessPolicyScope = TypeFromCodec<
-  typeof ZoneLevelAccessPolicyScope
->;
+export type ZoneLevelAccessPolicyScope = TypeFromCodec<typeof ZoneLevelAccessPolicyScope>;
 export type PolicyPermissionGroup = TypeFromCodec<typeof PolicyPermissionGroup>;
-export type MembershipsNestedScope = TypeFromCodec<
-  typeof MembershipsNestedScope
->;
+export type MembershipsNestedScope = TypeFromCodec<typeof MembershipsNestedScope>;
 export type MembershipsPermission = TypeFromCodec<typeof MembershipsPermission>;
 export type MembershipsPolicy = TypeFromCodec<typeof MembershipsPolicy>;
 export type PolicyResourceGroup = TypeFromCodec<typeof PolicyResourceGroup>;

@@ -5,7 +5,7 @@ export interface TwoFactorQRCode {
 
 export interface TwoFactorRecoveryCodes {
   two_factor_recovery_codes?: TwoFactorRecoveryCodes;
-  recoveryCodes?: string[];
+  recoveryCodes?: Array<string>;
 }
 
 export type TwoFactorRecoveryCodesInfo = {

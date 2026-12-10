@@ -1,4 +1,3 @@
-import type { RatePlanId } from './ratePlan';
 import type { Subscription } from './subscription';
 
 /**
@@ -106,7 +105,7 @@ enum ENTERPRISE {
   sfcc_ent = 'sfcc_ent'
 }
 
-type PlanIdOrSubscription = RatePlanId | Subscription | null | undefined;
+type PlanIdOrSubscription = string | Subscription | null | undefined;
 
 export const ServicesPlan = {
   FREE,
@@ -118,42 +117,42 @@ export const ServicesPlan = {
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Free" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isFree: (plan: PlanIdOrSubscription) => isTier(plan, FREE),
 
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Lite" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isLite: (plan: PlanIdOrSubscription) => isTier(plan, LITE),
 
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Pro" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isPro: (plan: PlanIdOrSubscription) => isTier(plan, PRO),
 
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Pro Plus" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isProPlus: (plan: PlanIdOrSubscription) => isTier(plan, PRO_PLUS),
 
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Business" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isBusiness: (plan: PlanIdOrSubscription) => isTier(plan, BUSINESS),
 
   /**
    * Returns true if the given Cloudflare zone plan id or subscription is for
    * the "Enterprise" service tier.
-   * @param plan a `Subscription` object, or `RatePlanId`
+   * @param plan a `Subscription` object, or a string plan id
    */
   isEnterprise: (plan: PlanIdOrSubscription) => isTier(plan, ENTERPRISE)
 };

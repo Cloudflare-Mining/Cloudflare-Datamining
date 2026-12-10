@@ -22,9 +22,7 @@ import type { Reducer } from 'redux';
  * class Component extends React.Component<ComponentProps> {...}
  */
 export type ConnectedProps<Connect> =
-  Connect extends InferableComponentEnhancerWithProps<infer P, infer C>
-    ? P
-    : never;
+  Connect extends InferableComponentEnhancerWithProps<infer P, infer C> ? P : never;
 
 /**
  * Get Redux state type from a reducer.

@@ -1,4 +1,6 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
 import { Account } from './account';
 import { Permissions } from './permissions';
 import { MembershipsPolicy } from './policy';

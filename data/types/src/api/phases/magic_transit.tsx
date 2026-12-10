@@ -8,11 +8,8 @@ export type MagicTransitRules = RuleBase<Omit<ActionParameterSkip, 'rules'>> & {
   ip_type: 'ipv4' | 'ipv6';
 };
 
-export type MagicTransitRuleset = RulesetBase<
-  RulesetPhase.MagicTransit,
-  RulesetKind.Root
-> & {
-  rules?: MagicTransitRules[];
+export type MagicTransitRuleset = RulesetBase<RulesetPhase.MagicTransit, RulesetKind.Root> & {
+  rules?: Array<MagicTransitRules>;
   id: string;
 };
 

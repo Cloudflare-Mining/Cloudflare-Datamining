@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 const ZoneRulesetRewriteRuleValue = eg.object({
   uri: eg.object({
@@ -17,11 +18,7 @@ const ZoneRulesetHeaderModificationRuleValue = eg.object({
   headers: eg.record(
     eg.string,
     eg.object({
-      operation: eg.union([
-        eg.literal('add'),
-        eg.literal('set'),
-        eg.literal('remove')
-      ]),
+      operation: eg.union([eg.literal('add'), eg.literal('set'), eg.literal('remove')]),
       expression: eg.string.optional,
       value: eg.string.optional
     })
@@ -66,26 +63,11 @@ const Ruleset = eg.object({
 });
 
 export type Ruleset = TypeFromCodec<typeof Ruleset>;
-export type ZoneRulesetRewriteRule = TypeFromCodec<
-  typeof ZoneRulesetRewriteRule
->;
-export type ZoneRulesetRewriteRuleValue = TypeFromCodec<
-  typeof ZoneRulesetRewriteRuleValue
->;
+export type ZoneRulesetRewriteRule = TypeFromCodec<typeof ZoneRulesetRewriteRule>;
+export type ZoneRulesetRewriteRuleValue = TypeFromCodec<typeof ZoneRulesetRewriteRuleValue>;
 
 export type ZoneRulesetHeaderModificationRuleValue = TypeFromCodec<
   typeof ZoneRulesetHeaderModificationRuleValue
 >;
 
-export type ZoneRulesetSanitizeRuleValue = TypeFromCodec<
-  typeof ZoneRulesetSanitizeRuleValue
->;
-
-const RulesMigration = eg.object({
-  firewall_rules_ui_enabled: eg.boolean,
-  custom_rules_ui_enabled: eg.boolean,
-  is_migrated: eg.boolean,
-  migrated_date: eg.string.optional
-});
-
-export type RulesMigration = TypeFromCodec<typeof RulesMigration>;
+export type ZoneRulesetSanitizeRuleValue = TypeFromCodec<typeof ZoneRulesetSanitizeRuleValue>;

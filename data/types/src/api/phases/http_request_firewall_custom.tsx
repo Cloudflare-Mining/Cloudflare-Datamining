@@ -1,12 +1,14 @@
 import type { ElementType } from '../account';
+
 import type { BypassProducts, ContentType, RulesetPhase } from './fields';
 import type { RulesetPhaseType } from './utils';
 
 export type CustomActionParameters = {
   id: string;
   ruleset?: 'current';
-  phases?: RulesetPhase[];
-  products?: BypassProducts[];
+  phase?: 'current';
+  phases?: Array<RulesetPhase>;
+  products?: Array<BypassProducts>;
   response: {
     status_code: number;
     content: string;

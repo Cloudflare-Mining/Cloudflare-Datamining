@@ -1,4 +1,6 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
+
 import { Zone } from './zone';
 
 export const DNSRecordMeta = eg.object({
@@ -119,14 +121,9 @@ export const ZonePeerConfig = eg.object({
 
 export type ZonePeerConfig = TypeFromCodec<typeof ZonePeerConfig>;
 
-export const DNSOutgoingZoneTransfers = eg.union([
-  eg.literal('Enabled'),
-  eg.literal('Disabled')
-]);
+export const DNSOutgoingZoneTransfers = eg.union([eg.literal('Enabled'), eg.literal('Disabled')]);
 
-export type DNSOutgoingZoneTransfers = TypeFromCodec<
-  typeof DNSOutgoingZoneTransfers
->;
+export type DNSOutgoingZoneTransfers = TypeFromCodec<typeof DNSOutgoingZoneTransfers>;
 
 export const HostnameRegions = eg.array(
   eg.object({

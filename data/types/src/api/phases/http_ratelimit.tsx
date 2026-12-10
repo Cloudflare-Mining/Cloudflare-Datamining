@@ -1,16 +1,14 @@
 // Rate Limiting HttpRateLimit
 
 import type { Overwrite } from '../../utils';
+
+import type { RulesetPhase } from './fields';
 import type { CustomActionParameters } from './http_request_firewall_custom';
 import type { RuleBase, RulesetBase } from './utils';
-import type { RulesetPhase } from './fields';
 
-export type RateLimitRule = Overwrite<
-  RuleBase,
-  { action_parameters?: CustomActionParameters }
-> & {
+export type RateLimitRule = Overwrite<RuleBase, { action_parameters?: CustomActionParameters }> & {
   ratelimit: {
-    characteristics: string[];
+    characteristics: Array<string>;
     period: number;
     requests_per_period: number;
     mitigation_timeout?: number;
@@ -23,5 +21,5 @@ export type RateLimitRule = Overwrite<
 };
 
 export type RateLimitRuleset = RulesetBase<RulesetPhase.HttpRateLimit> & {
-  rules?: RateLimitRule[];
+  rules?: Array<RateLimitRule>;
 };

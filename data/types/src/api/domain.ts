@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const RegistrationStatus = eg.union([
   eg.literal('registrationPending'),
@@ -135,7 +136,7 @@ export enum DomainProtectionStatus {
 export const Domain = eg.object({
   administrator_contact_id: eg.union([eg.number, eg.null]).optional,
   auth_code: eg.string.optional,
-  auto_renew: eg.boolean.optional,
+  auto_renew: eg.union([eg.boolean, eg.null]).optional,
   available: eg.boolean,
   billing_contact_id: eg.union([eg.number, eg.null]).optional,
   can_register: eg.boolean.optional,
@@ -147,8 +148,8 @@ export const Domain = eg.object({
   cor_locked: eg.boolean.optional,
   cor_locked_until: eg.union([eg.string, eg.null]).optional,
   cor_responses_pending: eg.number.optional,
-  created_at: eg.string.optional,
-  created_registrar: eg.string.optional,
+  created_at: eg.union([eg.string, eg.null]).optional,
+  created_registrar: eg.union([eg.string, eg.null]).optional,
   current_registrar: eg.string.optional,
   domain_protection_services: eg.object({
     status: eg.enum(DomainProtectionStatus).optional
@@ -156,7 +157,7 @@ export const Domain = eg.object({
   dns: eg.array(eg.any).optional,
   ds_records: eg.array(eg.any).optional,
   email_verified: eg.boolean.optional,
-  expires_at: eg.string.optional,
+  expires_at: eg.union([eg.string, eg.null]).optional,
   fees: DomainFees.optional,
   landing: eg.union([LandingSettings, eg.boolean]).optional,
   last_known_status: eg.union([eg.string, eg.null]).optional,
@@ -165,7 +166,7 @@ export const Domain = eg.object({
   name_servers: eg.array(eg.string).optional,
   material_changes: eg.array(eg.string).optional,
   partner_response: eg.union([eg.string, eg.null]).optional,
-  payment_expires_at: eg.string.optional,
+  payment_expires_at: eg.union([eg.string, eg.null]).optional,
   pending_transfer: eg.boolean.optional,
   permissions: eg.array(eg.string).optional,
   previous_registrar: eg.union([eg.string, eg.null]).optional,
@@ -173,13 +174,13 @@ export const Domain = eg.object({
   registered_at: eg.union([eg.string, eg.null]).optional,
   registrant_contact_id: eg.union([eg.number, eg.null]).optional,
   registry_object_id: eg.union([eg.string, eg.null]).optional,
-  registry_statuses: eg.string.optional,
+  registry_statuses: eg.union([eg.string, eg.null]).optional,
   supported_tld: eg.boolean.optional,
   tags: eg.array(eg.string).optional,
   technical_contact_id: eg.union([eg.number, eg.null]).optional,
   transfer_conditions: TransferConditions.optional,
   updated_at: eg.union([eg.string, eg.null]).optional,
-  updated_registrar: eg.string.optional,
+  updated_registrar: eg.union([eg.string, eg.null]).optional,
   using_created_registrar_nameservers: eg.boolean.optional,
   using_current_registrar_nameservers: eg.boolean.optional,
   using_previous_registrar_nameservers: eg.boolean.optional,
@@ -250,65 +251,6 @@ export const DomainEligibility = eg.object({
 });
 
 export type DomainEligibility = TypeFromCodec<typeof DomainEligibility>;
-
-// Domain Protection services
-export enum ApproverStatus {
-  PENDING = 'pending',
-  VERIFIED = 'verified',
-  REJECTED = 'rejected',
-  PENDING_DELETE = 'pending_delete',
-  DELETED = 'deleted'
-}
-
-export const DesignatedApprover = eg.object({
-  email: eg.string,
-  status: eg.enum(ApproverStatus),
-  first_name: eg.union([eg.null, eg.string]).optional,
-  last_name: eg.union([eg.null, eg.string]).optional,
-  phone_number: eg.union([eg.null, eg.string]).optional
-});
-
-export type Approver = TypeFromCodec<typeof DesignatedApprover>;
-
-export const DomainProtectionDesignatedApprovers = eg.object({
-  designated_approvers: eg.array(DesignatedApprover)
-});
-
-export enum DomainProtectionConfigStatus {
-  PENDING = 'pending',
-  PENDING_UPDATE = 'pending_update',
-  ENABLED = 'enabled',
-  DISABLED = 'disabled'
-}
-
-export const DomainProtectionConfig = eg.object({
-  auto_relock_after: eg.number,
-  number_of_designated_approvers: eg.number,
-  status: eg.enum(DomainProtectionConfigStatus)
-});
-
-export type DomainProtectionConfig = TypeFromCodec<
-  typeof DomainProtectionConfig
->;
-
-export const DomainProtectionData = eg.intersection([
-  DomainProtectionConfig,
-  DomainProtectionDesignatedApprovers
-]);
-
-export type DomainProtectionData = TypeFromCodec<typeof DomainProtectionData>;
-
-export const DomainProtectionPostResult = eg.object({
-  status: eg.number,
-  message: eg.string
-});
-
-export enum ResendDomainProtectionEmailRequest {
-  UNLOCK_APPROVAL = 'UnlockApprovalRequest',
-  CONFIGURATION_UPDATE = 'ConfigurationUpdateRequest',
-  APPROVER_EMAIL_VERIFICATION = 'DesignatedApproverVerificationRequest',
-  APPROVER_REMOVAL = 'DesignatedApproverRemovalRequest'
-}
 
 export const SupportedTLDs = eg.object({
   tlds: eg.array(eg.string)

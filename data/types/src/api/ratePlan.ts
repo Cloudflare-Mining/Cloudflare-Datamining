@@ -1,4 +1,5 @@
-import { eg, type TypeFromCodec } from '@cloudflare/util-en-garde';
+import { eg } from '@cloudflare/util-en-garde';
+import type { TypeFromCodec } from '@cloudflare/util-en-garde';
 
 export const PlanId = eg.union([
   eg.literal('free'),
@@ -91,8 +92,11 @@ export const ProductPlanId = eg.union([
   eg.literal('CALLS_PAID'),
   eg.literal('calls_ent'),
   eg.literal('CALLS_ENT'),
+  eg.literal('load_balancing'),
   eg.literal('load_balancing_ent'),
   eg.literal('LOAD_BALANCING_ENT'),
+  eg.literal('LOAD_BALANCING_ENT_PAYGO'),
+  eg.literal('LOAD_BALANCING_ENT_CONTRACT'),
   eg.literal('load_balancing_basic'),
   eg.literal('LOAD_BALANCING_BASIC'),
   eg.literal('load_balancing_basic_plus'),
@@ -113,6 +117,8 @@ export const ProductPlanId = eg.union([
   eg.literal('STREAM_BASIC'),
   eg.literal('stream_ent'),
   eg.literal('STREAM_ENT'),
+  eg.literal('STREAM_ENT_PAYGO'),
+  eg.literal('STREAM_ENT_CONTRACT'),
   eg.literal('stream_free'),
   eg.literal('STREAM_FREE'),
   eg.literal('waiting_rooms_fairshot'),
@@ -174,6 +180,10 @@ export const ProductPlanId = eg.union([
   eg.literal('images_v2_legacy_stream_bundle_basic'),
   eg.literal('IMAGES_V2_LEGACY_STREAM_BUNDLE_ADVANCED'),
   eg.literal('LOG_EXPLORER_BASIC'),
+  eg.literal('OBSERVABILITY_PAID'),
+  eg.literal('log_explorer_basic'),
+  eg.literal('logpush_account_paid'),
+  eg.literal('LOGPUSH_ACCOUNT_PAID'),
   eg.literal('images_v2_legacy_stream_bundle_advanced'),
   eg.literal('IMAGES_V2_BASIC'),
   eg.literal('images_v2_basic'),
@@ -201,6 +211,8 @@ export const ProductPlanId = eg.union([
   eg.literal('teams_free'),
   eg.literal('TEAMS_STANDARD_FREE'),
   eg.literal('teams_standard_free'),
+  eg.literal('TEAMS_STANDARD'),
+  eg.literal('teams_standard'),
   eg.literal('CACHE_RESERVE_PAID'),
   eg.literal('cache_reserve_paid'),
   eg.literal('CACHE_RESERVE_ENT'),
@@ -220,7 +232,10 @@ export const ProductPlanId = eg.union([
   eg.literal('R2_CONTRACT_SS'),
   eg.literal('r2_contract_ss'),
   eg.literal('SMART_SHIELD_ADVANCED'),
+  eg.literal('smart_shield_advanced'),
+  eg.literal('SMART_SHIELD_ARGO_ENT'),
   eg.literal('smart_shield_argo_ent'),
+  eg.literal('SMART_SHIELD_ARGO_ZONE_BASIC'),
   eg.literal('smart_shield_argo_zone_basic'),
   eg.literal('WORKERS_PLANETSCALE_PAID'),
   eg.literal('workers_planetscale_paid'),
@@ -248,6 +263,8 @@ export const ProductPlanId = eg.union([
   eg.literal('ADVANCED_CERT_MANAGER_TRYOUT'),
   eg.literal('BOT_ZONE_ENT_TRYOUT'),
   eg.literal('bot_zone_ent_tryout'),
+  eg.literal('BOT_ZONE_ENT_PAYGO'),
+  eg.literal('BOT_ZONE_ENT_CONTRACT'),
   eg.literal('workers_paid_ent_tryout'),
   eg.literal('WORKERS_PAID_ENT_TRYOUT'),
   eg.literal('api_shield_zone_tryout'),
@@ -272,9 +289,16 @@ export const ProductPlanId = eg.union([
   eg.literal('WORKERS_FOR_PLATFORMS'),
   eg.literal('workers_for_platforms_ent'),
   eg.literal('WORKERS_FOR_PLATFORMS_ENT'),
+  eg.literal('ZARAZ_PAID'),
   eg.literal('zaraz_paid'),
   eg.literal('client_side_security_advanced_paid'),
   eg.literal('CLIENT_SIDE_SECURITY_ADVANCED_PAID'),
+  eg.literal('tunnels_for_platforms_paid'),
+  eg.literal('TUNNELS_FOR_PLATFORMS_PAID'),
+  eg.literal('tunnels_for_platforms_ent'),
+  eg.literal('TUNNELS_FOR_PLATFORMS_ENT'),
+  eg.literal('hipaa_baa_paid'),
+  eg.literal('HIPAA_BAA_PAID'),
   // OCI (Oracle Cloud Infrastructure) account-level rate plans. The active
   // account-level OCI rate plan determines the customer's OCI tier; downstream
   // zone-level entitlement groups (OCI_*_ZONE) are cascaded from this plan
@@ -294,7 +318,17 @@ export const ProductPlanId = eg.union([
 ]);
 export type ProductPlanId = TypeFromCodec<typeof ProductPlanId>;
 
-export const RatePlanId = eg.union([PlanId, CfPlanId, ProductPlanId]);
+export const RatePlanId = eg.union([
+  PlanId,
+  CfPlanId,
+  ProductPlanId,
+  eg.literal('FREE'),
+  eg.literal('LITE'),
+  eg.literal('PRO'),
+  eg.literal('PRO_PLUS'),
+  eg.literal('BUSINESS'),
+  eg.literal('ENTERPRISE')
+]);
 export type RatePlanId = TypeFromCodec<typeof RatePlanId>;
 
 export const RatePlanComponentTier = eg.object({
@@ -303,7 +337,7 @@ export const RatePlanComponentTier = eg.object({
   pricingType: eg.string,
   price: eg.number,
   annual_price: eg.number.optional,
-  bucketSize: eg.number
+  bucketSize: eg.number.optional
 });
 
 export type RatePlanComponentTier = TypeFromCodec<typeof RatePlanComponentTier>;
@@ -311,7 +345,7 @@ export type RatePlanComponentTier = TypeFromCodec<typeof RatePlanComponentTier>;
 // BILL-17675 -- Support GRANDFATHER discount if hasInstallBaseCustomerFlag
 //               This discount is available until May 15, 2023.
 export const RatePlanDiscounts = eg.object({
-  GRANDFATHER: eg.array(RatePlanComponentTier)
+  GRANDFATHER: eg.array(RatePlanComponentTier).optional
 });
 export type RatePlanDiscounts = TypeFromCodec<typeof RatePlanDiscounts>;
 
@@ -319,15 +353,15 @@ export const RatePlanComponent = eg.object({
   name: eg.string,
   publicName: eg.string,
   type: eg.string,
-  key: eg.string,
+  key: eg.string.optional,
   chargeType: eg.string,
   chargeModel: eg.string,
-  unitOfMeasure: eg.string,
+  unitOfMeasure: eg.string.optional,
   defaultQuantity: eg.number,
-  cfStartOfFirstUnit: eg.number,
-  cfUsageDivisor: eg.number,
+  cfStartOfFirstUnit: eg.number.optional,
+  cfUsageDivisor: eg.number.optional,
   tiers: eg.array(RatePlanComponentTier),
-  discounts: RatePlanDiscounts
+  discounts: RatePlanDiscounts.optional
 });
 
 export type RatePlanComponent = TypeFromCodec<typeof RatePlanComponent>;
