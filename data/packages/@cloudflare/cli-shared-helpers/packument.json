@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/cli-shared-helpers",
 	"dist-tags": {
-		"latest": "0.4.4"
+		"latest": "0.4.5"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2725,8 +2725,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQD0NvCbBpp6rjIgOwjcQbfFLh4ek7Qha+dE7fRcsTOOcQIgc8VYWxy0YTt7EzAXRNuB3+J9yYV739lHSxZywga1AN0="
+						"sig": "MEUCIQD0NvCbBpp6rjIgOwjcQbfFLh4ek7Qha+dE7fRcsTOOcQIgc8VYWxy0YTt7EzAXRNuB3+J9yYV739lHSxZywga1AN0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2736,6 +2736,46 @@
 					}
 				},
 				"unpackedSize": 59674
+			}
+		},
+		"0.4.5": {
+			"name": "@cloudflare/cli-shared-helpers",
+			"version": "0.4.5",
+			"dependencies": {
+				"chalk": "5.3.0",
+				"ci-info": "4.4.0",
+				"log-update": "5.0.1",
+				"@clack/core": "1.2.0",
+				"cross-spawn": "7.0.6",
+				"@cloudflare/workers-utils": "0.64.0"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"@types/cross-spawn": "^6.0.2",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "7c88ccc021c9fb5df95df2c2f2bd152d88e2eb47",
+				"tarball": "https://registry.npmjs.org/@cloudflare/cli-shared-helpers/-/cli-shared-helpers-0.4.5.tgz",
+				"fileCount": 28,
+				"integrity": "sha512-8cMlQ8FbIyuYHSxGUSCkffbC9k+WFyawk0O6FqZjre7CkKriVicZuQyQ2vHGe69xnhUW/5s1JMlyCtF9h1P5/g==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCpInhSmTg+3879Ofb6eSeEmGTPT3ED13ISBsn+1qJbvgIgDpvIzf0P7S94usr0NRhKMko5vTYl2rVNX+Q1QkSBlMg=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDvrC5p50IzLMcAEz4lJipR7D7aEzqqkIvRJVBwDkVWzAIhAJJOWC3nQhagypqQTVKO6bDfiT+XmdhIrPXN+WDdKnwd"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcli-shared-helpers@0.4.5",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 59675
 			}
 		}
 	}

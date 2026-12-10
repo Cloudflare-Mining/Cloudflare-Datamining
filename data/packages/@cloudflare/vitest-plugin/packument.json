@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/vitest-plugin",
 	"dist-tags": {
-		"latest": "1.11.1"
+		"latest": "1.11.2"
 	},
 	"versions": {
 		"0.0.0": {
@@ -4241,8 +4241,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQD3R+T+I/MrFonwYIXnwFgAdx9IosBjRfrFqXb9jQHXWQIhAOAoYlFiLlxFegkmlfI2na15+4HnaMnzz9mzTOIKeBT7"
+						"sig": "MEYCIQD3R+T+I/MrFonwYIXnwFgAdx9IosBjRfrFqXb9jQHXWQIhAOAoYlFiLlxFegkmlfI2na15+4HnaMnzz9mzTOIKeBT7",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -4252,6 +4252,71 @@
 					}
 				},
 				"unpackedSize": 8732204
+			}
+		},
+		"1.11.2": {
+			"name": "@cloudflare/vitest-plugin",
+			"version": "1.11.2",
+			"dependencies": {
+				"zod": "4.6.6",
+				"esbuild": "0.28.2",
+				"miniflare": "5.20261208.0",
+				"cjs-module-lexer": "1.2.3"
+			},
+			"devDependencies": {
+				"birpc": "0.2.14",
+				"semver": "^7.7.1",
+				"tsdown": "0.23.8",
+				"undici": "8.13.1",
+				"vitest": "5.0.4",
+				"devalue": "^5.9.4",
+				"capnp-es": "0.0.17",
+				"get-port": "^7.1.0",
+				"tree-kill": "1.2.2",
+				"ts-dedent": "^2.2.0",
+				"@vitest/ui": "5.0.4",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@types/semver": "^7.5.1",
+				"es-module-lexer": "2.3.1",
+				"@cloudflare/config": "1.1.0",
+				"@cloudflare/dev-helpers": "0.0.11",
+				"@cloudflare/workers-auth": "0.20.0",
+				"@cloudflare/runtime-types": "1.0.2",
+				"@cloudflare/workers-types": "5.20261208.1",
+				"@cloudflare/workers-utils": "0.64.0",
+				"@cloudflare/remote-bindings": "0.0.79",
+				"@cloudflare/workers-tsconfig": "0.0.0",
+				"@cloudflare/workflows-shared": "0.15.4",
+				"@cloudflare/containers-shared": "0.29.1",
+				"@cloudflare/mock-npm-registry": "0.0.0",
+				"@cloudflare/cli-shared-helpers": "0.4.5"
+			},
+			"peerDependencies": {
+				"vitest": "^4.1.0 || ^5.0.0"
+			},
+			"dist": {
+				"shasum": "3ccd5a6ae3b3b3b891aff21b4c35c2dcef9b4d64",
+				"tarball": "https://registry.npmjs.org/@cloudflare/vitest-plugin/-/vitest-plugin-1.11.2.tgz",
+				"fileCount": 40,
+				"integrity": "sha512-j6ylNBOCsbZPlLu2oBb8xShPYm/SzidBDXqlqfIzz/9F51hL4yrELA4bZvkfGtd0lORimC6JPT3/G+F3p55Y3w==",
+				"signatures": [
+					{
+						"sig": "MEUCICQ6vJurCcFty9LprGBifJ9zSaiOe266i+4I4NuABhBlAiEAyDTeGjDn4ek1AMeoRjv7KIdVV47j6fyE8TU1zWOWpwU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDUjzzomy5mMe8OKb/uhBgtvxVpcOwtCZp0QMu0Mrt3gwIhAKNOFu6F3a6y2NnMrPEVqRvsHvT7T2pmCBiYrA78rkhy"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvitest-plugin@1.11.2",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 9439606
 			}
 		}
 	}

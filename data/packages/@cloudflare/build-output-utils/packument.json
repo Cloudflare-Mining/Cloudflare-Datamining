@@ -1,9 +1,9 @@
 {
 	"name": "@cloudflare/build-output-utils",
 	"dist-tags": {
-		"latest": "1.0.0",
 		"rc": "1.0.0-rc.9",
-		"beta": "1.0.0-rc.9"
+		"beta": "1.0.0-rc.9",
+		"latest": "1.0.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -1829,8 +1829,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIDn15Bix9NgF4lnoH+6HtGdLp11QhO2lOdxaaBzjKdL7AiAH6KfSWSsorgG3mpbMlt0BWfaB0MoMYS9KGwGvGl2ysA=="
+						"sig": "MEQCIDn15Bix9NgF4lnoH+6HtGdLp11QhO2lOdxaaBzjKdL7AiAH6KfSWSsorgG3mpbMlt0BWfaB0MoMYS9KGwGvGl2ysA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1840,6 +1840,44 @@
 					}
 				},
 				"unpackedSize": 36204
+			}
+		},
+		"1.0.1": {
+			"name": "@cloudflare/build-output-utils",
+			"version": "1.0.1",
+			"dependencies": {
+				"@cloudflare/config": "1.1.0"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"typescript": "6.0.3",
+				"@cloudflare/workers-types": "5.20261208.1",
+				"@cloudflare/workers-utils": "0.64.0",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "d6ab983fe69c5d1b0b04a69bcf6b3897394009df",
+				"tarball": "https://registry.npmjs.org/@cloudflare/build-output-utils/-/build-output-utils-1.0.1.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-Xd0rKSw/KelBtRo49/ifucDtDiu7Oty9EwSCzeIKk85G0KjGHscwztplZwWRqB2u7ohZ9F9WonRCKKnH8iv2tg==",
+				"signatures": [
+					{
+						"sig": "MEQCICqbEZtNFOKUCbHnJpyDrfN4XjnVN2FH8Y0qUTiXV/fMAiAyEmbhx8qTzlMTT/2E5nL+3GUXrgR8xla4TXMu8wmJ4Q==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCMfs+ucpwtv3HJ8+0yvJlh7zYJGTDDZr2sBTBbumup0gIhAI/thuPPrQYMgMKJcK4aKKpxJlNlm2LPQtvpV+yyu9yS"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fbuild-output-utils@1.0.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 36205
 			}
 		}
 	}
