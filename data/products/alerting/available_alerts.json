@@ -355,10 +355,6 @@
 					"Range": "0-1",
 					"AvailableValues": [
 						{
-							"ID": "workers_analytics_engine",
-							"Description": "Workers Analytics Engine dataset"
-						},
-						{
 							"ID": "sql_api",
 							"Description": "SQL API dataset"
 						}
@@ -489,7 +485,44 @@
 			"display_name": "Network Flow: DDoS Attack",
 			"type": "fbm_dosd_attack",
 			"description": "Fine grained Network Flow DDoS Attacks based on your sflow data",
-			"filter_options": []
+			"filter_options": [
+				{
+					"Key": "target_ip",
+					"ComparisonOperator": "network_contains",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "protocol",
+					"ComparisonOperator": "==",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "packets_per_second",
+					"ComparisonOperator": ">=",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "megabits_per_second",
+					"ComparisonOperator": ">=",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "attack_type",
+					"ComparisonOperator": "==",
+					"Range": "0-n",
+					"AvailableValues": null
+				},
+				{
+					"Key": "target_port",
+					"ComparisonOperator": "==",
+					"Range": "0-n",
+					"AvailableValues": null
+				}
+			]
 		},
 		{
 			"display_name": "Network Flow: Volumetric Attack",
