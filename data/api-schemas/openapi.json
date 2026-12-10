@@ -105496,6 +105496,53 @@
 					}
 				}
 			},
+			"monetization_wallets-activation-input": {
+				"type": "object",
+				"properties": {
+					"accepted_terms_of_service": {
+						"description": "Confirms acceptance of the wallets terms of service.",
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"x-auditable": true
+					}
+				},
+				"additionalProperties": false,
+				"required": [
+					"accepted_terms_of_service"
+				]
+			},
+			"monetization_wallets-activation-response": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/monetization_api-response-common"
+					},
+					{
+						"properties": {
+							"result": {
+								"type": "object",
+								"properties": {
+									"enabled": {
+										"description": "Wallets are enabled for the account.",
+										"type": "boolean",
+										"enum": [
+											true
+										]
+									}
+								},
+								"required": [
+									"enabled"
+								]
+							}
+						},
+						"required": [
+							"result"
+						],
+						"type": "object"
+					}
+				]
+			},
 			"monetization_zone-identifier": {
 				"description": "The unique ID of the zone.",
 				"type": "string",
@@ -110233,7 +110280,7 @@
 						"type": "string"
 					},
 					"steps": {
-						"description": "Ordered list of setup steps. Each step/field is flagged `is_used_in_create`/`is_used_in_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both.",
+						"description": "Ordered list of setup steps. Each step is flagged `is_used_in_create`/`is_used_in_update`/`is_used_in_use_case_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/one_SetupFlowStep"
@@ -110297,6 +110344,10 @@
 						"description": "Whether this step is shown when fixing an existing integration's credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field).",
 						"type": "boolean"
 					},
+					"is_used_in_use_case_update": {
+						"description": "Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product).",
+						"type": "boolean"
+					},
 					"parameters": {
 						"description": "Component parameters (for component type).",
 						"additionalProperties": {
@@ -110323,6 +110374,7 @@
 				"required": [
 					"is_used_in_create",
 					"is_used_in_update",
+					"is_used_in_use_case_update",
 					"type"
 				]
 			},
@@ -512734,6 +512786,7 @@
 															"component_id": "common/name_integration",
 															"is_used_in_create": true,
 															"is_used_in_update": true,
+															"is_used_in_use_case_update": false,
 															"parameters": null,
 															"type": "component"
 														},
@@ -512742,6 +512795,7 @@
 															"dynamic_content": null,
 															"is_used_in_create": true,
 															"is_used_in_update": false,
+															"is_used_in_use_case_update": false,
 															"title": "Authorize Application",
 															"type": "oauth_redirect"
 														}
@@ -587741,6 +587795,107 @@
 					"account-waiting-rooms.read"
 				],
 				"x-forge-skip": true
+			}
+		},
+		"/accounts/{account_id}/wallets/activation": {
+			"post": {
+				"operationId": "wallets-create-activation",
+				"summary": "Activate account wallets",
+				"description": "Records acceptance of the wallets terms of service and enables wallets for the account. Only accounts approved for Monetization Gateway can activate wallets; any other account is forbidden.",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/monetization_account-id"
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/monetization_wallets-activation-input"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Wallets are enabled for the account.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/monetization_wallets-activation-response"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "The account is not approved for Monetization Gateway (code 10001).",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/monetization_api-response-common-failure"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "The wallets entitlement could not be determined or granted (code 10022). Retry after the `Retry-After` interval.",
+						"headers": {
+							"Retry-After": {
+								"description": "Seconds to wait before retrying.",
+								"schema": {
+									"type": "integer"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/monetization_api-response-common-failure"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Failure response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/monetization_api-response-common-failure"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Payments-edge or Entitlements API dependency failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/monetization_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Wallets"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "wallets.activation",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "wallets.activation",
+				"x-forge-method-name": "create",
+				"x-stability": "beta"
 			}
 		},
 		"/accounts/{account_id}/warp_connector": {
