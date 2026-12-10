@@ -2,9 +2,9 @@
 (function(__c0, __c1) {
 	"use strict";
 	(function() {
-		function Jn(e, r, t, n, a, u, l) {
+		function Jn(e, r, t, n, a, u, c) {
 			try {
-				var d = e[u](l),
+				var d = e[u](c),
 					f = d.value
 			} catch (s) {
 				t(s);
@@ -20,19 +20,19 @@
 				return new Promise(function(n, a) {
 					var u = e.apply(r, t);
 
-					function l(f) {
-						Jn(u, n, a, l, d, "next", f)
+					function c(f) {
+						Jn(u, n, a, c, d, "next", f)
 					}
 
 					function d(f) {
-						Jn(u, n, a, l, d, "throw", f)
+						Jn(u, n, a, c, d, "throw", f)
 					}
-					l(void 0)
+					c(void 0)
 				})
 			}
 		}
 
-		function re(e, r, t) {
+		function te(e, r, t) {
 			return r in e ? Object.defineProperty(e, r, {
 				value: t,
 				enumerable: !0,
@@ -41,25 +41,25 @@
 			}) : e[r] = t, e
 		}
 
-		function w(e, r) {
+		function R(e, r) {
 			"@swc/helpers - instanceof";
 			return r != null && typeof Symbol != "undefined" && r[Symbol.hasInstance] ? !!r[Symbol.hasInstance](e) : e instanceof r
 		}
 
-		function ke(e) {
+		function Ce(e) {
 			for (var r = 1; r < arguments.length; r++) {
 				var t = arguments[r] != null ? arguments[r] : {},
 					n = Object.keys(t);
 				typeof Object.getOwnPropertySymbols == "function" && (n = n.concat(Object.getOwnPropertySymbols(t).filter(function(a) {
 					return Object.getOwnPropertyDescriptor(t, a).enumerable
 				}))), n.forEach(function(a) {
-					re(e, a, t[a])
+					te(e, a, t[a])
 				})
 			}
 			return e
 		}
 
-		function Ji(e, r) {
+		function Ki(e, r) {
 			var t = Object.keys(e);
 			if (Object.getOwnPropertySymbols) {
 				var n = Object.getOwnPropertySymbols(e);
@@ -70,8 +70,8 @@
 			return t
 		}
 
-		function Ir(e, r) {
-			return r = r != null ? r : {}, Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : Ji(Object(r)).forEach(function(t) {
+		function Sr(e, r) {
+			return r = r != null ? r : {}, Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : Ki(Object(r)).forEach(function(t) {
 				Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(r, t))
 			}), e
 		}
@@ -86,9 +86,9 @@
 				var n = [],
 					a = !0,
 					u = !1,
-					l, d;
+					c, d;
 				try {
-					for (t = t.call(e); !(a = (l = t.next()).done) && (n.push(l.value), !(r && n.length === r)); a = !0);
+					for (t = t.call(e); !(a = (c = t.next()).done) && (n.push(c.value), !(r && n.length === r)); a = !0);
 				} catch (f) {
 					u = !0, d = f
 				} finally {
@@ -106,27 +106,27 @@
 			throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")
 		}
 
-		function wr(e, r) {
+		function Ir(e, r) {
 			(r == null || r > e.length) && (r = e.length);
 			for (var t = 0, n = new Array(r); t < r; t++) n[t] = e[t];
 			return n
 		}
 
-		function Zr(e, r) {
+		function Qr(e, r) {
 			if (e) {
-				if (typeof e == "string") return wr(e, r);
+				if (typeof e == "string") return Ir(e, r);
 				var t = Object.prototype.toString.call(e).slice(8, -1);
 				if (t === "Object" && e.constructor && (t = e.constructor.name), t === "Map" || t === "Set") return Array.from(t);
-				if (t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)) return wr(e, r)
+				if (t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)) return Ir(e, r)
 			}
 		}
 
 		function ar(e, r) {
-			return Kn(e) || zn(e, r) || Zr(e, r) || Gn()
+			return Kn(e) || zn(e, r) || Qr(e, r) || Gn()
 		}
 
 		function Xn(e) {
-			if (Array.isArray(e)) return wr(e)
+			if (Array.isArray(e)) return Ir(e)
 		}
 
 		function Yn(e) {
@@ -137,8 +137,8 @@
 			throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")
 		}
 
-		function te(e) {
-			return Xn(e) || Yn(e) || Zr(e) || Qn()
+		function ne(e) {
+			return Xn(e) || Yn(e) || Qr(e) || Qn()
 		}
 
 		function $n(e, r) {
@@ -151,19 +151,19 @@
 					trys: [],
 					ops: []
 				},
-				l = Object.create((typeof Iterator == "function" ? Iterator : Object).prototype),
+				c = Object.create((typeof Iterator == "function" ? Iterator : Object).prototype),
 				d = Object.defineProperty;
-			return d(l, "next", {
+			return d(c, "next", {
 				value: f(0)
-			}), d(l, "throw", {
+			}), d(c, "throw", {
 				value: f(1)
-			}), d(l, "return", {
+			}), d(c, "return", {
 				value: f(2)
-			}), typeof Symbol == "function" && d(l, Symbol.iterator, {
+			}), typeof Symbol == "function" && d(c, Symbol.iterator, {
 				value: function() {
 					return this
 				}
-			}), l;
+			}), c;
 
 			function f(m) {
 				return function(T) {
@@ -173,7 +173,7 @@
 
 			function s(m) {
 				if (t) throw new TypeError("Generator is already executing.");
-				for (; l && (l = 0, m[0] && (u = 0)), u;) try {
+				for (; c && (c = 0, m[0] && (u = 0)), u;) try {
 					if (t = 1, n && (a = m[0] & 2 ? n.return : m[0] ? n.throw || ((a = n.return) && a.call(n), 0) : n.next) && !(a = a.call(n, m[1])).done) return a;
 					switch (n = 0, a && (m = [m[0] & 2, a.value]), m[0]) {
 						case 0:
@@ -225,12 +225,12 @@
 			}
 		}
 
-		function W(e) {
+		function U(e) {
 			"@swc/helpers - typeof";
 			return e && typeof Symbol != "undefined" && e.constructor === Symbol ? "symbol" : typeof e
 		}
-		var et = "cf-chl-widget-",
-			J = "cloudflare-challenge",
+		var $r = "cf-chl-widget-",
+			K = "cloudflare-challenge",
 			Zn = ".cf-turnstile",
 			ea = ".cf-challenge",
 			ra = ".g-recaptcha",
@@ -241,54 +241,54 @@
 			aa = 1e4,
 			ia = 8e3,
 			oa = 3600 * 1e3,
-			Ft = "private-token",
+			Dt = "private-token",
 			ua = 300,
 			la = 10,
 			ca = 200100,
 			da = 200500,
 			sa = 300020,
-			rt = 300030,
-			tt = 300031,
+			Zr = 300030,
+			et = 300031,
 			fa = 3,
 			pa = 500,
 			va = 500,
-			Le = "",
-			Ht = "_cftscs_",
+			ke = "",
+			Ft = "_cftscs_",
 			ma = 512;
 		var de = (function(e) {
 				return e.Managed = "managed", e.NonInteractive = "non-interactive", e.Invisible = "invisible", e
 			})({}),
-			ne = (function(e) {
+			ae = (function(e) {
 				return e.Normal = "normal", e.Compact = "compact", e.Invisible = "invisible", e.Flexible = "flexible", e
 			})({}),
-			nt = (function(e) {
+			rt = (function(e) {
 				return e.Auto = "auto", e.Light = "light", e.Dark = "dark", e
 			})({}),
-			at = (function(e) {
+			tt = (function(e) {
 				return e.Verifying = "verifying", e.VerifyingHavingTroubles = "verifying-having-troubles", e.VerifyingOverrun = "verifying-overrun", e.FailureWoHavingTroubles = "failure-wo-having-troubles", e.FailureHavingTroubles = "failure-having-troubles", e.FailureFeedback = "failure-feedback", e.FailureFeedbackCode = "failure-feedback-code", e.ExpiredNeverRefresh = "expired-never-refresh", e.ExpiredManualRefresh = "expired-manual-refresh", e.TimeoutNeverRefresh = "timeout-never-refresh", e.TimeoutManualRefresh = "timeout-manual-refresh", e.InteractivityRequired = "interactivity-required", e.UnsupportedBrowser = "unsupported-browser", e.TimeCheckCachedWarning = "time-check-cached-warning", e.InvalidDomain = "invalid-domain", e
 			})({}),
-			it = (function(e) {
+			nt = (function(e) {
 				return e.Never = "never", e.Auto = "auto", e
 			})({}),
 			or = (function(e) {
 				return e.Never = "never", e.Manual = "manual", e.Auto = "auto", e
 			})({}),
-			Ar = (function(e) {
+			wr = (function(e) {
 				return e.Never = "never", e.Manual = "manual", e.Auto = "auto", e
 			})({}),
 			oe = (function(e) {
 				return e.Always = "always", e.Execute = "execute", e.InteractionOnly = "interaction-only", e
 			})({}),
-			Or = (function(e) {
+			Ar = (function(e) {
 				return e.Render = "render", e.Execute = "execute", e
 			})({}),
-			Cr = (function(e) {
+			Or = (function(e) {
 				return e.Execute = "execute", e
 			})({}),
-			ae = (function(e) {
+			ie = (function(e) {
 				return e.New = "new", e.CrashedRetry = "crashed_retry", e.FailureRetry = "failure_retry", e.StaleExecute = "stale_execute", e.AutoExpire = "auto_expire", e.AutoTimeout = "auto_timeout", e.ManualRefresh = "manual_refresh", e.Api = "api", e.CheckDelays = "check_delays", e.UpgradeReload = "upgrade_reload", e.TimeCheckCachedWarningAux = "time_check_cached_warning_aux", e.JsCookiesMissingAux = "js_cookies_missing_aux", e.RedirectingTextOverrun = "redirecting_text_overrun", e
 			})({});
-		var Vt = function(r) {
+		var Ut = function(r) {
 			var t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 3;
 			return r.length > t ? r.slice(0, t) : r
 		};
@@ -297,8 +297,8 @@
 			if (!e) return "-";
 			var r = function(n, a) {
 				if (!n || n.tagName === "BODY") return a;
-				for (var u = 1, l = n.previousElementSibling; l;) l.tagName === n.tagName && u++, l = l.previousElementSibling;
-				var d = Vt(n.tagName.toLowerCase()),
+				for (var u = 1, c = n.previousElementSibling; c;) c.tagName === n.tagName && u++, c = c.previousElementSibling;
+				var d = Ut(n.tagName.toLowerCase()),
 					f = "".concat(d, "[").concat(u, "]");
 				return r(n.parentElement, "/".concat(f).concat(a))
 			};
@@ -310,7 +310,7 @@
 			var r = e.getBoundingClientRect();
 			return "".concat(r.top, "|").concat(r.right)
 		}
-		var ji = {
+		var zi = {
 			button: "b",
 			checkbox: "c",
 			email: "e",
@@ -324,17 +324,17 @@
 			textarea: "ta"
 		};
 
-		function Ki(e) {
-			return w(e, HTMLInputElement) || w(e, HTMLSelectElement) || w(e, HTMLTextAreaElement) || w(e, HTMLButtonElement)
+		function Gi(e) {
+			return R(e, HTMLInputElement) || R(e, HTMLSelectElement) || R(e, HTMLTextAreaElement) || R(e, HTMLButtonElement)
 		}
 
-		function Bt(e) {
-			return te(e.querySelectorAll("input, select, textarea, button")).filter(Ki)
+		function Vt(e) {
+			return ne(e.querySelectorAll("input, select, textarea, button")).filter(Gi)
 		}
 
 		function ga(e) {
-			return te(e.querySelectorAll("a")).filter(function(r) {
-				return w(r, HTMLAnchorElement)
+			return ne(e.querySelectorAll("a")).filter(function(r) {
+				return R(r, HTMLAnchorElement)
 			})
 		}
 
@@ -343,56 +343,56 @@
 			if (!e) return "";
 			var t = e.closest("form");
 			if (!t) return "nf";
-			var n = Bt(t),
-				a = n.slice(0, 20).map(function(l) {
+			var n = Vt(t),
+				a = n.slice(0, 20).map(function(c) {
 					var d;
-					return (d = ji[l.type]) !== null && d !== void 0 ? d : "-"
+					return (d = zi[c.type]) !== null && d !== void 0 ? d : "-"
 				}).join(""),
 				u = ["m:".concat((r = t.getAttribute("method")) !== null && r !== void 0 ? r : ""), "f:".concat(n.length), a].join("|");
 			return u
 		}
-		var qt = "c",
-			Jt = "cp",
-			jt = "ct",
-			Kt = "l",
-			zt = "nl",
+		var Bt = "c",
+			qt = "cp",
+			Jt = "ct",
+			jt = "l",
+			Kt = "nl",
+			Ht = "n",
+			zt = "r",
+			Gt = "s",
+			Xi = "u",
+			Xt = "up",
+			Yi = "c",
+			Qi = "f",
 			Wt = "n",
-			Gt = "r",
-			Xt = "s",
-			zi = "u",
-			Yt = "up",
-			Gi = "c",
-			Xi = "f",
-			Ut = "n",
-			Yi = "d",
-			Qi = "g",
-			ut = "n",
-			$i = "x",
-			Zi = "p",
-			eo = "b",
-			ro = "c",
-			to = "e",
-			lt = "n",
-			no = "s",
+			$i = "d",
+			Zi = "g",
+			it = "n",
+			eo = "x",
+			ro = "p",
+			to = "b",
+			no = "c",
+			ao = "e",
+			ot = "n",
+			io = "s",
 			ur = 20,
-			ao = 512,
+			oo = 512,
 			ha = 99,
-			Ee, io = (Ee = {}, re(Ee, qt, [2071475277, 2531075807, 2087764529, 2650702126, 897792407, 1900861264, 193440998, 181887339]), re(Ee, Jt, [3710748438, 194507255, 2123698751, 2088097853]), re(Ee, jt, [3716925445, 1236122734, 1917612522]), re(Ee, Kt, [173246534, 1422232710, 2984385681, 2172846769]), re(Ee, zt, [517084052, 3937470477]), re(Ee, Gt, [194507792, 1354128738, 1385023551]), re(Ee, Xt, [2172845875, 2984384787, 2901189036, 3027005952, 2088000679]), re(Ee, Yt, [1759493702, 1322218894]), Ee);
+			Ee, uo = (Ee = {}, te(Ee, Bt, [2071475277, 2531075807, 2087764529, 2650702126, 897792407, 1900861264, 193440998, 181887339]), te(Ee, qt, [3710748438, 194507255, 2123698751, 2088097853]), te(Ee, Jt, [3716925445, 1236122734, 1917612522]), te(Ee, jt, [173246534, 1422232710, 2984385681, 2172846769]), te(Ee, Kt, [517084052, 3937470477]), te(Ee, zt, [194507792, 1354128738, 1385023551]), te(Ee, Gt, [2172845875, 2984384787, 2901189036, 3027005952, 2088000679]), te(Ee, Xt, [1759493702, 1322218894]), Ee);
 
-		function Ve(e) {
+		function Ue(e) {
 			var r;
-			return (r = io[e]) !== null && r !== void 0 ? r : []
+			return (r = uo[e]) !== null && r !== void 0 ? r : []
 		}
 
 		function ue(e) {
-			return (e != null ? e : "").slice(0, ao).toLowerCase()
+			return (e != null ? e : "").slice(0, oo).toLowerCase()
 		}
 
-		function qe(e) {
-			return Qt(e)
+		function Be(e) {
+			return Yt(e)
 		}
 
-		function oo(e) {
+		function lo(e) {
 			for (var r = [], t = "", n = 0; n < e.length; n++) {
 				var a = e.charCodeAt(n),
 					u = a >= 97 && a <= 122 || a >= 48 && a <= 57;
@@ -403,28 +403,28 @@
 				t.length > 0 && (r.push(t), t = "")
 			}
 			t.length > 0 && r.push(t);
-			for (var l = new Set, d = 0; d < r.length; d++) l.add(qe(r[d])), d + 1 < r.length && l.add(qe("".concat(r[d], " ").concat(r[d + 1])));
-			return l
+			for (var c = new Set, d = 0; d < r.length; d++) c.add(Be(r[d])), d + 1 < r.length && c.add(Be("".concat(r[d], " ").concat(r[d + 1])));
+			return c
 		}
 
-		function Be(e, r) {
+		function Ve(e, r) {
 			return r.some(function(t) {
 				return e.has(t)
 			})
 		}
 
-		function ot(e) {
+		function at(e) {
 			return e > ha ? "".concat(ha, "+") : String(e)
 		}
 
-		function ct(e) {
-			if (w(e, HTMLSelectElement)) return "sl";
-			if (w(e, HTMLTextAreaElement)) return "ta";
-			if (w(e, HTMLButtonElement)) {
-				var r = qe(e.type);
+		function ut(e) {
+			if (R(e, HTMLSelectElement)) return "sl";
+			if (R(e, HTMLTextAreaElement)) return "ta";
+			if (R(e, HTMLButtonElement)) {
+				var r = Be(e.type);
 				return r === 2139762449 ? "s" : r === 194507792 ? "rs" : "b"
 			}
-			switch (qe(e.type)) {
+			switch (Be(e.type)) {
 				case 1516724467:
 					return "b";
 				case 2071469654:
@@ -454,21 +454,21 @@
 			}
 		}
 
-		function uo(e) {
+		function co(e) {
 			var r = e.getAttribute("action");
-			if (r === null || r === "") return to;
+			if (r === null || r === "") return ao;
 			try {
-				return new URL(r, window.location.href).origin === window.location.origin ? no : ro
+				return new URL(r, window.location.href).origin === window.location.origin ? io : no
 			} catch (t) {
-				return eo
+				return to
 			}
 		}
 
-		function lo(e) {
+		function so(e) {
 			var r = e.getAttribute("method"),
 				t = ue(r === null || r === "" ? "get" : r),
-				n = qe(t);
-			return n === 193411891 ? Qi : n === 2088097853 ? Zi : n === 1125889741 ? Yi : $i
+				n = Be(t);
+			return n === 193411891 ? Zi : n === 2088097853 ? ro : n === 1125889741 ? $i : eo
 		}
 
 		function Ta(e) {
@@ -486,9 +486,9 @@
 				n = !1,
 				a = void 0;
 			try {
-				for (var u = e.attributes[Symbol.iterator](), l; !(t = (l = u.next()).done); t = !0) {
-					var d = l.value;
-					[2203664931, 2087944093, 2087876002, 5861160, 247325877, 3566271494].indexOf(qe(d.name)) !== -1 && r.push(ue(d.value))
+				for (var u = e.attributes[Symbol.iterator](), c; !(t = (c = u.next()).done); t = !0) {
+					var d = c.value;
+					[2203664931, 2087944093, 2087876002, 5861160, 247325877, 3566271494].indexOf(Be(d.name)) !== -1 && r.push(ue(d.value))
 				}
 			} catch (f) {
 				n = !0, a = f
@@ -499,88 +499,88 @@
 					if (n) throw a
 				}
 			}
-			return w(e, HTMLButtonElement) ? r.push(ue(e.value), ue(e.textContent)) : w(e, HTMLInputElement) && [1516724467, 2139762449].indexOf(qe(e.type)) !== -1 && r.push(ue(e.value)), r
+			return R(e, HTMLButtonElement) ? r.push(ue(e.value), ue(e.textContent)) : R(e, HTMLInputElement) && [1516724467, 2139762449].indexOf(Be(e.type)) !== -1 && r.push(ue(e.value)), r
 		}
 
-		function co(e, r) {
+		function fo(e, r) {
 			var t = [],
 				n = Ta(e.getAttribute("action"));
 			t.push(ue(e.getAttribute("id")), ue(e.getAttribute("class")), ue(e.getAttribute("name")), ue(n));
 			var a = !0,
 				u = !1,
-				l = void 0;
+				c = void 0;
 			try {
 				for (var d = r.slice(0, ur)[Symbol.iterator](), f; !(a = (f = d.next()).done); a = !0) {
 					var s = f.value,
 						m;
-					(m = t).push.apply(m, te(xa(s)))
+					(m = t).push.apply(m, ne(xa(s)))
 				}
-			} catch (I) {
-				u = !0, l = I
+			} catch (S) {
+				u = !0, c = S
 			} finally {
 				try {
 					!a && d.return != null && d.return()
 				} finally {
-					if (u) throw l
+					if (u) throw c
 				}
 			}
 			var T = !0,
-				S = !1,
-				O = void 0;
+				I = !1,
+				A = void 0;
 			try {
-				for (var _ = te(e.querySelectorAll("label")).slice(0, ur)[Symbol.iterator](), A; !(T = (A = _.next()).done); T = !0) {
-					var P = A.value;
+				for (var _ = ne(e.querySelectorAll("label")).slice(0, ur)[Symbol.iterator](), O; !(T = (O = _.next()).done); T = !0) {
+					var P = O.value;
 					t.push(ue(P.textContent))
 				}
-			} catch (I) {
-				S = !0, O = I
+			} catch (S) {
+				I = !0, A = S
 			} finally {
 				try {
 					!T && _.return != null && _.return()
 				} finally {
-					if (S) throw O
+					if (I) throw A
 				}
 			}
 			return t.join(" ")
 		}
 
-		function so(e, r, t) {
+		function po(e, r, t) {
 			var n = [];
 			n.push(ue(e.getAttribute("id")), ue(e.getAttribute("class")));
 			var a = !0,
 				u = !1,
-				l = void 0;
+				c = void 0;
 			try {
 				for (var d = r.slice(0, ur)[Symbol.iterator](), f; !(a = (f = d.next()).done); a = !0) {
 					var s = f.value,
 						m;
-					(m = n).push.apply(m, te(xa(s)))
+					(m = n).push.apply(m, ne(xa(s)))
 				}
-			} catch (M) {
-				u = !0, l = M
+			} catch (k) {
+				u = !0, c = k
 			} finally {
 				try {
 					!a && d.return != null && d.return()
 				} finally {
-					if (u) throw l
+					if (u) throw c
 				}
 			}
 			var T = !0,
-				S = !1,
-				O = void 0;
+				I = !1,
+				A = void 0;
 			try {
-				for (var _ = t.slice(0, ur)[Symbol.iterator](), A; !(T = (A = _.next()).done); T = !0) {
-					var P = A.value,
-						I = Ta(P.getAttribute("href"));
-					n.push(ue(P.textContent), ue(I))
+				for (var _ = t.slice(0, ur)[Symbol.iterator](), O; !(T = (O = _.next()).done); T = !0) {
+					var P = O.value,
+						S = Ta(P.getAttribute("href"));
+					n.push(ue(P.textContent), ue(S))
 				}
-			} catch (M) {
-				S = !0, O = M
+			} catch (k) {
+				I = !0, A = k
 			} finally {
 				try {
 					!T && _.return != null && _.return()
 				} finally {
-					if (S) throw O
+					if (I) throw A
 				}
 			}
 			return n.join(" ")
@@ -591,39 +591,39 @@
 				n = !1,
 				a = !1,
 				u = 0,
-				l = !0,
+				c = !0,
 				d = !1,
 				f = void 0;
 			try {
-				for (var s = e[Symbol.iterator](), m; !(l = (m = s.next()).done); l = !0) {
+				for (var s = e[Symbol.iterator](), m; !(c = (m = s.next()).done); c = !0) {
 					var T = m.value;
-					if (w(T, HTMLTextAreaElement)) {
+					if (R(T, HTMLTextAreaElement)) {
 						a = !0;
 						continue
 					}
-					if (w(T, HTMLInputElement)) {
-						var S = qe(T.type);
-						S === 165454089 ? t = !0 : S === 2087597251 ? n = !0 : S === 1569157018 && u++
+					if (R(T, HTMLInputElement)) {
+						var I = Be(T.type);
+						I === 165454089 ? t = !0 : I === 2087597251 ? n = !0 : I === 1569157018 && u++
 					}
 				}
-			} catch (I) {
-				d = !0, f = I
+			} catch (S) {
+				d = !0, f = S
 			} finally {
 				try {
-					!l && s.return != null && s.return()
+					!c && s.return != null && s.return()
 				} finally {
 					if (d) throw f
 				}
 			}
-			var O = u > 0,
-				_ = oo(r),
-				A = Be(_, Ve(Kt)),
-				P = Be(_, Ve(Gt));
-			return P && !A && (t || O) ? Gt : O && u <= 1 && A ? Kt : O && (u > 1 || Be(_, Ve(Xt))) ? Xt : Be(_, Ve(qt)) ? qt : n || Be(_, Ve(Yt)) ? Yt : a && Be(_, Ve(Jt)) ? Jt : Be(_, Ve(jt)) ? jt : t && Be(_, Ve(zt)) ? zt : zi
+			var A = u > 0,
+				_ = lo(r),
+				O = Ve(_, Ue(jt)),
+				P = Ve(_, Ue(zt));
+			return P && !O && (t || A) ? zt : A && u <= 1 && O ? jt : A && (u > 1 || Ve(_, Ue(Gt))) ? Gt : Ve(_, Ue(Bt)) ? Bt : n || Ve(_, Ue(Xt)) ? Xt : a && Ve(_, Ue(qt)) ? qt : Ve(_, Ue(Jt)) ? Jt : t && Ve(_, Ue(Kt)) ? Kt : Xi
 		}
 
-		function kr(e, r, t, n, a, u, l, d) {
-			return [e, r, t, ot(n), ot(a), ot(u), ot(l), d].join("|")
+		function Cr(e, r, t, n, a, u, c, d) {
+			return [e, r, t, at(n), at(a), at(u), at(c), d].join("|")
 		}
 
 		function ya(e, r) {
@@ -632,113 +632,113 @@
 			})
 		}
 
-		function fo(e, r, t) {
-			var n = r.filter(function(l) {
-					return w(l, HTMLInputElement) && l.type === "hidden"
+		function vo(e, r, t) {
+			var n = r.filter(function(c) {
+					return R(c, HTMLInputElement) && c.type === "hidden"
 				}).length,
-				a = r.filter(function(l) {
-					return w(l, HTMLButtonElement) || ct(l) === "s"
+				a = r.filter(function(c) {
+					return R(c, HTMLButtonElement) || ut(c) === "s"
 				}).length,
-				u = r.slice(0, ur).map(ct).join(",");
+				u = r.slice(0, ur).map(ut).join(",");
 			return {
-				pac: Sa(r, so(e, r, t)),
-				pad: kr(Gi, ut, lt, r.length, n, a, t.length, u)
+				pac: Sa(r, po(e, r, t)),
+				pad: Cr(Yi, it, ot, r.length, n, a, t.length, u)
 			}
 		}
 
 		function Ia(e) {
 			if (!e) return {
-				pac: Wt,
-				pad: kr(Ut, ut, lt, 0, 0, 0, 0, "")
+				pac: Ht,
+				pad: Cr(Wt, it, ot, 0, 0, 0, 0, "")
 			};
 			var r = e.closest("form");
 			if (!r) {
 				for (var t = [], n = e.parentElement, a = 0; n && n !== document.body && a < 5; n = n.parentElement, a++) t.push(n);
 				if (t.length === 0) return {
-					pac: Wt,
-					pad: kr(Ut, ut, lt, 0, 0, 0, 0, "")
+					pac: Ht,
+					pad: Cr(Wt, it, ot, 0, 0, 0, 0, "")
 				};
 				var u = t[t.length - 1],
-					l = Bt(u).filter(function(k) {
-						return !e.contains(k)
+					c = Vt(u).filter(function(C) {
+						return !e.contains(C)
 					}),
-					d = ga(u).filter(function(k) {
-						return !e.contains(k)
+					d = ga(u).filter(function(C) {
+						return !e.contains(C)
 					}),
 					f = null,
 					s = !0,
 					m = !1,
 					T = void 0;
 				try {
-					for (var S = t[Symbol.iterator](), O; !(s = (O = S.next()).done); s = !0) {
-						var _ = O.value,
-							A = ya(_, l),
+					for (var I = t[Symbol.iterator](), A; !(s = (A = I.next()).done); s = !0) {
+						var _ = A.value,
+							O = ya(_, c),
 							P = ya(_, d);
-						if (A.length > 0 || P.length > 0) {
-							f = fo(_, A, P);
+						if (O.length > 0 || P.length > 0) {
+							f = vo(_, O, P);
 							break
 						}
 					}
-				} catch (k) {
-					m = !0, T = k
+				} catch (C) {
+					m = !0, T = C
 				} finally {
 					try {
-						!s && S.return != null && S.return()
+						!s && I.return != null && I.return()
 					} finally {
 						if (m) throw T
 					}
 				}
 				return f !== null ? f : {
-					pac: Wt,
-					pad: kr(Ut, ut, lt, 0, 0, 0, 0, "")
+					pac: Ht,
+					pad: Cr(Wt, it, ot, 0, 0, 0, 0, "")
 				}
 			}
-			var I = Bt(r),
-				M = I.filter(function(k) {
-					return w(k, HTMLInputElement) && k.type === "hidden"
+			var S = Vt(r),
+				k = S.filter(function(C) {
+					return R(C, HTMLInputElement) && C.type === "hidden"
 				}).length,
-				C = I.filter(function(k) {
-					return w(k, HTMLButtonElement) || ct(k) === "s"
+				N = S.filter(function(C) {
+					return R(C, HTMLButtonElement) || ut(C) === "s"
 				}).length,
-				j = ga(r).length,
-				U = I.slice(0, ur).map(ct).join(",");
+				G = ga(r).length,
+				F = S.slice(0, ur).map(ut).join(",");
 			return {
-				pac: Sa(I, co(r, I)),
-				pad: kr(Xi, lo(r), uo(r), I.length, M, C, j, U)
+				pac: Sa(S, fo(r, S)),
+				pad: Cr(Qi, so(r), co(r), S.length, k, N, G, F)
 			}
 		}
 
-		function po(e) {
-			return w(e, Element) ? e : e.parentElement
+		function mo(e) {
+			return R(e, Element) ? e : e.parentElement
 		}
 
-		function vo(e) {
+		function go(e) {
 			return "querySelectorAll" in e
 		}
 
-		function wa(e, r) {
+		function Ra(e, r) {
 			var t, n = r == null ? void 0 : r.shouldIgnoreElement;
 			if (n !== void 0) {
-				var a = w(e, Element) ? [e] : [];
-				(t = a).push.apply(t, te(e.querySelectorAll("*")));
+				var a = R(e, Element) ? [e] : [];
+				(t = a).push.apply(t, ne(e.querySelectorAll("*")));
 				var u = new Set,
-					l, d = !0,
+					c, d = !0,
 					f = !1,
 					s = void 0;
 				try {
 					for (var m = a[Symbol.iterator](), T; !(d = (T = m.next()).done); d = !0) {
-						var S = T.value;
-						if (l !== void 0) {
-							if (l.contains(S)) {
-								u.add(S);
+						var I = T.value;
+						if (c !== void 0) {
+							if (c.contains(I)) {
+								u.add(I);
 								continue
 							}
-							l = void 0
+							c = void 0
 						}
-						n(S) && (u.add(S), l = S)
+						n(I) && (u.add(I), c = I)
 					}
-				} catch (O) {
-					f = !0, s = O
+				} catch (A) {
+					f = !0, s = A
 				} finally {
 					try {
 						!d && m.return != null && m.return()
@@ -750,54 +750,54 @@
 			}
 		}
 
-		function Ra(e, r) {
-			var t = po(e);
+		function wa(e, r) {
+			var t = mo(e);
 			return t === null || r === void 0 ? !1 : r.has(t)
 		}
 
 		function Aa(e, r) {
-			var t = wa(e, r);
-			return te(e.querySelectorAll("*")).filter(function(n) {
-				return !Ra(n, t)
+			var t = Ra(e, r);
+			return ne(e.querySelectorAll("*")).filter(function(n) {
+				return !wa(n, t)
 			}).length
 		}
 
 		function Oa(e, r, t, n) {
-			for (var a = "", u = vo(e) ? wa(e, n) : void 0, l = document.createNodeIterator(e, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), d = l.nextNode(); d !== null && a.length < t;) {
-				if (!Ra(d, u)) {
+			for (var a = "", u = go(e) ? Ra(e, n) : void 0, c = document.createNodeIterator(e, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), d = c.nextNode(); d !== null && a.length < t;) {
+				if (!wa(d, u)) {
 					for (var f = 0, s = d; s !== null && s !== e;) f++, s = s.parentNode;
 					if (f <= r)
-						if (w(d, Element)) {
+						if (R(d, Element)) {
 							var m = d;
-							a += Vt(m.tagName.toLowerCase());
+							a += Ut(m.tagName.toLowerCase());
 							var T = !0,
-								S = !1,
-								O = void 0;
+								I = !1,
+								A = void 0;
 							try {
-								for (var _ = m.attributes[Symbol.iterator](), A; !(T = (A = _.next()).done); T = !0) {
-									var P = A.value,
-										I;
-									(n == null || (I = n.shouldIgnoreAttribute) === null || I === void 0 ? void 0 : I.call(n, m, P)) !== !0 && (a += "_".concat(Vt(P.name, 2)))
+								for (var _ = m.attributes[Symbol.iterator](), O; !(T = (O = _.next()).done); T = !0) {
+									var P = O.value,
+										S;
+									(n == null || (S = n.shouldIgnoreAttribute) === null || S === void 0 ? void 0 : S.call(n, m, P)) !== !0 && (a += "_".concat(Ut(P.name, 2)))
 								}
-							} catch (M) {
-								S = !0, O = M
+							} catch (k) {
+								I = !0, A = k
 							} finally {
 								try {
 									!T && _.return != null && _.return()
 								} finally {
-									if (S) throw O
+									if (I) throw A
 								}
 							}
 							a += ">"
 						} else d.nodeType === Node.TEXT_NODE && (a += "-t")
 				}
-				d = l.nextNode()
+				d = c.nextNode()
 			}
 			return a.slice(0, t)
 		}
 
-		function Qt(e) {
-			if (typeof e != "string") throw new TypeError("djb2: expected string, got ".concat(typeof e == "undefined" ? "undefined" : W(e)));
+		function Yt(e) {
+			if (typeof e != "string") throw new TypeError("djb2: expected string, got ".concat(typeof e == "undefined" ? "undefined" : U(e)));
 			for (var r = 5381, t = 0; t < e.length; t++) {
 				var n = e.charCodeAt(t);
 				r = r * 33 ^ n
@@ -811,11 +811,11 @@
 			}, Ye(e)
 		}
 
-		function Lr() {
+		function kr() {
 			try {
 				var e = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}))
 			} catch (r) {}
-			return (Lr = function() {
+			return (kr = function() {
 				return !!e
 			})()
 		}
@@ -826,21 +826,21 @@
 		}
 
 		function ka(e, r) {
-			return r && (W(r) === "object" || typeof r == "function") ? r : Ca(e)
+			return r && (U(r) === "object" || typeof r == "function") ? r : Ca(e)
 		}
 
 		function La(e, r, t) {
-			return r = Ye(r), ka(e, Lr() ? Reflect.construct(r, t || [], Ye(e).constructor) : r.apply(e, t))
+			return r = Ye(r), ka(e, kr() ? Reflect.construct(r, t || [], Ye(e).constructor) : r.apply(e, t))
 		}
 
 		function Ma(e, r) {
-			if (!w(e, r)) throw new TypeError("Cannot call a class as a function")
+			if (!R(e, r)) throw new TypeError("Cannot call a class as a function")
 		}
 
-		function Je(e, r) {
-			return Je = Object.setPrototypeOf || function(n, a) {
+		function qe(e, r) {
+			return qe = Object.setPrototypeOf || function(n, a) {
 				return n.__proto__ = a, n
-			}, Je(e, r)
+			}, qe(e, r)
 		}
 
 		function Na(e, r) {
@@ -851,26 +851,26 @@
 					writable: !0,
 					configurable: !0
 				}
-			}), r && Je(e, r)
+			}), r && qe(e, r)
 		}
 
-		function Mr(e, r, t) {
-			return Lr() ? Mr = Reflect.construct : Mr = function(a, u, l) {
+		function Lr(e, r, t) {
+			return kr() ? Lr = Reflect.construct : Lr = function(a, u, c) {
 				var d = [null];
 				d.push.apply(d, u);
 				var f = Function.bind.apply(a, d),
 					s = new f;
-				return l && Je(s, l.prototype), s
-			}, Mr.apply(null, arguments)
+				return c && qe(s, c.prototype), s
+			}, Lr.apply(null, arguments)
 		}
 
 		function Pa(e) {
 			return Function.toString.call(e).indexOf("[native code]") !== -1
 		}
 
-		function dt(e) {
+		function lt(e) {
 			var r = typeof Map == "function" ? new Map : void 0;
-			return dt = function(n) {
+			return lt = function(n) {
 				if (n === null || !Pa(n)) return n;
 				if (typeof n != "function") throw new TypeError("Super expression must either be null or a function");
 				if (typeof r != "undefined") {
@@ -879,7 +879,7 @@
 				}
 
 				function a() {
-					return Mr(n, arguments, Ye(this).constructor)
+					return Lr(n, arguments, Ye(this).constructor)
 				}
 				return a.prototype = Object.create(n.prototype, {
 					constructor: {
@@ -888,8 +888,8 @@
 						writable: !0,
 						configurable: !0
 					}
-				}), Je(a, n)
-			}, dt(e)
+				}), qe(a, n)
+			}, lt(e)
 		}
 		var Da = (function(e) {
 			"use strict";
@@ -898,19 +898,19 @@
 			function r(t, n) {
 				Ma(this, r);
 				var a;
-				return a = La(this, r, [t]), re(a, "code", void 0), a.name = "TurnstileError", a.code = n, a
+				return a = La(this, r, [t]), te(a, "code", void 0), a.name = "TurnstileError", a.code = n, a
 			}
 			return r
-		})(dt(Error));
-		var mo = RegExp("^https:\\/\\/(?:challenges(?:\\.fed)?\\.cloudflare\\.com|challenges\\.cloudflare-cn\\.com)\\/turnstile\\/v0(?:\\/.*)?\\/api\\.js", "u"),
-			Jl = RegExp("\\/turnstile\\/v0(?:\\/.*)?\\/api\\.js", "u");
+		})(lt(Error));
+		var ho = RegExp("^https:\\/\\/(?:challenges(?:\\.fed)?\\.cloudflare\\.com|challenges\\.cloudflare-cn\\.com)\\/turnstile\\/v0(?:\\/.*)?\\/api\\.js", "u"),
+			Kl = RegExp("\\/turnstile\\/v0(?:\\/.*)?\\/api\\.js", "u");
 
 		function x(e, r) {
 			var t = "[Cloudflare Turnstile] ".concat(e, ".");
 			throw new Da(t, r)
 		}
 
-		function R(e) {
+		function w(e) {
 			console.warn("[Cloudflare Turnstile] ".concat(e))
 		}
 
@@ -919,22 +919,22 @@
 				return r()
 			} catch (t) {
 				try {
-					R("Uncaught error in ".concat(e, ": ").concat(String(t)))
+					w("Uncaught error in ".concat(e, ": ").concat(String(t)))
 				} catch (n) {}
 				return
 			}
 		}
 
-		function Me(e, r) {
+		function Le(e, r) {
 			if (r !== void 0) return function() {
 				for (var t = arguments.length, n = new Array(t), a = 0; a < t; a++) n[a] = arguments[a];
 				Fa(e, function() {
-					r.apply(void 0, te(n))
+					r.apply(void 0, ne(n))
 				})
 			}
 		}
 
-		function $t(e) {
+		function Qt(e) {
 			if (e !== void 0) return function(r) {
 				return Fa("error-callback", function() {
 					return e(r)
@@ -942,12 +942,12 @@
 			}
 		}
 
-		function Nr(e) {
-			return e.startsWith(et) ? e.slice(et.length) : null
+		function Mr(e) {
+			return e.startsWith($r) ? e.slice($r.length) : null
 		}
 
 		function Q(e) {
-			return "".concat(et).concat(e)
+			return "".concat($r).concat(e)
 		}
 
 		function lr(e, r) {
@@ -955,8 +955,8 @@
 				n = !1,
 				a = void 0;
 			try {
-				for (var u = Object.getOwnPropertySymbols(e)[Symbol.iterator](), l; !(t = (l = u.next()).done); t = !0) {
-					var d = l.value,
+				for (var u = Object.getOwnPropertySymbols(e)[Symbol.iterator](), c; !(t = (c = u.next()).done); t = !0) {
+					var d = c.value,
 						f = Object.getOwnPropertyDescriptor(e, d),
 						s = f === void 0 ? void 0 : Reflect.get(f, "value");
 					if (r(s)) return s
@@ -972,24 +972,24 @@
 			}
 		}
 
-		function Pr() {
-			var e = mo,
+		function Nr() {
+			var e = ho,
 				r = document.currentScript;
-			if (w(r, HTMLScriptElement) && e.test(r.src)) return r;
+			if (R(r, HTMLScriptElement) && e.test(r.src)) return r;
 			var t = document.querySelectorAll("script"),
 				n = !0,
 				a = !1,
 				u = void 0;
 			try {
-				for (var l = t[Symbol.iterator](), d; !(n = (d = l.next()).done); n = !0) {
+				for (var c = t[Symbol.iterator](), d; !(n = (d = c.next()).done); n = !0) {
 					var f = d.value;
-					if (w(f, HTMLScriptElement) && e.test(f.src)) return f
+					if (R(f, HTMLScriptElement) && e.test(f.src)) return f
 				}
 			} catch (s) {
 				a = !0, u = s
 			} finally {
 				try {
-					!n && l.return != null && l.return()
+					!n && c.return != null && c.return()
 				} finally {
 					if (a) throw u
 				}
@@ -997,7 +997,7 @@
 		}
 
 		function Ha() {
-			var e = Pr();
+			var e = Nr();
 			e === void 0 && x("Could not find Turnstile valid script tag, some features may not be available", 43777);
 			var r = e.src,
 				t;
@@ -1021,20 +1021,20 @@
 			return Date.now()
 		}
 
-		function st(e) {
+		function ct(e) {
 			e != null && e.iframeHost && e.iframeHost.remove()
 		}
-		var Dr = 1,
-			Fr = 2,
-			Ne = 0,
+		var Pr = 1,
+			Dr = 2,
+			Me = 0,
 			Qe = 1,
 			cr = 2,
-			je = 0,
+			Je = 0,
 			dr = 1,
-			Ke = 2,
+			je = 2,
 			Wa = Symbol();
 
-		function ft(e, r) {
+		function dt(e, r) {
 			Object.defineProperty(e, Wa, {
 				configurable: !0,
 				enumerable: !1,
@@ -1048,40 +1048,40 @@
 			return r(n) ? n : lr(e, r)
 		}
 
-		function go(e) {
+		function yo(e) {
 			return Array.isArray(e) && e.length === 3 && (typeof e[0] == "string" || e[0] === void 0) && (typeof e[1] == "boolean" || e[1] === void 0) && typeof e[2] == "boolean"
 		}
 
-		function ho(e) {
-			return Array.isArray(e) && e.length === 3 && (typeof e[0] == "string" || e[0] === void 0) && (e[1] === Dr || e[1] === Fr || e[1] === void 0) && typeof e[2] == "boolean"
+		function _o(e) {
+			return Array.isArray(e) && e.length === 3 && (typeof e[0] == "string" || e[0] === void 0) && (e[1] === Pr || e[1] === Dr || e[1] === void 0) && typeof e[2] == "boolean"
 		}
 
 		function sr(e) {
-			var r = Ua(e, go);
-			if (r !== void 0) return ft(e, r), r;
+			var r = Ua(e, yo);
+			if (r !== void 0) return dt(e, r), r;
 			var t = [void 0, void 0, !1];
-			return ft(e, t), t
+			return dt(e, t), t
 		}
 
 		function fr(e) {
-			var r = Ua(e, ho);
-			if (r !== void 0) return ft(e, r), r;
+			var r = Ua(e, _o);
+			if (r !== void 0) return dt(e, r), r;
 			var t = [void 0, void 0, !1];
-			return ft(e, t), t
+			return dt(e, t), t
 		}
 
-		function Hr(e, r) {
+		function Fr(e, r) {
 			var t = fr(e),
-				n = t[je];
-			return t[Ke] && n !== void 0 && n !== "" ? n : r
+				n = t[Je];
+			return t[je] && n !== void 0 && n !== "" ? n : r
 		}
 		var Va = (function(e) {
 			return e.Failure = "failure", e.Verifying = "verifying", e.Overrunning = "overrunning", e.TimeCheckCachedWarning = "timecheckcachedwarning", e.UnsupportedBrowser = "unsupportedbrowser", e.InvalidDomain = "invaliddomain", e.InvalidSitekey = "invalidsitekey", e.Custom = "custom", e
 		})({});
-		var pt = ".";
+		var st = ".";
 
 		function pe(e, r) {
-			return r.kills === void 0 ? !1 : "".concat(pt).concat(r.kills).concat(pt).includes("".concat(pt).concat(e).concat(pt))
+			return r.kills === void 0 ? !1 : "".concat(st).concat(r.kills).concat(st).includes("".concat(st).concat(e).concat(st))
 		}
 
 		function pr(e) {
@@ -1092,7 +1092,7 @@
 			}
 		}
 
-		function Zt(e, r, t) {
+		function $t(e, r, t) {
 			if (t === void 0 || t === "") {
 				if (0) var n;
 				return
@@ -1101,10 +1101,10 @@
 		}
 
 		function ve(e, r, t) {
-			Zt(e.contentWindow, r, t)
+			$t(e.contentWindow, r, t)
 		}
 		var Ba = 16,
-			yo = 1,
+			bo = 1,
 			qa = 0,
 			Ja = 1,
 			ja = 2,
@@ -1114,17 +1114,17 @@
 			Xa = 6,
 			Ya = 7;
 
-		function _o(e, r) {
+		function Eo(e, r) {
 			try {
 				var t = new Error().stack;
-				return typeof t != "string" ? void 0 : [e, Math.max(0, Math.floor($() - r)), t, yo]
+				return typeof t != "string" ? void 0 : [e, Math.max(0, Math.floor($() - r)), t, bo]
 			} catch (n) {
 				return
 			}
 		}
 
-		function Pe(e, r) {
-			return _o(e, r.turnstileLoadInitTimeTsMs)
+		function Ne(e, r) {
+			return Eo(e, r.turnstileLoadInitTimeTsMs)
 		}
 
 		function Qa(e) {
@@ -1136,7 +1136,7 @@
 			return (r = e == null ? void 0 : e.slice(-Ba).map(Qa)) !== null && r !== void 0 ? r : []
 		}
 
-		function Wr(e, r) {
+		function Hr(e, r) {
 			if (!r) return !1;
 			if (e.length > 0) {
 				var t = e[e.length - 1];
@@ -1149,63 +1149,63 @@
 			return !0
 		}
 
-		function vt(e) {
+		function ft(e) {
 			return pe("gcs", e)
 		}
 
-		function Ur(e, r) {
-			return vt(e) ? !1 : Wr(e.gcs, r)
+		function Wr(e, r) {
+			return ft(e) ? !1 : Hr(e.gcs, r)
 		}
 
-		function bo(e) {
+		function To(e) {
 			var r = vr(e.gcs);
 			return r.length > 0 ? r : void 0
 		}
 
-		function Vr(e) {
-			if (!vt(e)) return bo(e)
+		function Ur(e) {
+			if (!ft(e)) return To(e)
 		}
 
-		function mt(e, r) {
+		function pt(e, r) {
 			if (r.isInitialized) {
-				var t = Vr(r);
+				var t = Ur(r);
 				if (t) {
 					var n = r.shadow.querySelector("#".concat(Q(e)));
 					n && ve(n, {
 						cs: t,
 						event: "gcs",
-						source: J,
+						source: K,
 						widgetId: e
 					}, r.iframeOrigin)
 				}
 			}
 		}
 
-		function ze(e, r, t) {
-			var n = Ur(r, t);
-			return n && mt(e, r), n
+		function Ke(e, r, t) {
+			var n = Wr(r, t);
+			return n && pt(e, r), n
 		}
 		var ei = 12,
-			Eo = "fivs",
-			To = "tf",
+			xo = "fivs",
+			So = "tf",
 			$a = "...";
 
-		function _t(e) {
+		function ht(e) {
 			return e.iframeHost ? e.iframeHost : e.shadow.host === e.wrapper ? e.wrapper : x("Turnstile Initialization Error", 3606)
 		}
 
-		function xo(e) {
-			return w(e.iframeHost, HTMLDivElement) && e.iframeHost !== e.wrapper
+		function Io(e) {
+			return R(e.iframeHost, HTMLDivElement) && e.iframeHost !== e.wrapper
 		}
 
-		function tn(e) {
-			return pe(Eo, e)
+		function rn(e) {
+			return pe(xo, e)
 		}
 
-		function ht(e) {
-			if (xo(e)) {
+		function mt(e) {
+			if (Io(e)) {
 				var r = e.iframeHost,
-					t = e.mode === de.Invisible && !tn(e) ? document.body : e.wrapper;
+					t = e.mode === de.Invisible && !rn(e) ? document.body : e.wrapper;
 				r.parentNode !== t && t.appendChild(r)
 			}
 		}
@@ -1220,12 +1220,12 @@
 			}
 		}
 
-		function nn(e) {
+		function tn(e) {
 			return e.w > 0 && e.h > 0 && e.x + e.w > 0 && e.y + e.h > 0 && e.x < window.innerWidth && e.y < window.innerHeight
 		}
 
-		function So(e) {
-			return e.isConnected ? nn(ri(e)) : !1
+		function Ro(e) {
+			return e.isConnected ? tn(ri(e)) : !1
 		}
 
 		function ti(e) {
@@ -1233,7 +1233,7 @@
 			return e.length <= r ? e : "".concat(e.slice(0, r - $a.length)).concat($a)
 		}
 
-		function an(e, r) {
+		function nn(e, r) {
 			return e ? e === r.wrapper ? "wrapper" : e === r.iframeHost ? "iframe-host" : e === r.iframe ? "iframe" : e === document.body ? "body" : e === document.documentElement ? "document-element" : e === r.wrapper.parentElement ? "wrapper-parent" : e.contains(r.wrapper) || e.contains(r.iframeHost) ? "ancestor" : "other" : null
 		}
 
@@ -1244,12 +1244,12 @@
 			return Number.isFinite(t) && t <= .01 && r.push("op"), e.style.contentVisibility === "hidden" && r.push("cv"), r
 		}
 
-		function Io(e) {
+		function wo(e) {
 			var r = [];
 			return e.connected || r.push("dt"), (e.rect.w === 0 || e.rect.h === 0) && r.push("zs"), r
 		}
 
-		function wo(e) {
+		function Ao(e) {
 			if (e === "" || e === "none") return null;
 			var r;
 			try {
@@ -1260,14 +1260,14 @@
 			return r.a === 1 && r.b === 0 && r.c === 0 && r.d === 1 ? [r.e, r.f] : null
 		}
 
-		function Ro(e, r, t) {
+		function Oo(e, r, t) {
 			for (var n = e, a = 0; n && a < ei;) {
-				var u = gt(n, r, t),
-					l = wo(u.style.transform);
-				if (l && u.rect.w > 0 && u.rect.h > 0 && !u.inViewport && nn(Ir(ke({}, u.rect), {
-						x: u.rect.x - l[0],
-						y: u.rect.y - l[1]
-					}))) return yt(u, [To]);
+				var u = vt(n, r, t),
+					c = Ao(u.style.transform);
+				if (c && u.rect.w > 0 && u.rect.h > 0 && !u.inViewport && tn(Sr(Ce({}, u.rect), {
+						x: u.rect.x - c[0],
+						y: u.rect.y - c[1]
+					}))) return gt(u, [So]);
 				n = n.parentElement, a += 1
 			}
 			return null
@@ -1278,8 +1278,8 @@
 				a = window.getComputedStyle(e);
 			return {
 				connected: e.isConnected,
-				element: (t = an(e, r)) !== null && t !== void 0 ? t : "unknown",
-				inViewport: e.isConnected && nn(n),
+				element: (t = nn(e, r)) !== null && t !== void 0 ? t : "unknown",
+				inViewport: e.isConnected && tn(n),
 				rect: n,
 				style: {
 					contentVisibility: a.contentVisibility,
@@ -1296,7 +1296,7 @@
 			var t, n = window.getComputedStyle(e);
 			return {
 				connected: e.isConnected,
-				element: (t = an(e, r)) !== null && t !== void 0 ? t : "unknown",
+				element: (t = nn(e, r)) !== null && t !== void 0 ? t : "unknown",
 				inViewport: !1,
 				rect: {
 					h: 0,
@@ -1315,14 +1315,14 @@
 			}
 		}
 
-		function gt(e, r, t) {
+		function vt(e, r, t) {
 			var n = t.get(e);
 			if (n) return n;
 			var a = ni(e, r);
 			return t.set(e, a), a
 		}
 
-		function yt(e, r) {
+		function gt(e, r) {
 			return r.length === 0 ? null : {
 				element: oi(e.element),
 				reasons: r
@@ -1332,28 +1332,28 @@
 		function ii(e, r, t, n) {
 			var a = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : !1,
 				u = Za(r);
-			if (r.connected || u.push("dt"), u.length > 0) return yt(r, u);
-			for (var l = e.parentElement, d = 0; l && d < ei;) {
-				var f = n == null ? void 0 : n.get(l);
-				f || (f = a ? ai(l, t) : ni(l, t), n == null || n.set(l, f));
+			if (r.connected || u.push("dt"), u.length > 0) return gt(r, u);
+			for (var c = e.parentElement, d = 0; c && d < ei;) {
+				var f = n == null ? void 0 : n.get(c);
+				f || (f = a ? ai(c, t) : ni(c, t), n == null || n.set(c, f));
 				var s = Za(f);
-				if (s.length > 0) return yt(f, s);
-				l = l.parentElement, d += 1
+				if (s.length > 0) return gt(f, s);
+				c = c.parentElement, d += 1
 			}
 			return null
 		}
 
-		function en(e, r, t, n) {
+		function Zt(e, r, t, n) {
 			var a = ii(e, r, t, n);
 			if (a) return a;
 			if (!r.inViewport) {
-				var u = Ro(e, t, n);
+				var u = Oo(e, t, n);
 				if (u) return u
 			}
-			return yt(r, Io(r))
+			return gt(r, wo(r))
 		}
 
-		function Ao(e) {
+		function Co(e) {
 			return e.mode === de.Invisible ? {
 				expectedHidden: !0,
 				reason: "mi"
@@ -1369,7 +1369,7 @@
 			}
 		}
 
-		function Oo(e, r) {
+		function ko(e, r) {
 			return r === e.wrapper ? "wrapper" : r.isConnected ? r.parentElement === e.wrapper ? "wrapper" : r.parentElement === document.body ? "body" : "other" : "detached"
 		}
 
@@ -1400,7 +1400,7 @@
 			}
 		}
 
-		function Co(e) {
+		function Lo(e) {
 			switch (e) {
 				case "body":
 					return "b";
@@ -1415,7 +1415,7 @@
 			}
 		}
 
-		function rn(e, r) {
+		function en(e, r) {
 			if (!r) return null;
 			var t;
 			switch (e) {
@@ -1436,26 +1436,26 @@
 		}
 
 		function ui(e, r) {
-			var t, n, a = _t(e),
+			var t, n, a = ht(e),
 				u = {
 					iframe: r,
 					iframeHost: a,
 					wrapper: e.wrapper
 				},
-				l = Ao(e),
-				d = Oo(e, a),
-				f = an(a.parentElement, u),
+				c = Co(e),
+				d = ko(e, a),
+				f = nn(a.parentElement, u),
 				s = {
 					height: window.innerHeight,
 					visibilityState: document.visibilityState,
 					width: window.innerWidth
 				};
-			if (l.expectedHidden) {
+			if (c.expectedHidden) {
 				var m, T;
 				return {
 					appearance: (m = e.params.appearance) !== null && m !== void 0 ? m : oe.Always,
 					expectedHidden: !0,
-					expectedHiddenReason: l.reason,
+					expectedHiddenReason: c.reason,
 					hostParent: f,
 					isExecuting: e.isExecuting,
 					mode: (T = e.mode) !== null && T !== void 0 ? T : null,
@@ -1465,15 +1465,15 @@
 					viewport: s
 				}
 			}
-			var S = new Map,
-				O = gt(e.wrapper, u, S),
-				_ = gt(a, u, S),
-				A = gt(r, u, S),
-				P = en(e.wrapper, O, u, S),
-				I = en(a, _, u, S),
-				M = en(r, A, u, S),
-				C = [d === "wrapper" ? null : "m:".concat(Co(d), ":").concat(oi(f)), rn("wrapper", P), rn("iframeHost", I), rn("iframe", M)].filter(function(j) {
-					return j !== null
+			var I = new Map,
+				A = vt(e.wrapper, u, I),
+				_ = vt(a, u, I),
+				O = vt(r, u, I),
+				P = Zt(e.wrapper, A, u, I),
+				S = Zt(a, _, u, I),
+				k = Zt(r, O, u, I),
+				N = [d === "wrapper" ? null : "m:".concat(Lo(d), ":").concat(oi(f)), en("wrapper", P), en("iframeHost", S), en("iframe", k)].filter(function(G) {
+					return G !== null
 				});
 			return {
 				appearance: (t = e.params.appearance) !== null && t !== void 0 ? t : oe.Always,
@@ -1483,16 +1483,16 @@
 				isExecuting: e.isExecuting,
 				mode: (n = e.mode) !== null && n !== void 0 ? n : null,
 				mount: d,
-				reasons: te(new Set(C)),
-				unexpectedHidden: C.length > 0,
+				reasons: ne(new Set(N)),
+				unexpectedHidden: N.length > 0,
 				viewport: s
 			}
 		}
 
-		function ko(e, r) {
-			var t = _t(e);
+		function Mo(e, r) {
+			var t = ht(e);
 			if (t.parentElement === document.body) return !1;
-			if (!So(r)) return !0;
+			if (!Ro(r)) return !0;
 			var n = {
 					iframe: r,
 					iframeHost: t,
@@ -1504,141 +1504,141 @@
 		}
 
 		function li(e, r) {
-			if (e.mode !== de.Invisible || tn(e)) {
-				ht(e);
+			if (e.mode !== de.Invisible || rn(e)) {
+				mt(e);
 				return
 			}
-			ko(e, r) && ht(e)
+			Mo(e, r) && mt(e)
 		}
 
-		function Lo(e) {
+		function No(e) {
 			e.style.width = "1px", e.style.height = "1px", e.style.opacity = "0.01", e.style.position = "fixed", e.style.left = "0", e.style.top = "0", e.style.visibility = "visible", e.style.pointerEvents = "none", e.style.zIndex = "-1", e.setAttribute("tabindex", "-1"), e.setAttribute("aria-hidden", "true")
 		}
 
-		function Mo(e) {
+		function Po(e) {
 			e.style.width = "0", e.style.height = "0", e.style.opacity = "", e.style.position = "absolute", e.style.left = "", e.style.top = "", e.style.visibility = "hidden", e.style.pointerEvents = "", e.style.zIndex = "", e.setAttribute("tabindex", "-1"), e.setAttribute("aria-hidden", "true")
 		}
 
-		function on(e, r) {
-			if (r.mode === void 0 || tn(r)) {
-				Mo(e);
+		function an(e, r) {
+			if (r.mode === void 0 || rn(r)) {
+				Po(e);
 				return
 			}
-			Lo(e)
+			No(e)
 		}
 
-		function G(e, r) {
+		function z(e, r) {
 			return e.indexOf(r) !== -1
 		}
-		var No = ["bg-bg", "da-dk", "de-de", "el-gr", "ja-jp", "ms-my", "ru-ru", "sk-sk", "sl-si", "sr-ba", "sw-ke", "tl-ph", "uk-ua"],
-			Po = ["ar-eg", "es-es", "cs-cz", "fa-ir", "fr-fr", "hr-hr", "hu-hu", "id-id", "it-it", "lv-lv", "nb-no", "nl-nl", "pl-pl", "pt-br", "th-th", "tr-tr", "ro-ro"],
+		var Do = ["bg-bg", "da-dk", "de-de", "el-gr", "ja-jp", "ms-my", "ru-ru", "sk-sk", "sl-si", "sr-ba", "sw-ke", "tl-ph", "uk-ua"],
+			Fo = ["ar-eg", "es-es", "cs-cz", "fa-ir", "fr-fr", "hr-hr", "hu-hu", "id-id", "it-it", "lv-lv", "nb-no", "nl-nl", "pl-pl", "pt-br", "th-th", "tr-tr", "ro-ro"],
 			ci = "https://challenges.cloudflare.com",
 			di = [ci, "https://challenges.fed.cloudflare.com", "https://challenges.cloudflare-cn.com", "https://challenges-staging.cloudflare.com"];
 
-		function bt(e, r, t) {
+		function yt(e, r, t) {
 			var n, a = ci,
 				u = (n = t == null ? void 0 : t.origin) !== null && n !== void 0 ? n : a;
 			if (r) {
-				var l;
-				return (l = e["base-url"]) !== null && l !== void 0 ? l : u
+				var c;
+				return (c = e["base-url"]) !== null && c !== void 0 ? c : u
 			}
 			return u
 		}
 
-		function un(e, r, t, n, a, u, l, d, f, s) {
-			var m = bt(t, a, d),
+		function on(e, r, t, n, a, u, c, d, f, s) {
+			var m = yt(t, a, d),
 				T = s !== void 0 && s !== "" ? s : u,
-				S = T !== void 0 && T !== "" ? "h/".concat(encodeURIComponent(T), "/") : "",
-				O = f !== void 0 && f !== "" ? "&".concat(f) : "",
+				I = T !== void 0 && T !== "" ? "h/".concat(encodeURIComponent(T), "/") : "",
+				A = f !== void 0 && f !== "" ? "&".concat(f) : "",
 				_ = t["feedback-enabled"] === !1 ? "fbD" : "fbE",
-				A = t.chlPageOfflabel === !0 ? "&offlabel=true" : "";
-			return "".concat(m, "/cdn-cgi/challenge-platform/").concat(S, "turnstile/f/av0/rch").concat(n, "/").concat(e, "/").concat(r, "/").concat(t.theme, "/").concat(_, "/").concat(l, "/").concat(t.size, "?lang=").concat(t.language).concat(A).concat(O)
+				O = t.chlPageOfflabel === !0 ? "&offlabel=true" : "";
+			return "".concat(m, "/cdn-cgi/challenge-platform/").concat(I, "turnstile/f/av0/rch").concat(n, "/").concat(e, "/").concat(r, "/").concat(t.theme, "/").concat(_, "/").concat(c, "/").concat(t.size, "?lang=").concat(t.language).concat(O).concat(A)
 		}
-		var ln = function(r) {
-				var t, n, a, u, l = window.innerWidth < 400,
-					d = r.state !== at.FailureFeedbackCode && (r.state === at.FailureFeedback || r.state === at.FailureHavingTroubles || r.errorCode === void 0 || r.errorCode === 0),
-					f = G(No, (t = (a = r.displayLanguage) === null || a === void 0 ? void 0 : a.toLowerCase()) !== null && t !== void 0 ? t : "nonexistent"),
-					s = G(Po, (n = (u = r.displayLanguage) === null || u === void 0 ? void 0 : u.toLowerCase()) !== null && n !== void 0 ? n : "nonexistent");
-				return l ? Do({
+		var un = function(r) {
+				var t, n, a, u, c = window.innerWidth < 400,
+					d = r.state !== tt.FailureFeedbackCode && (r.state === tt.FailureFeedback || r.state === tt.FailureHavingTroubles || r.errorCode === void 0 || r.errorCode === 0),
+					f = z(Do, (t = (a = r.displayLanguage) === null || a === void 0 ? void 0 : a.toLowerCase()) !== null && t !== void 0 ? t : "nonexistent"),
+					s = z(Fo, (n = (u = r.displayLanguage) === null || u === void 0 ? void 0 : u.toLowerCase()) !== null && n !== void 0 ? n : "nonexistent");
+				return c ? Ho({
 					isModeratelyVerbose: s,
 					isSmallerFeedback: d,
 					isVerboseLanguage: f
 				}) : d && f ? "680px" : d && s ? "670px" : d ? "650px" : f ? "690px" : "680px"
 			},
-			Do = function(r) {
+			Ho = function(r) {
 				var t = r.isVerboseLanguage,
 					n = r.isSmallerFeedback,
 					a = r.isModeratelyVerbose;
 				return n && t ? "660px" : n && a ? "620px" : n ? "600px" : t ? "770px" : a ? "740px" : "730px"
 			};
-		var Fo = 5e3,
-			Ho = "auto-troubleshoot-click";
+		var Wo = 5e3,
+			Uo = "auto-troubleshoot-click";
 
-		function Wo(e, r) {
-			var t = bt(e.params, !1, r),
-				n = Hr(e, "g"),
+		function Vo(e, r) {
+			var t = yt(e.params, !1, r),
+				n = Fr(e, "b"),
 				a = n === void 0 ? "" : "h/".concat(encodeURIComponent(n), "/");
 			return "".concat(t, "/cdn-cgi/challenge-platform/").concat(a, "fr")
 		}
 		var pi = function(r, t, n, a, u) {
-			var l, d, f, s, m, T, S;
+			var c, d, f, s, m, T, I;
 			if (a === void 0 || a === "" || n === void 0 || n === "") return !1;
-			var O = Wo(r, u),
+			var A = Vo(r, u),
 				_ = new FormData;
-			_.append("consent", "on"), _.append("origin", t), _.append("issue", Ho), _.append("description", ""), _.append("rayId", n), _.append("sitekey", (l = r.params.sitekey) !== null && l !== void 0 ? l : ""), _.append("rcV", (d = r.rcV) !== null && d !== void 0 ? d : ""), _.append("cfChlOut", (f = r.cfChlOut) !== null && f !== void 0 ? f : ""), _.append("cfChlOutS", (s = r.cfChlOutS) !== null && s !== void 0 ? s : ""), r.xhrError !== void 0 && _.append("xhrError", r.xhrError), _.append("mode", (m = r.mode) !== null && m !== void 0 ? m : ""), _.append("errorCode", String((T = r.errorCode) !== null && T !== void 0 ? T : 0)), _.append("frMd", a), _.append("displayLanguage", (S = r.displayLanguage) !== null && S !== void 0 ? S : "");
+			_.append("consent", "on"), _.append("origin", t), _.append("issue", Uo), _.append("description", ""), _.append("rayId", n), _.append("sitekey", (c = r.params.sitekey) !== null && c !== void 0 ? c : ""), _.append("rcV", (d = r.rcV) !== null && d !== void 0 ? d : ""), _.append("cfChlOut", (f = r.cfChlOut) !== null && f !== void 0 ? f : ""), _.append("cfChlOutS", (s = r.cfChlOutS) !== null && s !== void 0 ? s : ""), r.xhrError !== void 0 && _.append("xhrError", r.xhrError), _.append("mode", (m = r.mode) !== null && m !== void 0 ? m : ""), _.append("errorCode", String((T = r.errorCode) !== null && T !== void 0 ? T : 0)), _.append("frMd", a), _.append("displayLanguage", (I = r.displayLanguage) !== null && I !== void 0 ? I : "");
 			try {
-				if (typeof navigator != "undefined" && typeof navigator.sendBeacon == "function" && navigator.sendBeacon(O, _)) return !0
-			} catch (A) {
-				R("auto feedback report: sendBeacon threw synchronously, falling through to fetch (".concat(cn(A), ")"))
+				if (typeof navigator != "undefined" && typeof navigator.sendBeacon == "function" && navigator.sendBeacon(A, _)) return !0
+			} catch (O) {
+				w("auto feedback report: sendBeacon threw synchronously, falling through to fetch (".concat(ln(O), ")"))
 			}
 			try {
-				return fetch(O, ke({
+				return fetch(A, Ce({
 					body: _,
 					keepalive: !0,
 					method: "POST",
 					mode: "no-cors"
 				}, si())), !0
-			} catch (A) {
-				R("auto feedback report: keepalive fetch threw synchronously, falling through to plain fetch (".concat(cn(A), ")"))
+			} catch (O) {
+				w("auto feedback report: keepalive fetch threw synchronously, falling through to plain fetch (".concat(ln(O), ")"))
 			}
 			try {
-				fetch(O, ke({
+				fetch(A, Ce({
 					body: _,
 					method: "POST",
 					mode: "no-cors"
 				}, si()))
-			} catch (A) {
-				R("auto feedback report: all transports failed (".concat(cn(A), ")"))
+			} catch (O) {
+				w("auto feedback report: all transports failed (".concat(ln(O), ")"))
 			}
 			return !1
 		};
 
 		function si() {
 			return typeof AbortSignal == "undefined" || typeof AbortSignal.timeout != "function" ? {} : {
-				signal: AbortSignal.timeout(Fo)
+				signal: AbortSignal.timeout(Wo)
 			}
 		}
 
-		function cn(e) {
-			return w(e, Error) ? e.message : "unknown error"
+		function ln(e) {
+			return R(e, Error) ? e.message : "unknown error"
 		}
-		var Et = null,
-			Br = 0,
+		var _t = null,
+			Vr = 0,
 			vi = function() {
-				if (Br++, Br === 1) {
+				if (Vr++, Vr === 1) {
 					var r = document.querySelector('meta[http-equiv="refresh"]');
-					r && (Et = r.getAttribute("content"), r.remove())
+					r && (_t = r.getAttribute("content"), r.remove())
 				}
 			},
 			mi = function() {
-				if (Br > 0 && Br--, Br === 0 && Et !== null) {
+				if (Vr > 0 && Vr--, Vr === 0 && _t !== null) {
 					var r = document.createElement("meta");
-					r.httpEquiv = "refresh", r.content = Et, Et = null, document.head.appendChild(r)
+					r.httpEquiv = "refresh", r.content = _t, _t = null, document.head.appendChild(r)
 				}
 			},
-			dn = Symbol(),
-			Uo = "host-origin",
-			mr = function(r) {
+			cn = Symbol(),
+			Bo = "host-origin",
+			dn = function(r) {
 				r.feedbackPopup && !r.feedbackPopup.closed && r.feedbackPopup.close(), r.feedbackPopup = void 0, r.feedbackPopupOrigin = void 0
 			};
 
@@ -1648,11 +1648,11 @@
 
 		function hi(e) {
 			var r, t, n, a = (n = document.querySelector("#".concat(e))) === null || n === void 0 || (t = n.parentElement) === null || t === void 0 || (r = t.parentElement) === null || r === void 0 ? void 0 : r.parentElement;
-			return w(a, HTMLDivElement) ? a : null
+			return R(a, HTMLDivElement) ? a : null
 		}
 
 		function fi(e) {
-			if (!((typeof e == "undefined" ? "undefined" : W(e)) !== "object" || e === null)) {
+			if (!((typeof e == "undefined" ? "undefined" : U(e)) !== "object" || e === null)) {
 				var r = Object.getOwnPropertyDescriptor(e, "cleanup"),
 					t = r === void 0 ? void 0 : Reflect.get(r, "value");
 				if (typeof t == "function") return function() {
@@ -1662,13 +1662,13 @@
 		}
 
 		function yi(e) {
-			var r, t = fi((r = Object.getOwnPropertyDescriptor(e, dn)) === null || r === void 0 ? void 0 : r.value);
+			var r, t = fi((r = Object.getOwnPropertyDescriptor(e, cn)) === null || r === void 0 ? void 0 : r.value);
 			if (t) return t;
 			var n = !0,
 				a = !1,
 				u = void 0;
 			try {
-				for (var l = Object.getOwnPropertySymbols(e)[Symbol.iterator](), d; !(n = (d = l.next()).done); n = !0) {
+				for (var c = Object.getOwnPropertySymbols(e)[Symbol.iterator](), d; !(n = (d = c.next()).done); n = !0) {
 					var f = d.value,
 						s, m = fi((s = Object.getOwnPropertyDescriptor(e, f)) === null || s === void 0 ? void 0 : s.value);
 					if (m) return m
@@ -1677,15 +1677,15 @@
 				a = !0, u = T
 			} finally {
 				try {
-					!n && l.return != null && l.return()
+					!n && c.return != null && c.return()
 				} finally {
 					if (a) throw u
 				}
 			}
 		}
 
-		function Vo(e, r) {
-			Object.defineProperty(e, dn, {
+		function qo(e, r) {
+			Object.defineProperty(e, cn, {
 				configurable: !0,
 				enumerable: !1,
 				value: {
@@ -1694,68 +1694,68 @@
 			})
 		}
 
-		function Bo(e) {
-			Reflect.deleteProperty(e, dn)
+		function Jo(e) {
+			Reflect.deleteProperty(e, cn)
 		}
 
-		function qo(e) {
+		function jo(e) {
 			var r = new URL(e, window.location.href),
 				t = new URLSearchParams(r.hash.startsWith("#") ? r.hash.slice(1) : r.hash);
-			return t.set(Uo, window.location.origin), r.hash = t.toString(), r.toString()
+			return t.set(Bo, window.location.origin), r.hash = t.toString(), r.toString()
 		}
 		var sn = function(r, t, n, a, u) {
-				var l, d, f = gi(r),
-					s = bt(t.params, !1, a),
-					m = Hr(t, "g"),
+				var c, d, f = gi(r),
+					s = yt(t.params, !1, a),
+					m = Fr(t, "b"),
 					T = m === void 0 ? "" : "h/".concat(encodeURIComponent(m), "/"),
-					S = qo("".concat(s, "/cdn-cgi/challenge-platform/").concat(T, "fr/").concat(Nr(r), "/").concat(t.displayLanguage, "/").concat((d = t.params.theme) !== null && d !== void 0 ? d : t.theme, "/").concat(n));
-				if (mr(t), window.top !== window.self) {
-					var O = window.open(S, "_blank");
-					if (O) {
-						t.feedbackPopupOrigin = pr(S), t.feedbackPopup = O;
+					I = jo("".concat(s, "/cdn-cgi/challenge-platform/").concat(T, "fr/").concat(Mr(r), "/").concat(t.displayLanguage, "/").concat((d = t.params.theme) !== null && d !== void 0 ? d : t.theme, "/").concat(n));
+				if (dn(t), window.top !== window.self) {
+					var A = window.open(I, "_blank");
+					if (A) {
+						t.feedbackPopupOrigin = pr(I), t.feedbackPopup = A;
 						var _ = window.setInterval(function() {
-							O.closed && (window.clearInterval(_), t.feedbackPopupCloseCheck = void 0, u == null || u())
+							A.closed && (window.clearInterval(_), t.feedbackPopupCloseCheck = void 0, u == null || u())
 						}, 500);
 						t.feedbackPopupCloseCheck = _;
 						return
 					}
-					R("Unable to open feedback report popup, falling back to the embedded feedback overlay.")
+					w("Unable to open feedback report popup, falling back to the embedded feedback overlay.")
 				}
 				t.wrapper.parentNode || x("Cannot initialize Widget, Element not found (#".concat(r, ")."), 3074);
-				var A = hi(f);
-				if (A) {
+				var O = hi(f);
+				if (O) {
 					var P;
-					(P = yi(A)) === null || P === void 0 || P()
+					(P = yi(O)) === null || P === void 0 || P()
 				}
-				var I = document.createElement("div");
-				I.style.position = "fixed", I.style.zIndex = "2147483646", I.style.width = "100vw", I.style.height = "100vh", I.style.top = "0", I.style.left = "0", I.style.transformOrigin = "center center", I.style.overflowX = "hidden", I.style.overflowY = "auto", I.style.background = "rgba(0,0,0,0.4)";
-				var M = document.createElement("div");
-				M.className = "cf-wrapper-turnstile-feedback", M.style.display = "table-cell", M.style.verticalAlign = "middle", M.style.width = "100vw", M.style.height = "100vh";
-				var C = document.createElement("div");
-				C.className = "cf-turnstile-feedback", C.id = "cf-fr-id", C.style.width = "100vw", C.style.maxWidth = "500px", C.style.height = ln(t), C.style.position = "relative", C.style.zIndex = "2147483647", C.style.backgroundColor = "#ffffff", C.style.borderRadius = "5px", C.style.left = "0px", C.style.top = "0px", C.style.overflow = "hidden", C.style.margin = "0px auto";
-				var j = function() {
-						C.style.height = ln(t)
+				var S = document.createElement("div");
+				S.style.position = "fixed", S.style.zIndex = "2147483646", S.style.width = "100vw", S.style.height = "100vh", S.style.top = "0", S.style.left = "0", S.style.transformOrigin = "center center", S.style.overflowX = "hidden", S.style.overflowY = "auto", S.style.background = "rgba(0,0,0,0.4)";
+				var k = document.createElement("div");
+				k.className = "cf-wrapper-turnstile-feedback", k.style.display = "table-cell", k.style.verticalAlign = "middle", k.style.width = "100vw", k.style.height = "100vh";
+				var N = document.createElement("div");
+				N.className = "cf-turnstile-feedback", N.id = "cf-fr-id", N.style.width = "100vw", N.style.maxWidth = "500px", N.style.height = un(t), N.style.position = "relative", N.style.zIndex = "2147483647", N.style.backgroundColor = "#ffffff", N.style.borderRadius = "5px", N.style.left = "0px", N.style.top = "0px", N.style.overflow = "hidden", N.style.margin = "0px auto";
+				var G = function() {
+						N.style.height = un(t)
 					},
-					U = function() {
-						var B;
-						Bo(I), t.feedbackIframeOrigin = void 0, window.removeEventListener("resize", j), (B = I.parentNode) === null || B === void 0 || B.removeChild(I), u == null || u()
+					F = function() {
+						var V;
+						Jo(S), t.feedbackIframeOrigin = void 0, window.removeEventListener("resize", G), (V = S.parentNode) === null || V === void 0 || V.removeChild(S), u == null || u()
 					},
-					k = document.createElement("iframe");
-				k.id = f, k.setAttribute("src", S), k.setAttribute("title", "Turnstile feedback report"), k.setAttribute("allow", "cross-origin-isolated; fullscreen"), k.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms"), k.setAttribute("scrolling", "yes"), k.style.borderWidth = "0px", k.style.width = "100%", k.style.height = "100%", k.style.overflow = "auto", t.feedbackIframeOrigin = pr(S);
+					C = document.createElement("iframe");
+				C.id = f, C.setAttribute("src", I), C.setAttribute("title", "Turnstile feedback report"), C.setAttribute("allow", "cross-origin-isolated; fullscreen"), C.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms"), C.setAttribute("scrolling", "yes"), C.style.borderWidth = "0px", C.style.width = "100%", C.style.height = "100%", C.style.overflow = "auto", t.feedbackIframeOrigin = pr(I);
 				var D = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-				D.setAttribute("tabindex", "0"), D.setAttribute("role", "button"), D.setAttribute("aria-label", "Close feedback report"), D.style.position = "absolute", D.style.width = "26px", D.style.height = "26px", D.style.zIndex = "2147483647", D.style.cursor = "pointer", t.displayRtl === !0 ? D.style.left = "24px" : D.style.right = "24px", D.style.top = "24px", D.setAttribute("width", "20"), D.setAttribute("height", "20"), D.addEventListener("click", function(X) {
-					X.stopPropagation(), U()
-				}), D.addEventListener("keydown", function(X) {
-					(X.key === "Enter" || X.key === " ") && (X.preventDefault(), X.stopPropagation(), U())
+				D.setAttribute("tabindex", "0"), D.setAttribute("role", "button"), D.setAttribute("aria-label", "Close feedback report"), D.style.position = "absolute", D.style.width = "26px", D.style.height = "26px", D.style.zIndex = "2147483647", D.style.cursor = "pointer", t.displayRtl === !0 ? D.style.left = "24px" : D.style.right = "24px", D.style.top = "24px", D.setAttribute("width", "20"), D.setAttribute("height", "20"), D.addEventListener("click", function(W) {
+					W.stopPropagation(), F()
+				}), D.addEventListener("keydown", function(W) {
+					(W.key === "Enter" || W.key === " ") && (W.preventDefault(), W.stopPropagation(), F())
 				});
-				var ie = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
-				ie.setAttribute("ry", "12"), ie.setAttribute("rx", "12"), ie.setAttribute("cy", "12"), ie.setAttribute("cx", "12"), ie.setAttribute("fill", "none"), ie.setAttribute("stroke-width", "0"), D.appendChild(ie);
-				var H = document.createElementNS("http://www.w3.org/2000/svg", "line");
-				H.setAttribute("stroke-width", "1"), H.setAttribute("fill", "none"), H.setAttribute("x1", "6"), H.setAttribute("x2", "18"), H.setAttribute("y1", "18"), H.setAttribute("y2", "5");
-				var K = document.createElementNS("http://www.w3.org/2000/svg", "line");
-				K.setAttribute("stroke-width", "1"), K.setAttribute("fill", "none"), K.setAttribute("x1", "6"), K.setAttribute("x2", "18"), K.setAttribute("y1", "5"), K.setAttribute("y2", "18"), t.theme === nt.Light ? (H.setAttribute("stroke", "#0A0A0A"), K.setAttribute("stroke", "#0A0A0A")) : (H.setAttribute("stroke", "#F2F2F2"), K.setAttribute("stroke", "#F2F2F2")), D.appendChild(H), D.appendChild(K), C.appendChild(k), C.appendChild(D), M.appendChild(C), I.appendChild(M), I.addEventListener("click", U), t.wrapper.parentNode.appendChild(I), window.addEventListener("resize", j), Vo(I, U)
+				var Z = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+				Z.setAttribute("ry", "12"), Z.setAttribute("rx", "12"), Z.setAttribute("cy", "12"), Z.setAttribute("cx", "12"), Z.setAttribute("fill", "none"), Z.setAttribute("stroke-width", "0"), D.appendChild(Z);
+				var q = document.createElementNS("http://www.w3.org/2000/svg", "line");
+				q.setAttribute("stroke-width", "1"), q.setAttribute("fill", "none"), q.setAttribute("x1", "6"), q.setAttribute("x2", "18"), q.setAttribute("y1", "18"), q.setAttribute("y2", "5");
+				var X = document.createElementNS("http://www.w3.org/2000/svg", "line");
+				X.setAttribute("stroke-width", "1"), X.setAttribute("fill", "none"), X.setAttribute("x1", "6"), X.setAttribute("x2", "18"), X.setAttribute("y1", "5"), X.setAttribute("y2", "18"), t.theme === rt.Light ? (q.setAttribute("stroke", "#0A0A0A"), X.setAttribute("stroke", "#0A0A0A")) : (q.setAttribute("stroke", "#F2F2F2"), X.setAttribute("stroke", "#F2F2F2")), D.appendChild(q), D.appendChild(X), N.appendChild(C), N.appendChild(D), k.appendChild(N), S.appendChild(k), S.addEventListener("click", F), t.wrapper.parentNode.appendChild(S), window.addEventListener("resize", G), qo(S, F)
 			},
-			qr = function(r) {
+			_i = function(r) {
 				var t, n = gi(r),
 					a = hi(n);
 				if (a) {
@@ -1764,44 +1764,44 @@
 						u();
 						return
 					}
-					R("Unable to find feedback overlay cleanup handler. Removing overlay without cleanup."), (t = a.parentNode) === null || t === void 0 || t.removeChild(a)
+					w("Unable to find feedback overlay cleanup handler. Removing overlay without cleanup."), (t = a.parentNode) === null || t === void 0 || t.removeChild(a)
 				}
 			};
-		var Jo = 900,
-			jo = 45,
-			Ko = 50;
-
-		function zo(e) {
-			return w(e, ShadowRoot)
-		}
-
-		function Go(e, r, t) {
-			var n = e.widgetMap.get(r);
-			(n == null ? void 0 : n.retryTimeout) !== void 0 && (window.clearTimeout(n.retryTimeout), n.retryTimeout = void 0), st(n), R("Cannot find Widget ".concat(t, ", consider using turnstile.remove() to clean up a widget.")), e.widgetMap.delete(r)
-		}
+		var Ko = 900,
+			zo = 45,
+			Go = 50;
 
 		function Xo(e) {
+			return R(e, ShadowRoot)
+		}
+
+		function Yo(e, r, t) {
+			var n = e.widgetMap.get(r);
+			(n == null ? void 0 : n.retryTimeout) !== void 0 && (window.clearTimeout(n.retryTimeout), n.retryTimeout = void 0), ct(n), w("Cannot find Widget ".concat(t, ", consider using turnstile.remove() to clean up a widget.")), e.widgetMap.delete(r)
+		}
+
+		function Qo(e) {
 			e.watchCatSeq++;
 			var r = [],
 				t = !0,
 				n = !1,
 				a = void 0;
 			try {
-				for (var u = e.widgetMap[Symbol.iterator](), l; !(t = (l = u.next()).done); t = !0) {
-					var d = ar(l.value, 2),
+				for (var u = e.widgetMap[Symbol.iterator](), c; !(t = (c = u.next()).done); t = !0) {
+					var d = ar(c.value, 2),
 						f = d[0],
 						s = d[1],
 						m = Q(f),
 						T = s.shadow;
-					if (!zo(T) || !s.wrapper.isConnected) {
+					if (!Xo(T) || !s.wrapper.isConnected) {
 						s.watchcat.missingWidgetWarning || (s.watchcat.missingWidgetWarning = !0, r.push({
 							widgetElId: m,
 							widgetId: f
 						}));
 						continue
 					}
-					var S = T.querySelector("#".concat(m));
-					if (S === null) {
+					var I = T.querySelector("#".concat(m));
+					if (I === null) {
 						s.watchcat.missingWidgetWarning || (s.watchcat.missingWidgetWarning = !0, r.push({
 							widgetElId: m,
 							widgetId: f
@@ -1809,37 +1809,37 @@
 						continue
 					}
 					if (s.watchcat.seq = e.watchCatSeq, s.watchcat.lastAckedSeq === 0 && (s.watchcat.lastAckedSeq = e.watchCatSeq), !(s.isComplete || s.isFailed || s.feedbackOpen)) {
-						var O = s.watchcat.seq - 1 - jo,
-							_ = s.watchcat.lastAckedSeq < O,
-							A = s.watchcat.seq - 1 - Ko,
-							P = s.isOverrunning && s.watchcat.overrunBeginSeq !== 0 && s.watchcat.overrunBeginSeq < A;
+						var A = s.watchcat.seq - 1 - zo,
+							_ = s.watchcat.lastAckedSeq < A,
+							O = s.watchcat.seq - 1 - Go,
+							P = s.isOverrunning && s.watchcat.overrunBeginSeq !== 0 && s.watchcat.overrunBeginSeq < O;
 						if ((s.isExecuting || !s.isInitialized || !s.isStale && !s.isExecuted) && s.watchcat.lastAckedSeq !== 0 && _ || P) {
-							var I, M;
+							var S, k;
 							s.watchcat.lastAckedSeq = 0, s.watchcat.seq = 0, s.isExecuting = !1;
-							var C = function(Ze, He) {
-								console.log("Turnstile Widget seem to have ".concat(Ze, ": "), He)
+							var N = function(Fe, Ze) {
+								console.log("Turnstile Widget seem to have ".concat(Fe, ": "), Ze)
 							};
-							C(_ ? "hung" : "crashed", f);
-							var j = _ ? rt : tt;
-							if ((M = e.internalMsgHandler) === null || M === void 0 || M.call(e, {
-									code: j,
+							N(_ ? "hung" : "crashed", f);
+							var G = _ ? Zr : et;
+							if ((k = e.internalMsgHandler) === null || k === void 0 || k.call(e, {
+									code: G,
 									event: "fail",
-									rcV: (I = s.nextRcV) !== null && I !== void 0 ? I : Le,
-									source: J,
+									rcV: (S = s.nextRcV) !== null && S !== void 0 ? S : ke,
+									source: K,
 									widgetId: f
-								}), 0) var U;
+								}), 0) var F;
 							continue
 						}
-						ve(S, {
+						ve(I, {
 							event: "meow",
 							seq: e.watchCatSeq,
-							source: J,
+							source: K,
 							widgetId: f
 						}, s.iframeOrigin)
 					}
 				}
-			} catch (Se) {
-				n = !0, a = Se
+			} catch (xe) {
+				n = !0, a = xe
 			} finally {
 				try {
 					!t && u.return != null && u.return()
@@ -1847,50 +1847,50 @@
 					if (n) throw a
 				}
 			}
-			var k = !0,
+			var C = !0,
 				D = !1,
-				ie = void 0;
+				Z = void 0;
 			try {
-				for (var H = r[Symbol.iterator](), K; !(k = (K = H.next()).done); k = !0) {
-					var X = K.value,
-						B = X.widgetElId,
-						xe = X.widgetId;
-					Go(e, xe, B)
+				for (var q = r[Symbol.iterator](), X; !(C = (X = q.next()).done); C = !0) {
+					var W = X.value,
+						V = W.widgetElId,
+						ze = W.widgetId;
+					Yo(e, ze, V)
 				}
-			} catch (Se) {
-				D = !0, ie = Se
+			} catch (xe) {
+				D = !0, Z = xe
 			} finally {
 				try {
-					!k && H.return != null && H.return()
+					!C && q.return != null && q.return()
 				} finally {
-					if (D) throw ie
+					if (D) throw Z
 				}
 			}
-			r.length > 0 && e.widgetMap.size === 0 && Jr(e)
+			r.length > 0 && e.widgetMap.size === 0 && Br(e)
 		}
 
 		function fn(e) {
 			var r, t;
 			(t = (r = e).watchCatInterval) !== null && t !== void 0 || (r.watchCatInterval = setInterval(function() {
-				Xo(e)
-			}, Jo))
+				Qo(e)
+			}, Ko))
 		}
 
-		function Jr(e) {
+		function Br(e) {
 			var r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !1;
 			e.watchCatInterval !== null && (e.widgetMap.size === 0 || r) && (clearInterval(e.watchCatInterval), e.watchCatInterval = null)
 		}
 		var vn = Symbol();
 
-		function bi(e) {
-			return (typeof e == "undefined" ? "undefined" : W(e)) === "object" && e !== null ? e : void 0
+		function Ei(e) {
+			return (typeof e == "undefined" ? "undefined" : U(e)) === "object" && e !== null ? e : void 0
 		}
 
 		function pn(e) {
-			return (typeof e == "undefined" ? "undefined" : W(e)) === "object" && e !== null && "widgetMap" in e && w(e.widgetMap, Map) && "upgradeAttempts" in e && typeof e.upgradeAttempts == "number" && "upgradeCompletedCount" in e && typeof e.upgradeCompletedCount == "number"
+			return (typeof e == "undefined" ? "undefined" : U(e)) === "object" && e !== null && "widgetMap" in e && R(e.widgetMap, Map) && "upgradeAttempts" in e && typeof e.upgradeAttempts == "number" && "upgradeCompletedCount" in e && typeof e.upgradeCompletedCount == "number"
 		}
 
-		function Yo(e, r) {
+		function $o(e, r) {
 			Object.defineProperty(e, vn, {
 				configurable: !0,
 				enumerable: !1,
@@ -1898,7 +1898,7 @@
 			})
 		}
 
-		function Qo(e) {
+		function Zo(e) {
 			var r = Object.getOwnPropertyDescriptor(e, vn),
 				t = r === void 0 ? void 0 : Reflect.get(r, "value");
 			if (pn(t)) return t;
@@ -1906,17 +1906,17 @@
 			if (n) return n
 		}
 
-		function Ei(e) {
+		function Ti(e) {
 			Reflect.deleteProperty(e, vn);
 			var r = !0,
 				t = !1,
 				n = void 0;
 			try {
 				for (var a = Object.getOwnPropertySymbols(e)[Symbol.iterator](), u; !(r = (u = a.next()).done); r = !0) {
-					var l = u.value,
-						d = Object.getOwnPropertyDescriptor(e, l),
+					var c = u.value,
+						d = Object.getOwnPropertyDescriptor(e, c),
 						f = d === void 0 ? void 0 : Reflect.get(d, "value");
-					pn(f) && Reflect.deleteProperty(e, l)
+					pn(f) && Reflect.deleteProperty(e, c)
 				}
 			} catch (s) {
 				t = !0, n = s
@@ -1929,82 +1929,82 @@
 			}
 		}
 
-		function $o(e) {
+		function eu(e) {
 			return !Number.isFinite(e.apiJsReloadBackoffMs) || e.apiJsReloadBackoffMs <= 0 ? ir : Math.min(e.apiJsReloadBackoffMs, Rr)
 		}
 
-		function Zo(e) {
+		function ru(e) {
 			return !Number.isFinite(e.apiJsReloadNextAllowedTsMs) || e.apiJsReloadNextAllowedTsMs <= 0 ? 0 : e.apiJsReloadNextAllowedTsMs
 		}
 
-		function _i(e, r) {
+		function bi(e, r) {
 			var t = Reflect.get(e, r);
 			return typeof t == "number" ? t : 0
 		}
 
-		function Ti(e, r) {
-			var t = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : Pr;
+		function xi(e, r) {
+			var t = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : Nr;
 			r.upgradeAttempts++;
 			var n = t();
 			if (!(n != null && n.parentNode)) return !1;
-			var a = bi(e);
+			var a = Ei(e);
 			if (!a) return !1;
 			var u = n.nonce;
-			Yo(a, r);
-			var l = new URL(n.src),
+			$o(a, r);
+			var c = new URL(n.src),
 				d = document.createElement("script");
-			l.searchParams.set("_upgrade", "true"), l.searchParams.set("_cb", String(Date.now())), d.async = !0, u && (d.nonce = u), d.setAttribute("crossorigin", "anonymous"), d.src = l.toString();
+			c.searchParams.set("_upgrade", "true"), c.searchParams.set("_cb", String(Date.now())), d.async = !0, u && (d.nonce = u), d.setAttribute("crossorigin", "anonymous"), d.src = c.toString();
 			try {
 				return n.parentNode.replaceChild(d, n), !0
 			} catch (f) {
-				if (!w(f, DOMException)) throw f;
-				return Ei(a), !1
+				if (!R(f, DOMException)) throw f;
+				return Ti(a), !1
 			}
 		}
 
-		function xi(e, r, t) {
-			var n = bi(e);
+		function Si(e, r, t) {
+			var n = Ei(e);
 			if (!n) return !1;
-			var a = Qo(n);
+			var a = Zo(n);
 			if (!a) return !1;
 			var u = a.apiJsMismatchReloadPending;
-			r.isReady = a.isReady, r.isRecaptchaCompatibilityMode = a.isRecaptchaCompatibilityMode, r.gcs = vr(a.gcs), r.lastWidgetIdx = a.lastWidgetIdx, r.scriptWasLoadedAsync = a.scriptWasLoadedAsync, r.apiJsReloadBackoffMs = u ? ir : $o(a), r.apiJsReloadNextAllowedTsMs = Zo(a), r.apiJsMismatchReloadAttempts = _i(a, "apiJsMismatchReloadAttempts"), r.apiJsMismatchReloadCompletedCount = _i(a, "apiJsMismatchReloadCompletedCount") + (u ? 1 : 0), r.apiJsMismatchReloadPending = !1, r.upgradeAttempts = a.upgradeAttempts, r.upgradeCompletedCount = a.upgradeCompletedCount + 1, r.turnstileLoadInitTimeTsMs = $();
-			var l = sr(r),
+			r.isReady = a.isReady, r.isRecaptchaCompatibilityMode = a.isRecaptchaCompatibilityMode, r.gcs = vr(a.gcs), r.lastWidgetIdx = a.lastWidgetIdx, r.scriptWasLoadedAsync = a.scriptWasLoadedAsync, r.apiJsReloadBackoffMs = u ? ir : eu(a), r.apiJsReloadNextAllowedTsMs = ru(a), r.apiJsMismatchReloadAttempts = bi(a, "apiJsMismatchReloadAttempts"), r.apiJsMismatchReloadCompletedCount = bi(a, "apiJsMismatchReloadCompletedCount") + (u ? 1 : 0), r.apiJsMismatchReloadPending = !1, r.upgradeAttempts = a.upgradeAttempts, r.upgradeCompletedCount = a.upgradeCompletedCount + 1, r.turnstileLoadInitTimeTsMs = $();
+			var c = sr(r),
 				d = sr(a),
-				f = l[cr];
+				f = c[cr];
 			if (!f) {
-				var s, m, T, S, O, _;
-				l[cr] = d[cr], (T = (s = l)[m = Ne]) !== null && T !== void 0 || (s[m] = d[Ne]), (_ = (S = l)[O = Qe]) !== null && _ !== void 0 || (S[O] = d[Qe])
+				var s, m, T, I, A, _;
+				c[cr] = d[cr], (T = (s = c)[m = Me]) !== null && T !== void 0 || (s[m] = d[Me]), (_ = (I = c)[A = Qe]) !== null && _ !== void 0 || (I[A] = d[Qe])
 			}
 			r.watchCatInterval = null, r.watchCatSeq = a.watchCatSeq, r.widgetMap = a.widgetMap;
-			var A = !0,
+			var O = !0,
 				P = !1,
-				I = void 0;
+				S = void 0;
 			try {
-				for (var M = r.widgetMap.values()[Symbol.iterator](), C; !(A = (C = M.next()).done); A = !0) {
-					var j = C.value;
-					j.gcs = vr(j.gcs);
-					var U = fr(j);
-					!f || U[dr] === Fr || (l[Qe] === !0 && typeof l[Ne] == "string" ? (U[je] = l[Ne], U[dr] = Dr, U[Ke] = !0) : (U[je] = void 0, U[dr] = void 0, U[Ke] = !1))
+				for (var k = r.widgetMap.values()[Symbol.iterator](), N; !(O = (N = k.next()).done); O = !0) {
+					var G = N.value;
+					G.gcs = vr(G.gcs);
+					var F = fr(G);
+					!f || F[dr] === Dr || (c[Qe] === !0 && typeof c[Me] == "string" ? (F[Je] = c[Me], F[dr] = Pr, F[je] = !0) : (F[Je] = void 0, F[dr] = void 0, F[je] = !1))
 				}
-			} catch (k) {
-				P = !0, I = k
+			} catch (C) {
+				P = !0, S = C
 			} finally {
 				try {
-					!A && M.return != null && M.return()
+					!O && k.return != null && k.return()
 				} finally {
-					if (P) throw I
+					if (P) throw S
 				}
 			}
-			return Jr(a, !0), a.msgHandler && window.removeEventListener("message", a.msgHandler), Ei(n), t(), !0
+			return Br(a, !0), a.msgHandler && window.removeEventListener("message", a.msgHandler), Ti(n), t(), !0
 		}
 
 		function mn(e) {
-			return G(["auto", "dark", "light"], e)
+			return z(["auto", "dark", "light"], e)
 		}
 
 		function gn(e) {
-			return G(["auto", "never"], e)
+			return z(["auto", "never"], e)
 		}
 
 		function hn(e) {
@@ -2014,53 +2014,53 @@
 		function yn(e) {
 			return e > 0 && e < 36e4
 		}
-		var eu = RegExp("^[0-9A-Za-z_-]{3,100}$", "u");
+		var tu = RegExp("^[0-9A-Za-z_-]{3,100}$", "u");
 
-		function Si(e) {
-			return eu.test(e)
+		function Ii(e) {
+			return tu.test(e)
 		}
-		var ru = RegExp("^[a-z0-9_-]{0,32}$", "iu");
+		var nu = RegExp("^[a-z0-9_-]{0,32}$", "iu");
 
 		function _n(e) {
-			return e === void 0 ? !0 : typeof e == "string" && ru.test(e)
+			return e === void 0 ? !0 : typeof e == "string" && nu.test(e)
 		}
-		var tu = RegExp("^[a-z0-9_\\-=]{0,255}$", "iu");
+		var au = RegExp("^[a-z0-9_\\-=]{0,255}$", "iu");
 
 		function bn(e) {
-			return e === void 0 ? !0 : typeof e == "string" && tu.test(e)
+			return e === void 0 ? !0 : typeof e == "string" && au.test(e)
 		}
 
 		function En(e) {
-			return G([ne.Normal, ne.Compact, ne.Invisible, ne.Flexible], e)
+			return z([ae.Normal, ae.Compact, ae.Invisible, ae.Flexible], e)
 		}
 
 		function Tn(e) {
-			return G(["auto", "manual", "never"], e)
+			return z(["auto", "manual", "never"], e)
 		}
 
 		function xn(e) {
-			return G(["auto", "manual", "never"], e)
+			return z(["auto", "manual", "never"], e)
 		}
-		var nu = RegExp("^[a-z]{2,3}(?:[-_][a-z]{2})?$", "iu");
+		var iu = RegExp("^[a-z]{2,3}(?:[-_][a-z]{2})?$", "iu");
 
 		function Sn(e) {
-			return e === "auto" || nu.test(e)
+			return e === "auto" || iu.test(e)
 		}
 
 		function In(e) {
-			return G(["always", "execute", "interaction-only"], e)
+			return z(["always", "execute", "interaction-only"], e)
 		}
 
-		function Ii(e) {
-			return G(["true", "false"], e)
+		function Ri(e) {
+			return z(["true", "false"], e)
 		}
-
-		function wn(e) {
-			return G(["render", "execute"], e)
-		}
-		var Vc = RegExp("^[0-9a-z_\\-.]{5,2000}$", "iu");
 
 		function Rn(e) {
+			return z(["render", "execute"], e)
+		}
+		var qc = RegExp("^[0-9a-z_\\-.]{5,2000}$", "iu");
+
+		function wn(e) {
 			var r = new URLSearchParams;
 			if (0) {
 				var t;
@@ -2077,19 +2077,19 @@
 			x("Could not load challenge from challenges.cloudflare.com.", 161)
 		}
 
-		function Ri(e, r) {
-			return e ? r ? !0 : G(di, e) : !1
+		function Ai(e, r) {
+			return e ? r ? !0 : z(di, e) : !1
 		}
 
-		function Ai() {
+		function Oi() {
 			for (var e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : window, r = e; r && r.top !== r && !r.location.href.startsWith("http");) r = r.top;
 			return r == null ? void 0 : r.location.href
 		}
-		var Pi = Symbol(),
-			au = "Turnstile has already been rendered in this container. The render attempt was rejected.",
-			iu = "Turnstile skipped implicit render because a widget already exists in this container.",
+		var Di = Symbol(),
+			ou = "Turnstile has already been rendered in this container. The render attempt was rejected.",
+			uu = "Turnstile skipped implicit render because a widget already exists in this container.",
 			An = void 0,
-			ou = function(e) {
+			lu = function(e) {
 				return e.styleSheets.length
 			};
 
@@ -2105,34 +2105,34 @@
 			} : void 0
 		}
 
-		function Oi(e, r) {
+		function Ci(e, r) {
 			return e == null ? r : Number(e)
 		}
 
-		function uu(e) {
+		function cu(e) {
 			return e === "new" || e === "crashed_retry" || e === "failure_retry" || e === "stale_execute" || e === "auto_expire" || e === "auto_timeout" || e === "manual_refresh" || e === "api" || e === "check_delays" || e === "upgrade_reload" || e === "time_check_cached_warning_aux" || e === "js_cookies_missing_aux" || e === "redirecting_text_overrun"
 		}
 
-		function lu(e) {
+		function du(e) {
 			var r = JSON.stringify(e);
 			return JSON.parse(r)
 		}
 
-		function Ci(e) {
-			return (typeof e == "undefined" ? "undefined" : W(e)) === "object" && e !== null && "clearPendingApiJsReloadRequest" in e && typeof e.clearPendingApiJsReloadRequest == "function" && "rejectPendingApiJsReloadRequest" in e && typeof e.rejectPendingApiJsReloadRequest == "function" && "rearmTimedUpgrade" in e && typeof e.rearmTimedUpgrade == "function" && "reloadAfterUpgrade" in e && typeof e.reloadAfterUpgrade == "function"
+		function ki(e) {
+			return (typeof e == "undefined" ? "undefined" : U(e)) === "object" && e !== null && "clearPendingApiJsReloadRequest" in e && typeof e.clearPendingApiJsReloadRequest == "function" && "rejectPendingApiJsReloadRequest" in e && typeof e.rejectPendingApiJsReloadRequest == "function" && "rearmTimedUpgrade" in e && typeof e.rearmTimedUpgrade == "function" && "reloadAfterUpgrade" in e && typeof e.reloadAfterUpgrade == "function"
 		}
 
-		function ki(e) {
-			if (!((typeof e == "undefined" ? "undefined" : W(e)) !== "object" || e === null)) {
-				var r = Object.getOwnPropertyDescriptor(e, Pi),
+		function Li(e) {
+			if (!((typeof e == "undefined" ? "undefined" : U(e)) !== "object" || e === null)) {
+				var r = Object.getOwnPropertyDescriptor(e, Di),
 					t = r === void 0 ? void 0 : Reflect.get(r, "value");
-				if (Ci(t)) return t;
-				var n = lr(e, Ci);
+				if (ki(t)) return t;
+				var n = lr(e, ki);
 				if (n) return n
 			}
 		}
 
-		function cu(e) {
+		function su(e) {
 			for (var r = window.length, t = 0; t < r; t++)
 				if (e === window[t]) return !0;
 			return !1
@@ -2159,23 +2159,23 @@
 			widgetMap: new Map
 		};
 
-		function du() {
+		function fu() {
 			if (!(__c0 === void 0 || __c0.length === 0)) {
 				var e = sr(h);
-				e[cr] = !0, e[Ne] = __c0, e[Qe] = __c1 === !0
+				e[cr] = !0, e[Me] = __c0, e[Qe] = __c1 === !0
 			}
 		}
-		var zr, Ct, Lt;
+		var jr, At, Ct;
 
-		function su(e) {
+		function pu(e) {
 			var r = !0,
 				t = !1,
 				n = void 0;
 			try {
 				for (var a = h.widgetMap[Symbol.iterator](), u; !(r = (u = a.next()).done); r = !0) {
-					var l = ar(u.value, 2),
-						d = l[0],
-						f = l[1];
+					var c = ar(u.value, 2),
+						d = c[0],
+						f = c[1];
 					if (f.wrapper.parentElement === e || f.wrapper !== e && f.wrapper.contains(e) || f.shadow.contains(e)) return d
 				}
 			} catch (s) {
@@ -2190,27 +2190,27 @@
 			return null
 		}
 
-		function Tt(e) {
+		function bt(e) {
 			if (typeof e == "string") {
-				var r = Nr(e);
+				var r = Mr(e);
 				return r !== null && h.widgetMap.has(r) ? r : h.widgetMap.has(e) ? e : null
 			}
-			return su(e)
+			return pu(e)
 		}
 
-		function fu(e) {
-			return e === "implicit" ? iu : au
+		function vu(e) {
+			return e === "implicit" ? uu : ou
 		}
 
-		function Li(e, r) {
+		function Mi(e, r) {
 			return e === "explicit" && (r == null ? void 0 : r.renderSource) === "implicit"
 		}
 
 		function Pn() {
-			zr !== void 0 && (window.clearTimeout(zr), zr = void 0)
+			jr !== void 0 && (window.clearTimeout(jr), jr = void 0)
 		}
 
-		function Di() {
+		function Fi() {
 			var e = !0,
 				r = !1,
 				t = void 0;
@@ -2219,8 +2219,8 @@
 					var u = a.value;
 					if (u.chlPageData !== void 0 && u.chlPageData !== "") return !0
 				}
-			} catch (l) {
-				r = !0, t = l
+			} catch (c) {
+				r = !0, t = c
 			} finally {
 				try {
 					!e && n.return != null && n.return()
@@ -2231,16 +2231,16 @@
 			return !1
 		}
 
-		function Kr(e) {
+		function Jr(e) {
 			var r = h.widgetMap.get(e),
 				t = Q(e);
 			if (r !== void 0) {
-				var n = Fe(r, t);
+				var n = De(r, t);
 				n !== null && ve(n, {
 					apiJsMismatchReloadAttempts: h.apiJsMismatchReloadAttempts,
 					apiJsMismatchReloadCompletedCount: h.apiJsMismatchReloadCompletedCount,
 					event: "reloadApiJsRejected",
-					source: J,
+					source: K,
 					widgetId: e
 				}, r.iframeOrigin)
 			}
@@ -2250,45 +2250,45 @@
 			var e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {},
 				r = e.preserveMismatchReloadPending,
 				t = r === void 0 ? !1 : r;
-			Lt = void 0, t || (h.apiJsMismatchReloadPending = !1), Ct !== void 0 && (window.clearTimeout(Ct), Ct = void 0)
+			Ct = void 0, t || (h.apiJsMismatchReloadPending = !1), At !== void 0 && (window.clearTimeout(At), At = void 0)
 		}
 
-		function Fi() {
-			var e = Lt;
-			Dn(), e !== void 0 && Kr(e)
+		function Hi() {
+			var e = Ct;
+			Dn(), e !== void 0 && Jr(e)
 		}
 
-		function pu() {
+		function mu() {
 			return $() < h.apiJsReloadNextAllowedTsMs
 		}
 
-		function vu() {
+		function gu() {
 			var e = h.apiJsReloadBackoffMs,
 				r = Number.isFinite(e) && e > 0 ? Math.min(e, Rr) : ir,
 				t = Math.round(r * (.8 + Math.random() * .4));
 			h.apiJsReloadNextAllowedTsMs = $() + t, h.apiJsReloadBackoffMs = Math.min(r * 2, Rr)
 		}
 
-		function mu(e) {
+		function hu(e) {
 			Dn({
 				preserveMismatchReloadPending: !0
-			}), h.apiJsMismatchReloadPending = !0, Lt = e, Ct = window.setTimeout(function() {
-				Fi()
+			}), h.apiJsMismatchReloadPending = !0, Ct = e, At = window.setTimeout(function() {
+				Hi()
 			}, aa)
 		}
 
 		function Fn() {
-			Pn(), !Di() && (zr = window.setTimeout(function() {
-				zr = void 0, Vi()
+			Pn(), !Fi() && (jr = window.setTimeout(function() {
+				jr = void 0, Bi()
 			}, oa))
 		}
 
 		function On(e, r) {
-			Wi(e, r, "")
+			Ui(e, r, "")
 		}
 		var Hn = [];
 
-		function Mi() {
+		function Ni() {
 			h.isReady = !0;
 			var e = !0,
 				r = !1,
@@ -2298,8 +2298,8 @@
 					var u = a.value;
 					u()
 				}
-			} catch (l) {
-				r = !0, t = l
+			} catch (c) {
+				r = !0, t = c
 			} finally {
 				try {
 					!e && n.return != null && n.return()
@@ -2309,65 +2309,65 @@
 			}
 		}
 
-		function Ni(e, r) {
+		function Pi(e, r) {
 			e.onerror = function() {
 				wi(r, r.cbError)
 			}
 		}
 
-		function Hi(e, r) {
+		function Wi(e, r) {
 			var t, n = (t = e.params["response-field"]) !== null && t !== void 0 ? t : !0,
 				a = h.isRecaptchaCompatibilityMode,
 				u = "".concat(r, "_response"),
-				l = "".concat(r, "_g_response"),
-				d = (!n || w(document.querySelector("#".concat(u)), HTMLInputElement)) && (!a || w(document.querySelector("#".concat(l)), HTMLInputElement));
+				c = "".concat(r, "_g_response"),
+				d = (!n || R(document.querySelector("#".concat(u)), HTMLInputElement)) && (!a || R(document.querySelector("#".concat(c)), HTMLInputElement));
 			if (!(e.responseElementsBuilt && d)) {
-				if (n && !w(document.querySelector("#".concat(u)), HTMLInputElement)) {
+				if (n && !R(document.querySelector("#".concat(u)), HTMLInputElement)) {
 					var f, s = document.createElement("input");
 					s.type = "hidden", s.name = (f = e.params["response-field-name"]) !== null && f !== void 0 ? f : ta, s.id = u, e.wrapper.appendChild(s)
 				}
-				if (a && !w(document.querySelector("#".concat(l)), HTMLInputElement)) {
+				if (a && !R(document.querySelector("#".concat(c)), HTMLInputElement)) {
 					var m = document.createElement("input");
-					m.type = "hidden", m.name = na, m.id = l, e.wrapper.appendChild(m)
+					m.type = "hidden", m.name = na, m.id = c, e.wrapper.appendChild(m)
 				}
 				e.responseElementsBuilt = !0
 			}
 		}
 
-		function Wi(e, r, t) {
-			Hi(e, r);
+		function Ui(e, r, t) {
+			Wi(e, r);
 			var n = document.querySelector("#".concat(r, "_response"));
-			if (n !== null && w(n, HTMLInputElement) && (n.value = t), h.isRecaptchaCompatibilityMode) {
+			if (n !== null && R(n, HTMLInputElement) && (n.value = t), h.isRecaptchaCompatibilityMode) {
 				var a = document.querySelector("#".concat(r, "_g_response"));
-				a !== null && w(a, HTMLInputElement) && (a.value = t)
+				a !== null && R(a, HTMLInputElement) && (a.value = t)
 			}
 		}
 
-		function gu(e) {
+		function yu(e) {
 			return e.chlPageData !== void 0 && e.chlPageData !== ""
 		}
 
-		function hu(e) {
-			return !gu(e) && !pe("pac", e)
+		function _u(e) {
+			return !yu(e) && !pe("pac", e)
 		}
 
-		function xt(e, r) {
-			var t, n = (t = r.params.size) !== null && t !== void 0 ? t : ne.Normal,
+		function Et(e, r) {
+			var t, n = (t = r.params.size) !== null && t !== void 0 ? t : ae.Normal,
 				a = r.mode;
 			switch (a) {
 				case de.NonInteractive:
 				case de.Managed:
 					var u;
 					switch (e.style.display = "", e.style.opacity = "", e.style.position = "", e.style.left = "", e.style.top = "", e.style.visibility = "", e.style.pointerEvents = "", e.style.zIndex = "", e.setAttribute("tabindex", String((u = r.params.tabindex) !== null && u !== void 0 ? u : 0)), e.removeAttribute("aria-hidden"), n) {
-						case ne.Compact:
+						case ae.Compact:
 							e.style.width = "150px", e.style.height = "140px";
 							break;
-						case ne.Invisible:
-							x('Invalid value for parameter "size", expected "'.concat(ne.Compact, '", "').concat(ne.Flexible, '", or "').concat(ne.Normal, '", got "').concat(n, '"'), 2817);
-						case ne.Normal:
+						case ae.Invisible:
+							x('Invalid value for parameter "size", expected "'.concat(ae.Compact, '", "').concat(ae.Flexible, '", or "').concat(ae.Normal, '", got "').concat(n, '"'), 2817);
+						case ae.Normal:
 							e.style.width = "300px", e.style.maxWidth = "100%", e.style.height = "65px";
 							break;
-						case ne.Flexible:
+						case ae.Flexible:
 							e.style.width = "100%", e.style.maxWidth = "100vw", e.style.minWidth = "300px", e.style.height = "65px";
 							break;
 						default:
@@ -2375,7 +2375,7 @@
 					}
 					break;
 				case de.Invisible:
-					on(e, r);
+					an(e, r);
 					break;
 				default:
 					x('Invalid value for parameter "mode", expected "'.concat(de.NonInteractive, '", "').concat(de.Managed, '" or "').concat(de.Invisible, '", got "').concat(String(a), '"'), 2818)
@@ -2383,35 +2383,35 @@
 		}
 
 		function Cn(e, r) {
-			on(e, r)
+			an(e, r)
 		}
 
-		function yu(e, r) {
+		function bu(e, r) {
 			var t = r.get("turnstile_iframe_alt");
 			t !== void 0 && t !== "" && (e.title = t)
 		}
 
-		function Fe(e, r) {
+		function De(e, r) {
 			return e.shadow.querySelector("#".concat(r))
 		}
 
-		function _u(e, r) {
+		function Eu(e, r) {
 			var t, n;
 			return (t = (n = e.wrapper.parentNode) === null || n === void 0 ? void 0 : n.querySelector("#".concat(r, "-fr"))) !== null && t !== void 0 ? t : null
 		}
 
-		function bu(e) {
+		function Tu(e) {
 			var r, t;
 			return ((t = e.feedbackPopup) === null || t === void 0 ? void 0 : t.closed) === !0 ? (e.feedbackPopup = void 0, e.feedbackPopupOrigin = void 0, null) : (r = e.feedbackPopup) !== null && r !== void 0 ? r : null
 		}
 
-		function kt(e, r) {
-			var t, n, a = (t = (n = _u(e, r)) === null || n === void 0 ? void 0 : n.contentWindow) !== null && t !== void 0 ? t : null;
+		function Ot(e, r) {
+			var t, n, a = (t = (n = Eu(e, r)) === null || n === void 0 ? void 0 : n.contentWindow) !== null && t !== void 0 ? t : null;
 			if (a !== null) return {
 				targetOrigin: e.feedbackIframeOrigin,
 				targetWindow: a
 			};
-			var u = bu(e);
+			var u = Tu(e);
 			return {
 				targetOrigin: u === null ? void 0 : e.feedbackPopupOrigin,
 				targetWindow: u
@@ -2422,23 +2422,23 @@
 			return typeof e == "string" ? e.slice(0, 8192) : void 0
 		}
 
-		function Eu(e) {
-			if ((typeof e == "undefined" ? "undefined" : W(e)) !== "object" || e === null) return !1;
-			var r = e;
-			return r.source === J && typeof r.event == "string" && typeof r.widgetId == "string"
-		}
-
-		function Tu(e) {
-			return e.isTrusted && Eu(e.data)
-		}
-
 		function xu(e) {
-			return Ri(e.origin, !1)
+			if ((typeof e == "undefined" ? "undefined" : U(e)) !== "object" || e === null) return !1;
+			var r = e;
+			return r.source === K && typeof r.event == "string" && typeof r.widgetId == "string"
 		}
 
-		function Su(e, r, t) {
-			var n, a, u = (n = (a = Fe(r, t)) === null || a === void 0 ? void 0 : a.contentWindow) !== null && n !== void 0 ? n : null,
-				l = kt(r, t).targetWindow,
+		function Su(e) {
+			return e.isTrusted && xu(e.data)
+		}
+
+		function Iu(e) {
+			return Ai(e.origin, !1)
+		}
+
+		function Ru(e, r, t) {
+			var n, a, u = (n = (a = De(r, t)) === null || a === void 0 ? void 0 : a.contentWindow) !== null && n !== void 0 ? n : null,
+				c = Ot(r, t).targetWindow,
 				d = function(T) {
 					return T !== null && e.source === T
 				},
@@ -2447,9 +2447,9 @@
 				case "feedbackActivity":
 				case "requestFeedbackData":
 				case "closeFeedbackReportIframe":
-					return d(l);
+					return d(c);
 				case "refreshRequest":
-					return d(u) || e.data.reason === "feedback_refresh" && d(l);
+					return d(u) || e.data.reason === "feedback_refresh" && d(c);
 				case "complete":
 				case "fail":
 				case "feedbackInit":
@@ -2478,25 +2478,25 @@
 		}
 
 		function Ln() {
-			return Ai(window)
+			return Oi(window)
 		}
 
-		function St(e, r, t) {
-			return e === null ? r : Ii(e) ? e === "true" : (R(t(e)), r)
+		function Tt(e, r, t) {
+			return e === null ? r : Ri(e) ? e === "true" : (w(t(e)), r)
 		}
 
-		function Iu() {
+		function wu() {
 			try {
-				var e = Pr();
+				var e = Nr();
 				if (!e) return;
 				var r = e.src,
 					t = !0,
 					n = !1,
 					a = void 0;
 				try {
-					for (var u = performance.getEntriesByType("resource")[Symbol.iterator](), l; !(t = (l = u.next()).done); t = !0) {
-						var d = l.value;
-						if (w(d, PerformanceResourceTiming) && d.name.includes(r)) return d
+					for (var u = performance.getEntriesByType("resource")[Symbol.iterator](), c; !(t = (c = u.next()).done); t = !0) {
+						var d = c.value;
+						if (R(d, PerformanceResourceTiming) && d.name.includes(r)) return d
 					}
 				} catch (f) {
 					n = !0, a = f
@@ -2511,52 +2511,52 @@
 				return
 			}
 		}
-		var Ui = (function() {
-				var e = Iu(),
+		var Vi = (function() {
+				var e = wu(),
 					r = new WeakMap,
 					t = new WeakMap,
 					n = new WeakSet,
 					a = new WeakSet;
 
-				function u(c) {
+				function u(l) {
 					var i;
-					(i = t.get(c)) === null || i === void 0 || i(), t.delete(c)
+					(i = t.get(l)) === null || i === void 0 || i(), t.delete(l)
 				}
 
-				function l(c) {
-					var i = r.get(c);
-					if (!(!n.has(c) || !a.has(c) || i === void 0 || c.autoFeedbackSent === !0 || pe("feedback-report-auto-submit", c))) {
-						var v = pi(c, i.feedbackOrigin, i.rayId, c.frMd, h.scriptUrlParsed);
-						v && (c.autoFeedbackSent = !0, u(c), n.delete(c), r.delete(c), a.delete(c))
+				function c(l) {
+					var i = r.get(l);
+					if (!(!n.has(l) || !a.has(l) || i === void 0 || l.autoFeedbackSent === !0 || pe("feedback-report-auto-submit", l))) {
+						var p = pi(l, i.feedbackOrigin, i.rayId, l.frMd, h.scriptUrlParsed);
+						p && (l.autoFeedbackSent = !0, u(l), n.delete(l), r.delete(l), a.delete(l))
 					}
 				}
 
-				function d(c) {
-					if (u(c), !(r.get(c) === void 0 || c.autoFeedbackSent === !0)) {
+				function d(l) {
+					if (u(l), !(r.get(l) === void 0 || l.autoFeedbackSent === !0)) {
 						var i = function(y) {
-							y.isTrusted && (n.add(c), l(c))
+							y.isTrusted && (n.add(l), c(l))
 						};
-						window.addEventListener("keydown", i, !0), window.addEventListener("mousemove", i, !0), window.addEventListener("touchstart", i, !0), t.set(c, function() {
+						window.addEventListener("keydown", i, !0), window.addEventListener("mousemove", i, !0), window.addEventListener("touchstart", i, !0), t.set(l, function() {
 							window.removeEventListener("keydown", i, !0), window.removeEventListener("mousemove", i, !0), window.removeEventListener("touchstart", i, !0)
 						})
 					}
 				}
 
-				function f(c, i, v, y, p, o) {
+				function f(l, i, p, y, v, o) {
 					return jn(function() {
-						var g, L, b, N, F, z, q, me, We, se, le, ge;
+						var g, L, b, M, H, j, J, me, He, se, le, ge;
 						return $n(this, function(fe) {
 							switch (fe.label) {
 								case 0:
-									if (L = function(Z, we) {
-											var ee = h.widgetMap.get(i);
-											ee !== c || ee.isComplete || ee.isResetting || ee.response !== y || (!Z && we !== void 0 && we !== "" && R(we), S(ee, v, Z))
-										}, b = c.params.sitekey, N = Ln(), N === void 0 || N === "") return R("Cannot determine Turnstile's embedded location, aborting clearance redemption."), S(c, v, !1), [2];
-									F = Hr(c, "g"), z = F === void 0 ? "" : "h/".concat(encodeURIComponent(F), "/"), q = new URL(N), me = "https", We = "", se = "".concat(me, "://").concat(q.host, "/cdn-cgi/challenge-platform/").concat(z, "c/").concat(o).concat(We), fe.label = 1;
+									if (L = function(ee, Ie) {
+											var re = h.widgetMap.get(i);
+											re !== l || re.isComplete || re.isResetting || re.response !== y || (!ee && Ie !== void 0 && Ie !== "" && w(Ie), _(re, p, ee))
+										}, b = l.params.sitekey, M = Ln(), M === void 0 || M === "") return w("Cannot determine Turnstile's embedded location, aborting clearance redemption."), _(l, p, !1), [2];
+									H = Fr(l, "b"), j = H === void 0 ? "" : "h/".concat(encodeURIComponent(H), "/"), J = new URL(M), me = "https", He = "", se = "".concat(me, "://").concat(J.host, "/cdn-cgi/challenge-platform/").concat(j, "c/").concat(o).concat(He), fe.label = 1;
 								case 1:
 									return fe.trys.push([1, 3, , 4]), [4, fetch(se, {
 										body: JSON.stringify({
-											secondaryToken: p,
+											secondaryToken: v,
 											sitekey: b
 										}),
 										headers: {
@@ -2576,100 +2576,112 @@
 					})()
 				}
 
-				function s(c, i, v) {
-					if (c.params.retry === it.Auto || v) {
+				function s(l, i, p) {
+					if (l.params.retry === nt.Auto || p) {
 						var y;
-						if (c.feedbackOpen) {
-							c.pendingRetry = {
-								crashed: v
+						if (l.feedbackOpen) {
+							l.pendingRetry = {
+								crashed: p
 							};
 							return
 						}
-						var p = v ? 0 : 1e3 * 2 + ((y = c.params["retry-interval"]) !== null && y !== void 0 ? y : 0);
-						c.retryTimeout = window.setTimeout(function() {
-							var o = v ? ae.CrashedRetry : ae.FailureRetry;
-							H(o, i)
-						}, p)
+						var v = p ? 0 : 1e3 * 2 + ((y = l.params["retry-interval"]) !== null && y !== void 0 ? y : 0);
+						l.retryTimeout = window.setTimeout(function() {
+							var o = p ? ie.CrashedRetry : ie.FailureRetry;
+							W(o, i)
+						}, v)
 					}
 				}
 
-				function m(c, i, v) {
-					return c.params.execution === Or.Render ? !0 : (i === ae.CrashedRetry || i === ae.FailureRetry || i === ae.CheckDelays || i === ae.UpgradeReload) && c.params.execution === Or.Execute && v
+				function m(l, i, p) {
+					return l.params.execution === Ar.Render ? !0 : (i === ie.CrashedRetry || i === ie.FailureRetry || i === ie.CheckDelays || i === ie.UpgradeReload) && l.params.execution === Ar.Execute && p
 				}
 
-				function T(c, i, v) {
-					if (c.feedbackOpen && (c.feedbackOpen = !1, u(c), n.delete(c), r.delete(c), a.delete(c), c.feedbackPopupCloseCheck !== void 0 && (window.clearInterval(c.feedbackPopupCloseCheck), c.feedbackPopupCloseCheck = void 0), mi(), window.postMessage({
-							event: "feedbackClose",
-							source: J,
-							widgetId: v
-						}, "*"), c.pendingRetry)) {
-						var y = c.pendingRetry.crashed;
-						c.pendingRetry = void 0, s(c, i, y)
+				function T(l, i) {
+					var p = l.params._fbCb;
+					typeof p == "function" ? p(l.feedbackOpen) : window.postMessage({
+						event: l.feedbackOpen ? "feedbackOpen" : "feedbackClose",
+						source: K,
+						widgetId: i
+					}, "*")
+				}
+
+				function I(l, i, p) {
+					if (l.feedbackOpen) {
+						if (l.feedbackOpen = !1, u(l), n.delete(l), r.delete(l), a.delete(l), l.feedbackPopupCloseCheck !== void 0 && (window.clearInterval(l.feedbackPopupCloseCheck), l.feedbackPopupCloseCheck = void 0), mi(), l.pendingRetry) {
+							var y = l.pendingRetry.crashed;
+							l.pendingRetry = void 0, s(l, i, y)
+						}
+						T(l, p)
 					}
 				}
 
-				function S(c, i, v) {
+				function A(l, i, p) {
+					_i(i), dn(l), I(l, i, p)
+				}
+
+				function _(l, i, p) {
 					var y;
-					c.response === void 0 && x("[Internal Error] Widget was completed but no response was given", 1362), c.isExecuting = !1, c.isComplete = !0, Wi(c, i, c.response), (y = c.cbSuccess) === null || y === void 0 || y.call(c, c.response, v)
+					l.response === void 0 && x("[Internal Error] Widget was completed but no response was given", 1362), l.isExecuting = !1, l.isComplete = !0, Ui(l, i, l.response), (y = l.cbSuccess) === null || y === void 0 || y.call(l, l.response, p)
 				}
 
-				function O(c) {
-					if (!c) return [];
-					for (var i = c.attributes, v = i.length, y = new Array(v), p = 0; p < v; p++) y[p] = i[p].name;
+				function O(l) {
+					if (!l) return [];
+					for (var i = l.attributes, p = i.length, y = new Array(p), v = 0; v < p; v++) y[v] = i[v].name;
 					return y
 				}
 
-				function _() {
-					for (var c = {}, i = [], v = document.querySelectorAll("*"), y = 0; y < v.length && i.length < 50; y++) {
-						var p = v[y].tagName.toLowerCase();
-						p.includes("-") && !c[p] && (c[p] = !0, i.push(p))
+				function P() {
+					for (var l = {}, i = [], p = document.querySelectorAll("*"), y = 0; y < p.length && i.length < 50; y++) {
+						var v = p[y].tagName.toLowerCase();
+						v.includes("-") && !l[v] && (l[v] = !0, i.push(v))
 					}
 					return i
 				}
 
-				function A(c, i, v) {
-					if (c.rcV = i, 0) var y
+				function S(l, i, p) {
+					if (l.rcV = i, 0) var y
 				}
-				var P = function(i) {
-						var v = Reflect.get(i, "source");
-						if (v === J) {
+				var k = function(i) {
+						var p = Reflect.get(i, "source");
+						if (p === K) {
 							var y = Reflect.get(i, "widgetId");
 							if (!(typeof y != "string" || y === "" || !h.widgetMap.has(y))) {
-								var p = Q(y),
+								var v = Q(y),
 									o = h.widgetMap.get(y);
 								if (o !== void 0) switch (i.event) {
 									case "init": {
-										o.widgetInitStartTimeTsMs = $(), o.kills = i.kills, vt(o) && (o.gcs.length = 0);
-										var g = Fe(o, p);
-										g || x("Cannot initialize Widget, Element not found (#".concat(p, ")."), 3074), o.mode = i.mode, o.nextRcV = i.nextRcV, o.mode === de.Invisible && o.params["refresh-expired"] === or.Manual && R("refresh-expired=manual is impossible in invisible mode, consider using '".concat(or.Auto, "' or '").concat(or.Never, ".'")), o.mode !== de.Managed && o.params["refresh-timeout"] !== Ar.Auto && R("setting refresh-timeout has no effect on an invisible/non-interactive widget and will be ignored."), o.params.appearance === oe.Always || o.isExecuting && o.params.appearance === oe.Execute ? xt(g, o) : Cn(g, o), li(o, g);
-										var L = Fe(o, p);
+										o.widgetInitStartTimeTsMs = $(), o.kills = i.kills, ft(o) && (o.gcs.length = 0);
+										var g = De(o, v);
+										g || x("Cannot initialize Widget, Element not found (#".concat(v, ")."), 3074), o.mode = i.mode, o.nextRcV = i.nextRcV, o.mode === de.Invisible && o.params["refresh-expired"] === or.Manual && w("refresh-expired=manual is impossible in invisible mode, consider using '".concat(or.Auto, "' or '").concat(or.Never, ".'")), o.mode !== de.Managed && o.params["refresh-timeout"] !== wr.Auto && w("setting refresh-timeout has no effect on an invisible/non-interactive widget and will be ignored."), o.params.appearance === oe.Always || o.isExecuting && o.params.appearance === oe.Execute ? Et(g, o) : Cn(g, o), li(o, g);
+										var L = De(o, v);
 										L || x("Received state for an unknown widget: ".concat(i.widgetId), 3078), ve(L, {
 											event: "init",
-											source: J,
+											source: K,
 											widgetId: i.widgetId
 										}, o.iframeOrigin);
 										break
 									}
 									case "translationInit": {
-										var b = o.shadow.querySelector("#".concat(p));
-										w(b, HTMLElement) || x("Cannot initialize Widget, Element not found (#".concat(p, ")."), 3074);
-										var N = new Map;
-										o.displayLanguage = i.displayLanguage, o.displayRtl = i.displayRtl, Object.keys(i.translationData).forEach(function(Ue) {
-											N.set(Ue, i.translationData[Ue])
-										}), yu(b, N);
+										var b = o.shadow.querySelector("#".concat(v));
+										R(b, HTMLElement) || x("Cannot initialize Widget, Element not found (#".concat(v, ")."), 3074);
+										var M = new Map;
+										o.displayLanguage = i.displayLanguage, o.displayRtl = i.displayRtl, Object.keys(i.translationData).forEach(function(We) {
+											M.set(We, i.translationData[We])
+										}), bu(b, M);
 										break
 									}
 									case "languageUnsupported": {
-										R("Language ".concat(o.params.language, " is not supported, falling back to: ").concat(i.fallback, ".")), o.displayLanguage = i.fallback;
+										w("Language ".concat(o.params.language, " is not supported, falling back to: ").concat(i.fallback, ".")), o.displayLanguage = i.fallback;
 										break
 									}
 									case "reject": {
-										var F = o.shadow.querySelector("#".concat(p));
-										o.isExecuting = !1, w(F, HTMLElement) || x("Cannot initialize Widget, Element not found (#".concat(p, ")."), 3075);
-										var z = Reflect.get(i, "reason");
-										if (z === "unsupported_browser") {
-											var q;
-											(q = o.cbUnsupported) === null || q === void 0 || q.call(o)
+										var H = o.shadow.querySelector("#".concat(v));
+										o.isExecuting = !1, R(H, HTMLElement) || x("Cannot initialize Widget, Element not found (#".concat(v, ")."), 3075);
+										var j = Reflect.get(i, "reason");
+										if (j === "unsupported_browser") {
+											var J;
+											(J = o.cbUnsupported) === null || J === void 0 || J.call(o)
 										}
 										break
 									}
@@ -2686,95 +2698,91 @@
 										break
 									}
 									case "complete": {
-										if (A(o, Le, i.widgetId), o.response = i.token, i.aC !== void 0 && i.aC !== "") {
+										if (S(o, ke, i.widgetId), o.response = i.token, i.aC !== void 0 && i.aC !== "") {
 											var me;
 											(me = o.assetCtxCallback) === null || me === void 0 || me.call(o, i.aC)
 										}
 										if (i.scs !== void 0 && i.scs !== "" && !pe("scs", o) && (o.scs = i.scs, o.params["session-continuity-persist"] === !0 && !pe("scs_persist", o))) {
-											var We = o.params.sitekey;
-											if (We !== null && We !== "") {
-												var se = "".concat(Ht).concat(We);
+											var He = o.params.sitekey;
+											if (He !== null && He !== "") {
+												var se = "".concat(Ft).concat(He);
 												try {
 													localStorage.setItem(se, i.scs)
-												} catch (Ue) {}
+												} catch (We) {}
 											}
 										}
-										i.sToken !== void 0 && i.sToken !== "" ? f(o, i.widgetId, p, i.token, i.sToken, i.chlId) : S(o, p, !1);
+										i.sToken !== void 0 && i.sToken !== "" ? f(o, i.widgetId, v, i.token, i.sToken, i.chlId) : _(o, v, !1);
 										break
 									}
 									case "fail": {
 										var le = Reflect.get(i, "rcV");
-										if (typeof le == "string" && le !== "" && A(o, le, y), i.cfChlOut !== void 0 && i.cfChlOut !== "" && (o.cfChlOut = i.cfChlOut), i.cfChlOutS !== void 0 && i.cfChlOutS !== "" && (o.cfChlOutS = i.cfChlOutS), o.xhrError = kn(i.xhrError), i.code !== void 0 && i.code !== 0 && (o.errorCode = i.code), i.aC !== void 0 && i.aC !== "") {
+										if (typeof le == "string" && le !== "" && S(o, le, y), i.cfChlOut !== void 0 && i.cfChlOut !== "" && (o.cfChlOut = i.cfChlOut), i.cfChlOutS !== void 0 && i.cfChlOutS !== "" && (o.cfChlOutS = i.cfChlOutS), o.xhrError = kn(i.xhrError), i.code !== void 0 && i.code !== 0 && (o.errorCode = i.code), i.aC !== void 0 && i.aC !== "") {
 											var ge;
 											(ge = o.assetCtxCallback) === null || ge === void 0 || ge.call(o, i.aC)
 										}
-										o.isExecuting = !1, o.isFailed = !0, o.isInitialized = !0, i.frMd !== void 0 && i.frMd !== "" && (o.frMd = i.frMd), On(o, p);
+										o.isExecuting = !1, o.isFailed = !0, o.isInitialized = !0, i.frMd !== void 0 && i.frMd !== "" && (o.frMd = i.frMd), On(o, v);
 										var fe = o.cbError,
-											Ie = i.code === rt || i.code === tt,
-											Z = i.code !== ca;
-										if (Ie) {
-											var we = Fe(o, p);
-											we && ve(we, {
+											Se = i.code === Zr || i.code === et,
+											ee = i.code !== ca;
+										if (Se) {
+											var Ie = De(o, v);
+											Ie && ve(Ie, {
 												event: "forceFail",
-												source: J,
+												source: K,
 												widgetId: i.widgetId
 											}, o.iframeOrigin)
 										}
 										if (fe !== void 0) {
-											var ee;
-											fe(String((ee = i.code) !== null && ee !== void 0 ? ee : sa)) === !0 ? Z && o.params.retry === it.Auto && !o.isResetting && s(o, p, Ie) : (i.code !== void 0 && i.code !== 0 && R("Error: ".concat(i.code, ".")), Z && s(o, p, Ie))
-										} else i.code !== void 0 && i.code !== 0 ? (Z && s(o, p, Ie), x("Error: ".concat(i.code), 3076)) : s(o, p, !1);
+											var re;
+											fe(String((re = i.code) !== null && re !== void 0 ? re : sa)) === !0 ? ee && o.params.retry === nt.Auto && !o.isResetting && s(o, v, Se) : (i.code !== void 0 && i.code !== 0 && w("Error: ".concat(i.code, ".")), ee && s(o, v, Se))
+										} else i.code !== void 0 && i.code !== 0 ? (ee && s(o, v, Se), x("Error: ".concat(i.code), 3076)) : s(o, v, !1);
 										break
 									}
 									case "feedbackInit": {
 										i.cfChlOut !== void 0 && i.cfChlOut !== "" && (o.cfChlOut = i.cfChlOut, o.xhrError = void 0), i.cfChlOutS !== void 0 && i.cfChlOutS !== "" && (o.cfChlOutS = i.cfChlOutS);
 										var ye = kn(i.xhrError);
 										ye !== void 0 && (o.xhrError = ye);
-										var Gr = kt(o, p).targetWindow;
-										if (Gr) {
-											R("A feedback report form is already opened for this widget.");
+										var Kr = Ot(o, v).targetWindow;
+										if (Kr) {
+											w("A feedback report form is already opened for this widget.");
 											return
 										}
-										if (o.autoFeedbackSent !== !0 && !pe("feedback-report-auto-submit", o) ? r.set(o, {
+										if (o.feedbackOpen && A(o, v, i.widgetId), sn(v, o, i.feedbackOrigin, h.scriptUrlParsed, function() {
+												I(o, v, i.widgetId)
+											}), o.autoFeedbackSent !== !0 && !pe("feedback-report-auto-submit", o) ? r.set(o, {
 												feedbackOrigin: i.feedbackOrigin,
 												rayId: i.rayId
 											}) : r.delete(o), o.feedbackOpen = !0, o.retryTimeout !== void 0) {
-											var yr, E;
-											clearTimeout(o.retryTimeout), o.retryTimeout = void 0, (E = (yr = o).pendingRetry) !== null && E !== void 0 || (yr.pendingRetry = {
+											var hr, E;
+											clearTimeout(o.retryTimeout), o.retryTimeout = void 0, (E = (hr = o).pendingRetry) !== null && E !== void 0 || (hr.pendingRetry = {
 												crashed: !1
 											})
 										}
-										vi(), window.postMessage({
-											event: "feedbackOpen",
-											source: J,
-											widgetId: i.widgetId
-										}, "*"), sn(p, o, i.feedbackOrigin, h.scriptUrlParsed, function() {
-											T(o, p, i.widgetId)
-										});
+										vi(), T(o, i.widgetId);
 										break
 									}
 									case "feedbackActivity": {
-										n.add(o), l(o);
+										n.add(o), c(o);
 										break
 									}
 									case "requestFeedbackData": {
 										a.add(o), d(o);
-										var rr = Fe(o, p);
-										w(rr, HTMLElement) || x("Received state for an unknown widget: #".concat(p, " / ").concat(i.widgetId), 3078), ve(rr, {
+										var rr = De(o, v);
+										R(rr, HTMLElement) || x("Received state for an unknown widget: #".concat(v, " / ").concat(i.widgetId), 3078), ve(rr, {
 											event: "requestTurnstileResults",
-											source: J,
+											source: K,
 											widgetId: i.widgetId
-										}, o.iframeOrigin), l(o);
+										}, o.iframeOrigin), c(o);
 										break
 									}
 									case "turnstileResults": {
-										var Ge, _r, _e, Xr = kt(o, p),
-											Mt = Xr.targetOrigin,
-											Yr = Xr.targetWindow;
-										if (!Yr) break;
-										Zt(Yr, {
+										var Ge, yr, _e, zr = Ot(o, v),
+											Lt = zr.targetOrigin,
+											Gr = zr.targetWindow;
+										if (!Gr) break;
+										$t(Gr, {
 											cfChlOut: (Ge = o.cfChlOut) !== null && Ge !== void 0 ? Ge : i.cfChlOut,
-											cfChlOutS: (_r = o.cfChlOutS) !== null && _r !== void 0 ? _r : i.cfChlOutS,
+											cfChlOutS: (yr = o.cfChlOutS) !== null && yr !== void 0 ? yr : i.cfChlOutS,
 											errorCode: o.errorCode,
 											event: "feedbackData",
 											frMd: (_e = o.frMd) !== null && _e !== void 0 ? _e : i.frMd,
@@ -2782,58 +2790,58 @@
 											rayId: i.rayId,
 											rcV: i.rcV,
 											sitekey: i.sitekey,
-											source: J,
+											source: K,
 											widgetId: i.widgetId,
 											xhrError: o.cfChlOut === void 0 ? kn(i.xhrError) : o.xhrError
-										}, Mt);
+										}, Lt);
 										break
 									}
 									case "closeFeedbackReportIframe": {
-										var Nt = kt(o, p).targetWindow;
-										Nt || x("Received state for an unknown widget: ".concat(i.widgetId), 3078), qr("".concat(p, "-fr")), mr(o), T(o, p, i.widgetId);
+										var Mt = Ot(o, v).targetWindow;
+										Mt || x("Received state for an unknown widget: ".concat(i.widgetId), 3078), A(o, v, i.widgetId);
 										break
 									}
 									case "tokenExpired": {
-										var br, Pt = i.token;
-										o.isExpired = !0, (br = o.cbExpired) === null || br === void 0 || br.call(o, Pt), o.params["refresh-expired"] === or.Auto && !o.isResetting && H(ae.AutoExpire, p);
+										var _r, Nt = i.token;
+										o.isExpired = !0, (_r = o.cbExpired) === null || _r === void 0 || _r.call(o, Nt), o.params["refresh-expired"] === or.Auto && !o.isResetting && W(ie.AutoExpire, v);
 										break
 									}
 									case "interactiveTimeout": {
-										A(o, Le, i.widgetId), On(o, p);
-										var Qr = o.cbTimeout;
-										if (Qr ? Qr() : o.params["refresh-timeout"] === Ar.Never && !o.isResetting && R("The widget encountered an interactive timeout and is set to never refresh. Consider defining a timeout handler and resetting the widget upon timeout as solving a widget in a timed-out state is going to fail."), o.params["refresh-timeout"] === Ar.Auto && !o.isResetting) {
+										S(o, ke, i.widgetId), On(o, v);
+										var Xr = o.cbTimeout;
+										if (Xr ? Xr() : o.params["refresh-timeout"] === wr.Never && !o.isResetting && w("The widget encountered an interactive timeout and is set to never refresh. Consider defining a timeout handler and resetting the widget upon timeout as solving a widget in a timed-out state is going to fail."), o.params["refresh-timeout"] === wr.Auto && !o.isResetting) {
 											var Re = o.cbAfterInteractive;
-											Re == null || Re(), H(ae.AutoTimeout, p)
+											Re == null || Re(), W(ie.AutoTimeout, v)
 										}
 										break
 									}
 									case "refreshRequest": {
-										A(o, Le, i.widgetId), qr(p), mr(o), H(ae.ManualRefresh, p);
+										S(o, ke, i.widgetId), A(o, v, i.widgetId), W(ie.ManualRefresh, v);
 										break
 									}
 									case "reloadRequest": {
-										A(o, i.nextRcV, i.widgetId), H(uu(i.trigger) ? i.trigger : ae.Api, p);
+										S(o, i.nextRcV, i.widgetId), W(cu(i.trigger) ? i.trigger : ie.Api, v);
 										break
 									}
 									case "reloadApiJsRequest": {
 										if (pe("reload", o)) {
-											Kr(i.widgetId);
+											Jr(i.widgetId);
 											break
 										}
-										if (Lt !== void 0) {
-											Kr(i.widgetId);
+										if (Ct !== void 0) {
+											Jr(i.widgetId);
 											break
 										}
-										if (pu()) {
-											Kr(i.widgetId);
+										if (mu()) {
+											Jr(i.widgetId);
 											break
 										}
-										Vi() ? (h.apiJsMismatchReloadAttempts++, vu(), mu(i.widgetId)) : Kr(i.widgetId);
+										Bi() ? (h.apiJsMismatchReloadAttempts++, gu(), hu(i.widgetId)) : Jr(i.widgetId);
 										break
 									}
 									case "interactiveBegin": {
-										var Ae, ce = o.shadow.querySelector("#".concat(p));
-										w(ce, HTMLElement) || x("Cannot layout widget, Element not found (#".concat(p, ")."), 3076), (Ae = o.cbBeforeInteractive) === null || Ae === void 0 || Ae.call(o), o.params.appearance === oe.InteractionOnly && xt(ce, o);
+										var we, ce = o.shadow.querySelector("#".concat(v));
+										R(ce, HTMLElement) || x("Cannot layout widget, Element not found (#".concat(v, ")."), 3076), (we = o.cbBeforeInteractive) === null || we === void 0 || we.call(o), o.params.appearance === oe.InteractionOnly && Et(ce, o);
 										break
 									}
 									case "interactiveEnd": {
@@ -2847,35 +2855,35 @@
 									}
 									case "requestExtraParams": {
 										o.widgetParamsStartTimeTsMs = $();
-										var Xe = Fe(o, p);
+										var Xe = De(o, v);
 										Xe || x("Received state for an unknown widget: ".concat(i.widgetId), 3078), o.isResetting = !1;
-										var $r = {},
+										var Yr = {},
 											nr = $(),
 											Y = ui(o, Xe),
-											Oe = hu(o) ? Ia(o.wrapper) : void 0,
-											Er = [_(), O(document.body.parentElement), document.referrer, Ea(o.wrapper), window.self !== window.top, window.location.href, document.querySelectorAll("meta").length, Oe == null ? void 0 : Oe.pac, Oe == null ? void 0 : Oe.pad, Oa(document, fa, pa, An), document.scripts.length, _t(o).shadowRoot === null, ou(document, An), "".concat(document.title.length, "|").concat(Qt(document.title)), Aa(document, An), Y.appearance, Y.expectedHidden, Y.hostParent, Y.expectedHiddenReason, Y.isExecuting, Y.mode, Y.mount, Y.reasons, Y.unexpectedHidden, Y.viewport.height, Y.viewport.visibilityState, Y.viewport.width, ba(o.wrapper), _a(o.wrapper).slice(0, va), window.innerWidth],
+											Ae = _u(o) ? Ia(o.wrapper) : void 0,
+											br = [P(), O(document.body.parentElement), document.referrer, Ea(o.wrapper), window.self !== window.top, window.location.href, document.querySelectorAll("meta").length, Ae == null ? void 0 : Ae.pac, Ae == null ? void 0 : Ae.pad, Oa(document, fa, pa, An), document.scripts.length, ht(o).shadowRoot === null, lu(document, An), "".concat(document.title.length, "|").concat(Yt(document.title)), Aa(document, An), Y.appearance, Y.expectedHidden, Y.hostParent, Y.expectedHiddenReason, Y.isExecuting, Y.mode, Y.mount, Y.reasons, Y.unexpectedHidden, Y.viewport.height, Y.viewport.visibilityState, Y.viewport.width, ba(o.wrapper), _a(o.wrapper).slice(0, va), window.innerWidth],
 											he = o.scs;
 										if ((he === void 0 || he === "") && o.params["session-continuity-persist"] === !0 && !pe("scs_persist", o)) {
-											var Tr = o.params.sitekey;
-											if (Tr !== null && Tr !== "") {
-												var xr = "".concat(Ht).concat(Tr);
+											var Er = o.params.sitekey;
+											if (Er !== null && Er !== "") {
+												var Tr = "".concat(Ft).concat(Er);
 												try {
-													var Ce;
-													he = (Ce = localStorage.getItem(xr)) !== null && Ce !== void 0 ? Ce : void 0
-												} catch (Ue) {}
+													var Oe;
+													he = (Oe = localStorage.getItem(Tr)) !== null && Oe !== void 0 ? Oe : void 0
+												} catch (We) {}
 											}
 										}
-										he !== void 0 && he !== "" && he.length > ma && (he = void 0), ve(Xe, ke({
+										he !== void 0 && he !== "" && he.length > ma && (he = void 0), ve(Xe, Ce({
 											action: o.action,
 											apiJsMismatchReloadAttempts: h.apiJsMismatchReloadAttempts,
 											apiJsMismatchReloadCompletedCount: h.apiJsMismatchReloadCompletedCount,
-											apiJsResourceTiming: e === void 0 ? void 0 : lu(e),
+											apiJsResourceTiming: e === void 0 ? void 0 : du(e),
 											appearance: o.params.appearance,
 											au: h.scriptUrl,
 											cData: o.cData,
-											ch: "2ce35964cc79",
+											ch: "9bc446e81c12",
 											chlPageData: o.chlPageData,
-											cs: Vr(o),
+											cs: Ur(o),
 											event: "extraParams",
 											execution: o.params.execution,
 											"expiry-interval": o.params["expiry-interval"],
@@ -2886,7 +2894,7 @@
 											retry: o.params.retry,
 											"retry-interval": o.params["retry-interval"],
 											scs: he,
-											source: J,
+											source: K,
 											timeExtraParamsMs: $() - o.widgetRenderStartTimeTsMs,
 											timeInitMs: o.widgetInitStartTimeTsMs - o.widgetRenderEndTimeTsMs,
 											timeLoadInitMs: $() - h.turnstileLoadInitTimeTsMs,
@@ -2896,9 +2904,9 @@
 											upgradeAttempts: h.upgradeAttempts,
 											upgradeCompletedCount: h.upgradeCompletedCount,
 											url: Ln(),
-											wPr: Er,
+											wPr: br,
 											widgetId: i.widgetId
-										}, $r), o.iframeOrigin), j(o, i.widgetId, Xe), o.isInitialized = !0;
+										}, Yr), o.iframeOrigin), C(o, i.widgetId, Xe), o.isInitialized = !0;
 										break
 									}
 									default:
@@ -2907,438 +2915,438 @@
 							}
 						}
 					},
-					I = function(i) {
-						if (Tu(i)) {
-							var v = i.data;
-							if (!xu(i)) {
-								R("Ignored message from wrong origin: ".concat(i.origin, "."));
+					N = function(i) {
+						if (Su(i)) {
+							var p = i.data;
+							if (!Iu(i)) {
+								w("Ignored message from wrong origin: ".concat(i.origin, "."));
 								return
 							}
-							if (!(v.widgetId === "" || !h.widgetMap.has(v.widgetId))) {
-								var y = Q(v.widgetId),
-									p = h.widgetMap.get(v.widgetId);
-								if (p !== void 0) {
-									if (!Su(i, p, y)) {
-										R("Ignored message from unexpected source for event: ".concat(v.event, "."));
+							if (!(p.widgetId === "" || !h.widgetMap.has(p.widgetId))) {
+								var y = Q(p.widgetId),
+									v = h.widgetMap.get(p.widgetId);
+								if (v !== void 0) {
+									if (!Ru(i, v, y)) {
+										w("Ignored message from unexpected source for event: ".concat(p.event, "."));
 										return
 									}
-									P(v)
+									k(p)
 								}
 							}
 						}
 					};
-				h.msgHandler = I, h.internalMsgHandler = P, window.addEventListener("message", I);
+				h.msgHandler = N, h.internalMsgHandler = k, window.addEventListener("message", N);
 
-				function M() {
-					var c = "abcdefghijklmnopqrstuvwxyz0123456789",
-						i = c.length,
-						v;
+				function G() {
+					var l = "abcdefghijklmnopqrstuvwxyz0123456789",
+						i = l.length,
+						p;
 					do {
-						v = "";
-						for (var y = 0; y < 5; y++) v += c.charAt(Math.floor(Math.random() * i))
-					} while (h.widgetMap.has(v));
-					return v
+						p = "";
+						for (var y = 0; y < 5; y++) p += l.charAt(Math.floor(Math.random() * i))
+					} while (h.widgetMap.has(p));
+					return p
 				}
 
-				function C(c) {
+				function F(l) {
 					var i;
-					if (typeof c == "string") {
-						var v = Tt(c);
-						if (v !== null) return v;
+					if (typeof l == "string") {
+						var p = bt(l);
+						if (p !== null) return p;
 						try {
-							var y = document.querySelector(c);
-							return y === null ? null : C(y)
+							var y = document.querySelector(l);
+							return y === null ? null : F(y)
 						} catch (o) {
 							return null
 						}
 					}
-					if (w(c, Element)) return Tt(c);
-					var p = !!c;
-					return p || h.widgetMap.size === 0 ? null : (i = He()) !== null && i !== void 0 ? i : null
+					if (R(l, Element)) return bt(l);
+					var v = !!l;
+					return v || h.widgetMap.size === 0 ? null : (i = kt()) !== null && i !== void 0 ? i : null
 				}
 
-				function j(c, i, v) {
-					for (; c.msgQueue.length > 0;) {
-						var y = c.msgQueue.pop();
-						ve(v, {
-							cs: y === Cr.Execute ? Vr(c) : void 0,
+				function C(l, i, p) {
+					for (; l.msgQueue.length > 0;) {
+						var y = l.msgQueue.pop();
+						ve(p, {
+							cs: y === Or.Execute ? Ur(l) : void 0,
 							event: y,
-							source: J,
+							source: K,
 							widgetId: i
-						}, c.iframeOrigin)
+						}, l.iframeOrigin)
 					}
 				}
 
-				function U(c) {
-					return c.isExecuting
+				function D(l) {
+					return l.isExecuting
 				}
 
-				function k(c, i) {
+				function Z(l, i) {
 					if (i) {
-						var v = ["retry-interval", "retry", "size", "theme", "tabindex", "execution", "refresh-expired", "refresh-timeout", "response-field-name", "response-field", "language", "base-url", "appearance", "sitekey", "feedback-enabled", "_tcsrp"],
+						var p = ["retry-interval", "retry", "size", "theme", "tabindex", "execution", "refresh-expired", "refresh-timeout", "response-field-name", "response-field", "language", "base-url", "appearance", "sitekey", "feedback-enabled", "_tcsrp"],
 							y = [],
-							p = !0,
+							v = !0,
 							o = !1,
 							g = void 0;
 						try {
-							for (var L = v[Symbol.iterator](), b; !(p = (b = L.next()).done); p = !0) {
-								var N = b.value;
-								Object.getOwnPropertyDescriptor(i, N) !== void 0 && i[N] !== void 0 && i[N] !== c.params[N] && y.push(N)
+							for (var L = p[Symbol.iterator](), b; !(v = (b = L.next()).done); v = !0) {
+								var M = b.value;
+								Object.getOwnPropertyDescriptor(i, M) !== void 0 && i[M] !== void 0 && i[M] !== l.params[M] && y.push(M)
 							}
-						} catch (F) {
-							o = !0, g = F
+						} catch (H) {
+							o = !0, g = H
 						} finally {
 							try {
-								!p && L.return != null && L.return()
+								!v && L.return != null && L.return()
 							} finally {
 								if (o) throw g
 							}
 						}
-						y.length > 0 && x("The parameters ".concat(v.join(","), " is/are not allowed be changed between the calls of render() and execute() of a widget.\n    Consider rendering a new widget if you want to change the following parameters ").concat(y.join(",")), 3618), i.action !== void 0 && i.action !== "" && (_n(i.action) || x('Invalid input for optional parameter "action", got "'.concat(i.action, '"'), 3604), c.action = i.action), i.cData !== void 0 && i.cData !== "" && (bn(i.cData) || x('Invalid input for optional parameter "cData", got "'.concat(i.cData, '"'), 3605), c.cData = i.cData), i["after-interactive-callback"] !== void 0 && (c.cbAfterInteractive = Me("after-interactive-callback", i["after-interactive-callback"])), i["before-interactive-callback"] !== void 0 && (c.cbBeforeInteractive = Me("before-interactive-callback", i["before-interactive-callback"])), i.callback !== void 0 && (c.cbSuccess = i.callback), i["expired-callback"] !== void 0 && (c.cbExpired = Me("expired-callback", i["expired-callback"])), i["timeout-callback"] !== void 0 && (c.cbTimeout = Me("timeout-callback", i["timeout-callback"])), i["error-callback"] !== void 0 && (c.cbError = $t(i["error-callback"])), i["unsupported-callback"] !== void 0 && (c.cbUnsupported = i["unsupported-callback"]), i.chlPageData !== void 0 && i.chlPageData !== "" && (c.chlPageData = i.chlPageData)
+						y.length > 0 && x("The parameters ".concat(p.join(","), " is/are not allowed be changed between the calls of render() and execute() of a widget.\n    Consider rendering a new widget if you want to change the following parameters ").concat(y.join(",")), 3618), i.action !== void 0 && i.action !== "" && (_n(i.action) || x('Invalid input for optional parameter "action", got "'.concat(i.action, '"'), 3604), l.action = i.action), i.cData !== void 0 && i.cData !== "" && (bn(i.cData) || x('Invalid input for optional parameter "cData", got "'.concat(i.cData, '"'), 3605), l.cData = i.cData), i["after-interactive-callback"] !== void 0 && (l.cbAfterInteractive = Le("after-interactive-callback", i["after-interactive-callback"])), i["before-interactive-callback"] !== void 0 && (l.cbBeforeInteractive = Le("before-interactive-callback", i["before-interactive-callback"])), i.callback !== void 0 && (l.cbSuccess = i.callback), i["expired-callback"] !== void 0 && (l.cbExpired = Le("expired-callback", i["expired-callback"])), i["timeout-callback"] !== void 0 && (l.cbTimeout = Le("timeout-callback", i["timeout-callback"])), i["error-callback"] !== void 0 && (l.cbError = Qt(i["error-callback"])), i["unsupported-callback"] !== void 0 && (l.cbUnsupported = i["unsupported-callback"]), i.chlPageData !== void 0 && i.chlPageData !== "" && (l.chlPageData = i.chlPageData)
 					}
 				}
 
-				function D(c, i, v) {
-					c === "explicit" && i !== void 0 && k(i, v), R(fu(c))
+				function q(l, i, p) {
+					l === "explicit" && i !== void 0 && Z(i, p), w(vu(l))
 				}
 
-				function ie(c) {
-					H(ae.Api, c, Pe(ja, h))
+				function X(l) {
+					W(ie.Api, l, Ne(ja, h))
 				}
 
-				function H(c, i, v) {
-					var y, p, o = C(i);
+				function W(l, i, p) {
+					var y, v, o = F(i);
 					o === null && x("Nothing to reset found for provided container", 3329);
 					var g = h.widgetMap.get(o);
-					g === void 0 && x("Widget ".concat(o, " to reset was not found."), 3331), Ur(g, v);
+					g === void 0 && x("Widget ".concat(o, " to reset was not found."), 3331), Wr(g, p);
 					var L = g.isExecuted;
-					g.isResetting = !0, g.response = void 0, g.mode = void 0, g.msgQueue = [], g.isComplete = !1, g.isExecuted = !1, g.isExecuting = !1, g.isExpired = !1, g.isFailed = !1, g.isInitialized = !1, g.isStale = !1, g.isOverrunning = !1, g.cfChlOut = void 0, g.cfChlOutS = void 0, g.xhrError = void 0, g.errorCode = void 0, g.frMd = void 0, g.autoFeedbackSent = !1, u(g), n.delete(g), r.delete(g), a.delete(g), g.watchcat.overrunBeginSeq = 0, g.watchcat.lastAckedSeq = 0, g.watchcat.seq = 0, m(g, c, L) && (g.msgQueue.push(Cr.Execute), g.isExecuted = !0, g.isExecuting = !0);
+					g.isResetting = !0, g.response = void 0, g.mode = void 0, g.msgQueue = [], g.isComplete = !1, g.isExecuted = !1, g.isExecuting = !1, g.isExpired = !1, g.isFailed = !1, g.isInitialized = !1, g.isStale = !1, g.isOverrunning = !1, g.cfChlOut = void 0, g.cfChlOutS = void 0, g.xhrError = void 0, g.errorCode = void 0, g.frMd = void 0, g.autoFeedbackSent = !1, u(g), n.delete(g), r.delete(g), a.delete(g), g.watchcat.overrunBeginSeq = 0, g.watchcat.lastAckedSeq = 0, g.watchcat.seq = 0, m(g, l, L) && (g.msgQueue.push(Or.Execute), g.isExecuted = !0, g.isExecuting = !0);
 					var b = Q(o),
-						N = Fe(g, b);
-					N === null && x("Widget ".concat(o, " to reset was not found."), 3330), (g.params.appearance === oe.InteractionOnly || g.params.appearance === oe.Execute) && Cn(N, g), g.params.sitekey === null && x("Unexpected Error: Sitekey is null", 3347);
-					var F = N.cloneNode();
-					w(F, HTMLIFrameElement) || x("Unexpected Error: Cloned widget is not an iframe", 3348);
-					var z = fr(g),
-						q = un(o, g.params.sitekey, g.params, (y = g.rcV) !== null && y !== void 0 ? y : Le, !1, "g", c, h.scriptUrlParsed, Rn(g), z[Ke] ? z[je] : void 0);
-					F.src = q, Ni(F, g), g.iframeOrigin = pr(q), (p = N.parentNode) === null || p === void 0 || p.replaceChild(F, N), On(g, b), g.retryTimeout !== void 0 && window.clearTimeout(g.retryTimeout)
+						M = De(g, b);
+					M === null && x("Widget ".concat(o, " to reset was not found."), 3330), (g.params.appearance === oe.InteractionOnly || g.params.appearance === oe.Execute) && Cn(M, g), g.params.sitekey === null && x("Unexpected Error: Sitekey is null", 3347);
+					var H = M.cloneNode();
+					R(H, HTMLIFrameElement) || x("Unexpected Error: Cloned widget is not an iframe", 3348);
+					var j = fr(g),
+						J = on(o, g.params.sitekey, g.params, (y = g.rcV) !== null && y !== void 0 ? y : ke, !1, "b", l, h.scriptUrlParsed, wn(g), j[je] ? j[Je] : void 0);
+					H.src = J, Pi(H, g), g.iframeOrigin = pr(J), (v = M.parentNode) === null || v === void 0 || v.replaceChild(H, M), On(g, b), g.retryTimeout !== void 0 && window.clearTimeout(g.retryTimeout)
 				}
 
-				function K(c, i) {
-					var v = Q(c),
-						y = ["input#".concat(v, "_response"), "input#".concat(v, "_g_response")];
-					document.querySelectorAll(y.join(", ")).forEach(function(p) {
-						p.remove()
-					}), i.shadow.querySelectorAll(y.join(", ")).forEach(function(p) {
-						p.remove()
-					}), qr(v), mr(i), i.wrapper.remove(), st(i), i.retryTimeout !== void 0 && window.clearTimeout(i.retryTimeout), h.widgetMap.delete(c), Jr(h)
+				function V(l, i) {
+					var p = Q(l),
+						y = ["input#".concat(p, "_response"), "input#".concat(p, "_g_response")];
+					document.querySelectorAll(y.join(", ")).forEach(function(v) {
+						v.remove()
+					}), i.shadow.querySelectorAll(y.join(", ")).forEach(function(v) {
+						v.remove()
+					}), A(i, p, l), i.wrapper.remove(), ct(i), i.retryTimeout !== void 0 && window.clearTimeout(i.retryTimeout), h.widgetMap.delete(l), Br(h)
 				}
 
-				function X(c) {
-					var i = Pe(Ka, h),
-						v = C(c),
-						y = v === null ? void 0 : h.widgetMap.get(v);
-					if (v === null || y === void 0) {
-						R("Nothing to remove found for the provided container.");
+				function ze(l) {
+					var i = Ne(Ka, h),
+						p = F(l),
+						y = p === null ? void 0 : h.widgetMap.get(p);
+					if (p === null || y === void 0) {
+						w("Nothing to remove found for the provided container.");
 						return
 					}
-					Wr(h.gcs, i), Ur(y, i), K(v, y)
+					Hr(h.gcs, i), Wr(y, i), V(p, y)
 				}
 
-				function B() {
-					var c = te(h.widgetMap.keys()),
+				function xe() {
+					var l = ne(h.widgetMap.keys()),
 						i = !0,
-						v = !1,
+						p = !1,
 						y = void 0;
 					try {
-						for (var p = c[Symbol.iterator](), o; !(i = (o = p.next()).done); i = !0) {
+						for (var v = l[Symbol.iterator](), o; !(i = (o = v.next()).done); i = !0) {
 							var g = o.value,
 								L = h.widgetMap.get(g),
 								b = Q(g);
-							L !== void 0 && (qr(b), mr(L), H(ae.UpgradeReload, b))
+							L !== void 0 && (A(L, b, g), W(ie.UpgradeReload, b))
 						}
-					} catch (N) {
-						v = !0, y = N
+					} catch (M) {
+						p = !0, y = M
 					} finally {
 						try {
-							!i && p.return != null && p.return()
+							!i && v.return != null && v.return()
 						} finally {
-							if (v) throw y
+							if (p) throw y
 						}
 					}
 				}
 
-				function xe(c, i, v, y) {
-					var p, o, g, L, b, N, F, z, q, me, We = $(),
+				function Fe(l, i, p, y) {
+					var v, o, g, L, b, M, H, j, J, me, He = $(),
 						se, le;
-					if (typeof c == "string") {
-						var ge = Tt(c);
+					if (typeof l == "string") {
+						var ge = bt(l);
 						if (ge === null) {
 							var fe;
 							try {
-								fe = document.querySelector(c)
-							} catch (Au) {
-								x('Invalid type for "container", expected "selector" or an implementation of "HTMLElement", got "'.concat(c, '"'), 3586)
+								fe = document.querySelector(l)
+							} catch (Cu) {
+								x('Invalid type for "container", expected "selector" or an implementation of "HTMLElement", got "'.concat(l, '"'), 3586)
 							}
-							fe === null && x('Unable to find a container for "'.concat(c, '"'), 3585), se = fe
+							fe === null && x('Unable to find a container for "'.concat(l, '"'), 3585), se = fe
 						} else {
-							var Ie, Z = h.widgetMap.get(ge),
-								we = (Ie = Z == null ? void 0 : Z.wrapper.parentElement) !== null && Ie !== void 0 ? Ie : null;
-							if (we !== null && Li(v, Z)) se = we, le = {
-								widget: Z,
+							var Se, ee = h.widgetMap.get(ge),
+								Ie = (Se = ee == null ? void 0 : ee.wrapper.parentElement) !== null && Se !== void 0 ? Se : null;
+							if (Ie !== null && Mi(p, ee)) se = Ie, le = {
+								widget: ee,
 								widgetId: ge
 							};
-							else return Z !== void 0 && ze(ge, Z, y), D(v, Z, i), Q(ge)
+							else return ee !== void 0 && Ke(ge, ee, y), q(p, ee, i), Q(ge)
 						}
-					} else w(c, HTMLElement) ? se = c : x('Invalid type for parameter "container", expected "string" or an implementation of "HTMLElement"', 3587);
+					} else R(l, HTMLElement) ? se = l : x('Invalid type for parameter "container", expected "string" or an implementation of "HTMLElement"', 3587);
 					if (le === void 0) {
-						var ee = Tt(se);
-						if (ee !== null) {
-							var ye = h.widgetMap.get(ee);
-							if (ye !== void 0 && Li(v, ye) && ye.wrapper.parentElement === se) le = {
+						var re = bt(se);
+						if (re !== null) {
+							var ye = h.widgetMap.get(re);
+							if (ye !== void 0 && Mi(p, ye) && ye.wrapper.parentElement === se) le = {
 								widget: ye,
-								widgetId: ee
+								widgetId: re
 							};
-							else return ye && ze(ee, ye, y), D(v, ye, i), Q(ee)
+							else return ye && Ke(re, ye, y), q(p, ye, i), Q(re)
 						}
 					}
-					var Gr = Ln();
-					if (Gr === void 0 || Gr === "") return x("Turnstile cannot determine its page location", 3607);
-					var yr = Ru(se);
-					if (yr !== void 0) {
-						var E = Object.assign(yr, i),
+					var Kr = Ln();
+					if (Kr === void 0 || Kr === "") return x("Turnstile cannot determine its page location", 3607);
+					var hr = Ou(se);
+					if (hr !== void 0) {
+						var E = Object.assign(hr, i),
 							rr = E.action,
 							Ge = E.cData,
-							_r = E.chlPageData,
+							yr = E.chlPageData,
 							_e = E.sitekey;
-						E.theme = (p = E.theme) !== null && p !== void 0 ? p : nt.Auto, E.retry = (o = E.retry) !== null && o !== void 0 ? o : it.Auto, E.execution = (g = E.execution) !== null && g !== void 0 ? g : Or.Render, E.appearance = (L = E.appearance) !== null && L !== void 0 ? L : oe.Always, E["retry-interval"] = Oi(E["retry-interval"], ia), E["expiry-interval"] = Oi(E["expiry-interval"], (ua - la) * 1e3), E.size = (b = E.size) !== null && b !== void 0 ? b : ne.Normal;
-						var Xr = E.callback,
-							Mt = Me("expired-callback", E["expired-callback"]),
-							Yr = Me("timeout-callback", E["timeout-callback"]),
-							Nt = Me("after-interactive-callback", E["after-interactive-callback"]),
-							br = Me("before-interactive-callback", E["before-interactive-callback"]),
-							Pt = $t(E["error-callback"]),
-							Qr = E["unsupported-callback"];
-						typeof _e != "string" && x('Invalid or missing type for parameter "sitekey", expected "string", got "'.concat(typeof _e == "undefined" ? "undefined" : W(_e), '"'), 3588), Si(_e) || x('Invalid input for parameter "sitekey", got "'.concat(_e, '"'), 3589), En(E.size) || x('Invalid type for parameter "size", expected normal|compact, got "'.concat(String(E.size), '" ').concat(W(E.size)), 3590), mn(E.theme) || x('Invalid type for parameter "theme", expected dark|light|auto, got "'.concat(String(E.theme), '" ').concat(W(E.theme)), 3591), gn(E.retry) || x('Invalid type for parameter "retry", expected never|auto, got "'.concat(String(E.retry), '" ').concat(W(E.retry)), 3592), (E.language === void 0 || E.language === "") && (E.language = "auto"), Sn(E.language) || (R('Invalid language value: "'.concat(E.language, ", expected either: auto, or an ISO 639-1 two-letter language code (e.g. en) or language and country code (e.g. en-US).")), E.language = "auto"), In(E.appearance) || x('Unknown appearance value: "'.concat(String(E.appearance), ", expected either: 'always', 'execute', or 'interaction-only'."), 3600), wn(E.execution) || x('Unknown execution value: "'.concat(String(E.execution), ", expected either: 'render' or 'execute'."), 3601), hn(E["retry-interval"]) || x('Invalid retry-interval value: "'.concat(E["retry-interval"], ', expected an integer value > 0 and < 900000"'), 3602), yn(E["expiry-interval"]) || x('Invalid expiry-interval value: "'.concat(E["expiry-interval"], ', expected an integer value > 0 and < 360000"'), 3602);
-						var Re = (N = E["refresh-expired"]) !== null && N !== void 0 ? N : or.Auto;
-						Tn(Re) ? E["refresh-expired"] = Re : x('Invalid type for parameter "refresh-expired", expected never|manual|auto, got "'.concat(String(Re), '" ').concat(typeof Re == "undefined" ? "undefined" : W(Re)), 3603);
-						var Ae = (F = E["refresh-timeout"]) !== null && F !== void 0 ? F : Ar.Auto;
-						xn(Ae) ? E["refresh-timeout"] = Ae : x('Invalid type for parameter "refresh-timeout", expected never|manual|auto, got "'.concat(String(Ae), '" ').concat(typeof Ae == "undefined" ? "undefined" : W(Ae)), 3603), _n(rr) || x('Invalid input for optional parameter "action", got "'.concat(rr, '"'), 3604), bn(Ge) || x('Invalid input for optional parameter "cData", got "'.concat(Ge, '"'), 3605);
+						E.theme = (v = E.theme) !== null && v !== void 0 ? v : rt.Auto, E.retry = (o = E.retry) !== null && o !== void 0 ? o : nt.Auto, E.execution = (g = E.execution) !== null && g !== void 0 ? g : Ar.Render, E.appearance = (L = E.appearance) !== null && L !== void 0 ? L : oe.Always, E["retry-interval"] = Ci(E["retry-interval"], ia), E["expiry-interval"] = Ci(E["expiry-interval"], (ua - la) * 1e3), E.size = (b = E.size) !== null && b !== void 0 ? b : ae.Normal;
+						var zr = E.callback,
+							Lt = Le("expired-callback", E["expired-callback"]),
+							Gr = Le("timeout-callback", E["timeout-callback"]),
+							Mt = Le("after-interactive-callback", E["after-interactive-callback"]),
+							_r = Le("before-interactive-callback", E["before-interactive-callback"]),
+							Nt = Qt(E["error-callback"]),
+							Xr = E["unsupported-callback"];
+						typeof _e != "string" && x('Invalid or missing type for parameter "sitekey", expected "string", got "'.concat(typeof _e == "undefined" ? "undefined" : U(_e), '"'), 3588), Ii(_e) || x('Invalid input for parameter "sitekey", got "'.concat(_e, '"'), 3589), En(E.size) || x('Invalid type for parameter "size", expected normal|compact, got "'.concat(String(E.size), '" ').concat(U(E.size)), 3590), mn(E.theme) || x('Invalid type for parameter "theme", expected dark|light|auto, got "'.concat(String(E.theme), '" ').concat(U(E.theme)), 3591), gn(E.retry) || x('Invalid type for parameter "retry", expected never|auto, got "'.concat(String(E.retry), '" ').concat(U(E.retry)), 3592), (E.language === void 0 || E.language === "") && (E.language = "auto"), Sn(E.language) || (w('Invalid language value: "'.concat(E.language, ", expected either: auto, or an ISO 639-1 two-letter language code (e.g. en) or language and country code (e.g. en-US).")), E.language = "auto"), In(E.appearance) || x('Unknown appearance value: "'.concat(String(E.appearance), ", expected either: 'always', 'execute', or 'interaction-only'."), 3600), Rn(E.execution) || x('Unknown execution value: "'.concat(String(E.execution), ", expected either: 'render' or 'execute'."), 3601), hn(E["retry-interval"]) || x('Invalid retry-interval value: "'.concat(E["retry-interval"], ', expected an integer value > 0 and < 900000"'), 3602), yn(E["expiry-interval"]) || x('Invalid expiry-interval value: "'.concat(E["expiry-interval"], ', expected an integer value > 0 and < 360000"'), 3602);
+						var Re = (M = E["refresh-expired"]) !== null && M !== void 0 ? M : or.Auto;
+						Tn(Re) ? E["refresh-expired"] = Re : x('Invalid type for parameter "refresh-expired", expected never|manual|auto, got "'.concat(String(Re), '" ').concat(typeof Re == "undefined" ? "undefined" : U(Re)), 3603);
+						var we = (H = E["refresh-timeout"]) !== null && H !== void 0 ? H : wr.Auto;
+						xn(we) ? E["refresh-timeout"] = we : x('Invalid type for parameter "refresh-timeout", expected never|manual|auto, got "'.concat(String(we), '" ').concat(typeof we == "undefined" ? "undefined" : U(we)), 3603), _n(rr) || x('Invalid input for optional parameter "action", got "'.concat(rr, '"'), 3604), bn(Ge) || x('Invalid input for optional parameter "cData", got "'.concat(Ge, '"'), 3605);
 						var ce = document.createElement("iframe"),
 							tr = document.createElement("div"),
 							Xe = document.createElement("div"),
-							$r = Xe.attachShadow({
+							Yr = Xe.attachShadow({
 								mode: "closed"
 							}),
-							nr = M(),
+							nr = G(),
 							Y = Q(nr),
-							Oe = [],
-							Er = E.execution === Or.Render;
-						Er && Oe.push(Cr.Execute);
+							Ae = [],
+							br = E.execution === Ar.Render;
+						br && Ae.push(Or.Execute);
 						var he = vr(h.gcs);
-						Wr(he, y), h.lastWidgetIdx++;
-						var Tr = {},
-							xr = E._tcsrp,
-							Ce = typeof xr == "string" && xr.length > 0 ? xr : void 0,
-							Ue = sr(h),
-							Un = Ce != null ? Ce : Ue[Ne],
-							Dt;
-						Ce !== void 0 ? Dt = Fr : Ue[Ne] !== void 0 && (Dt = Dr);
-						var qi = Ce === void 0 ? Un !== void 0 && Ue[Qe] === !0 : !0,
-							Vn = Ir(ke({
+						Hr(he, y), h.lastWidgetIdx++;
+						var Er = {},
+							Tr = E._tcsrp,
+							Oe = typeof Tr == "string" && Tr.length > 0 ? Tr : void 0,
+							We = sr(h),
+							Un = Oe != null ? Oe : We[Me],
+							Pt;
+						Oe !== void 0 ? Pt = Dr : We[Me] !== void 0 && (Pt = Pr);
+						var ji = Oe === void 0 ? Un !== void 0 && We[Qe] === !0 : !0,
+							Vn = Sr(Ce({
 								action: rr,
 								assetCtxCallback: E._acCb,
 								autoFeedbackSent: !1,
 								cData: Ge,
-								cbAfterInteractive: Nt,
-								cbBeforeInteractive: br,
-								cbError: Pt,
-								cbExpired: Mt,
-								cbSuccess: Xr,
-								cbTimeout: Yr,
-								cbUnsupported: Qr,
-								chlPageData: _r,
+								cbAfterInteractive: Mt,
+								cbBeforeInteractive: _r,
+								cbError: Nt,
+								cbExpired: Lt,
+								cbSuccess: zr,
+								cbTimeout: Gr,
+								cbUnsupported: Xr,
+								chlPageData: yr,
 								feedbackOpen: !1,
 								gcs: he,
 								idx: h.lastWidgetIdx,
 								isComplete: !1,
-								isExecuted: Er,
-								isExecuting: Er,
+								isExecuted: br,
+								isExecuting: br,
 								isExpired: !1,
 								isFailed: !1,
 								isInitialized: !1,
 								isOverrunning: !1,
 								isResetting: !1,
 								isStale: !1,
-								msgQueue: Oe,
+								msgQueue: Ae,
 								params: E,
-								rcV: Le,
-								renderSource: v,
+								rcV: ke,
+								renderSource: p,
 								responseElementsBuilt: !1,
-								shadow: $r,
+								shadow: Yr,
 								watchcat: {
 									lastAckedSeq: 0,
 									missingWidgetWarning: !1,
 									overrunBeginSeq: 0,
 									seq: 0
 								}
-							}, Tr), {
+							}, Er), {
 								iframeHost: Xe,
 								widgetInitStartTimeTsMs: 0,
 								widgetParamsStartTimeTsMs: 0,
 								widgetRenderEndTimeTsMs: 0,
-								widgetRenderStartTimeTsMs: We,
+								widgetRenderStartTimeTsMs: He,
 								wrapper: tr
 							}),
-							Sr = fr(Vn);
-						Sr[je] = Un, Sr[dr] = Dt, Sr[Ke] = qi, h.widgetMap.set(nr, Vn), fn(h);
+							xr = fr(Vn);
+						xr[Je] = Un, xr[dr] = Pt, xr[je] = ji, h.widgetMap.set(nr, Vn), fn(h);
 						var be = h.widgetMap.get(nr);
 						be === void 0 && x("Turnstile Initialization Error", 3606), be.chlPageData !== void 0 && be.chlPageData !== "" && Pn(), ce.style.border = "none", ce.style.overflow = "hidden";
-						var Bn = un(nr, _e, E, Le, !1, "g", ae.New, h.scriptUrlParsed, Rn(be), Sr[Ke] ? Sr[je] : void 0);
-						be.iframeOrigin = pr(Bn), ce.setAttribute("src", Bn), Ni(ce, be);
+						var Bn = on(nr, _e, E, ke, !1, "b", ie.New, h.scriptUrlParsed, wn(be), xr[je] ? xr[Je] : void 0);
+						be.iframeOrigin = pr(Bn), ce.setAttribute("src", Bn), Pi(ce, be);
 						var qn = ["cross-origin-isolated", "fullscreen", "autoplay", "keyboard-map", "gamepad", "xr-spatial-tracking"];
-						return G((z = (me = document.featurePolicy) === null || me === void 0 || (q = me.features) === null || q === void 0 ? void 0 : q.call(me)) !== null && z !== void 0 ? z : [], Ft) && qn.push(Ft), ce.setAttribute("allow", qn.join("; ")), ce.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups"), ce.id = Y, ce.title = "Widget containing a Cloudflare security challenge", $r.appendChild(ce), Cn(ce, be), ht(be), Hi(be, Y), le && K(le.widgetId, le.widget), se.appendChild(tr), be.widgetRenderEndTimeTsMs = $(), Y
+						return z((j = (me = document.featurePolicy) === null || me === void 0 || (J = me.features) === null || J === void 0 ? void 0 : J.call(me)) !== null && j !== void 0 ? j : [], Dt) && qn.push(Dt), ce.setAttribute("allow", qn.join("; ")), ce.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups"), ce.id = Y, ce.title = "Widget containing a Cloudflare security challenge", Yr.appendChild(ce), Cn(ce, be), mt(be), Wi(be, Y), le && V(le.widgetId, le.widget), se.appendChild(tr), be.widgetRenderEndTimeTsMs = $(), Y
 					}
 				}
 
-				function Se(c, i) {
-					return xe(c, i, "explicit", Pe(qa, h))
+				function Ze(l, i) {
+					return Fe(l, i, "explicit", Ne(qa, h))
 				}
 
-				function Ze() {
-					var c = [Zn, ea];
-					h.isRecaptchaCompatibilityMode && c.push(ra);
-					var i = Pe(Ya, h);
-					document.querySelectorAll(c.join(", ")).forEach(function(v) {
-						xe(v, void 0, "implicit", i)
+				function er() {
+					var l = [Zn, ea];
+					h.isRecaptchaCompatibilityMode && l.push(ra);
+					var i = Ne(Ya, h);
+					document.querySelectorAll(l.join(", ")).forEach(function(p) {
+						Fe(p, void 0, "implicit", i)
 					})
 				}
 
-				function He() {
-					var c, i = -1,
-						v = !0,
+				function kt() {
+					var l, i = -1,
+						p = !0,
 						y = !1,
-						p = void 0;
+						v = void 0;
 					try {
-						for (var o = h.widgetMap[Symbol.iterator](), g; !(v = (g = o.next()).done); v = !0) {
+						for (var o = h.widgetMap[Symbol.iterator](), g; !(p = (g = o.next()).done); p = !0) {
 							var L = ar(g.value, 2),
 								b = L[0],
-								N = L[1];
-							i < N.idx && (c = b, i = N.idx)
+								M = L[1];
+							i < M.idx && (l = b, i = M.idx)
 						}
-					} catch (F) {
-						y = !0, p = F
+					} catch (H) {
+						y = !0, v = H
 					} finally {
 						try {
-							!v && o.return != null && o.return()
+							!p && o.return != null && o.return()
 						} finally {
-							if (y) throw p
+							if (y) throw v
 						}
 					}
-					return i === -1 && x("Could not find widget", 43778), c
+					return i === -1 && x("Could not find widget", 43778), l
 				}
-				var er = {},
-					Bi = {
+				var qi = {},
+					Ji = {
 						showFeedback: function(i) {
-							var v = C(i);
-							if (v !== null) {
-								var y = Q(v),
-									p = h.widgetMap.get(v);
-								p !== void 0 && sn(y, p, Va.Custom, h.scriptUrlParsed)
+							var p = F(i);
+							if (p !== null) {
+								var y = Q(p),
+									v = h.widgetMap.get(p);
+								v !== void 0 && sn(y, v, Va.Custom, h.scriptUrlParsed)
 							}
 						}
 					},
-					Wn = Ir(ke({}, er), {
-						_private: Bi,
-						execute: function(i, v) {
-							var y = Pe(Ja, h),
-								p = !1,
-								o = C(i);
+					Wn = Sr(Ce({}, qi), {
+						_private: Ji,
+						execute: function(i, p) {
+							var y = Ne(Ja, h),
+								v = !1,
+								o = F(i);
 							if (o === null) {
 								var g;
-								v === void 0 && x("Please provide 2 parameters to execute: container and parameters", 43521);
-								var L = xe(i, v, "explicit", y);
-								p = !0, L == null && x("Failed to render widget", 43522), o = (g = Nr(L)) !== null && g !== void 0 ? g : C(i), o === null && x("Failed to render widget", 43522)
+								p === void 0 && x("Please provide 2 parameters to execute: container and parameters", 43521);
+								var L = Fe(i, p, "explicit", y);
+								v = !0, L == null && x("Failed to render widget", 43522), o = (g = Mr(L)) !== null && g !== void 0 ? g : F(i), o === null && x("Failed to render widget", 43522)
 							}
 							var b = h.widgetMap.get(o);
 							if (b !== void 0) {
-								var N = p ? !1 : Ur(b, y);
-								k(b, v);
-								var F = Q(o);
+								var M = v ? !1 : Wr(b, y);
+								Z(b, p);
+								var H = Q(o);
 								if (b.isExecuting) {
-									R("Call to execute() on a widget that is already executing (".concat(F, "), consider using reset() before execute().")), N && mt(o, b);
+									w("Call to execute() on a widget that is already executing (".concat(H, "), consider using reset() before execute().")), M && pt(o, b);
 									return
 								}
 								if (b.isExecuting = !0, b.response !== void 0 && b.response !== "") {
-									var z;
-									b.isExecuting = !1, R("Call to execute() on a widget that was already executed (".concat(F, "), execute() will return the previous token obtained. Consider using reset() before execute() to obtain a fresh token.")), N && mt(o, b), (z = b.cbSuccess) === null || z === void 0 || z.call(b, b.response, !1);
+									var j;
+									b.isExecuting = !1, w("Call to execute() on a widget that was already executed (".concat(H, "), execute() will return the previous token obtained. Consider using reset() before execute() to obtain a fresh token.")), M && pt(o, b), (j = b.cbSuccess) === null || j === void 0 || j.call(b, b.response, !1);
 									return
 								}
-								b.isExpired && R("Call to execute on a expired-widget (".concat(F, "), consider using reset() before.")), b.isStale && (H(ae.StaleExecute, F), b.isExecuting = !0), (b.isResetting || !b.isInitialized) && b.msgQueue.push(Cr.Execute), b.isExecuted = !0;
-								var q = Fe(b, F);
-								if (q || (b.isExecuting = !1, x("Widget ".concat(F, " to execute was not found"), 43522)), b.isResetting || !b.isInitialized) return;
+								b.isExpired && w("Call to execute on a expired-widget (".concat(H, "), consider using reset() before.")), b.isStale && (W(ie.StaleExecute, H), b.isExecuting = !0), (b.isResetting || !b.isInitialized) && b.msgQueue.push(Or.Execute), b.isExecuted = !0;
+								var J = De(b, H);
+								if (J || (b.isExecuting = !1, x("Widget ".concat(H, " to execute was not found"), 43522)), b.isResetting || !b.isInitialized) return;
 								if (b.msgQueue.length > 0) {
-									j(b, o, q), b.params.appearance === oe.Execute && xt(q, b);
+									C(b, o, J), b.params.appearance === oe.Execute && Et(J, b);
 									return
 								}
-								b.params.appearance === oe.Execute && xt(q, b), U(b) && ve(q, {
-									cs: Vr(b),
+								b.params.appearance === oe.Execute && Et(J, b), D(b) && ve(J, {
+									cs: Ur(b),
 									event: "execute",
-									source: J,
+									source: K,
 									widgetId: o
 								}, b.iframeOrigin)
 							}
 						},
 						getResponse: function(i) {
-							var v = Pe(za, h);
+							var p = Ne(za, h);
 							if (typeof i == "undefined") {
-								var y = He();
+								var y = kt();
 								if (y !== void 0) {
-									var p = h.widgetMap.get(y);
-									return p !== void 0 && ze(y, p, v), (p == null ? void 0 : p.isExpired) === !0 && R("Call to getResponse on a widget that expired, consider refreshing the widget."), p == null ? void 0 : p.response
+									var v = h.widgetMap.get(y);
+									return v !== void 0 && Ke(y, v, p), (v == null ? void 0 : v.isExpired) === !0 && w("Call to getResponse on a widget that expired, consider refreshing the widget."), v == null ? void 0 : v.response
 								}
 								x("Could not find a widget", 43794)
 							}
-							var o = C(i);
+							var o = F(i);
 							o === null && x("Could not find widget for provided container", 43778);
 							var g = h.widgetMap.get(o);
-							return g && ze(o, g, v), g == null ? void 0 : g.response
+							return g && Ke(o, g, p), g == null ? void 0 : g.response
 						},
 						isExpired: function(i) {
-							var v, y = Pe(Ga, h);
+							var p, y = Ne(Ga, h);
 							if (typeof i == "undefined") {
-								var p = He();
-								if (p !== void 0) {
-									var o, g = h.widgetMap.get(p);
-									return g !== void 0 && ze(p, g, y), (o = g == null ? void 0 : g.isExpired) !== null && o !== void 0 ? o : !1
+								var v = kt();
+								if (v !== void 0) {
+									var o, g = h.widgetMap.get(v);
+									return g !== void 0 && Ke(v, g, y), (o = g == null ? void 0 : g.isExpired) !== null && o !== void 0 ? o : !1
 								}
 								x("Could not find a widget", 43794)
 							}
-							var L = C(i);
+							var L = F(i);
 							L === null && x("Could not find widget for provided container", 43778);
 							var b = h.widgetMap.get(L);
-							return b && ze(L, b, y), (v = b == null ? void 0 : b.isExpired) !== null && v !== void 0 ? v : !1
+							return b && Ke(L, b, y), (p = b == null ? void 0 : b.isExpired) !== null && p !== void 0 ? p : !1
 						},
 						ready: function(i) {
-							h.scriptWasLoadedAsync && (R("turnstile.ready() would break if called *before* the Turnstile api.js script is loaded by visitors."), x("Remove async/defer from the Turnstile api.js script tag before using turnstile.ready().", 3857)), typeof i != "function" && x('turnstile.ready() expected a "function" argument, got "'.concat(typeof i == "undefined" ? "undefined" : W(i), '"'), 3841);
-							var v = Pe(Xa, h);
-							Wr(h.gcs, v);
+							h.scriptWasLoadedAsync && (w("turnstile.ready() would break if called *before* the Turnstile api.js script is loaded by visitors."), x("Remove async/defer from the Turnstile api.js script tag before using turnstile.ready().", 3857)), typeof i != "function" && x('turnstile.ready() expected a "function" argument, got "'.concat(typeof i == "undefined" ? "undefined" : U(i), '"'), 3841);
+							var p = Ne(Xa, h);
+							Hr(h.gcs, p);
 							var y = !0,
-								p = !1,
+								v = !1,
 								o = void 0;
 							try {
 								for (var g = h.widgetMap[Symbol.iterator](), L; !(y = (L = g.next()).done); y = !0) {
 									var b = ar(L.value, 2),
-										N = b[0],
-										F = b[1];
-									ze(N, F, v)
+										M = b[0],
+										H = b[1];
+									Ke(M, H, p)
 								}
-							} catch (z) {
-								p = !0, o = z
+							} catch (j) {
+								v = !0, o = j
 							} finally {
 								try {
 									!y && g.return != null && g.return()
 								} finally {
-									if (p) throw o
+									if (v) throw o
 								}
 							}
 							if (h.isReady) {
@@ -3347,11 +3355,11 @@
 							}
 							Hn.push(i)
 						},
-						remove: X,
-						render: Se,
-						reset: ie
+						remove: ze,
+						render: Ze,
+						reset: X
 					});
-				return Object.defineProperty(Wn, Pi, {
+				return Object.defineProperty(Wn, Di, {
 					configurable: !0,
 					enumerable: !1,
 					value: {
@@ -3362,109 +3370,109 @@
 							Fn()
 						},
 						rejectPendingApiJsReloadRequest: function() {
-							Fi()
+							Hi()
 						},
 						reloadAfterUpgrade: function() {
-							B()
+							xe()
 						}
 					}
 				}), {
-					runImplicitRender: Ze,
+					runImplicitRender: er,
 					turnstile: Wn
 				}
 			})(),
-			wu = function() {
-				Ui.runImplicitRender()
+			Au = function() {
+				Vi.runImplicitRender()
 			},
-			It = Ui.turnstile;
+			xt = Vi.turnstile;
 
-		function Ru(e) {
+		function Ou(e) {
 			var r, t, n = e.getAttribute("data-sitekey"),
 				a = {
 					sitekey: n
 				},
 				u = e.getAttribute("data-tabindex");
 			u !== null && u !== "" && (a.tabindex = Math.trunc(Number(u)));
-			var l = e.getAttribute("data-theme");
-			l !== null && l !== "" && (mn(l) ? a.theme = l : R('Unknown data-theme value: "'.concat(l, '".')));
+			var c = e.getAttribute("data-theme");
+			c !== null && c !== "" && (mn(c) ? a.theme = c : w('Unknown data-theme value: "'.concat(c, '".')));
 			var d = e.getAttribute("data-size");
-			if (d !== null && d !== "" && (En(d) ? a.size = d : R('Unknown data-size value: "'.concat(d, '".'))), 0) var f;
+			if (d !== null && d !== "" && (En(d) ? a.size = d : w('Unknown data-size value: "'.concat(d, '".'))), 0) var f;
 			var s = e.getAttribute("data-action");
 			typeof s == "string" && (a.action = s);
 			var m = e.getAttribute("data-cdata");
 			typeof m == "string" && (a.cData = m);
 			var T = e.getAttribute("data-retry");
-			T !== null && T !== "" && (gn(T) ? a.retry = T : R('Invalid data-retry value: "'.concat(T, ", expected either 'never' or 'auto'\".")));
-			var S = e.getAttribute("data-retry-interval");
-			if (S !== null && S !== "") {
-				var O = Math.trunc(Number(S));
-				hn(O) ? a["retry-interval"] = O : R('Invalid data-retry-interval value: "'.concat(S, ', expected an integer value > 0 and < 900000".'))
+			T !== null && T !== "" && (gn(T) ? a.retry = T : w('Invalid data-retry value: "'.concat(T, ", expected either 'never' or 'auto'\".")));
+			var I = e.getAttribute("data-retry-interval");
+			if (I !== null && I !== "") {
+				var A = Math.trunc(Number(I));
+				hn(A) ? a["retry-interval"] = A : w('Invalid data-retry-interval value: "'.concat(I, ', expected an integer value > 0 and < 900000".'))
 			}
 			var _ = e.getAttribute("data-expiry-interval");
 			if (_ !== null && _ !== "") {
-				var A = Math.trunc(Number(_));
-				yn(A) ? a["expiry-interval"] = A : R('Invalid data-expiry-interval value: "'.concat(A, ', expected an integer value > 0 and < 360000".'))
+				var O = Math.trunc(Number(_));
+				yn(O) ? a["expiry-interval"] = O : w('Invalid data-expiry-interval value: "'.concat(O, ', expected an integer value > 0 and < 360000".'))
 			}
 			var P = e.getAttribute("data-refresh-expired");
-			P !== null && P !== "" && (Tn(P) ? a["refresh-expired"] = P : R('Unknown data-refresh-expired value: "'.concat(P, ", expected either: 'never', 'auto' or 'manual'.")));
-			var I = e.getAttribute("data-refresh-timeout");
-			I !== null && I !== "" && (xn(I) ? a["refresh-timeout"] = I : R('Unknown data-refresh-timeout value: "'.concat(I, ", expected either: 'never', 'auto' or 'manual'.")));
-			var M = e.getAttribute("data-language");
-			M !== null && M !== "" && (Sn(M) ? a.language = M : R('Invalid data-language value: "'.concat(M, ", expected either: auto, or an ISO 639-1 two-letter language code (e.g. en) or language and country code (e.g. en-US).")));
+			P !== null && P !== "" && (Tn(P) ? a["refresh-expired"] = P : w('Unknown data-refresh-expired value: "'.concat(P, ", expected either: 'never', 'auto' or 'manual'.")));
+			var S = e.getAttribute("data-refresh-timeout");
+			S !== null && S !== "" && (xn(S) ? a["refresh-timeout"] = S : w('Unknown data-refresh-timeout value: "'.concat(S, ", expected either: 'never', 'auto' or 'manual'.")));
+			var k = e.getAttribute("data-language");
+			k !== null && k !== "" && (Sn(k) ? a.language = k : w('Invalid data-language value: "'.concat(k, ", expected either: auto, or an ISO 639-1 two-letter language code (e.g. en) or language and country code (e.g. en-US).")));
 
-			function C(B) {
-				var xe = e.getAttribute(B);
-				if (!(xe === null || xe === "")) {
-					var Se = Nn(xe);
-					return Se === void 0 ? void 0 : function() {
-						for (var Ze = arguments.length, He = new Array(Ze), er = 0; er < Ze; er++) He[er] = arguments[er];
-						return Se.apply(void 0, te(He))
+			function N(V) {
+				var ze = e.getAttribute(V);
+				if (!(ze === null || ze === "")) {
+					var xe = Nn(ze);
+					return xe === void 0 ? void 0 : function() {
+						for (var Fe = arguments.length, Ze = new Array(Fe), er = 0; er < Fe; er++) Ze[er] = arguments[er];
+						return xe.apply(void 0, ne(Ze))
 					}
 				}
 			}
-			var j = ["error-callback", "unsupported-callback", "callback", "expired-callback", "timeout-callback", "after-interactive-callback", "before-interactive-callback"];
-			j.forEach(function(B) {
-				Object.assign(a, re({}, B, C("data-".concat(B))))
-			}), a["feedback-enabled"] = (r = St(e.getAttribute("data-feedback-enabled"), !0, function(B) {
-				return 'Invalid data-feedback-enabled value: "'.concat(B, "\", expected either: 'true' or 'false'. Value is ignored.")
-			})) !== null && r !== void 0 ? r : !0, a["response-field"] = (t = St(e.getAttribute("data-response-field"), !0, function(B) {
-				return 'Invalid data-response-field value: "'.concat(B, "\", expected either: 'true' or 'false'. Value is ignored.")
+			var G = ["error-callback", "unsupported-callback", "callback", "expired-callback", "timeout-callback", "after-interactive-callback", "before-interactive-callback"];
+			G.forEach(function(V) {
+				Object.assign(a, te({}, V, N("data-".concat(V))))
+			}), a["feedback-enabled"] = (r = Tt(e.getAttribute("data-feedback-enabled"), !0, function(V) {
+				return 'Invalid data-feedback-enabled value: "'.concat(V, "\", expected either: 'true' or 'false'. Value is ignored.")
+			})) !== null && r !== void 0 ? r : !0, a["response-field"] = (t = Tt(e.getAttribute("data-response-field"), !0, function(V) {
+				return 'Invalid data-response-field value: "'.concat(V, "\", expected either: 'true' or 'false'. Value is ignored.")
 			})) !== null && t !== void 0 ? t : !0;
-			var U = e.getAttribute("data-response-field-name");
-			U !== null && U !== "" && (a["response-field-name"] = U);
-			var k = e.getAttribute("data-execution");
-			k !== null && k !== "" && (wn(k) ? a.execution = k : R('Unknown data-execution value: "'.concat(k, ", expected either: 'render' or 'execute'.")));
+			var F = e.getAttribute("data-response-field-name");
+			F !== null && F !== "" && (a["response-field-name"] = F);
+			var C = e.getAttribute("data-execution");
+			C !== null && C !== "" && (Rn(C) ? a.execution = C : w('Unknown data-execution value: "'.concat(C, ", expected either: 'render' or 'execute'.")));
 			var D = e.getAttribute("data-appearance");
-			D !== null && D !== "" && (In(D) ? a.appearance = D : R('Unknown data-appearance value: "'.concat(D, ", expected either: 'always', 'execute', or 'interaction-only'.")));
-			var ie = e.getAttribute("data-offlabel-show-privacy"),
-				H = St(ie, void 0, function(B) {
-					return 'Invalid data-offlabel-show-privacy value: "'.concat(B, '", expected "true" or "false".')
+			D !== null && D !== "" && (In(D) ? a.appearance = D : w('Unknown data-appearance value: "'.concat(D, ", expected either: 'always', 'execute', or 'interaction-only'.")));
+			var Z = e.getAttribute("data-offlabel-show-privacy"),
+				q = Tt(Z, void 0, function(V) {
+					return 'Invalid data-offlabel-show-privacy value: "'.concat(V, '", expected "true" or "false".')
 				});
-			typeof H == "boolean" && (a["offlabel-show-privacy"] = H);
-			var K = e.getAttribute("data-offlabel-show-help"),
-				X = St(K, void 0, function(B) {
-					return 'Invalid data-offlabel-show-help value: "'.concat(B, '", expected "true" or "false".')
+			typeof q == "boolean" && (a["offlabel-show-privacy"] = q);
+			var X = e.getAttribute("data-offlabel-show-help"),
+				W = Tt(X, void 0, function(V) {
+					return 'Invalid data-offlabel-show-help value: "'.concat(V, '", expected "true" or "false".')
 				});
-			return typeof X == "boolean" && (a["offlabel-show-help"] = X), a
+			return typeof W == "boolean" && (a["offlabel-show-help"] = W), a
 		}
 
-		function Vi() {
-			if (Pn(), Di()) return !1;
-			var e = Ti(window.turnstile, h);
+		function Bi() {
+			if (Pn(), Fi()) return !1;
+			var e = xi(window.turnstile, h);
 			return e ? !0 : (Fn(), !1)
 		}
-		$e = !1, V = Ha(), h.scriptWasLoadedAsync = (wt = V == null ? void 0 : V.loadedAsync) !== null && wt !== void 0 ? wt : !1, h.scriptUrl = (Rt = V == null ? void 0 : V.src) !== null && Rt !== void 0 ? Rt : "undefined", h.scriptUrlParsed = V == null ? void 0 : V.url, du(), (V == null ? void 0 : V.params) !== void 0 && V.params !== null && (gr = V.params.get("compat"), (gr == null ? void 0 : gr.toLowerCase()) === "recaptcha" ? typeof window.grecaptcha == "undefined" ? (R("Compatibility layer enabled."), h.isRecaptchaCompatibilityMode = !0, window.grecaptcha = It) : R("grecaptcha is already defined. The compatibility layer will not be enabled.") : gr !== null && R('Unknown value for api.js?compat: "'.concat(gr, '", ignoring.')), V.params.forEach(function(e, r) {
-			G(["onload", "compat", "_cb", "_upgrade", "_reload", "render"], r) || R('Unknown parameter passed to api.js: "?'.concat(r, '=...", ignoring.'))
-		}), $e = V.params.get("_upgrade") === "true", De = V.params.get("onload"), De !== null && De !== "" && !$e && setTimeout(function() {
-			var e = Nn(De);
-			e === void 0 ? (R("Unable to find onload callback '".concat(De, "' immediately after loading, expected 'function', got '").concat(W(Mn(De)), "'.")), setTimeout(function() {
-				var r = Nn(De);
-				r === void 0 ? R("Unable to find onload callback '".concat(De, "' after 1 second, expected 'function', got '").concat(W(Mn(De)), "'.")) : r()
+		$e = !1, B = Ha(), h.scriptWasLoadedAsync = (St = B == null ? void 0 : B.loadedAsync) !== null && St !== void 0 ? St : !1, h.scriptUrl = (It = B == null ? void 0 : B.src) !== null && It !== void 0 ? It : "undefined", h.scriptUrlParsed = B == null ? void 0 : B.url, fu(), (B == null ? void 0 : B.params) !== void 0 && B.params !== null && (mr = B.params.get("compat"), (mr == null ? void 0 : mr.toLowerCase()) === "recaptcha" ? typeof window.grecaptcha == "undefined" ? (w("Compatibility layer enabled."), h.isRecaptchaCompatibilityMode = !0, window.grecaptcha = xt) : w("grecaptcha is already defined. The compatibility layer will not be enabled.") : mr !== null && w('Unknown value for api.js?compat: "'.concat(mr, '", ignoring.')), B.params.forEach(function(e, r) {
+			z(["onload", "compat", "_cb", "_upgrade", "_reload", "render"], r) || w('Unknown parameter passed to api.js: "?'.concat(r, '=...", ignoring.'))
+		}), $e = B.params.get("_upgrade") === "true", Pe = B.params.get("onload"), Pe !== null && Pe !== "" && !$e && setTimeout(function() {
+			var e = Nn(Pe);
+			e === void 0 ? (w("Unable to find onload callback '".concat(Pe, "' immediately after loading, expected 'function', got '").concat(U(Mn(Pe)), "'.")), setTimeout(function() {
+				var r = Nn(Pe);
+				r === void 0 ? w("Unable to find onload callback '".concat(Pe, "' after 1 second, expected 'function', got '").concat(U(Mn(Pe)), "'.")) : r()
 			}, 1e3)) : e()
-		}, 0)), hr = window.turnstile, jr = "turnstile" in window && !cu(hr) && !w(hr, Element) && !w(hr, HTMLCollection), Te = jr ? ki(hr) : void 0, At = jr && $e ? xi(hr, h, function() {
+		}, 0)), gr = window.turnstile, qr = "turnstile" in window && !su(gr) && !R(gr, Element) && !R(gr, HTMLCollection), Te = qr ? Li(gr) : void 0, Rt = qr && $e ? Si(gr, h, function() {
 			var e;
-			window.turnstile = It, (e = ki(It)) === null || e === void 0 || e.reloadAfterUpgrade(), fn(h)
-		}) : !1, At && (Te == null || Te.clearPendingApiJsReloadRequest()), jr && $e && !At ? (R("Turnstile upgrade state was missing. Keeping the existing Turnstile instance."), Te == null || Te.rejectPendingApiJsReloadRequest(), Te == null || Te.rearmTimedUpgrade()) : jr && !$e ? R("Turnstile already has been loaded. Was Turnstile imported multiple times?") : (At || (window.turnstile = It), $e || ((V == null || (Ot = V.params) === null || Ot === void 0 ? void 0 : Ot.get("render")) !== "explicit" && Hn.push(wu), document.readyState === "complete" || document.readyState === "interactive" ? setTimeout(Mi, 0) : window.addEventListener("DOMContentLoaded", Mi)), Fn());
-		var wt, Rt, $e, V, gr, De, hr, jr, Te, At, Ot;
+			window.turnstile = xt, (e = Li(xt)) === null || e === void 0 || e.reloadAfterUpgrade(), fn(h)
+		}) : !1, Rt && (Te == null || Te.clearPendingApiJsReloadRequest()), qr && $e && !Rt ? (w("Turnstile upgrade state was missing. Keeping the existing Turnstile instance."), Te == null || Te.rejectPendingApiJsReloadRequest(), Te == null || Te.rearmTimedUpgrade()) : qr && !$e ? w("Turnstile already has been loaded. Was Turnstile imported multiple times?") : (Rt || (window.turnstile = xt), $e || ((B == null || (wt = B.params) === null || wt === void 0 ? void 0 : wt.get("render")) !== "explicit" && Hn.push(Au), document.readyState === "complete" || document.readyState === "interactive" ? setTimeout(Ni, 0) : window.addEventListener("DOMContentLoaded", Ni)), Fn());
+		var St, It, $e, B, mr, Pe, gr, qr, Te, Rt, wt;
 	})();
 })(void 0, void 0);
