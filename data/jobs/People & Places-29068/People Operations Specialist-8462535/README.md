@@ -3,35 +3,29 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Location: Singapore</strong></p>
-<p><strong>About the Role</strong></p>
-<p>Cloudflare is looking for a PR Specialist, APAC + Japan to assist the head of PR, Asia Pacific, in scaling our PR program internally and externally. In this role you’ll get to work with a wide range of Cloudflare executives across technical, legal/policy, marketing, and regional teams. The ideal candidate should have at least 3-5 years of regional tech PR experience, supporting and executing PR programs in Southeast Asia/Asia Pacific. You’ll be a key member of our award-winning in-house communications team, and will work with a wide range of executives and teams to support execution, develop messaging, and report results from concept to completion. You'll also help extend our story beyond earned media across APAC + Japan, using social listening to spot conversations and trends in the region, and posting approved content to amplify Cloudflare news and coverage on social channels.</p>
-<p><strong>Responsibilities:&nbsp;</strong></p>
+<p><strong>Available Locations: London, the UK</strong></p>
+<h4><strong>What you'll do</strong></h4>
+<p>Our focus is getting the best people to work at Cloudflare and then allowing them to do their best work. We are looking for a passionate, detail-oriented, tech-savvy, motivated People Operations Specialist to join our People Ops&nbsp; team within our EMEA region. In this vital role, you will be the first point of contact for our employees, ensuring their journey is smooth, positive, and seamless. You won't just be managing data; you’ll be a champion of the employee experience resolving inquiries with empathy, optimizing our workflows through automation, and ensuring our people systems run like a well-oiled machine as we scale globally. Along the way you’ll have the opportunity to help with the implementation of automated solutions that transform how we manage our People data and programs. If this sounds exciting to you, and you’re ready to roll up your sleeves in a fast-paced, dynamic environment with a growing, global company, we’d love to hear from you.&nbsp;&nbsp;</p>
+<h4><strong>Responsibilities</strong></h4>
 <ul>
-	<li>Assist the Sr. PR Director, APAC + Japan in managing PR operations including editorial calendar, content, execution, reporting, and agency coordination</li>
-	<li>Write press releases, blog posts, and other materials to support regional and local communications initiatives</li>
-	<li>Help manage day-to-day execution for APAC PR programs&nbsp;</li>
-	<li>Maintain strong media relationships across all types of media outlets, develop story ideas, and manage stories</li>
-	<li>Organize media briefings, interviews, and PR-focused events</li>
-	<li>Support and help manage key executive spokespeople</li>
-	<li>Monitor social and online conversations about Cloudflare, competitors, and key industry topics across APAC + Japan, flagging trends, newsjacking opportunities, and emerging issues to the Sr. PR Director, APAC + Japan</li>
-	<li>Track sentiment and share of voice in APAC + Japan around announcements, campaigns, and Internet events, and turn the findings into regular reports and insights for the comms team</li>
+	<li><strong>Champion the Employee Lifecycle:</strong> Take ownership of end-to-end processes including onboarding, internal transfers, organisation changes/compensations changes and offboarding, generate/review and update accurate, country-specific employment letters using existing templates. Collaborate with subject matter experts (HR and Legal) ensuring any updated contracts&nbsp; and HR documentation are replaced and reuploaded for the EMEA region.&nbsp;</li>
+	<li><strong>Architect of Process Documentation:</strong> Create, maintain, and regularly amend Standard Operating Procedures (SOPs) for all Ops-related processes. You will ensure our internal knowledge base is the "single source of truth" for the team, making complex workflows easy to follow.</li>
+	<li><strong>HR-to-Payroll Ownership:</strong> Manage the preparation and submission of accurate payroll data. You will act as the trusted bridge between People and Payroll, ensuring data integrity across different EMEA Countries.</li>
+	<li><strong>Systems Super-User:</strong> Maintain and optimize our tech stack. You will be responsible for ensuring clean, reliable data within Workday ensuring all changes are processed in a timely manner to adhere to the payroll/business cut- off&nbsp; and managing our recruitment-to-onboarding flow via Greenhouse.</li>
+	<li><strong>Subject Matter Expertise:</strong> Act as the first line of support for employee inquiries (via Zendesk and other channels) adhering to the SLA’s. You’ll resolve issues related to benefits, payroll, and policy with high-quality service and discretion.</li>
+	<li><strong>Drive Operational Excellence:</strong> Don’t just follow processes, improve them. You will identify opportunities for automation, reducing manual work and implementing scalable solutions that help the Pops team grow.</li>
+	<li><strong>Data Integrity &amp; Compliance:</strong> Maintain 100% accuracy in employee records, contracts, and right-to-work documentation. Provide basic reporting to teams across the organization. You’ll perform regular audits to ensure we are compliant with global regulatory requirements.&nbsp;</li>
+	<li><strong>Cross-Functional Collaboration:</strong> Partner proactively with the wider People Team Legal, IT, and Finance to resolve complex cases and support strategic projects like annual compensation cycles and system implementations, and UAT testing as and when required.</li>
 </ul>
-<p><strong>Requirements:</strong></p>
+<h4><strong>Desirable Skills, Knowledge, and Experience:</strong></h4>
 <ul>
-	<li>BA/BS in Communications, Journalism, Public Relations or Marketing preferred</li>
-	<li>3-5 years’ experience in regional (APAC) tech PR, either in-house B2B or agency&nbsp;</li>
-	<li>Ability to operate independently and as a team in “the trenches”—we’re a dynamic team and everyone pitches in to get the job done</li>
-	<li>Excellent communication and writing skills&nbsp;</li>
-	<li>Creative, hardworking, and flexible, with the ability to thrive in a fast-paced and changing environment</li>
-	<li>Strong project management and attention to detail</li>
-	<li>Ability to multitask, manage deadlines, and communicate priorities</li>
-	<li>Ability to understand and operate in a highly technical environment</li>
-	<li>Hands-on experience with Meltwater or similar social listening and media monitoring tools</li>
-	<li>Familiarity with publishing and scheduling content on social platforms such as LinkedIn and X</li>
-	<li>Ability to turn data into clear, practical insights and reports</li>
-	<li>Curiosity about AI and how it's changing the Internet, plus comfort using AI tools in day-to-day work</li>
-	<li>Japanese or another APAC language is a plus</li>
+	<li><strong>Experience:</strong> 3+ years in People Operations or HR Administration, ideally within a high-growth tech environment.</li>
+	<li><strong>Systems Proficiency:</strong> Hands-on experience with Workday or similar HRIS is essential. You should also be comfortable navigating Greenhouse (ATS) or similar and support tools like Zendesk.</li>
+	<li><strong>Data Fluency:</strong> You are proficient using Excel/Google Sheets. You enjoy using formulas to analyze data and have a "process-oriented" approach to problem-solving.</li>
+	<li><strong>Payroll Knowledge:</strong> Experience with the HR-to-Payroll pipeline and an understanding of how data flows from People systems to payroll. Experience in multiple EMEA countries payroll processing.</li>
+	<li><strong>Detail Obsessed:</strong> You have a measure twice, cut once mentality, especially when handling sensitive employee information and compliance documentation.</li>
+	<li><strong>Adaptable &amp; Empathetic:</strong> You are highly adaptable and thrive in a fast-paced, dynamic environment. You possess the ability to manage shifting priorities efficiently, effortlessly pivoting between complex tasks, such as a data audit, and sensitive interpersonal situations, like an employee conversation.</li>
+	<li><strong>Communication:</strong> Excellent verbal and written communication skills, with the ability to explain complex People processes in simple, user-friendly terms.</li>
 </ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
