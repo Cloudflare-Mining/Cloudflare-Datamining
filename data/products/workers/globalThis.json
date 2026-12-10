@@ -1687,62 +1687,6 @@
 		"length": "number",
 		"name": "string"
 	},
-	"URL": {
-		"__proto": "function",
-		"__type": "function",
-		"_prototype": "object",
-		"canParse": "function",
-		"createObjectURL": "function",
-		"length": "number",
-		"name": "string",
-		"parse": "function",
-		"revokeObjectURL": "function"
-	},
-	"URLPattern": {
-		"__proto": "function",
-		"__type": "function",
-		"_prototype": {
-			"exec": "function",
-			"hasRegExpGroups": "boolean",
-			"hash": "string",
-			"hostname": "string",
-			"length": "undefined",
-			"name": "undefined",
-			"password": "string",
-			"pathname": "string",
-			"port": "string",
-			"protocol": "string",
-			"prototype": "undefined",
-			"search": "string",
-			"test": "function",
-			"username": "string"
-		},
-		"length": "number",
-		"name": "string"
-	},
-	"URLSearchParams": {
-		"__proto": "function",
-		"__type": "function",
-		"_prototype": {
-			"append": "function",
-			"delete": "function",
-			"entries": "function",
-			"forEach": "function",
-			"get": "function",
-			"getAll": "function",
-			"has": "function",
-			"keys": "function",
-			"length": "undefined",
-			"name": "undefined",
-			"prototype": "undefined",
-			"set": "function",
-			"size": "number",
-			"sort": "function",
-			"values": "function"
-		},
-		"length": "number",
-		"name": "string"
-	},
 	"Uint16Array": {
 		"BYTES_PER_ELEMENT": "number",
 		"__proto": "function",
@@ -2905,6 +2849,9 @@
 		"SyntaxError",
 		"TypeError",
 		"URIError",
+		"URL",
+		"URLPattern",
+		"URLSearchParams",
 		"Uint16Array",
 		"Uint32Array",
 		"Uint8Array",
@@ -7982,7 +7929,7 @@
 				"name": "string",
 				"_prototype": {
 					"length": "undefined",
-					"name": "undefined",
+					"name": "string",
 					"prototype": "undefined"
 				}
 			},
