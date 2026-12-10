@@ -1,5 +1,38 @@
 # Change Log
 
+## 8.0.0
+
+### Major Changes
+
+- 32bf14b: UI-10808: Release the accumulated public API changes as a major. Breaking changes
+  are measured against the latest registry release, not the already-drifted
+  workspace manifest. This does not certify full React 19 compatibility; the
+  existing React Redux peer and type limitations still apply.
+
+  Compared with @cloudflare/types 7.0.1:
+
+  - Remove the `LoginBanner` runtime codec and type from `api/marketing` and the
+    package root.
+  - Remove the `NotificationScope` runtime codec and type from `api/marketing` and
+    the package root.
+  - Remove the `RulesMigration` type from `api/ruleset` and the package root.
+  - API response types and their codecs have changed since 7.0.1. Some fields are
+    now optional or nullable (for example `PaymentMethod.last_four`,
+    `LoadBalancerPool.healthy` and fields on `AccountLegacyFlags`), several
+    subscription string unions are now `string`,
+    `WorkerBuildGitRepositoryInput.grant_id` is no longer available on every
+    provider variant, and `@cloudflare/intl-types` moves to 2.0.0.
+  - Accept React `^18.0.0-0` and `^19.0.0-0` in addition to the existing React 15,
+    16 and 17 peer ranges.
+
+  The export removals already exist in the workspace. React Redux and Redux peer
+  requirements remain unchanged.
+
+### Patch Changes
+
+- Updated dependencies [6b77dd2]
+  - @cloudflare/intl-types@2.0.0
+
 ## 7.0.1
 
 ### Patch Changes

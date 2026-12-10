@@ -1,10 +1,16 @@
 # Change Log
 
-## 2.5.6
+## 3.0.0
+
+### Major Changes
+
+- 62c7678: UI-10809: Accept React 18 and 19 as peers. Measure this major release against the last registry release, 2.5.6: the package is now built with the automatic JSX runtime, so it requires React 16.14.0 or later instead of React 16.8.3. Preserve connected-component props in the emitted declarations and use React.ReactNode instead of the global JSX namespace for React 19 type compatibility.
+
+  Runtime behavior is unchanged from the current workspace. react-redux 7.2.9 runs on React 19, but its declared peer range stops at React 18, so React 19 installs report an unmet peer. Under development StrictMode, the double mount still leaves field updates failing with a setModel TypeError on the second store update. This is pre-existing on React 18.2.0 and 19.3.0; Dash does not have a StrictMode root.
 
 ### Patch Changes
 
-- 0a304bd113c: update publish configs to not manually set registry, set appropriate targets
+- bf8aed8: UI-11191: Remove runtime `propTypes` declarations and unused `prop-types` / `react-moment-proptypes` dependencies ahead of React 19, preserving published TypeScript declaration contracts with JSDoc prop types.
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
@@ -123,8 +129,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - **stratus-core:** UI-1464 Renaming framework-core to stratus-core and ([63cb9f0](http://stash.cfops.it:7999/fe/stratus/commits/63cb9f0))
 
-
-    <a name="1.2.1"></a>
+  <a name="1.2.1"></a>
 
 ## [1.2.1](http://stash.cfops.it:7999/fe/stratus/compare/@cloudflare/redux-fields@1.2.0...@cloudflare/redux-fields@1.2.1) (2018-10-29)
 

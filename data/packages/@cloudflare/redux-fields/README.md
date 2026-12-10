@@ -1,12 +1,17 @@
 # redux-fields
 
+**Legacy maintenance only for Stratus:** the installation, registration, and
+consumer examples below document existing integrations, not new form state.
+New Dash forms use `react-hook-form-v7`; do not add Redux consumers or reducer
+registrations for them.
+
 redux-fields is a minimalistic library that synchronize form field values with
 redux. It supports:
 
-* deeply nested form fields
-* initial values
-* dynamic forms
-* inputs, selects and textareas
+- deeply nested form fields
+- initial values
+- dynamic forms
+- inputs, selects and textareas
 
 It uses [seamless-immutable](https://github.com/rtfeldman/seamless-immutable) to
 ensure immutability of all stored values. It attaches to your inputs only three
@@ -15,7 +20,7 @@ props: `name`, `value` and `onChange`.
 ## Installation
 
 ```bash
-yarn add @cloudflare/redux-fields
+vp add @cloudflare/redux-fields
 ```
 
 ## Register the reducer
@@ -63,18 +68,18 @@ export default connectFields(Form, {
 
 #### options
 
-* **path** - unique object path for your fields, it can be a function if props
+- **path** - unique object path for your fields, it can be a function if props
   needed, array or string (for single node path)
-* **fields** - input fields you want to track, it has to be an array
-* **getInitialState** - function to initialize field values, optional
-* **resetOnUnmount** - boolean indicating if the state should be cleared when
+- **fields** - input fields you want to track, it has to be an array
+- **getInitialState** - function to initialize field values, optional
+- **resetOnUnmount** - boolean indicating if the state should be cleared when
   the component unmounts. Default is false
 
 ### this.props.fields
 
-* **fields.$values()** - returns an object with field values
-* **fields.$reset()** - resets all field values
-* **fields.$setValue(field, value)** - programatically sets the field value, in
+- **fields.$values()** - returns an object with field values
+- **fields.$reset()** - resets all field values
+- **fields.$setValue(field, value)** - programatically sets the field value, in
   case you can't rely on onChange event
 
 ## But where is the validation? Form submit?

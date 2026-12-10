@@ -3,8 +3,8 @@
 	"dist-tags": {
 		"next": "0.0.4-1",
 		"beta": "0.0.0-be89144",
-		"latest": "1.4.1",
-		"v0-latest": "0.10.6"
+		"v0-latest": "0.10.6",
+		"latest": "1.4.2"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2430,8 +2430,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEMCHzhz14rHPlulSUCSlc837/xV2fSO4HSsyjswc2QmV0sCICuq6ZMyqFFmduYyHJWipTGe+9LUqLF1aTt9jgl10xec"
+						"sig": "MEMCHzhz14rHPlulSUCSlc837/xV2fSO4HSsyjswc2QmV0sCICuq6ZMyqFFmduYyHJWipTGe+9LUqLF1aTt9jgl10xec",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2441,6 +2441,45 @@
 					}
 				},
 				"unpackedSize": 499682
+			}
+		},
+		"1.4.2": {
+			"name": "@cloudflare/workers-oauth-provider",
+			"version": "1.4.2",
+			"devDependencies": {
+				"tsdown": "^0.18.1",
+				"vitest": "^4.1.8",
+				"prettier": "^3.7.4",
+				"wrangler": "^4.115.0",
+				"pkg-pr-new": "^0.0.62",
+				"typescript": "^5.9.3",
+				"@changesets/cli": "^2.29.8",
+				"@cloudflare/workers-types": "^5.20260730.1",
+				"@changesets/changelog-github": "^0.5.2",
+				"@modelcontextprotocol/conformance": "0.2.0-alpha.12"
+			},
+			"dist": {
+				"shasum": "12c4e4d3fe11b2fe1b93eaa7cf0d44ce84e2fd82",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-oauth-provider/-/workers-oauth-provider-1.4.2.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-ftx1R3/q9QfFE0HkVB0IAKF1cYegd65UPPb1CKMwaTih4K3EJZVEaRxT1x63FEPcOoc0aec3xTKcwVXoCQcWCg==",
+				"signatures": [
+					{
+						"sig": "MEQCIDjxwfWBkEGz/eHDqbSoyBroqRNyJyfx8zG1KmD6ljWFAiAUl6VUKDKlll1D/4cPqwJKh8bHYetwaENR5ibAoXQveA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDFVOQkSeIDXJllwx+yPGgMFYhpKiildO9aYj6tEY/ZSQIhAI/HxEE+iMTW0prTYQ2dpRI1CmsNRnJ/uy0zWb7JSKeT"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-oauth-provider@1.4.2",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 500980
 			}
 		}
 	}

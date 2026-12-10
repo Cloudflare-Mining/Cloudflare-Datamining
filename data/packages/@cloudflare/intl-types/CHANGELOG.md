@@ -1,10 +1,38 @@
 # Change Log
 
-## 1.5.7
+## 2.0.0
 
-### Patch Changes
+### Major Changes
 
-- 0a304bd113c: update publish configs to not manually set registry, set appropriate targets
+- 6b77dd2: Support context-bearing `{ text, _context }` message leaves alongside existing
+  string translation entries, nested runtime namespaces, and nested TypeScript
+  authoring catalogs. Preserve context during preparation,
+  normalize only message text for runtime translation and pseudolocalization, and
+  retain typed interpolation parameters and existing string-only catalog types.
+
+  Add `translationWithContext({ text, _context })` for TypeScript authoring.
+  Preparation recognizes these explicitly marked message leaves while preserving
+  ordinary objects as namespaces, including objects with `text` and `_context` keys.
+  Generated JSON contains only the message text and context, without source markers.
+
+  Export the shared `isTranslationMessage` validator from `@cloudflare/intl-types`
+  so the runtime and AI-translation CLI use the same message contract.
+
+  Retain recursive `IPhrases` support in `Translator` and locale loaders. Flatten
+  runtime namespaces into dotted keys while keeping contextual messages as leaves;
+  merge locales at the flattened-key level to preserve English fallback entries.
+
+  Runtime objects with exactly string-valued `text` and `_context` fields are now
+  message leaves rather than legacy namespaces. To retain those child translation
+  IDs, flatten the namespace into dotted string entries before loading it, for
+  example with `prepareTranslations`.
+
+  Invalid catalog entries, such as numbers, arrays, or null, now throw in
+  development and tests, both in `prepareTranslations` and when loading runtime
+  phrases. In staging and production they are logged and skipped, so one bad
+  entry cannot break a page. This includes `translationWithContext` messages with
+  invalid text or context, which are reported against their key when the catalog
+  is flattened.
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.

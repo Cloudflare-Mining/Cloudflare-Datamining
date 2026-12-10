@@ -1,5 +1,14 @@
 # Change Log
 
+## 1.13.1
+
+### Patch Changes
+
+- Updated dependencies [6b77dd2]
+- Updated dependencies [32bf14b]
+  - @cloudflare/intl-core@2.0.0
+  - @cloudflare/types@8.0.0
+
 ## 1.13.0
 
 ### Minor Changes
@@ -9,11 +18,18 @@
 
 ### Patch Changes
 
-- 0a304bd113c: update publish configs to not manually set registry, set appropriate targets
-- Updated dependencies [c6a81a7cc2f]
-- Updated dependencies [0a304bd113c]
-  - @cloudflare/types@7.0.0
-  - @cloudflare/intl-core@1.14.7
+- 18d5a61f4c7: Publish resolvable Agent Lee sidebar entry points and support host-provided authenticated requests for external dashboard consumers. Consumers must now install compatible `@cloudflare/intl-core` and `@cloudflare/intl-react` peers so the sidebar shares the host translation context. Allow `@cloudflare/intl-react` to share its translation context with React 18 and React 19 hosts.
+- 32038bc53bd: Add `isBlank` prop to `Trans` component for intentionally blank UI elements. When `isBlank={true}`, the component returns null without looking up the translation key. This replaces the pattern of storing empty string values in translation catalogs, which are now disallowed by the i18n-verify CI job.
+- Updated dependencies [713d9a95ca4]
+- Updated dependencies [e0c8d6d934e]
+- Updated dependencies [7fb610b9478]
+- Updated dependencies [a42ac7fb801]
+- Updated dependencies [693870bf9c4]
+- Updated dependencies [bed7eea9cf9]
+- Updated dependencies [b9d86044960]
+- Updated dependencies [3c3edb4b443]
+  - @cloudflare/types@7.0.1
+  - @cloudflare/intl-core@1.15.0
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.

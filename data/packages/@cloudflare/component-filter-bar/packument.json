@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/component-filter-bar",
 	"dist-tags": {
-		"latest": "7.3.0"
+		"latest": "8.0.0"
 	},
 	"versions": {
 		"1.1.0": {
@@ -32936,6 +32936,52 @@
 					}
 				],
 				"unpackedSize": 154760
+			}
+		},
+		"8.0.0": {
+			"name": "@cloudflare/component-filter-bar",
+			"version": "8.0.0",
+			"dependencies": {
+				"prop-types": "^15.8.1",
+				"stickyfilljs": "^2.1.0",
+				"focus-trap-react": "^11.0.6",
+				"@phosphor-icons/react": "^2.1.10",
+				"@cloudflare/intl-react": "^1.13.1",
+				"@cloudflare/cf.datasets": "^2.22.0",
+				"@cloudflare/component-input": "^9.0.8",
+				"@cloudflare/cf.util.patterns": "^0.15.0"
+			},
+			"devDependencies": {
+				"jsdom": "30.1.2",
+				"vitest": "5.1.2",
+				"@testing-library/dom": "^10.4.2",
+				"@stratus/vitest-preset": "0.0.0",
+				"@testing-library/react": "^16.3.3"
+			},
+			"peerDependencies": {
+				"react": ">= 18.0.0 < 20",
+				"lodash": "^4.18.1",
+				"react-dom": ">= 18.0.0 < 20",
+				"@cloudflare/kumo": "^2.19.0",
+				"@cloudflare/style-const": "^6.1.5",
+				"@cloudflare/style-container": "^8.0.8"
+			},
+			"dist": {
+				"shasum": "34d0dd357c5578fabcd0782e0d46fef62a6b0d68",
+				"tarball": "https://registry.npmjs.org/@cloudflare/component-filter-bar/-/component-filter-bar-8.0.0.tgz",
+				"fileCount": 30,
+				"integrity": "sha512-kg13XhfpVn1koE2B0DvQlWCay/hP/6vr62rbbWS4nJ6yT/ceR0WkhnOb0cXlVzPdzm7NKAoo/uWomW+iGvUZzw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCeV8h4Wqkmsl4Xk9YkOj7/VOJkdDFRNfmRIz/dHfvdegIhAPvw5kgNMwMHIPSugMRHjxY4CJPb7QyshDOdjCERWlEs",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDFI88WCNGZ6JBIY4GDbSxm2ZJGmmjwPHC149b+fBl5FAIhANNmUqHBG2q/+vcYZSqg8DQd1EUthlpFcVtWFxaG3qPZ"
+					}
+				],
+				"unpackedSize": 186332
 			}
 		}
 	}
