@@ -3,44 +3,61 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: London, UK&nbsp;</strong></p>
-<h3><strong>About the department</strong></h3>
-<p>The Customer Support Team resolves complex issues and answers technical inquiries across various channels, supporting users from individual bloggers to global enterprises. At Cloudflare, Technical Account Managers (TAMs) provide high-level support, ensuring a seamless customer experience. As the eyes and ears of the company, TAMs relay customer feedback to drive service improvements and future product development.</p>
-<h3><strong>What you'll do</strong></h3>
-<p>The Technical Account Manager (TAM) owns the post-contract support experience for Cloudflare’s top Enterprise customers, ensuring smooth operations and resolving technical challenges. As the primary technical contact, the TAM manages support interactions, escalations, and proactively advocates for customer needs. Collaborating with Customer Support and Account teams, they provide recommendations aligned with customer roadmaps and technical requirements.</p>
-<p>Success in this role requires strong customer service, leadership, and problem-solving skills, along with a solid understanding of Layer 3 and 4 networking. TAMs specializing in Network Services work closely with customers to optimize their Cloudflare configurations and address key support needs.</p>
-<h3><strong>Responsibilities</strong></h3>
+<p><strong>Available Locations</strong></p>
 <ul>
-	<li>Serve as primary technical support contact.</li>
-	<li>Maintain a cooperative relationship with all cross-functional resources, such as product, engineering, and customer account teams comprising Account Executives, Customer Success, Professional Services, and Partners throughout every sales phase.</li>
-	<li>Collaborate with the Account Team, as well as Engineering and Product, to help ensure high customer satisfaction by providing world-class dedicated support throughout the entire life of the customer partnership.</li>
-	<li>Provide product and engineering teams with customer feedback to help identify Support challenges and opportunities.&nbsp;</li>
-	<li>Have a holistic and dynamic view of customer’s environment and use of Cloudflare products, including the customer deployment topology, expert resolution for all support issues, and proactive advice for long-term improvements.</li>
-	<li>Create and deliver Quarterly Support Reviews including SLA adherence, top ticket drivers, ticket deep dives, and incident reviews.</li>
-	<li>Ability to travel up to 25% of the time.&nbsp;</li>
-	<li><strong>Ability to work one weekend every quarter.&nbsp;</strong></li>
-	<li>Proactively engage with the account team during strategic deal closure and throughout the lifecycle of the customer.</li>
-	<li>Point of escalation during business hours, and backup point of escalation for Cloudflare TAMs in other regions during their off hours.</li>
-	<li>Understand client sentiment, own internal and customer facing escalations, and provide product support.</li>
-	<li>Ensure support tickets are solved in a timely manner.</li>
-	<li>Maintain and expand working technical knowledge of Cloudflare products.</li>
-	<li>Single threaded owner of technical support issues, working with backend teams as needed.</li>
-	<li>Work with global TAM’s to ensure coverage on critical issues.</li>
-	<li>Ensure rapid Incident response.</li>
-	<li>Assist with preparing and communicating CSRs and formal documentation for incidents and major issues.</li>
+	<li>Singapore</li>
 </ul>
-<h3><strong>Examples of desirable skills, knowledge and experience</strong></h3>
+<p><strong>About the Role</strong></p>
+<p>We are hiring for a Senior Talent Acquisition Business Partner<strong> </strong>to join our APAC team. In this role, you will act as a talent advisor and go-to-market specialist, driving the expansion of hiring across the region. You will operate autonomously, utilizing your deep market expertise, AI-driven strategies, and extensive network to hire top-tier talent for Cloudflare across the region.</p>
+<p><strong>Responsibilities</strong></p>
 <ul>
-	<li>Understanding of networking and routing protocols (BGP, OSPF, IPSec, GRE, etc).</li>
-	<li>Experience in security products and technologies (e.g Firewall, IPS, DDoS).</li>
-	<li>Experience in system integration and multi-vendor environments &amp; data center deployments.</li>
-	<li>Basic troubleshooting skills (e.g. traceroute, WireShark, dig, cURL, etc.) towards identifying and escalating to the necessary teams to drive towards a solution.</li>
-	<li>Minimum 8 years of previous experience in a customer-facing team with technical account management responsibilities.</li>
-	<li>Have the business acumen of working with Fortune 500 companies and their leadership team.</li>
-	<li>Fundamental understanding of how the Internet works, e.g. the OSI Model, Application and Network security, what a proxy is and how it works.</li>
-	<li>Passionate about Cloudflare products, helping customers, and building strong relationships across organizations.</li>
+	<li><strong>End-to-End Recruitment &amp; Talent Strategy:</strong> Build and execute comprehensive talent strategies to help hiring leaders build high-performing teams</li>
+	<li><strong>Proactive Pipeline &amp; Passive Candidate Outreach:</strong> Draw upon an extensive network using a variety of sourcing channels and industry contacts to build proactive pipeline strategies for a variety of roles</li>
+	<li><strong>Stakeholder Management &amp; Advising:</strong> Build and maintain solid relationships with executive leadership and cross-functional stakeholders, including Finance, HRBPs and compensation teams.</li>
+	<li><strong>AI-Agent Integration &amp; Process Optimization:</strong> Partner with internal automated AI agents and generative tools to eliminate legacy manual tasks, optimize administrative outreach workflows at scale, and synthesize complex market data to inform regional talent strategies.</li>
+	<li><strong>Data Utilization &amp; Analytics:</strong> Leverage foundational data layers and recruitment analytics to inform talent strategies, actively analyzing metrics such as time-to-hire and source efficiency to drive optimal operational decisions.<br><br></li>
 </ul>
-<p><br><br><br></p>
+<p><strong>Desirable Skills, Knowledge, and Experience</strong></p>
+<ul>
+	<li><strong>Strategic Problem Solving:</strong> Ability to operate two "plays" ahead, anticipating potential bottlenecks before they materialize, and resolving complex organizational issues with high autonomy.</li>
+	<li><strong>Negotiation &amp; Closing Skills:</strong> Effective negotiation capabilities to secure top-tier candidates, driven by a deep understanding of Cloudflare's unique value propositions.</li>
+	<li><strong>AI &amp; Ecosystem Proficiency:</strong> Demonstrated capability to leverage automated workflows, AI-powered sourcing environments, and LLMs for complex boolean logic, market mapping, and productivity multiplication.</li>
+	<li><strong>Candidate Experience Focus:</strong> Strong organizational skills to eliminate operational friction, ensuring clear communication and proactive engagement throughout the interview lifecycle.</li>
+	<li><strong>Communication &amp; Feedback:</strong> Exceptional written and verbal communication skills with the ability to influence and advise senior stakeholders across the region.</li>
+	<li><strong>Adaptability &amp; Self-Direction:</strong> Comfort thriving in ever-changing environments, taking complete responsibility for outcomes while seamlessly navigating an evolving technological and organizational landscape.</li>
+</ul>
+<h3><strong>Compensation</strong></h3>
+<p>Compensation may be adjusted depending on work location.</p>
+<h3><strong>Equity</strong></h3>
+<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
+<h3><strong>Benefits</strong></h3>
+<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
+<h3><strong>Health &amp; Welfare Benefits</strong></h3>
+<ul>
+	<li>Medical/Rx Insurance</li>
+	<li>Dental Insurance</li>
+	<li>Vision Insurance</li>
+	<li>Flexible Spending Accounts</li>
+	<li>Commuter Spending Accounts</li>
+	<li>Fertility &amp; Family Forming Benefits</li>
+	<li>On-demand mental health support and Employee Assistance Program</li>
+	<li>Global Travel Medical Insurance</li>
+</ul>
+<h3><strong>Financial Benefits</strong></h3>
+<ul>
+	<li>Short and Long Term Disability Insurance</li>
+	<li>Life &amp; Accident Insurance</li>
+	<li>401(k) Retirement Savings Plan</li>
+	<li>Employee Stock Participation Plan</li>
+</ul>
+<h3><strong>Time Off</strong></h3>
+<ul>
+	<li>Flexible paid time off covering vacation and sick leave</li>
+	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
+</ul>
+<p><br><br></p>
+<h3><br><br></h3>
+<h3><br><br></h3>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

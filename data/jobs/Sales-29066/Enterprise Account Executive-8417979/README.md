@@ -8,7 +8,7 @@
 	<li>Madison or Milwaukee, WI</li>
 </ul>
 <h2>About the Role</h2>
-<p>We are seeking an experienced and strategic Enterprise Account Executive to own a dedicated territory of named Fortune 500 and Global 2000 accounts across our Michigan territory. You will lead complex, multi-year platform deals across Cloudflare’s SASE/Zero Trust, Application Security, Developer Platform, and Network/CDN portfolio—helping CIOs, CISOs, and CTOs consolidate legacy point products onto one global intelligent network.</p>
+<p>We are seeking an experienced and strategic Enterprise Account Executive to own a dedicated territory of named Fortune 500 and Global 2000 accounts across our Wisconsin territory. You will lead complex, multi-year platform deals across Cloudflare’s SASE/Zero Trust, Application Security, Developer Platform, and Network/CDN portfolio—helping CIOs, CISOs, and CTOs consolidate legacy point products onto one global intelligent network.</p>
 <h2>Responsibilities</h2>
 <ul>
 	<li><strong>Own Regional Enterprise Accounts:</strong> Build and execute multi-threaded account plans to acquire new logos and expand strategic enterprise agreements across large, complex organizations.</li>
