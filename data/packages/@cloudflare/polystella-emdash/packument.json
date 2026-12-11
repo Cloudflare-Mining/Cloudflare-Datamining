@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/polystella-emdash",
 	"dist-tags": {
-		"latest": "0.7.0"
+		"latest": "0.8.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -415,8 +415,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQC+UVT73+3L9sl8wjbZWSvVbc3e3vTjVrxhCUFaBD3PYgIhAMkDMgFiYZfohSx0iR9+QvcU2M4i4sIImnUPmVfEzjQM"
+						"sig": "MEYCIQC+UVT73+3L9sl8wjbZWSvVbc3e3vTjVrxhCUFaBD3PYgIhAMkDMgFiYZfohSx0iR9+QvcU2M4i4sIImnUPmVfEzjQM",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -426,6 +426,62 @@
 					}
 				},
 				"unpackedSize": 2202297
+			}
+		},
+		"0.8.0": {
+			"name": "@cloudflare/polystella-emdash",
+			"version": "0.8.0",
+			"dependencies": {
+				"zod": "^4.6.7",
+				"@phosphor-icons/react": "^2.1.10",
+				"@cloudflare/polystella-core": "^0.9.1"
+			},
+			"devDependencies": {
+				"astro": "^7.4.7",
+				"react": "^19.3.1",
+				"emdash": "1.7.0",
+				"vitest": "^5.1.2",
+				"react-dom": "^19.3.1",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"@types/react": "^19.3.3",
+				"@cloudflare/kumo": "2.19.1",
+				"@types/react-dom": "^19.3.0",
+				"@emdash-cms/admin": "1.7.0"
+			},
+			"peerDependencies": {
+				"astro": "^7.0.10",
+				"react": "^18.0.0 || ^19.0.0",
+				"emdash": "^1.6.0",
+				"react-dom": "^18.0.0 || ^19.0.0",
+				"@cloudflare/kumo": "^2.6.0",
+				"@emdash-cms/admin": "^1.6.0"
+			},
+			"bin": {
+				"polystella": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "a779e57853b84e40cea8a21122835f31c39bc5e2",
+				"tarball": "https://registry.npmjs.org/@cloudflare/polystella-emdash/-/polystella-emdash-0.8.0.tgz",
+				"fileCount": 333,
+				"integrity": "sha512-nawuIm+qTyXAOLHqiaBLZmj7qlrLUyyW0SI23CFx2KTbaIxbm4qh5a0wkkI4TrHOvqbBvMRLgGonkCTCEyaKmQ==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDE7ih6jzVezgao2wDlzsr3FZDDMr+Qap4Jux0+6UFHCgIgRsxb6ggEYQWVeh1U3owY5D7manCy7YxIhEuAGxGUfrc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCpbWggdj9LneSdd7mWkMKddINUv++Apn4l3elOtAYxrgIhAO+/Obqb2x9zWdc7yB0ouiuUwlWBsU4vUs874ApeCV2C"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpolystella-emdash@0.8.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 2460203
 			}
 		}
 	}

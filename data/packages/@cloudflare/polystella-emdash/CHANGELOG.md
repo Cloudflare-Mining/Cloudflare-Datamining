@@ -1,5 +1,24 @@
 # @cloudflare/polystella-emdash
 
+## 0.8.0
+
+### Minor Changes
+
+- [#118](https://github.com/cloudflare/polystella/pull/118) [`f1b9be4`](https://github.com/cloudflare/polystella/commit/f1b9be4a41bc4433588e4b782e96fb1f3a7c60b9) Thanks [@diogoascarneiro](https://github.com/diogoascarneiro)! - Add single-entry translation to the EmDash agent API:
+
+  - New REST route `POST /_emdash/api/plugins/polystella/translate-entry`, OpenAPI operation `translateEntry`, and `client.translateEntry()` method in `@cloudflare/polystella-emdash/api`.
+  - New MCP tool `polystella__translate_entry` (`agent/translate-entry`) with `action: "check"` (dry-run with block summaries and fit check), `action: "createDraft"` (missing locale drafts only), and guarded `action: "updateDraft"` (whole fields or picked top-level blocks merged into existing drafts with optimistic `_rev` locking).
+  - `translate_entry` can also translate `seo.title` / `seo.description` into the SEO panel and publish the saved translation with `publish: true`. SEO text is refused on published and scheduled entries because EmDash applies it immediately.
+  - **Let agents publish translations** now also covers SEO text and single-entry publishing for MCP callers; `publish` and `updateDraft` both need the matching administrator switch and a confirmation round-trip.
+  - Because the MCP tool definitions changed, EmDash hides plugin MCP tools until an administrator enables them again in **Plugins → PolyStella**.
+
+- [#117](https://github.com/cloudflare/polystella/pull/117) [`bf7fb8e`](https://github.com/cloudflare/polystella/commit/bf7fb8e6349f9dd9a1384b1b5c3998a52ed1d4e9) Thanks [@diogoascarneiro](https://github.com/diogoascarneiro)! - The content-editor panel can translate only some blocks of a `blocks` or Portable Text field. A selected field such as **Layout** gets a caret that lists its source blocks by block type name and icon, marks the ones the translation doesn't have yet as **new**, and translates only the picked ones. A Portable Text field with headings is listed in sections, split at its highest heading level, and each section opens to pick single blocks. A picked block with no text, such as an image, is copied as it is. When a `_key` both entries share holds a different kind of block, such as a heading in the source and a paragraph in the translation, the field can only be translated whole: `translate-content/check` lists it in `misalignedBlockFields`, and `translate-content` rejects `blocks` for it. The other blocks stay as they are, including blocks added only to the translation and unsaved draft edits. `translate-content` and `translate-content/check` take an optional `blocks` map of field slug to block `_key`s. `translate-content/check` returns each block field's blocks, with each Portable Text block's `style`, and when the selection is over one entry's limits, it returns `tooLarge` instead of failing, so an editor can pick fewer blocks.
+
+### Patch Changes
+
+- Updated dependencies [[`f63d69b`](https://github.com/cloudflare/polystella/commit/f63d69bc455298ab9d70f50644209eaaec724142), [`859e9d6`](https://github.com/cloudflare/polystella/commit/859e9d61bbfa31ad30c1ffcdac568c2251831582), [`3b83328`](https://github.com/cloudflare/polystella/commit/3b833284f30f46d77afea68d2485bf4a539e42dd)]:
+  - @cloudflare/polystella-core@0.9.1
+
 ## 0.7.0
 
 ### Minor Changes

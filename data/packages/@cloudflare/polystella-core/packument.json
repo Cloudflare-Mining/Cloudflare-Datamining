@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/polystella-core",
 	"dist-tags": {
-		"latest": "0.9.0"
+		"latest": "0.9.1"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -267,8 +267,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDXW+0J19pTRWfiuawa5exoKdHFLqGxI1OE3w8Vwk6QCwIhAJsCE7Pzf/dmugQj9Zb2qu6R0qxbgflhP0hU4R7Tzlvk"
+						"sig": "MEYCIQDXW+0J19pTRWfiuawa5exoKdHFLqGxI1OE3w8Vwk6QCwIhAJsCE7Pzf/dmugQj9Zb2qu6R0qxbgflhP0hU4R7Tzlvk",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -278,6 +278,54 @@
 					}
 				},
 				"unpackedSize": 896014
+			}
+		},
+		"0.9.1": {
+			"name": "@cloudflare/polystella-core",
+			"version": "0.9.1",
+			"dependencies": {
+				"yaml": "^2.9.1",
+				"s3mini": "^1.0.3",
+				"p-retry": "^9.0.0",
+				"unified": "^11.0.5",
+				"picomatch": "^4.0.7",
+				"smol-toml": "^1.9.1",
+				"remark-gfm": "^4.0.1",
+				"remark-mdx": "^3.1.1",
+				"@types/mdast": "^4.0.4",
+				"remark-parse": "^11.0.0",
+				"intl-messageformat": "^12.2.1",
+				"remark-frontmatter": "^5.0.0",
+				"@formatjs/icu-messageformat-parser": "^3.5.23"
+			},
+			"devDependencies": {
+				"vitest": "^5.1.2",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"@types/picomatch": "^4.0.0"
+			},
+			"dist": {
+				"shasum": "bb897b469417c4868d8f9d82cafc582a16efc226",
+				"tarball": "https://registry.npmjs.org/@cloudflare/polystella-core/-/polystella-core-0.9.1.tgz",
+				"fileCount": 259,
+				"integrity": "sha512-ycrnlN6naycZqF18S1E5GRoIzc0eLU07Aec3vEUO+xrhAhIaZeJJt7Yc5BUuUqEf+6YXIwCF5cmA/bHVwv74kQ==",
+				"signatures": [
+					{
+						"sig": "MEQCIE8yFbvEl4yE0nx4JkxMezh/BcJqHoWNAX8MQHs6Mx01AiATylKE3gS/8KjXRFjhpbWlYG6dr0Iu5mI4AgRluq2jOw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCICmgiYakvlgpc3WWhBFED5tPwbSGd5VlWYS9vr7KUPVfAiEAxCVL3Uvf22Vw1/RDNqiDoWVNp85W9T2F8v+QmxXIZwU="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpolystella-core@0.9.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 897473
 			}
 		}
 	}

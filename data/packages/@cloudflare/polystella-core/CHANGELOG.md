@@ -1,5 +1,15 @@
 # @cloudflare/polystella-core
 
+## 0.9.1
+
+### Patch Changes
+
+- [#113](https://github.com/cloudflare/polystella/pull/113) [`f63d69b`](https://github.com/cloudflare/polystella/commit/f63d69bc455298ab9d70f50644209eaaec724142) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `intl-messageformat` to 12.2.1, which only picks up a patch release of its own `@formatjs/fast-memoize` dependency. Catalog message parsing and validation are unchanged.
+
+- [#83](https://github.com/cloudflare/polystella/pull/83) [`859e9d6`](https://github.com/cloudflare/polystella/commit/859e9d61bbfa31ad30c1ffcdac568c2251831582) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `p-retry` to 9. Once a translation's `AbortSignal` is aborted, the batch now fails with the abort reason without reporting one more retry, so cancelled runs no longer log a retry that never happens. Retry counts, backoff, and permanent-error handling are unchanged.
+
+- [#87](https://github.com/cloudflare/polystella/pull/87) [`3b83328`](https://github.com/cloudflare/polystella/commit/3b833284f30f46d77afea68d2485bf4a539e42dd) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `s3mini` to 1.0.3 for R2 cache and glossary access. Reads, writes, listing, and deletes behave as before, and R2 failures now surface as `S3ServiceError` instead of a minified class name. `s3mini` 1 is ESM-only and, under Bun 1.4+, serves some reads through `Bun.S3Client` unless a custom `fetch` is passed.
+
 ## 0.9.0
 
 ### Minor Changes

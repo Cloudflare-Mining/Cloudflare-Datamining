@@ -2,7 +2,7 @@
 	"name": "@cloudflare/workerd-linux-arm64",
 	"dist-tags": {
 		"beta": "0.20250124.2",
-		"latest": "1.20261208.1"
+		"latest": "1.20261209.1"
 	},
 	"versions": {
 		"1.20220926.0": {
@@ -14694,8 +14694,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCS4i3B3V9boIIlOfwNEvSQREy3E0pejFkD0/H4nrpwdQIgeU/drW9P3dKEglF1RAYmziO0xa9x8ljLelWR+DHXawM="
+						"sig": "MEUCIQCS4i3B3V9boIIlOfwNEvSQREy3E0pejFkD0/H4nrpwdQIgeU/drW9P3dKEglF1RAYmziO0xa9x8ljLelWR+DHXawM=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -14705,6 +14705,36 @@
 					}
 				},
 				"unpackedSize": 159712538
+			},
+			"engines": {
+				"node": ">=16"
+			}
+		},
+		"1.20261209.1": {
+			"name": "@cloudflare/workerd-linux-arm64",
+			"version": "1.20261209.1",
+			"dist": {
+				"shasum": "b1b53d29998f514c91145b890d972a294e2f4992",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workerd-linux-arm64/-/workerd-linux-arm64-1.20261209.1.tgz",
+				"fileCount": 3,
+				"integrity": "sha512-go05pRswW6gf8ddRYKm2A6+yQ/7SRLPpJv/q2zm82ibUwv/yr7goTtvliHM/tc1RQ177hebOorn6UHvu3XkD0w==",
+				"signatures": [
+					{
+						"sig": "MEUCIFdD6mEmYlt8eAwX6r8PYAnd5n7k2xTF2Er9Fm9LLmwWAiEAzPxDxGvz+VHjT5Upu2UM5wpvzr8GubdUUxXeL988iOU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIAxVjLi2m2Lma1/FNT2g1wscdLPbNC5x/UQOaiQ5X95kAiAUOaMSKNIc54q0Sfe3pXbCYl1ZQfljtCCOeJcYbGVwcw=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkerd-linux-arm64@1.20261209.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 157545706
 			},
 			"engines": {
 				"node": ">=16"
