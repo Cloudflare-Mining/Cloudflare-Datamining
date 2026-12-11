@@ -904,8 +904,43 @@
 															{
 																"type": "object",
 																"properties": {
+																	"system_extensions": {
+																		"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+																		"type": "array",
+																		"items": {
+																			"properties": {
+																				"bundle_id": {
+																					"description": "The bundle identifier of the system extension.",
+																					"type": "string",
+																					"example": "com.sentinelone.network-monitoring",
+																					"maxLength": 255,
+																					"minLength": 1
+																				},
+																				"team_id": {
+																					"description": "The Apple Developer Team ID that signed the system extension.",
+																					"type": "string",
+																					"example": "4AYE5J54KN",
+																					"pattern": "^[A-Z0-9]{10}$"
+																				}
+																			},
+																			"required": [
+																				"team_id",
+																				"bundle_id"
+																			],
+																			"type": "object"
+																		},
+																		"example": [
+																			{
+																				"bundle_id": "com.sentinelone.network-monitoring",
+																				"team_id": "4AYE5J54KN"
+																			}
+																		],
+																		"maxItems": 25,
+																		"minItems": 1,
+																		"uniqueItems": true
+																	},
 																	"update_window_days": {
-																		"description": "Number of days that the antivirus should be updated within.",
+																		"description": "Number of days that the antivirus should be updated within. Windows only.",
 																		"type": "number",
 																		"example": 7
 																	}
@@ -2082,8 +2117,43 @@
 														{
 															"type": "object",
 															"properties": {
+																"system_extensions": {
+																	"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+																	"type": "array",
+																	"items": {
+																		"properties": {
+																			"bundle_id": {
+																				"description": "The bundle identifier of the system extension.",
+																				"type": "string",
+																				"example": "com.sentinelone.network-monitoring",
+																				"maxLength": 255,
+																				"minLength": 1
+																			},
+																			"team_id": {
+																				"description": "The Apple Developer Team ID that signed the system extension.",
+																				"type": "string",
+																				"example": "4AYE5J54KN",
+																				"pattern": "^[A-Z0-9]{10}$"
+																			}
+																		},
+																		"required": [
+																			"team_id",
+																			"bundle_id"
+																		],
+																		"type": "object"
+																	},
+																	"example": [
+																		{
+																			"bundle_id": "com.sentinelone.network-monitoring",
+																			"team_id": "4AYE5J54KN"
+																		}
+																	],
+																	"maxItems": 25,
+																	"minItems": 1,
+																	"uniqueItems": true
+																},
 																"update_window_days": {
-																	"description": "Number of days that the antivirus should be updated within.",
+																	"description": "Number of days that the antivirus should be updated within. Windows only.",
 																	"type": "number",
 																	"example": 7
 																}
@@ -3130,8 +3200,43 @@
 									{
 										"type": "object",
 										"properties": {
+											"system_extensions": {
+												"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+												"type": "array",
+												"items": {
+													"properties": {
+														"bundle_id": {
+															"description": "The bundle identifier of the system extension.",
+															"type": "string",
+															"example": "com.sentinelone.network-monitoring",
+															"maxLength": 255,
+															"minLength": 1
+														},
+														"team_id": {
+															"description": "The Apple Developer Team ID that signed the system extension.",
+															"type": "string",
+															"example": "4AYE5J54KN",
+															"pattern": "^[A-Z0-9]{10}$"
+														}
+													},
+													"required": [
+														"team_id",
+														"bundle_id"
+													],
+													"type": "object"
+												},
+												"example": [
+													{
+														"bundle_id": "com.sentinelone.network-monitoring",
+														"team_id": "4AYE5J54KN"
+													}
+												],
+												"maxItems": 25,
+												"minItems": 1,
+												"uniqueItems": true
+											},
 											"update_window_days": {
-												"description": "Number of days that the antivirus should be updated within.",
+												"description": "Number of days that the antivirus should be updated within. Windows only.",
 												"type": "number",
 												"example": 7
 											}
@@ -4170,8 +4275,43 @@
 														{
 															"type": "object",
 															"properties": {
+																"system_extensions": {
+																	"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+																	"type": "array",
+																	"items": {
+																		"properties": {
+																			"bundle_id": {
+																				"description": "The bundle identifier of the system extension.",
+																				"type": "string",
+																				"example": "com.sentinelone.network-monitoring",
+																				"maxLength": 255,
+																				"minLength": 1
+																			},
+																			"team_id": {
+																				"description": "The Apple Developer Team ID that signed the system extension.",
+																				"type": "string",
+																				"example": "4AYE5J54KN",
+																				"pattern": "^[A-Z0-9]{10}$"
+																			}
+																		},
+																		"required": [
+																			"team_id",
+																			"bundle_id"
+																		],
+																		"type": "object"
+																	},
+																	"example": [
+																		{
+																			"bundle_id": "com.sentinelone.network-monitoring",
+																			"team_id": "4AYE5J54KN"
+																		}
+																	],
+																	"maxItems": 25,
+																	"minItems": 1,
+																	"uniqueItems": true
+																},
 																"update_window_days": {
-																	"description": "Number of days that the antivirus should be updated within.",
+																	"description": "Number of days that the antivirus should be updated within. Windows only.",
 																	"type": "number",
 																	"example": 7
 																}
@@ -5236,8 +5376,43 @@
 									{
 										"type": "object",
 										"properties": {
+											"system_extensions": {
+												"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+												"type": "array",
+												"items": {
+													"properties": {
+														"bundle_id": {
+															"description": "The bundle identifier of the system extension.",
+															"type": "string",
+															"example": "com.sentinelone.network-monitoring",
+															"maxLength": 255,
+															"minLength": 1
+														},
+														"team_id": {
+															"description": "The Apple Developer Team ID that signed the system extension.",
+															"type": "string",
+															"example": "4AYE5J54KN",
+															"pattern": "^[A-Z0-9]{10}$"
+														}
+													},
+													"required": [
+														"team_id",
+														"bundle_id"
+													],
+													"type": "object"
+												},
+												"example": [
+													{
+														"bundle_id": "com.sentinelone.network-monitoring",
+														"team_id": "4AYE5J54KN"
+													}
+												],
+												"maxItems": 25,
+												"minItems": 1,
+												"uniqueItems": true
+											},
 											"update_window_days": {
-												"description": "Number of days that the antivirus should be updated within.",
+												"description": "Number of days that the antivirus should be updated within. Windows only.",
 												"type": "number",
 												"example": 7
 											}
@@ -6276,8 +6451,43 @@
 														{
 															"type": "object",
 															"properties": {
+																"system_extensions": {
+																	"description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+																	"type": "array",
+																	"items": {
+																		"properties": {
+																			"bundle_id": {
+																				"description": "The bundle identifier of the system extension.",
+																				"type": "string",
+																				"example": "com.sentinelone.network-monitoring",
+																				"maxLength": 255,
+																				"minLength": 1
+																			},
+																			"team_id": {
+																				"description": "The Apple Developer Team ID that signed the system extension.",
+																				"type": "string",
+																				"example": "4AYE5J54KN",
+																				"pattern": "^[A-Z0-9]{10}$"
+																			}
+																		},
+																		"required": [
+																			"team_id",
+																			"bundle_id"
+																		],
+																		"type": "object"
+																	},
+																	"example": [
+																		{
+																			"bundle_id": "com.sentinelone.network-monitoring",
+																			"team_id": "4AYE5J54KN"
+																		}
+																	],
+																	"maxItems": 25,
+																	"minItems": 1,
+																	"uniqueItems": true
+																},
 																"update_window_days": {
-																	"description": "Number of days that the antivirus should be updated within.",
+																	"description": "Number of days that the antivirus should be updated within. Windows only.",
 																	"type": "number",
 																	"example": 7
 																}

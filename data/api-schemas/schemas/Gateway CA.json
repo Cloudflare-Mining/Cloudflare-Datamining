@@ -1,21 +1,9 @@
 {
-	"DELETE /accounts/{account_id}/access/gateway_ca/{certificate_id}": {
+	"DELETE /accounts/{account_id}/access/gateway_ca": {
 		"operationId": "access-gateway-ca-delete-an-SSH-ca",
-		"summary": "Delete an SSH Certificate Authority (CA)",
-		"description": "Deletes an SSH Certificate Authority.",
+		"summary": "Delete the SSH Certificate Authority (CA)",
+		"description": "Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty `id`, if the account has none.",
 		"parameters": [
-			{
-				"name": "certificate_id",
-				"in": "path",
-				"required": true,
-				"schema": {
-					"description": "UUID.",
-					"type": "string",
-					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-					"maxLength": 36,
-					"x-auditable": true
-				}
-			},
 			{
 				"name": "account_id",
 				"in": "path",
@@ -30,8 +18,8 @@
 			}
 		],
 		"responses": {
-			"200": {
-				"description": "Delete an SSH Certificate Authority (CA) response",
+			"202": {
+				"description": "Delete the SSH Certificate Authority (CA) response",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -147,7 +135,7 @@
 				}
 			},
 			"4XX": {
-				"description": "Delete an SSH Certificate Authority (CA) response failure",
+				"description": "Delete the SSH Certificate Authority (CA) response failure",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -285,12 +273,13 @@
 		"x-forge-oauth-scopes": [
 			"access-ssh-auditing.write",
 			"teams.write"
-		]
+		],
+		"x-forge-require-confirmation": "This deletes the account's SSH CA. SSH targets that trust it stop accepting Access for Infrastructure connections until a new CA is created and its public key is deployed to them."
 	},
 	"GET /accounts/{account_id}/access/gateway_ca": {
 		"operationId": "access-gateway-ca-list-SSH-ca",
-		"summary": "List SSH Certificate Authorities (CA)",
-		"description": "Lists SSH Certificate Authorities (CA).",
+		"summary": "Get the SSH Certificate Authority (CA)",
+		"description": "Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -307,7 +296,7 @@
 		],
 		"responses": {
 			"200": {
-				"description": "List SSH Certificate Authorities (CA) response",
+				"description": "Get the SSH Certificate Authority (CA) response",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -397,60 +386,22 @@
 												"errors",
 												"messages"
 											]
-										},
-										{
-											"properties": {
-												"result_info": {
-													"type": "object",
-													"properties": {
-														"count": {
-															"description": "Total number of results for the requested service.",
-															"type": "number",
-															"example": 1
-														},
-														"page": {
-															"description": "Current page within paginated list of results.",
-															"type": "number",
-															"example": 1
-														},
-														"per_page": {
-															"description": "Number of results per page of results.",
-															"type": "number",
-															"example": 20
-														},
-														"total_count": {
-															"description": "Total results available without any search parameters.",
-															"type": "number",
-															"example": 2000
-														},
-														"total_pages": {
-															"description": "The number of total pages in the entire result set.",
-															"type": "number",
-															"example": 100
-														}
-													}
-												}
-											},
-											"type": "object"
 										}
 									]
 								},
 								{
 									"properties": {
 										"result": {
-											"type": "array",
-											"items": {
-												"type": "object",
-												"properties": {
-													"id": {
-														"description": "The key ID of this certificate.",
-														"type": "string",
-														"x-auditable": true
-													},
-													"public_key": {
-														"description": "The public key of this certificate.",
-														"type": "string"
-													}
+											"type": "object",
+											"properties": {
+												"id": {
+													"description": "The key ID of this certificate.",
+													"type": "string",
+													"x-auditable": true
+												},
+												"public_key": {
+													"description": "The public key of this certificate.",
+													"type": "string"
 												}
 											}
 										}
@@ -463,7 +414,7 @@
 				}
 			},
 			"4XX": {
-				"description": "List SSH Certificate Authorities (CA) response failure",
+				"description": "Get the SSH Certificate Authority (CA) response failure",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -596,10 +547,10 @@
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "zero-trust.access.infrastructure.ssh-ca",
-		"x-fern-sdk-method-name": "list",
+		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.infrastructure.ssh-ca",
-		"x-forge-method-name": "list",
+		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
 			"access-ssh-auditing.read",
 			"access-ssh-auditing.write",
@@ -610,7 +561,7 @@
 	"POST /accounts/{account_id}/access/gateway_ca": {
 		"operationId": "access-gateway-ca-add-an-SSH-ca",
 		"summary": "Add a new SSH Certificate Authority (CA)",
-		"description": "Adds a new SSH Certificate Authority (CA).",
+		"description": "Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.",
 		"parameters": [
 			{
 				"name": "account_id",

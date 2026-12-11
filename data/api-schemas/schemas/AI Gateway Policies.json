@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
 		"operationId": "aig-config-delete-policy",
 		"summary": "Delete a policy",
-		"description": "Deletes a policy from a gateway.",
+		"description": "Deletes a policy from a gateway. It also discards the policy's draft, if any.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -154,7 +154,7 @@
 			"ai-search.index",
 			"rag.run"
 		],
-		"x-forge-require-confirmation": "This permanently deletes the policy. Requests it matched stop being limited or blocked by it. This action cannot be undone."
+		"x-forge-require-confirmation": "This permanently deletes the policy and discards its draft, if any. Requests it matched stop being limited or blocked by it. This action cannot be undone."
 	},
 	"GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies": {
 		"operationId": "aig-config-list-policies",
@@ -1232,7 +1232,7 @@
 	"PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}": {
 		"operationId": "aig-config-edit-policy",
 		"summary": "Edit a policy",
-		"description": "Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.",
+		"description": "Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values. The change applies to requests within 15 minutes. It also discards the policy's draft, if any.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1771,7 +1771,7 @@
 	"POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies": {
 		"operationId": "aig-config-create-policy",
 		"summary": "Create a policy",
-		"description": "Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.",
+		"description": "Creates a policy on a gateway. It applies to requests within 15 minutes. A gateway can have up to 100 policies.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -2336,6 +2336,377 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "ai-gateway.policies",
 		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"aig.write",
+			"ai-search.index",
+			"rag.run"
+		]
+	},
+	"POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/simulate": {
+		"operationId": "aig-config-simulate-policies",
+		"summary": "Simulate a request",
+		"description": "Shows what the gateway's policies would decide for a test request, without sending it or recording spend. Pass `draft_ids` to apply drafts over the live policies first: the result is what committing those drafts would decide.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "The account ID.",
+				"required": true,
+				"schema": {
+					"description": "The account ID.",
+					"type": "string",
+					"example": "3ebbcb006d4d46d7bb6a8c7f14676cb0"
+				}
+			},
+			{
+				"name": "gateway_id",
+				"in": "path",
+				"description": "The gateway ID.",
+				"required": true,
+				"schema": {
+					"description": "The gateway ID.",
+					"type": "string",
+					"example": "my-gateway"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"draft_ids": {
+								"description": "Drafts to apply over the live policies, as committing them would. Leave out to test only the live policies.",
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"maxItems": 100
+							},
+							"identity": {
+								"description": "Who sends the test request. Leave out what a real request would not carry.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"cf": {
+										"description": "Identity that Cloudflare sets, read as `cf`.",
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"common_name": {
+												"description": "The common name of an Access service token, read as `cf.common_name`.",
+												"type": "string"
+											},
+											"country": {
+												"description": "The two-letter country code of the request, read as `cf.country`.",
+												"type": "string"
+											},
+											"custom": {
+												"description": "Custom claims of the Access JWT, read as `cf.custom`. Values are strings, numbers, booleans or lists of strings.",
+												"type": "object",
+												"additionalProperties": {
+													"oneOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "number"
+														},
+														{
+															"type": "boolean"
+														},
+														{
+															"items": {
+																"type": "string"
+															},
+															"type": "array"
+														}
+													]
+												}
+											},
+											"script_name": {
+												"description": "The Worker that called the AI binding, read as `cf.script_name`. Set only for requests from a Worker.",
+												"type": "string"
+											},
+											"user": {
+												"description": "The Cloudflare Access user, read as `cf.user`.",
+												"type": "object",
+												"additionalProperties": false,
+												"properties": {
+													"email": {
+														"description": "The user's email. Empty for a service token, and by default.",
+														"type": "string",
+														"default": ""
+													},
+													"groups": {
+														"description": "The user's identity provider groups. The gateway lists both each group's name and its ID, so pass the ones your policies name.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"default": []
+													},
+													"id": {
+														"description": "The Access user ID, the `sub` claim of the Access JWT.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"id"
+												]
+											}
+										}
+									},
+									"metadata": {
+										"description": "The `cf-aig-metadata` header of the request, read as `metadata`. Values are strings, numbers or booleans. As at the gateway, keys that start with `cf.` are ignored, and only the first 10 keys count.",
+										"type": "object",
+										"additionalProperties": {
+											"oneOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "number"
+												},
+												{
+													"type": "boolean"
+												}
+											]
+										}
+									}
+								}
+							},
+							"model": {
+								"description": "The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`.",
+								"type": "string"
+							},
+							"provider": {
+								"description": "The provider the test request goes to, such as `openai`.",
+								"type": "string"
+							},
+							"spent": {
+								"description": "Spend so far in USD, keyed by policy name, for each spend cap's budget. Budgets left out have spent nothing. Give policies unique names to set their spend apart.",
+								"type": "object",
+								"additionalProperties": {
+									"minimum": 0,
+									"type": "number"
+								}
+							}
+						},
+						"additionalProperties": false,
+						"required": [
+							"identity",
+							"model",
+							"provider"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "The decision for the test request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"description": "The decision for the test request.",
+									"type": "object",
+									"properties": {
+										"allowed": {
+											"description": "Whether the gateway would let the request through.",
+											"type": "boolean"
+										},
+										"budgets": {
+											"description": "Each budget the request draws on. The request must be under the cap in all of them.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"actor": {
+														"description": "Who the spend belongs to: each field of the actor with its value, such as `metadata.team:\"eng\"`.",
+														"type": "string"
+													},
+													"exceeded": {
+														"description": "Whether this budget refuses the request.",
+														"type": "boolean"
+													},
+													"limit": {
+														"description": "The spend cap, in USD.",
+														"type": "number"
+													},
+													"policy_name": {
+														"description": "The policy whose spend cap the budget uses.",
+														"type": "string"
+													},
+													"spent": {
+														"description": "The spend this test assumes, in USD.",
+														"type": "number"
+													}
+												},
+												"required": [
+													"policy_name",
+													"actor",
+													"spent",
+													"limit",
+													"exceeded"
+												],
+												"type": "object"
+											}
+										},
+										"reason": {
+											"description": "Why the request would be refused, when it would be. `blocked` is a block policy that matches, a block policy whose condition needs identity the request lacks, or no policy matching the request.",
+											"type": "string",
+											"enum": [
+												"blocked",
+												"limit_exceeded"
+											]
+										}
+									},
+									"required": [
+										"allowed",
+										"budgets"
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Input Validation Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7001
+											},
+											"message": {
+												"type": "string",
+												"example": "Input Validation Error"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"example": "body",
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message",
+											"path"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number",
+												"example": 7002
+											},
+											"message": {
+												"type": "string",
+												"example": "Not Found"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"AI Gateway Policies"
+		],
+		"x-api-token-group": [
+			"AI Search Index Engine",
+			"Auto Rag Write Run Engine",
+			"AI Gateway Write"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"com.cloudflare.api.account.aig"
+			]
+		},
+		"x-cfPlanAvailability": {
+			"business": true,
+			"enterprise": true,
+			"free": true,
+			"pro": true
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "ai-gateway.policies",
+		"x-fern-sdk-method-name": "simulate",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "ai-gateway.policies",
+		"x-forge-method-name": "simulate",
 		"x-forge-oauth-scopes": [
 			"aig.write",
 			"ai-search.index",

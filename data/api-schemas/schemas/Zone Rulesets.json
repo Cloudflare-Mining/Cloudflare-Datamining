@@ -927,6 +927,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -5073,6 +5122,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",
@@ -10818,6 +10916,55 @@
 																												"minLength": 1,
 																												"title": "Content Type"
 																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
+																											},
 																											"status_code": {
 																												"description": "The status code to return.",
 																												"type": "integer",
@@ -14964,6 +15111,55 @@
 																													"text/xml"
 																												],
 																												"title": "Content Type"
+																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
 																											},
 																											"status_code": {
 																												"description": "The status code to use for the error.",
@@ -20447,6 +20643,55 @@
 																												"minLength": 1,
 																												"title": "Content Type"
 																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
+																											},
 																											"status_code": {
 																												"description": "The status code to return.",
 																												"type": "integer",
@@ -24593,6 +24838,55 @@
 																													"text/xml"
 																												],
 																												"title": "Content Type"
+																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
 																											},
 																											"status_code": {
 																												"description": "The status code to use for the error.",
@@ -29401,6 +29695,55 @@
 																												"minLength": 1,
 																												"title": "Content Type"
 																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
+																											},
 																											"status_code": {
 																												"description": "The status code to return.",
 																												"type": "integer",
@@ -33547,6 +33890,55 @@
 																													"text/xml"
 																												],
 																												"title": "Content Type"
+																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
 																											},
 																											"status_code": {
 																												"description": "The status code to use for the error.",
@@ -38355,6 +38747,55 @@
 																												"minLength": 1,
 																												"title": "Content Type"
 																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
+																											},
 																											"status_code": {
 																												"description": "The status code to return.",
 																												"type": "integer",
@@ -42501,6 +42942,55 @@
 																													"text/xml"
 																												],
 																												"title": "Content Type"
+																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
 																											},
 																											"status_code": {
 																												"description": "The status code to use for the error.",
@@ -48036,6 +48526,55 @@
 																												"minLength": 1,
 																												"title": "Content Type"
 																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
+																											},
 																											"status_code": {
 																												"description": "The status code to return.",
 																												"type": "integer",
@@ -52182,6 +52721,55 @@
 																													"text/xml"
 																												],
 																												"title": "Content Type"
+																											},
+																											"headers": {
+																												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																												"type": "array",
+																												"items": {
+																													"type": "object",
+																													"properties": {
+																														"expression": {
+																															"description": "An expression that returns a string to use as the response header value.",
+																															"type": "string",
+																															"minLength": 1
+																														},
+																														"name": {
+																															"description": "The name of the response header.",
+																															"type": "string",
+																															"example": "X-Error-Id",
+																															"maxLength": 128,
+																															"minLength": 1
+																														},
+																														"value": {
+																															"description": "The literal value of the response header.",
+																															"type": "string",
+																															"example": "request-blocked",
+																															"maxLength": 4096,
+																															"minLength": 1
+																														}
+																													},
+																													"additionalProperties": false,
+																													"oneOf": [
+																														{
+																															"required": [
+																																"value"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"expression"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"required": [
+																														"name"
+																													],
+																													"title": "Response Header"
+																												},
+																												"maxItems": 30,
+																												"title": "Response Headers"
 																											},
 																											"status_code": {
 																												"description": "The status code to use for the error.",
@@ -56679,6 +57267,55 @@
 																		"minLength": 1,
 																		"title": "Content Type"
 																	},
+																	"headers": {
+																		"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"expression": {
+																					"description": "An expression that returns a string to use as the response header value.",
+																					"type": "string",
+																					"minLength": 1
+																				},
+																				"name": {
+																					"description": "The name of the response header.",
+																					"type": "string",
+																					"example": "X-Error-Id",
+																					"maxLength": 128,
+																					"minLength": 1
+																				},
+																				"value": {
+																					"description": "The literal value of the response header.",
+																					"type": "string",
+																					"example": "request-blocked",
+																					"maxLength": 4096,
+																					"minLength": 1
+																				}
+																			},
+																			"additionalProperties": false,
+																			"oneOf": [
+																				{
+																					"required": [
+																						"value"
+																					],
+																					"type": "object"
+																				},
+																				{
+																					"required": [
+																						"expression"
+																					],
+																					"type": "object"
+																				}
+																			],
+																			"required": [
+																				"name"
+																			],
+																			"title": "Response Header"
+																		},
+																		"maxItems": 30,
+																		"title": "Response Headers"
+																	},
 																	"status_code": {
 																		"description": "The status code to return.",
 																		"type": "integer",
@@ -60825,6 +61462,55 @@
 																			"text/xml"
 																		],
 																		"title": "Content Type"
+																	},
+																	"headers": {
+																		"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"expression": {
+																					"description": "An expression that returns a string to use as the response header value.",
+																					"type": "string",
+																					"minLength": 1
+																				},
+																				"name": {
+																					"description": "The name of the response header.",
+																					"type": "string",
+																					"example": "X-Error-Id",
+																					"maxLength": 128,
+																					"minLength": 1
+																				},
+																				"value": {
+																					"description": "The literal value of the response header.",
+																					"type": "string",
+																					"example": "request-blocked",
+																					"maxLength": 4096,
+																					"minLength": 1
+																				}
+																			},
+																			"additionalProperties": false,
+																			"oneOf": [
+																				{
+																					"required": [
+																						"value"
+																					],
+																					"type": "object"
+																				},
+																				{
+																					"required": [
+																						"expression"
+																					],
+																					"type": "object"
+																				}
+																			],
+																			"required": [
+																				"name"
+																			],
+																			"title": "Response Header"
+																		},
+																		"maxItems": 30,
+																		"title": "Response Headers"
 																	},
 																	"status_code": {
 																		"description": "The status code to use for the error.",
@@ -65312,6 +65998,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -69458,6 +70193,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",
@@ -74008,6 +74792,55 @@
 																					"minLength": 1,
 																					"title": "Content Type"
 																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
+																				},
 																				"status_code": {
 																					"description": "The status code to return.",
 																					"type": "integer",
@@ -78154,6 +78987,55 @@
 																						"text/xml"
 																					],
 																					"title": "Content Type"
+																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
 																				},
 																				"status_code": {
 																					"description": "The status code to use for the error.",
@@ -82577,6 +83459,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -86723,6 +87654,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",
@@ -91171,6 +92151,55 @@
 																		"minLength": 1,
 																		"title": "Content Type"
 																	},
+																	"headers": {
+																		"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"expression": {
+																					"description": "An expression that returns a string to use as the response header value.",
+																					"type": "string",
+																					"minLength": 1
+																				},
+																				"name": {
+																					"description": "The name of the response header.",
+																					"type": "string",
+																					"example": "X-Error-Id",
+																					"maxLength": 128,
+																					"minLength": 1
+																				},
+																				"value": {
+																					"description": "The literal value of the response header.",
+																					"type": "string",
+																					"example": "request-blocked",
+																					"maxLength": 4096,
+																					"minLength": 1
+																				}
+																			},
+																			"additionalProperties": false,
+																			"oneOf": [
+																				{
+																					"required": [
+																						"value"
+																					],
+																					"type": "object"
+																				},
+																				{
+																					"required": [
+																						"expression"
+																					],
+																					"type": "object"
+																				}
+																			],
+																			"required": [
+																				"name"
+																			],
+																			"title": "Response Header"
+																		},
+																		"maxItems": 30,
+																		"title": "Response Headers"
+																	},
 																	"status_code": {
 																		"description": "The status code to return.",
 																		"type": "integer",
@@ -95317,6 +96346,55 @@
 																			"text/xml"
 																		],
 																		"title": "Content Type"
+																	},
+																	"headers": {
+																		"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"expression": {
+																					"description": "An expression that returns a string to use as the response header value.",
+																					"type": "string",
+																					"minLength": 1
+																				},
+																				"name": {
+																					"description": "The name of the response header.",
+																					"type": "string",
+																					"example": "X-Error-Id",
+																					"maxLength": 128,
+																					"minLength": 1
+																				},
+																				"value": {
+																					"description": "The literal value of the response header.",
+																					"type": "string",
+																					"example": "request-blocked",
+																					"maxLength": 4096,
+																					"minLength": 1
+																				}
+																			},
+																			"additionalProperties": false,
+																			"oneOf": [
+																				{
+																					"required": [
+																						"value"
+																					],
+																					"type": "object"
+																				},
+																				{
+																					"required": [
+																						"expression"
+																					],
+																					"type": "object"
+																				}
+																			],
+																			"required": [
+																				"name"
+																			],
+																			"title": "Response Header"
+																		},
+																		"maxItems": 30,
+																		"title": "Response Headers"
 																	},
 																	"status_code": {
 																		"description": "The status code to use for the error.",
@@ -99804,6 +100882,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -103950,6 +105077,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",
@@ -108512,6 +109688,55 @@
 																					"minLength": 1,
 																					"title": "Content Type"
 																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
+																				},
 																				"status_code": {
 																					"description": "The status code to return.",
 																					"type": "integer",
@@ -112658,6 +113883,55 @@
 																						"text/xml"
 																					],
 																					"title": "Content Type"
+																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
 																				},
 																				"status_code": {
 																					"description": "The status code to use for the error.",
@@ -117076,6 +118350,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -121222,6 +122545,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",
@@ -125767,6 +127139,55 @@
 																					"minLength": 1,
 																					"title": "Content Type"
 																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
+																				},
 																				"status_code": {
 																					"description": "The status code to return.",
 																					"type": "integer",
@@ -129913,6 +131334,55 @@
 																						"text/xml"
 																					],
 																					"title": "Content Type"
+																				},
+																				"headers": {
+																					"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																					"type": "array",
+																					"items": {
+																						"type": "object",
+																						"properties": {
+																							"expression": {
+																								"description": "An expression that returns a string to use as the response header value.",
+																								"type": "string",
+																								"minLength": 1
+																							},
+																							"name": {
+																								"description": "The name of the response header.",
+																								"type": "string",
+																								"example": "X-Error-Id",
+																								"maxLength": 128,
+																								"minLength": 1
+																							},
+																							"value": {
+																								"description": "The literal value of the response header.",
+																								"type": "string",
+																								"example": "request-blocked",
+																								"maxLength": 4096,
+																								"minLength": 1
+																							}
+																						},
+																						"additionalProperties": false,
+																						"oneOf": [
+																							{
+																								"required": [
+																									"value"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"required": [
+																									"expression"
+																								],
+																								"type": "object"
+																							}
+																						],
+																						"required": [
+																							"name"
+																						],
+																						"title": "Response Header"
+																					},
+																					"maxItems": 30,
+																					"title": "Response Headers"
 																				},
 																				"status_code": {
 																					"description": "The status code to use for the error.",
@@ -134331,6 +135801,55 @@
 																														"minLength": 1,
 																														"title": "Content Type"
 																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
+																													},
 																													"status_code": {
 																														"description": "The status code to return.",
 																														"type": "integer",
@@ -138477,6 +139996,55 @@
 																															"text/xml"
 																														],
 																														"title": "Content Type"
+																													},
+																													"headers": {
+																														"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+																														"type": "array",
+																														"items": {
+																															"type": "object",
+																															"properties": {
+																																"expression": {
+																																	"description": "An expression that returns a string to use as the response header value.",
+																																	"type": "string",
+																																	"minLength": 1
+																																},
+																																"name": {
+																																	"description": "The name of the response header.",
+																																	"type": "string",
+																																	"example": "X-Error-Id",
+																																	"maxLength": 128,
+																																	"minLength": 1
+																																},
+																																"value": {
+																																	"description": "The literal value of the response header.",
+																																	"type": "string",
+																																	"example": "request-blocked",
+																																	"maxLength": 4096,
+																																	"minLength": 1
+																																}
+																															},
+																															"additionalProperties": false,
+																															"oneOf": [
+																																{
+																																	"required": [
+																																		"value"
+																																	],
+																																	"type": "object"
+																																},
+																																{
+																																	"required": [
+																																		"expression"
+																																	],
+																																	"type": "object"
+																																}
+																															],
+																															"required": [
+																																"name"
+																															],
+																															"title": "Response Header"
+																														},
+																														"maxItems": 30,
+																														"title": "Response Headers"
 																													},
 																													"status_code": {
 																														"description": "The status code to use for the error.",

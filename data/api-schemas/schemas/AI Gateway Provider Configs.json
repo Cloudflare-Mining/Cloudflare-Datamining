@@ -124,6 +124,7 @@
 											"format": "date-time"
 										},
 										"provider_slug": {
+											"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 											"type": "string"
 										},
 										"rate_limit": {
@@ -135,6 +136,12 @@
 										},
 										"secret_id": {
 											"type": "string"
+										},
+										"secret_name": {
+											"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+											"type": "string",
+											"readOnly": true,
+											"x-stainless-terraform-configurability": "computed"
 										},
 										"secret_preview": {
 											"type": "string"
@@ -378,6 +385,7 @@
 												"format": "date-time"
 											},
 											"provider_slug": {
+												"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 												"type": "string"
 											},
 											"rate_limit": {
@@ -389,6 +397,12 @@
 											},
 											"secret_id": {
 												"type": "string"
+											},
+											"secret_name": {
+												"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+												"type": "string",
+												"readOnly": true,
+												"x-stainless-terraform-configurability": "computed"
 											},
 											"secret_preview": {
 												"type": "string"
@@ -621,6 +635,7 @@
 											"format": "date-time"
 										},
 										"provider_slug": {
+											"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 											"type": "string"
 										},
 										"rate_limit": {
@@ -632,6 +647,12 @@
 										},
 										"secret_id": {
 											"type": "string"
+										},
+										"secret_name": {
+											"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+											"type": "string",
+											"readOnly": true,
+											"x-stainless-terraform-configurability": "computed"
 										},
 										"secret_preview": {
 											"type": "string"
@@ -837,6 +858,7 @@
 										"type": "boolean"
 									},
 									"provider_slug": {
+										"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 										"type": "string"
 									},
 									"rate_limit": {
@@ -847,7 +869,7 @@
 										"default": 60
 									},
 									"secret": {
-										"description": "Provider API key to store in the Secrets Store configured on the gateway.",
+										"description": "Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.",
 										"type": "string",
 										"x-auditable": false,
 										"x-forge-sensitive": true,
@@ -958,6 +980,7 @@
 											"format": "date-time"
 										},
 										"provider_slug": {
+											"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 											"type": "string"
 										},
 										"rate_limit": {
@@ -969,6 +992,12 @@
 										},
 										"secret_id": {
 											"type": "string"
+										},
+										"secret_name": {
+											"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+											"type": "string",
+											"readOnly": true,
+											"x-stainless-terraform-configurability": "computed"
 										},
 										"secret_preview": {
 											"type": "string"
@@ -1491,6 +1520,7 @@
 											"format": "date-time"
 										},
 										"provider_slug": {
+											"description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
 											"type": "string"
 										},
 										"rate_limit": {
@@ -1502,6 +1532,12 @@
 										},
 										"secret_id": {
 											"type": "string"
+										},
+										"secret_name": {
+											"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+											"type": "string",
+											"readOnly": true,
+											"x-stainless-terraform-configurability": "computed"
 										},
 										"secret_preview": {
 											"type": "string"

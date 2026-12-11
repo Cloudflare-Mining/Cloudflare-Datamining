@@ -1727,6 +1727,19 @@
 					"maximum": 500,
 					"minimum": 1
 				}
+			},
+			{
+				"name": "name",
+				"in": "query",
+				"description": "Filter queues by exact name. Repeat this parameter to match any of the supplied names.",
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"explode": true,
+				"style": "form"
 			}
 		],
 		"responses": {

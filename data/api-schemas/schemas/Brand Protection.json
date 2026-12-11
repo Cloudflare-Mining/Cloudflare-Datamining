@@ -512,6 +512,45 @@
 						"schema": {
 							"type": "object",
 							"properties": {
+								"daily_limit": {
+									"description": "The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited.",
+									"type": "object",
+									"nullable": true,
+									"properties": {
+										"limit": {
+											"description": "New matches this account can store per UTC day.",
+											"type": "integer",
+											"exclusiveMinimum": true,
+											"minimum": 0
+										},
+										"reached": {
+											"description": "True once today's limit is reached; new matches are not stored until `resets_at`.",
+											"type": "boolean"
+										},
+										"remaining": {
+											"description": "New matches the account can still store today.",
+											"type": "integer",
+											"minimum": 0
+										},
+										"resets_at": {
+											"description": "Next 00:00 UTC, when the daily count resets.",
+											"type": "string",
+											"format": "date-time"
+										},
+										"used": {
+											"description": "New matches stored so far today (UTC).",
+											"type": "integer",
+											"minimum": 0
+										}
+									},
+									"required": [
+										"limit",
+										"used",
+										"remaining",
+										"reached",
+										"resets_at"
+									]
+								},
 								"matches": {
 									"type": "array",
 									"items": {
@@ -671,7 +710,8 @@
 							},
 							"required": [
 								"matches",
-								"total"
+								"total",
+								"daily_limit"
 							]
 						}
 					}
