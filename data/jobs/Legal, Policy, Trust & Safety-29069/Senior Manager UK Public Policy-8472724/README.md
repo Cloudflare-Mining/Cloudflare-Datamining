@@ -3,61 +3,50 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations</strong>: Lisbon or London or NYC or Austin&nbsp;</p>
-<p><strong>About the Department</strong></p>
-<p>The Workers team makes it possible for Cloudflare customers to run JavaScript and WebAssembly on Cloudflare's edge network. We build and maintain the developer platform that executes trillions of requests per month on behalf of developers and grants them nearly limitless control over how their requests are handled and responded to. The Workers team is split into several groups. The Data Primitives group is focused on how we bring state to the edge.</p>
-<p><strong>About the Team</strong></p>
-<p>The Data Primitives Group enables developers to build with data and asynchronous tasks, taking their applications beyond simple request manipulation to complete, globally delivered applications. We build and operate <a href="https://developers.cloudflare.com/d1/">Cloudflare D1</a>, our managed SQLite database; <a href="https://developers.cloudflare.com/queues/">Queues</a>, our messaging primitive; and <a href="https://developers.cloudflare.com/workers/learning/how-kv-works/">Workers KV</a>, a global low-latency key-value data store. We also design and build new services to address critical customer application integration requirements.</p>
-<h3>What you'll do</h3>
-<p>In this role, you'll join one of our top-notch engineering teams (D1, Queues or Workers KV) that keep our services and customers’ applications running smoothly at global scale while implementing new features, ensuring reliability, and improving performance.</p>
-<p>You will own your code from inception to release, delivering solutions at all layers of the software stack to empower Cloudflare customers. On any given day, you might write or review a design document that outlines how you plan to solve a specific problem, modify how your service processes and stores data, or fix a bug in how our user experience renders. You will use your experience to mentor and guide other engineers as they begin their careers. You can expect to interact with a variety of languages and technologies including, but not limited to Typescript, Go, Rust, and C++.</p>
-<p><strong>Examples of desirable skills, knowledge and experience</strong></p>
+<h2><span style="color: rgb(230, 126, 35);"><strong>Available Locations</strong></span></h2>
+<hr>
+<p>London, UK</p>
+<h2><span style="color: rgb(230, 126, 35);"><strong>About the Role</strong></span></h2>
+<hr>
+<p>Cloudflare is one of the most dynamic and innovative companies providing services on the Internet. As regulation of the Internet across a number of technologies and jurisdictions is exploding, Cloudflare is seeking to be a leader and trusted voice for understanding the implications of these new technologies around the globe. We’re looking for a new team member who can help foster our unique corporate philosophy and approach, in which the security and privacy of our customers are paramount.</p>
+<p>This is a fast-moving work environment with goals that are closely linked to business priorities. However, policy issues are typically within the areas of cybersecurity, AI, data protection/privacy and intermediary liability.</p>
+<p>Our team is small, but growing, and its members are often tasked with addressing global policy issues on top of local market priorities. The Senior Manager UK Public Policy will be based in our London office but may regularly work on issues that affect other jurisdictions globally.</p>
+<h2><span style="color: rgb(230, 126, 35);"><strong>Responsibilities</strong></span></h2>
+<hr>
+<p>Cloudflare’s Public Policy team helps the company by anticipating regulatory challenges, acting as an external advocate for Cloudflare on priority policy issues, advising our internal teams on public policy challenges and opportunities, and identifying opportunities to build relationships with external partners. For our Senior Manager UK Public Policy we’re looking for someone who can foster our unique corporate philosophy, develop public policy solutions to challenging technology issues and be comfortable giving front line support on issues requiring engagement.&nbsp;&nbsp;&nbsp;</p>
+<p>Because of the scope, complexity, and diversity of the company’s work, our Public Policy team members must be flexible, talented and able to work collaboratively across multi-functional teams to find and present policy solutions, to carry the Cloudflare narrative and promote the public policy brand externally.&nbsp;</p>
+<p>The Senior Manager UK Public Policy reports to the Head of EMEA Public Policy and will work closely with our team members across jurisdictions globally.</p>
+<p>As part of the job, you will:&nbsp;</p>
 <ul>
-	<li>5+ years of experience with (and love for) distributed systems and data</li>
-	<li>Willing and eager to share knowledge, and mentor</li>
-	<li>Great oral and written communications skills, especially concisely documenting complex conceptsSolid understanding of TypeScript and Go, including asynchronous programming in both</li>
-	<li>Strong systems level programming skillsUnderstanding of security issues and responsibilities</li>
-	<li>Experience with monitoring, alerting and debugging high volume production systems</li>
-	<li>Experience with a continuous integration workflow and using source control (we use git)Solid Linux experience</li>
-	<li>Fluent in analyses of data sets such as logs</li>
-	<li>Designing and building APIs</li>
-	<li>A desire for continuous learning and improvement</li>
+	<li>Evaluate policy conversations and legislative developments in the UK as well as on occasion in other jurisdictions, and work to understand the impact on Cloudflare across its full product set.</li>
+	<li>Articulate Cloudflare’s positioning, both through industry associations and directly on behalf of us, to policymakers and officials from relevant institutions in the region.</li>
+	<li>Develop UK policy strategy that is aligned with Cloudflare’s international public policy efforts and global business priorities</li>
+	<li>Work to build and maintain relationships with key policy makers, and to find engagement opportunities with business, civil society entities and other third party organisations</li>
+	<li>Build and maintain relationships with UK government officials, including technology, digital, AI, cyber and procurement leaders. Facilitate conversations with government CIOs, CISOs and other decision-makers on Cloudflare's behalf.</li>
+	<li>Work with Cloudflare's public-sector sales and partnerships teams to support UK public-sector market access, including understanding government procurement routes and frameworks and removing policy barriers to adoption.</li>
+	<li>Identify and prioritise UK events, forums and parliamentary engagement opportunities to reach public-sector leaders.</li>
+	<li>Manage and direct UK external consultancies, lobbyists and trade associations, within agreed budget and compliance requirements.</li>
+	<li>Prepare Cloudflare executives for meetings with UK ministers, senior officials and other government stakeholders.</li>
+	<li>Develop talking points, policy narratives and presentation materials for use at external events and meetings and for other communication purposes (company blog, position papers etc).</li>
+	<li>Provide timely updates to colleagues from the Cloudflare Public Policy, Legal, Trust &amp; Safety Teams, Public Sector and other internal stakeholders.</li>
 </ul>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
+<h2><span style="color: rgb(230, 126, 35);"><strong>Desirable Skills, Knowledge, and Experience</strong></span></h2>
+<hr>
 <ul>
-	<li><span data-sheets-root="1">For Lisbon based hires: Estimated annual salary of <span class="rQesXe MPyX">€66</span>,000 - <span class="rQesXe MPyX">€83,000</span></span></li>
-	<li><span data-sheets-root="1">For NYC based hires: Estimated annual salary of $185,000 - $231,000</span></li>
+	<li>University degree&nbsp;</li>
+	<li>Language skills including fluency in English, with additional languages being an advantage</li>
+	<li>Minimum of 8 years of experience working on public policy issues impacting the tech industry with UK regulators and/or governments, and/or within a tech company or industry association</li>
+	<li>Experience engaging government stakeholders on technology issues, ideally including UK public-sector procurement.</li>
+	<li>A track record of supporting sales teams or building strategic partnerships.</li>
+	<li>Knowledge of UK lobbying, political-engagement and anti-bribery rules.</li>
+	<li>An existing network of relevant contacts (government, policymakers, industry, and other stakeholders)</li>
+	<li>Good understanding of UK laws and regulations important to Cloudflare, in particular those related to cybersecurity, AI, internet governance, intermediary liability and privacy policy</li>
+	<li>Fluency / an interest in technology, intellectual curiosity</li>
+	<li>Strong communications and interpersonal skills and a proven ability to write clearly, concisely and convincingly</li>
+	<li>Team player, and a sense of humour</li>
+	<li>Detail oriented, well organized and a sense of initiative</li>
+	<li>The ability to manage multiple files simultaneously and engage with multiple teams within Cloudflare</li>
 </ul>
-<p><strong>Equity</strong></p>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p><strong>Benefits</strong></p>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p><strong>Health &amp; Welfare Benefits</strong></p>
-<ul>
-	<li>Medical/Rx Insurance</li>
-	<li>Dental Insurance</li>
-	<li>Vision Insurance</li>
-	<li>Flexible Spending Accounts</li>
-	<li>Commuter Spending Accounts</li>
-	<li>Fertility &amp; Family Forming Benefits</li>
-	<li>On-demand mental health support and Employee Assistance Program</li>
-	<li>Global Travel Medical Insurance</li>
-</ul>
-<p><strong>Financial Benefits</strong></p>
-<ul>
-	<li>Short and Long Term Disability Insurance</li>
-	<li>Life &amp; Accident Insurance</li>
-	<li>401(k) Retirement Savings Plan</li>
-	<li>Employee Stock Participation Plan</li>
-</ul>
-<p><strong>Time Off</strong></p>
-<ul>
-	<li>Flexible paid time off covering vacation and sick leave</li>
-	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
-</ul>
-<h1>&nbsp;</h1>
-<p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
