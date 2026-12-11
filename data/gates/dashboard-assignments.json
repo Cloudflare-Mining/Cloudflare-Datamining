@@ -144,7 +144,7 @@
 		"true": 100
 	},
 	"aig-policy-alerts": {
-		"false": 100
+		"true": 100
 	},
 	"aig-provider-key-activity": {
 		"true": 100
@@ -202,6 +202,9 @@
 	},
 	"authn-login-connections": {
 		"true": 100
+	},
+	"authn-login-connections-remove": {
+		"false": 100
 	},
 	"backup-payment-method-auto-retry-enabled": {
 		"false": 100
@@ -626,6 +629,9 @@
 	"dns-records-quota": {
 		"true": 100
 	},
+	"dns-security-recommendations": {
+		"true": 100
+	},
 	"dns-shadow-metadata": {
 		"true": 100
 	},
@@ -974,6 +980,9 @@
 		"true": 100
 	},
 	"new-kv-pairs-tab": {
+		"false": 100
+	},
+	"notifications-pagerduty-oauth": {
 		"false": 100
 	},
 	"notifications-webhooks-for-all": {

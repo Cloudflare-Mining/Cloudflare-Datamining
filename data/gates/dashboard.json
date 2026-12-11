@@ -372,7 +372,7 @@
 		"enabled": true
 	},
 	"authn-login-connections-remove": {
-		"enabled": false
+		"enabled": true
 	},
 	"auto-save-all-discoveries": {
 		"enabled": true
@@ -1088,7 +1088,7 @@
 		"enabled": true
 	},
 	"deseng-deep-link-consolidated-flow": {
-		"enabled": false
+		"enabled": true
 	},
 	"deseng-delete-profile-kumo": {
 		"enabled": true
@@ -1208,7 +1208,7 @@
 		"enabled": true
 	},
 	"deseng-speed-settings-kumo": {
-		"enabled": true
+		"enabled": false
 	},
 	"deseng-ssl-tls-kumo": {
 		"enabled": true
@@ -1383,6 +1383,9 @@
 	},
 	"dns-security-insights-enabled": {
 		"enabled": false
+	},
+	"dns-security-recommendations": {
+		"enabled": true
 	},
 	"dns-shadow-metadata": {
 		"enabled": true
@@ -1906,6 +1909,9 @@
 	"lee-tools-rules-audit": {
 		"enabled": false
 	},
+	"lee-tools-security-chat": {
+		"enabled": false
+	},
 	"literallywhatishappening": {
 		"enabled": false,
 		"branches": [
@@ -2177,6 +2183,9 @@
 	},
 	"new-zone-overview": {
 		"enabled": false
+	},
+	"notifications-pagerduty-oauth": {
+		"enabled": true
 	},
 	"notifications-webhooks-for-all": {
 		"enabled": true
