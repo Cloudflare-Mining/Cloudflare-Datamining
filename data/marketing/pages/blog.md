@@ -15,6 +15,16 @@ image: https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY3
 
 [Cloudflare home](https://blog.cloudflare.com/)
 
+December 11, 2026 [<h2>Open-sourcing Infire: Lessons from building an inference engine in Rust</h2>](https://blog.cloudflare.com/open-sourcing-infire/)
+
+We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we're open-sourcing it as a reference implementation and sharing what we learned.
+
+![Sven Sauleau](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW46HRDMNZR42T04V7Y1R5XY.jpg&w=64&h=64&f=webp&fit=cover&position=center)
+
+[Sven Sauleau](https://blog.cloudflare.com/author/sven/)
+
+[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9EA2HBFR9G2HWTERVFCYB2D.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/open-sourcing-infire/)
+
 December 10, 2026 [<h2>What we learned from scaling Git to 40 million repos in 3 months</h2>](https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/)
 
 Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.
@@ -22,8 +32,6 @@ Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here'
 ![Dina Kozlov](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49DZ20ZY95S71GB0FPG6GC.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Zebulon Piasecki](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3SPNPQ4FRWZZG3GWEV0VY2J.01M3SPNRCTC9WW528APGP7F8BP.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Dhruvil Moradiya](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9G24842TXT75Z9C49FPJ40A.01M9G248AKEH6GZ7KXS4X8E8ER.webp&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Dina Kozlov](https://blog.cloudflare.com/author/dina/),  [Zebulon Piasecki](https://blog.cloudflare.com/author/zeb/), and  [Dhruvil Moradiya](https://blog.cloudflare.com/author/dhruvil-moradiya/)
-
-[![](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9G40R3CVPVX3JY7KCBWCBQR.01M9G40REJA8PAYZ22WVT622KK.png&w=1999&h=1125&f=webp&fit=cover&position=center)![]()](https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/)
 
 December 10, 2026 [<h2>Introducing Cloud Workload Security: A policy check before cloud changes</h2>](https://blog.cloudflare.com/introducing-cloud-workload-security/)
 
@@ -160,14 +168,6 @@ Java4Shell is a critical memory-corruption flaw in OpenJDK's Base64 decoder that
 ![Denzil Correa](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW48B6V73R1DF1YQBSAN5YFJ.png&w=64&h=64&f=webp&fit=cover&position=center)![Daniele Molteni](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW464793D50Z8QJQK451PK2A.jpg&w=64&h=64&f=webp&fit=cover&position=center)![Georgie Yoxall](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW45HTH4Y5JB9BR4J2PDNJZG.jpeg&w=64&h=64&f=webp&fit=cover&position=center)![Kuber Nandwani](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KXRZS93GCE4CXP81WJ1TX25Y.webp&w=64&h=64&f=webp&fit=cover&position=center)
 
 [Denzil Correa](https://blog.cloudflare.com/author/denzil-correa/),  [Daniele Molteni](https://blog.cloudflare.com/author/daniele/),  [Georgie Yoxall](https://blog.cloudflare.com/author/georgie/), and  [Kuber Nandwani](https://blog.cloudflare.com/author/kuber-nandwani/)
-
-November 17, 2026 [<h2>Quad9's withdrawal from France: A canary in the coal mine</h2>](https://blog.cloudflare.com/quad9-withdrawal-from-france/)
-
-Quad9's forced withdrawal from France highlights the dangers of mandating DNS-level blocking. We explore why forcing public resolvers to act as content filters is technically flawed and threatens the open Internet.
-
-![Patrick Nemeroff](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW49BFMW1RWSEK7TGWF6VFST.jpeg&w=64&h=64&f=webp&fit=cover&position=center)![Christiaan Smits](https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01KW493GZZWXHHZC3ZA275EAJP.jpg&w=64&h=64&f=webp&fit=cover&position=center)
-
-[Patrick Nemeroff](https://blog.cloudflare.com/author/patrick-nemeroff/) and  [Christiaan Smits](https://blog.cloudflare.com/author/christiaan/)
 
 Load more
 
