@@ -227,7 +227,7 @@
 		"enabled": true
 	},
 	"aig-bedrock-iam-roles": {
-		"enabled": false
+		"enabled": true
 	},
 	"aig-billing-list-cards": {
 		"enabled": true
@@ -719,6 +719,9 @@
 	},
 	"cfone-top-level-nav-group": {
 		"enabled": true
+	},
+	"cfone-vuln-intel-zero-wire": {
+		"enabled": false
 	},
 	"cfsa-444-more-feedback": {
 		"enabled": true
@@ -1749,7 +1752,7 @@
 		"enabled": true
 	},
 	"iam-account-nav-groupings": {
-		"enabled": false
+		"enabled": true
 	},
 	"iam-api-tokens-search": {
 		"enabled": true
@@ -2201,6 +2204,9 @@
 	},
 	"oauth-management-ui": {
 		"enabled": true
+	},
+	"obs-logs-remove-graphql-datasets": {
+		"enabled": false
 	},
 	"obs-plat-workers-analytics-revamp": {
 		"enabled": true
@@ -2771,6 +2777,9 @@
 	"r2-storage-class-migration": {
 		"enabled": true
 	},
+	"r2-storage-price-cutover": {
+		"enabled": false
+	},
 	"rachel-test-delete-okay": {
 		"enabled": true,
 		"branches": [
@@ -3221,6 +3230,9 @@
 	"timezone-preference": {
 		"enabled": true
 	},
+	"tls-key-exchange-group-rule-builder": {
+		"enabled": true
+	},
 	"top-level-tunnels": {
 		"enabled": true
 	},
@@ -3534,6 +3546,9 @@
 		]
 	},
 	"workers-create-bindings-modal": {
+		"enabled": true
+	},
+	"workers-dev-email": {
 		"enabled": true
 	},
 	"workers-do-memory-tiers": {
