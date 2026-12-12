@@ -16,7 +16,11 @@ Browse upcoming Cloudflare events around the world.
 
 AmericasEMEA
 
-[Charleston, USEastern Defense SummitDec 8–10Learn more](https://charlestondca.org/page/events%5F2026%5Feastern%5Fdefense%5Fsummit&sa=D&source=editors&ust=1795553896176297&usg=AOvVaw0xBO-3ZTMUZVD5Mhf7khi3)[Brooklyn, USNYC Technology ForumDec 10–12Learn more](https://events.govtech.com/New-York-City-Technology-Forum)
+[Brooklyn, USNYC Technology ForumDec 10–12Learn more](https://events.govtech.com/New-York-City-Technology-Forum)
+
+Previous events
+
+[Charleston, USEastern Defense SummitDec 8–10Learn more](https://charlestondca.org/page/events%5F2026%5Feastern%5Fdefense%5Fsummit&sa=D&source=editors&ust=1795553896176297&usg=AOvVaw0xBO-3ZTMUZVD5Mhf7khi3)
 
 # Build without boundaries
 
