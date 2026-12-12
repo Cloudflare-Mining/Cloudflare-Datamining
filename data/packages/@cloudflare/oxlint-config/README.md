@@ -15,7 +15,7 @@ without extra flags.
 Install the preset with Oxlint and `tsrs`, its type-aware backend.
 
 ```sh
-npm install -D @cloudflare/oxlint-config oxlint@^1.94.0 tsrs@^7.1.0-beta.tsrs2
+npm install -D @cloudflare/oxlint-config oxlint@^1.97.0 tsrs@^7.1.0-rc.3
 ```
 
 Create `oxlint.config.ts` in the project root:
@@ -83,8 +83,9 @@ export default defineConfig({
 });
 ```
 
-Oxlint doesn't report TypeScript compiler errors by default, so keep your
-type-check command in CI or set `options.typeCheck: true`.
+The preset reports TypeScript compiler errors alongside lint findings. If a
+project runs its compiler separately, it can set `options.typeCheck: false`
+to keep that separate CI step. Type-aware lint rules still run.
 
 ## Migrating an existing project
 

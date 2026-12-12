@@ -1,9 +1,8 @@
 {
 	"name": "@cloudflare/vite-plugin",
 	"dist-tags": {
-		"rc": "2.0.0-rc.10",
-		"beta": "2.0.0-rc.10",
-		"latest": "2.0.3"
+		"latest": "2.0.3",
+		"latest-1": "1.72.2"
 	},
 	"versions": {
 		"0.0.0-ce165ff11": {
@@ -46261,8 +46260,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIEWprENntFx6/sfX5Mbv3cNK1IC19071wPiwJDpkXytqAiEAtnOymaFOk77CEhTFnB8WehuO21q6nmhPBe3TdaaIqxc="
+						"sig": "MEUCIEWprENntFx6/sfX5Mbv3cNK1IC19071wPiwJDpkXytqAiEAtnOymaFOk77CEhTFnB8WehuO21q6nmhPBe3TdaaIqxc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -46272,6 +46271,73 @@
 					}
 				},
 				"unpackedSize": 3931163
+			}
+		},
+		"1.72.2": {
+			"name": "@cloudflare/vite-plugin",
+			"version": "1.72.2",
+			"dependencies": {
+				"ws": "8.23.1",
+				"unenv": "2.0.0-rc.24",
+				"wrangler": "4.171.0",
+				"miniflare": "5.20261201.0-beta",
+				"@cloudflare/unenv-preset": "2.16.2"
+			},
+			"devDependencies": {
+				"qr": "0.6.0",
+				"defu": "6.1.7",
+				"mlly": "1.8.2",
+				"open": "11.0.0",
+				"vite": "8.3.4",
+				"semver": "7.8.5",
+				"tsdown": "0.22.14",
+				"vitest": "5.0.4",
+				"get-port": "7.2.0",
+				"@types/ws": "8.18.2",
+				"tree-kill": "1.2.2",
+				"picocolors": "1.1.1",
+				"tinyglobby": "0.2.16",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"am-i-vibing": "0.5.0",
+				"vite-legacy": "npm:vite@7.1.12",
+				"magic-string": "0.30.21",
+				"@types/semver": "7.8.0",
+				"@cloudflare/workers-types": "5.20261201.1",
+				"@cloudflare/workers-utils": "0.61.0",
+				"@cloudflare/workers-shared": "0.20.2",
+				"@cloudflare/remote-bindings": "0.0.47",
+				"@cloudflare/workers-tsconfig": "0.0.0",
+				"@remix-run/node-fetch-server": "1.0.0",
+				"@cloudflare/containers-shared": "0.28.3",
+				"@cloudflare/mock-npm-registry": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": "^6.1.0 || ^7.0.0 || ^8.0.0",
+				"wrangler": "^4.171.0"
+			},
+			"dist": {
+				"shasum": "601bad858ce86825d638ce92578cf8c01e7525a6",
+				"tarball": "https://registry.npmjs.org/@cloudflare/vite-plugin/-/vite-plugin-1.72.2.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-iIAtF0c5hirGXBeb4kLGBqDvUivTIJ01bJ4KyxKmv78Q5GROWznMrK6WIYbEKHEY7GrXbuuHbgU4PhHWF+NdHg==",
+				"signatures": [
+					{
+						"sig": "MEQCIE/mUt4gvQrM338d1j5nGsZWLysEqpzFtboOxfA6HbcUAiBPfdwQa7GrfiGpLM/vU/qytCyIW55AsAStwwwr0Wr04g==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEYCIQD0s2amN+aAzjtGETrkcFia3SyhsLrTsbwbvqesvtMywAIhAKOivWyWXQ3HxKLDKquXWm8K59XdBXS/ts6cO7jMzzd8",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvite-plugin@1.72.2",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 3606696
 			}
 		}
 	}

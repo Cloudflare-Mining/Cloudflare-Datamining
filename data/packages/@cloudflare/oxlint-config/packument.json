@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/oxlint-config",
 	"dist-tags": {
-		"latest": "0.2.0"
+		"latest": "0.3.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -115,8 +115,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIDav5MFCikQrRQMeBiyu9B95snORN41efohHTgZdaGKeAiAvbj5fj4n+n+5YDKQRodfV/gIBuusdGBp0U1l7Avlh1w=="
+						"sig": "MEQCIDav5MFCikQrRQMeBiyu9B95snORN41efohHTgZdaGKeAiAvbj5fj4n+n+5YDKQRodfV/gIBuusdGBp0U1l7Avlh1w==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -126,6 +126,50 @@
 					}
 				},
 				"unpackedSize": 24052
+			},
+			"engines": {
+				"node": "^22.18.0 || >=24.0.0"
+			}
+		},
+		"0.3.0": {
+			"name": "@cloudflare/oxlint-config",
+			"version": "0.3.0",
+			"dependencies": {
+				"@nkzw/oxlint-config": "4.2.1"
+			},
+			"devDependencies": {
+				"tsrs": "^7.1.0-rc.3",
+				"oxlint": "^1.97.0",
+				"vite-plus": "^1.10.0",
+				"eslint-plugin-perfectionist": "^5.14.0"
+			},
+			"peerDependencies": {
+				"tsrs": ">=7.1.0-beta.tsrs2",
+				"oxlint": "^1.94.0",
+				"vite-plus": ">=1.7.0"
+			},
+			"dist": {
+				"shasum": "63e89a7a7161f903012f53b87279ad792e9383e3",
+				"tarball": "https://registry.npmjs.org/@cloudflare/oxlint-config/-/oxlint-config-0.3.0.tgz",
+				"fileCount": 7,
+				"integrity": "sha512-Lvfa85b0LU0RSGxsQRBKRJT4OKsYbpyrvbDjebBRlEzZHzm6BlOnCYplUD9Pj9baA10XhKbrzFCkdJaFK8E3Ww==",
+				"signatures": [
+					{
+						"sig": "MEUCIGD+J7/9ierL3Wns/Oz7TFD+zECjiOy9zQMCnT0x1aKrAiEAl/1c6RPBIdnHv927Z23zTVY0DI+9EnHr6RVBaT7FSUg=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIClR+AwKK+qUks5J9d5PoydFE9ux435Dp2no5wVzLxmcAiBnz9rVpmJdbyk9E0UVBVIcZJjiwuTMLqkbpM/OusH28g=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2foxlint-config@0.3.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 24263
 			},
 			"engines": {
 				"node": "^22.18.0 || >=24.0.0"
