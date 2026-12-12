@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/aig-pi-extension",
 	"dist-tags": {
-		"latest": "2026.12.4"
+		"latest": "2026.12.19"
 	},
 	"versions": {
 		"2026.9.18": {
@@ -158,11 +158,44 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCCnPAkM5pvCrmuf/8fZ5yeASuqyIak5ZzvcWzMFNL4FAIhAPkjs7Hg948j2mhI42mp1AVgR7oPomJvGkRgCZRf3XTr"
+						"sig": "MEYCIQCCnPAkM5pvCrmuf/8fZ5yeASuqyIak5ZzvcWzMFNL4FAIhAPkjs7Hg948j2mhI42mp1AVgR7oPomJvGkRgCZRf3XTr",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 4264
+			}
+		},
+		"2026.12.19": {
+			"name": "@cloudflare/aig-pi-extension",
+			"version": "2026.12.19",
+			"devDependencies": {
+				"vitest": "4.1.11",
+				"@repo/tools": "0.0.0",
+				"@repo/eslint-config": "0.0.0",
+				"@earendil-works/pi-ai": "0.84.4",
+				"@repo/typescript-config": "0.0.0",
+				"@earendil-works/pi-coding-agent": "0.84.4"
+			},
+			"peerDependencies": {
+				"@earendil-works/pi-ai": "0.84.4",
+				"@earendil-works/pi-coding-agent": "0.84.4"
+			},
+			"dist": {
+				"shasum": "a71bf037c4f0c089ea9b1e493bd313450214189e",
+				"tarball": "https://registry.npmjs.org/@cloudflare/aig-pi-extension/-/aig-pi-extension-2026.12.19.tgz",
+				"fileCount": 3,
+				"integrity": "sha512-eVUZ3HA7WiagDH3q2GUxV8sR6BGHtzCAmJ/SPKOMknLCdtTU1LaNqnQZJWQUjtQVemXOt/JkSNZdiLcP6Cc80w==",
+				"signatures": [
+					{
+						"sig": "MEQCIG8GBlU4BZTBDOov45B8diRGX+xsL6zDfc2ple8tD3woAiB4t96Mlk6BRto9IlzPm/b751Sv1bdwsKPtTdADJy8wMw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCdf8T6AeH/N13oAZA3YAv1IzgE6ctGWZO4GMZpjD0HKgIhAL10nAMYhtNphcYBHC4x9lDz3NtK0uVqfgeMKYu+gD9n"
+					}
+				],
+				"unpackedSize": 4348
 			}
 		}
 	}
