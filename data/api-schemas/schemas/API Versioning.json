@@ -1,0 +1,384 @@
+{
+	"GET /versions/calendar": {
+		"operationId": "api-versioning-release-calendar",
+		"summary": "List API release calendar",
+		"description": "Returns the release calendar for the Cloudflare API versioning system. Each entry contains a date, train name, and composite version tag that clients use in the `api-version` request header. Releases are grouped into named trains; new trains occur roughly every six months but may happen more frequently when a specific need arises. A release is listed from its release date (UTC); future releases are not advertised. Requests that omit the `api-version` header fall back to the earliest release on the calendar. The list grows by one entry with each release (roughly monthly), and the `rolling` entry moves to the newest release.",
+		"responses": {
+			"200": {
+				"description": "Release calendar response.",
+				"headers": {
+					"cache-control": {
+						"description": "Caching directive for the response.",
+						"schema": {
+							"type": "string",
+							"example": "public, max-age=300"
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"example": {
+							"errors": [],
+							"messages": [],
+							"result": [
+								{
+									"train": "epoch",
+									"version": "2026-10-01.epoch",
+									"version_date": "2026-10-01T00:00:00Z"
+								},
+								{
+									"train": "epoch",
+									"version": "2026-11-01.epoch",
+									"version_date": "2026-11-01T00:00:00Z"
+								},
+								{
+									"train": "epoch",
+									"version": "2026-12-01.epoch",
+									"version_date": "2026-12-01T00:00:00Z"
+								},
+								{
+									"train": "rolling",
+									"version": "2026-12-01.rolling",
+									"version_date": "2026-12-01T00:00:00Z"
+								}
+							],
+							"success": true
+						},
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors encountered while processing the request. Empty on success.",
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"description": "Numeric code identifying the error or message.",
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"description": "Human-readable description of the error or message.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											]
+										},
+										"messages": {
+											"description": "Informational messages about the request.",
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"description": "Numeric code identifying the error or message.",
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"description": "Human-readable description of the error or message.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											]
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Released versions in ascending date order, followed by one `rolling` entry dated at the newest release.",
+											"type": "array",
+											"items": {
+												"description": "A single release in the API versioning calendar.",
+												"type": "object",
+												"properties": {
+													"train": {
+														"description": "The train name for this release. New trains occur roughly every six months but may happen more frequently when a specific need arises. Unversioned requests fall back to the earliest release on the calendar.",
+														"type": "string",
+														"example": "epoch"
+													},
+													"version": {
+														"description": "The composite version tag (`YYYY-MM-DD.train`) used in the `api-version` request header.",
+														"type": "string",
+														"example": "2026-10-01.epoch"
+													},
+													"version_date": {
+														"description": "The release date in `YYYY-MM-DD` format. All releases land on the first day of the month.",
+														"type": "string",
+														"format": "date",
+														"example": "2026-10-01"
+													}
+												},
+												"required": [
+													"version_date",
+													"train",
+													"version"
+												]
+											}
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Release calendar response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "Errors that caused the request to fail. Contains at least one entry.",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Numeric code identifying the error or message.",
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"description": "Human-readable description of the error or message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"description": "Informational messages about the request.",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Numeric code identifying the error or message.",
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"description": "Human-readable description of the error or message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"description": "Always `null` on failure.",
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"5XX": {
+				"description": "Release calendar server error, for example when no release has happened yet or an internal error occurred.",
+				"content": {
+					"application/json": {
+						"example": {
+							"errors": [
+								{
+									"code": 10007,
+									"message": "Internal server error"
+								}
+							],
+							"messages": [],
+							"result": null,
+							"success": false
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "Errors that caused the request to fail. Contains at least one entry.",
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Numeric code identifying the error or message.",
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"description": "Human-readable description of the error or message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"description": "Informational messages about the request.",
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Numeric code identifying the error or message.",
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"description": "Human-readable description of the error or message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"description": "Always `null` on failure.",
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [],
+		"tags": [
+			"API Versioning"
+		],
+		"x-fern-sdk-group-name": "api-versioning",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-group-name": "api-versioning",
+		"x-forge-method-name": "list"
+	}
+}

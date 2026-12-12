@@ -1282,6 +1282,44 @@
 										"maxItems": 20,
 										"uniqueItems": true
 									},
+									"Dimensions": {
+										"description": "Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`.",
+										"type": "array",
+										"items": {
+											"description": "Values accepted for one usage dimension key.",
+											"type": "object",
+											"properties": {
+												"Key": {
+													"description": "Case-sensitive usage dimension key. `account_id` and `zone_id` are not supported, nor are keys starting with `tag#`; use `Tags` to filter by resource tags.",
+													"type": "string",
+													"example": "region",
+													"maxLength": 256,
+													"minLength": 1
+												},
+												"Values": {
+													"description": "Dimension values to match. Values are combined with OR and must be unique.",
+													"type": "array",
+													"items": {
+														"maxLength": 1024,
+														"type": "string"
+													},
+													"example": [
+														"WNAM"
+													],
+													"maxItems": 20,
+													"minItems": 1,
+													"uniqueItems": true
+												}
+											},
+											"additionalProperties": false,
+											"required": [
+												"Key",
+												"Values"
+											]
+										},
+										"maxItems": 10,
+										"uniqueItems": true
+									},
 									"ProductFamilyIds": {
 										"description": "Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.",
 										"type": "array",

@@ -151,163 +151,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
-									"allOf": [
+							"properties": {
+								"errors": {
+									"example": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"approved_apps": {
-															"description": "Contains the ids of the approved applications.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"in_review_apps": {
-															"description": "Contains the ids of the applications in review.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"unapproved_apps": {
-															"description": "Contains the ids of the unapproved applications.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
+											"code": 7003,
+											"message": "No route for the URI"
 										}
 									],
-									"x-auditable": true
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -327,30 +180,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -580,163 +455,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
-									"allOf": [
+							"properties": {
+								"errors": {
+									"example": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"approved_apps": {
-															"description": "Contains the ids of the approved applications.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"in_review_apps": {
-															"description": "Contains the ids of the applications in review.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"unapproved_apps": {
-															"description": "Contains the ids of the unapproved applications.",
-															"type": "array",
-															"items": {
-																"format": "int64",
-																"type": "integer"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
+											"code": 7003,
+											"message": "No route for the URI"
 										}
 									],
-									"x-auditable": true
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -756,30 +484,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

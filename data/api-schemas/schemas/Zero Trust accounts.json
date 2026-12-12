@@ -747,143 +747,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"type": "object"
-								},
-								{
-									"type": "object",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"gateway_tag": {
-															"description": "Specify the gateway internal ID.",
-															"type": "string",
-															"example": "f174e90afafe4643bbbc4a0ed4fc8415",
-															"maxLength": 32
-														},
-														"id": {
-															"description": "Specify the Cloudflare account ID.",
-															"type": "string",
-															"example": "699d98642c564d2e855e9661899b7252",
-															"maxLength": 32
-														},
-														"provider_name": {
-															"description": "Specify the provider name (usually Cloudflare).",
-															"type": "string",
-															"example": "Cloudflare"
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -903,30 +777,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1577,633 +1473,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"type": "object",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"allOf": [
-														{
-															"description": "Specify account settings.",
-															"properties": {
-																"settings": {
-																	"description": "Specify account settings.",
-																	"type": "object",
-																	"properties": {
-																		"activity_log": {
-																			"description": "Specify activity log settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to log activity.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"antivirus": {
-																			"description": "Specify anti-virus settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled_download_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on downloads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"enabled_upload_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on uploads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"fail_closed": {
-																					"description": "Specify whether to block requests for unscannable files.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"notification_settings": {
-																					"description": "Configure the message the user's device shows during an antivirus scan.",
-																					"type": "object",
-																					"properties": {
-																						"enabled": {
-																							"description": "Specify whether to enable notifications.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"include_context": {
-																							"description": "Specify whether to include context information as query parameters.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"msg": {
-																							"description": "Specify the message to show in the notification.",
-																							"type": "string",
-																							"x-auditable": true
-																						},
-																						"support_url": {
-																							"description": "Specify a URL that directs users to more information. If unset, the notification opens a block page.",
-																							"type": "string",
-																							"x-auditable": true
-																						}
-																					},
-																					"nullable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"block_page": {
-																			"description": "Specify block page layout settings.",
-																			"type": "object",
-																			"properties": {
-																				"background_color": {
-																					"description": "Specify the block page background color in `#rrggbb` format when the mode is customized_block_page.",
-																					"type": "string",
-																					"x-auditable": true
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable the custom block page.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"footer_text": {
-																					"description": "Specify the block page footer text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--footer--",
-																					"x-auditable": true
-																				},
-																				"header_text": {
-																					"description": "Specify the block page header text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--header--",
-																					"x-auditable": true
-																				},
-																				"include_context": {
-																					"description": "Specify whether to append context to target_uri as query parameters. This applies only when the mode is redirect_uri.",
-																					"type": "boolean",
-																					"x-auditable": true
-																				},
-																				"logo_path": {
-																					"description": "Specify the full URL to the logo file when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "https://logos.com/a.png",
-																					"x-auditable": true
-																				},
-																				"mailto_address": {
-																					"description": "Specify the admin email for users to contact when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "admin@example.com",
-																					"x-auditable": true
-																				},
-																				"mailto_subject": {
-																					"description": "Specify the subject line for emails created from the block page when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Blocked User Inquiry",
-																					"x-auditable": true
-																				},
-																				"mode": {
-																					"description": "Specify whether to redirect users to a Cloudflare-hosted block page or a customer-provided URI.",
-																					"type": "string",
-																					"default": "",
-																					"enum": [
-																						"",
-																						"customized_block_page",
-																						"redirect_uri"
-																					],
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "optional"
-																				},
-																				"name": {
-																					"description": "Specify the block page title when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Cloudflare",
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"suppress_footer": {
-																					"description": "Specify whether to suppress detailed information at the bottom of the block page when the mode is customized_block_page.",
-																					"type": "boolean",
-																					"example": false
-																				},
-																				"target_uri": {
-																					"description": "Specify the URI to redirect users to when the mode is redirect_uri.",
-																					"type": "string",
-																					"format": "uri",
-																					"x-auditable": true
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"body_scanning": {
-																			"description": "Specify the DLP inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"inspection_mode": {
-																					"description": "Specify the inspection mode as either `deep` or `shallow`.",
-																					"type": "string",
-																					"example": "deep",
-																					"enum": [
-																						"deep",
-																						"shallow"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"browser_isolation": {
-																			"description": "Specify Clientless Browser Isolation settings.",
-																			"type": "object",
-																			"properties": {
-																				"non_identity_enabled": {
-																					"description": "Specify whether to enable non-identity onramp support for Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				},
-																				"url_browser_isolation_enabled": {
-																					"description": "Specify whether to enable Clientless Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"certificate": {
-																			"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																			"type": "object",
-																			"properties": {
-																				"id": {
-																					"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"required": [
-																				"id"
-																			],
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"custom_certificate": {
-																			"description": "Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.",
-																			"type": "object",
-																			"properties": {
-																				"binding_status": {
-																					"description": "Indicate the internal certificate status.",
-																					"type": "string",
-																					"example": "pending_deployment",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable a custom certificate authority for signing Gateway traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"id": {
-																					"description": "Specify the UUID of the certificate (ID from MTLS certificate store).",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				},
-																				"updated_at": {
-																					"type": "string",
-																					"format": "date-time",
-																					"readOnly": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"deprecated": true,
-																			"nullable": true,
-																			"required": [
-																				"enabled"
-																			],
-																			"x-fern-availability": "deprecated",
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"extended_email_matching": {
-																			"description": "Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to match all variants of user emails (with + or . modifiers) used as criteria in Firewall policies.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"fips": {
-																			"description": "Specify FIPS settings.",
-																			"type": "object",
-																			"properties": {
-																				"tls": {
-																					"description": "Enforce cipher suites and TLS versions compliant with FIPS 140-2.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"host_selector": {
-																			"description": "Enable host selection in egress policies.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable filtering via hosts for egress policies.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"inspection": {
-																			"description": "Define the proxy inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"mode": {
-																					"description": "Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.",
-																					"type": "string",
-																					"example": "static",
-																					"enum": [
-																						"static",
-																						"dynamic"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"max_ttl_secs": {
-																			"description": "Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.",
-																			"type": "integer",
-																			"example": 3600,
-																			"maximum": 36000,
-																			"minimum": 60,
-																			"nullable": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"protocol_detection": {
-																			"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"regions": {
-																			"description": "Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.",
-																			"type": "object",
-																			"example": {
-																				"wnam": {
-																					"certificate": {
-																						"id": "d1b364c5-1311-466e-a194-f0e943e0799f"
-																					},
-																					"tls_decrypt": {
-																						"enabled": true
-																					}
-																				}
-																			},
-																			"additionalProperties": {
-																				"description": "Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region.",
-																				"type": "object",
-																				"properties": {
-																					"certificate": {
-																						"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																						"type": "object",
-																						"properties": {
-																							"id": {
-																								"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																								"type": "string",
-																								"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"required": [
-																							"id"
-																						],
-																						"x-stainless-terraform-configurability": "optional"
-																					},
-																					"tls_decrypt": {
-																						"description": "Specify whether to inspect encrypted HTTP traffic.",
-																						"type": "object",
-																						"properties": {
-																							"enabled": {
-																								"description": "Specify whether to inspect encrypted HTTP traffic.",
-																								"type": "boolean",
-																								"example": true,
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"x-stainless-terraform-configurability": "optional"
-																					}
-																				},
-																				"required": [
-																					"tls_decrypt"
-																				]
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"sandbox": {
-																			"description": "Specify whether to enable the sandbox.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable the sandbox.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"fallback_action": {
-																					"description": "Specify the action to take when the system cannot scan the file.",
-																					"type": "string",
-																					"enum": [
-																						"allow",
-																						"block"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"tls_decrypt": {
-																			"description": "Specify whether to inspect encrypted HTTP traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to inspect encrypted HTTP traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		}
-																	}
-																}
-															}
-														},
-														{
-															"properties": {
-																"created_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																},
-																"updated_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																}
-															},
-															"type": "object"
-														}
-													]
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -2223,30 +1503,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2347,83 +1649,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"description": "Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.",
-									"type": "object",
-									"properties": {
-										"binding_status": {
-											"description": "Indicate the internal certificate status.",
-											"type": "string",
-											"example": "pending_deployment",
-											"readOnly": true,
-											"x-auditable": true,
-											"x-stainless-terraform-configurability": "computed"
-										},
-										"enabled": {
-											"description": "Specify whether to enable a custom certificate authority for signing Gateway traffic.",
-											"type": "boolean",
-											"example": true,
-											"nullable": true,
-											"x-auditable": true
-										},
-										"id": {
-											"description": "Specify the UUID of the certificate (ID from MTLS certificate store).",
-											"type": "string",
-											"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-											"x-auditable": true
-										},
-										"updated_at": {
-											"type": "string",
-											"format": "date-time",
-											"readOnly": true,
-											"x-stainless-terraform-configurability": "computed"
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
 										}
-									},
-									"deprecated": true,
-									"nullable": true,
-									"required": [
-										"enabled"
 									],
-									"x-fern-availability": "deprecated",
-									"x-stainless-terraform-configurability": "optional"
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -2443,30 +1679,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2642,157 +1900,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
-														"type": "object",
-														"properties": {
-															"geolocation": {
-																"description": "Specify the geographic location of this CIDR pair.",
-																"type": "object",
-																"properties": {
-																	"city": {
-																		"description": "Specify the city of this egress IP.",
-																		"type": "string"
-																	},
-																	"country": {
-																		"description": "Specify the country of this egress IP.",
-																		"type": "string"
-																	}
-																}
-															},
-															"ipv4": {
-																"description": "Specify the IPv4 address of this egress CIDR pair.",
-																"type": "string"
-															},
-															"ipv4_colo_name": {
-																"description": "Specify the colocation from which this IPv4 address egresses.",
-																"type": "string"
-															},
-															"ipv6_cidr": {
-																"description": "Specify the IPv6 network address of this egress CIDR pair.",
-																"type": "string"
-															}
-														},
-														"required": [
-															"ipv4",
-															"ipv4_colo_name",
-															"ipv6_cidr",
-															"geolocation"
-														]
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -2812,30 +1930,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -3062,207 +2202,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"redact_pii": {
-															"description": "Indicate whether to redact personally identifiable information from activity logging (PII fields include source IP, user email, user ID, device ID, URL, referrer, and user agent).",
-															"type": "boolean",
-															"example": true,
-															"default": false,
-															"x-auditable": true
-														},
-														"settings_by_rule_type": {
-															"description": "Configure logging settings for each rule type.",
-															"type": "object",
-															"properties": {
-																"dns": {
-																	"description": "Configure logging settings for DNS firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																},
-																"http": {
-																	"description": "Configure logging settings for HTTP/HTTPS firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																},
-																"l4": {
-																	"description": "Configure logging settings for Network firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																}
-															}
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -3282,30 +2232,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -4844,633 +3816,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"type": "object",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"allOf": [
-														{
-															"description": "Specify account settings.",
-															"properties": {
-																"settings": {
-																	"description": "Specify account settings.",
-																	"type": "object",
-																	"properties": {
-																		"activity_log": {
-																			"description": "Specify activity log settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to log activity.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"antivirus": {
-																			"description": "Specify anti-virus settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled_download_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on downloads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"enabled_upload_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on uploads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"fail_closed": {
-																					"description": "Specify whether to block requests for unscannable files.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"notification_settings": {
-																					"description": "Configure the message the user's device shows during an antivirus scan.",
-																					"type": "object",
-																					"properties": {
-																						"enabled": {
-																							"description": "Specify whether to enable notifications.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"include_context": {
-																							"description": "Specify whether to include context information as query parameters.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"msg": {
-																							"description": "Specify the message to show in the notification.",
-																							"type": "string",
-																							"x-auditable": true
-																						},
-																						"support_url": {
-																							"description": "Specify a URL that directs users to more information. If unset, the notification opens a block page.",
-																							"type": "string",
-																							"x-auditable": true
-																						}
-																					},
-																					"nullable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"block_page": {
-																			"description": "Specify block page layout settings.",
-																			"type": "object",
-																			"properties": {
-																				"background_color": {
-																					"description": "Specify the block page background color in `#rrggbb` format when the mode is customized_block_page.",
-																					"type": "string",
-																					"x-auditable": true
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable the custom block page.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"footer_text": {
-																					"description": "Specify the block page footer text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--footer--",
-																					"x-auditable": true
-																				},
-																				"header_text": {
-																					"description": "Specify the block page header text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--header--",
-																					"x-auditable": true
-																				},
-																				"include_context": {
-																					"description": "Specify whether to append context to target_uri as query parameters. This applies only when the mode is redirect_uri.",
-																					"type": "boolean",
-																					"x-auditable": true
-																				},
-																				"logo_path": {
-																					"description": "Specify the full URL to the logo file when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "https://logos.com/a.png",
-																					"x-auditable": true
-																				},
-																				"mailto_address": {
-																					"description": "Specify the admin email for users to contact when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "admin@example.com",
-																					"x-auditable": true
-																				},
-																				"mailto_subject": {
-																					"description": "Specify the subject line for emails created from the block page when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Blocked User Inquiry",
-																					"x-auditable": true
-																				},
-																				"mode": {
-																					"description": "Specify whether to redirect users to a Cloudflare-hosted block page or a customer-provided URI.",
-																					"type": "string",
-																					"default": "",
-																					"enum": [
-																						"",
-																						"customized_block_page",
-																						"redirect_uri"
-																					],
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "optional"
-																				},
-																				"name": {
-																					"description": "Specify the block page title when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Cloudflare",
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"suppress_footer": {
-																					"description": "Specify whether to suppress detailed information at the bottom of the block page when the mode is customized_block_page.",
-																					"type": "boolean",
-																					"example": false
-																				},
-																				"target_uri": {
-																					"description": "Specify the URI to redirect users to when the mode is redirect_uri.",
-																					"type": "string",
-																					"format": "uri",
-																					"x-auditable": true
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"body_scanning": {
-																			"description": "Specify the DLP inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"inspection_mode": {
-																					"description": "Specify the inspection mode as either `deep` or `shallow`.",
-																					"type": "string",
-																					"example": "deep",
-																					"enum": [
-																						"deep",
-																						"shallow"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"browser_isolation": {
-																			"description": "Specify Clientless Browser Isolation settings.",
-																			"type": "object",
-																			"properties": {
-																				"non_identity_enabled": {
-																					"description": "Specify whether to enable non-identity onramp support for Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				},
-																				"url_browser_isolation_enabled": {
-																					"description": "Specify whether to enable Clientless Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"certificate": {
-																			"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																			"type": "object",
-																			"properties": {
-																				"id": {
-																					"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"required": [
-																				"id"
-																			],
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"custom_certificate": {
-																			"description": "Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.",
-																			"type": "object",
-																			"properties": {
-																				"binding_status": {
-																					"description": "Indicate the internal certificate status.",
-																					"type": "string",
-																					"example": "pending_deployment",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable a custom certificate authority for signing Gateway traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"id": {
-																					"description": "Specify the UUID of the certificate (ID from MTLS certificate store).",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				},
-																				"updated_at": {
-																					"type": "string",
-																					"format": "date-time",
-																					"readOnly": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"deprecated": true,
-																			"nullable": true,
-																			"required": [
-																				"enabled"
-																			],
-																			"x-fern-availability": "deprecated",
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"extended_email_matching": {
-																			"description": "Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to match all variants of user emails (with + or . modifiers) used as criteria in Firewall policies.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"fips": {
-																			"description": "Specify FIPS settings.",
-																			"type": "object",
-																			"properties": {
-																				"tls": {
-																					"description": "Enforce cipher suites and TLS versions compliant with FIPS 140-2.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"host_selector": {
-																			"description": "Enable host selection in egress policies.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable filtering via hosts for egress policies.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"inspection": {
-																			"description": "Define the proxy inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"mode": {
-																					"description": "Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.",
-																					"type": "string",
-																					"example": "static",
-																					"enum": [
-																						"static",
-																						"dynamic"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"max_ttl_secs": {
-																			"description": "Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.",
-																			"type": "integer",
-																			"example": 3600,
-																			"maximum": 36000,
-																			"minimum": 60,
-																			"nullable": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"protocol_detection": {
-																			"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"regions": {
-																			"description": "Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.",
-																			"type": "object",
-																			"example": {
-																				"wnam": {
-																					"certificate": {
-																						"id": "d1b364c5-1311-466e-a194-f0e943e0799f"
-																					},
-																					"tls_decrypt": {
-																						"enabled": true
-																					}
-																				}
-																			},
-																			"additionalProperties": {
-																				"description": "Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region.",
-																				"type": "object",
-																				"properties": {
-																					"certificate": {
-																						"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																						"type": "object",
-																						"properties": {
-																							"id": {
-																								"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																								"type": "string",
-																								"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"required": [
-																							"id"
-																						],
-																						"x-stainless-terraform-configurability": "optional"
-																					},
-																					"tls_decrypt": {
-																						"description": "Specify whether to inspect encrypted HTTP traffic.",
-																						"type": "object",
-																						"properties": {
-																							"enabled": {
-																								"description": "Specify whether to inspect encrypted HTTP traffic.",
-																								"type": "boolean",
-																								"example": true,
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"x-stainless-terraform-configurability": "optional"
-																					}
-																				},
-																				"required": [
-																					"tls_decrypt"
-																				]
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"sandbox": {
-																			"description": "Specify whether to enable the sandbox.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable the sandbox.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"fallback_action": {
-																					"description": "Specify the action to take when the system cannot scan the file.",
-																					"type": "string",
-																					"enum": [
-																						"allow",
-																						"block"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"tls_decrypt": {
-																			"description": "Specify whether to inspect encrypted HTTP traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to inspect encrypted HTTP traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		}
-																	}
-																}
-															}
-														},
-														{
-															"properties": {
-																"created_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																},
-																"updated_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																}
-															},
-															"type": "object"
-														}
-													]
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -5490,30 +3846,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -5669,143 +4047,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"type": "object"
-								},
-								{
-									"type": "object",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"gateway_tag": {
-															"description": "Specify the gateway internal ID.",
-															"type": "string",
-															"example": "f174e90afafe4643bbbc4a0ed4fc8415",
-															"maxLength": 32
-														},
-														"id": {
-															"description": "Specify the Cloudflare account ID.",
-															"type": "string",
-															"example": "699d98642c564d2e855e9661899b7252",
-															"maxLength": 32
-														},
-														"provider_name": {
-															"description": "Specify the provider name (usually Cloudflare).",
-															"type": "string",
-															"example": "Cloudflare"
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -5825,30 +4077,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -7388,633 +5662,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
-									"type": "object",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"allOf": [
-														{
-															"description": "Specify account settings.",
-															"properties": {
-																"settings": {
-																	"description": "Specify account settings.",
-																	"type": "object",
-																	"properties": {
-																		"activity_log": {
-																			"description": "Specify activity log settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to log activity.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"antivirus": {
-																			"description": "Specify anti-virus settings.",
-																			"type": "object",
-																			"properties": {
-																				"enabled_download_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on downloads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"enabled_upload_phase": {
-																					"description": "Specify whether to enable anti-virus scanning on uploads.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"fail_closed": {
-																					"description": "Specify whether to block requests for unscannable files.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				},
-																				"notification_settings": {
-																					"description": "Configure the message the user's device shows during an antivirus scan.",
-																					"type": "object",
-																					"properties": {
-																						"enabled": {
-																							"description": "Specify whether to enable notifications.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"include_context": {
-																							"description": "Specify whether to include context information as query parameters.",
-																							"type": "boolean",
-																							"x-auditable": true
-																						},
-																						"msg": {
-																							"description": "Specify the message to show in the notification.",
-																							"type": "string",
-																							"x-auditable": true
-																						},
-																						"support_url": {
-																							"description": "Specify a URL that directs users to more information. If unset, the notification opens a block page.",
-																							"type": "string",
-																							"x-auditable": true
-																						}
-																					},
-																					"nullable": true,
-																					"x-stainless-terraform-configurability": "computed_optional"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"block_page": {
-																			"description": "Specify block page layout settings.",
-																			"type": "object",
-																			"properties": {
-																				"background_color": {
-																					"description": "Specify the block page background color in `#rrggbb` format when the mode is customized_block_page.",
-																					"type": "string",
-																					"x-auditable": true
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable the custom block page.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"footer_text": {
-																					"description": "Specify the block page footer text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--footer--",
-																					"x-auditable": true
-																				},
-																				"header_text": {
-																					"description": "Specify the block page header text when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "--header--",
-																					"x-auditable": true
-																				},
-																				"include_context": {
-																					"description": "Specify whether to append context to target_uri as query parameters. This applies only when the mode is redirect_uri.",
-																					"type": "boolean",
-																					"x-auditable": true
-																				},
-																				"logo_path": {
-																					"description": "Specify the full URL to the logo file when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "https://logos.com/a.png",
-																					"x-auditable": true
-																				},
-																				"mailto_address": {
-																					"description": "Specify the admin email for users to contact when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "admin@example.com",
-																					"x-auditable": true
-																				},
-																				"mailto_subject": {
-																					"description": "Specify the subject line for emails created from the block page when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Blocked User Inquiry",
-																					"x-auditable": true
-																				},
-																				"mode": {
-																					"description": "Specify whether to redirect users to a Cloudflare-hosted block page or a customer-provided URI.",
-																					"type": "string",
-																					"default": "",
-																					"enum": [
-																						"",
-																						"customized_block_page",
-																						"redirect_uri"
-																					],
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "optional"
-																				},
-																				"name": {
-																					"description": "Specify the block page title when the mode is customized_block_page.",
-																					"type": "string",
-																					"example": "Cloudflare",
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"suppress_footer": {
-																					"description": "Specify whether to suppress detailed information at the bottom of the block page when the mode is customized_block_page.",
-																					"type": "boolean",
-																					"example": false
-																				},
-																				"target_uri": {
-																					"description": "Specify the URI to redirect users to when the mode is redirect_uri.",
-																					"type": "string",
-																					"format": "uri",
-																					"x-auditable": true
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"nullable": true,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"body_scanning": {
-																			"description": "Specify the DLP inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"inspection_mode": {
-																					"description": "Specify the inspection mode as either `deep` or `shallow`.",
-																					"type": "string",
-																					"example": "deep",
-																					"enum": [
-																						"deep",
-																						"shallow"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"browser_isolation": {
-																			"description": "Specify Clientless Browser Isolation settings.",
-																			"type": "object",
-																			"properties": {
-																				"non_identity_enabled": {
-																					"description": "Specify whether to enable non-identity onramp support for Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				},
-																				"url_browser_isolation_enabled": {
-																					"description": "Specify whether to enable Clientless Browser Isolation.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"certificate": {
-																			"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																			"type": "object",
-																			"properties": {
-																				"id": {
-																					"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"required": [
-																				"id"
-																			],
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"custom_certificate": {
-																			"description": "Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.",
-																			"type": "object",
-																			"properties": {
-																				"binding_status": {
-																					"description": "Indicate the internal certificate status.",
-																					"type": "string",
-																					"example": "pending_deployment",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"enabled": {
-																					"description": "Specify whether to enable a custom certificate authority for signing Gateway traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"id": {
-																					"description": "Specify the UUID of the certificate (ID from MTLS certificate store).",
-																					"type": "string",
-																					"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																					"x-auditable": true
-																				},
-																				"updated_at": {
-																					"type": "string",
-																					"format": "date-time",
-																					"readOnly": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"deprecated": true,
-																			"nullable": true,
-																			"required": [
-																				"enabled"
-																			],
-																			"x-fern-availability": "deprecated",
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"extended_email_matching": {
-																			"description": "Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to match all variants of user emails (with + or . modifiers) used as criteria in Firewall policies.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"read_only": {
-																					"description": "Indicate that this setting was shared via the Orgs API and read only for the current account.",
-																					"type": "boolean",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"source_account": {
-																					"description": "Indicate the account tag of the account that shared this setting.",
-																					"type": "string",
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				},
-																				"version": {
-																					"description": "Indicate the version number of the setting.",
-																					"type": "integer",
-																					"example": 1,
-																					"readOnly": true,
-																					"x-auditable": true,
-																					"x-stainless-terraform-configurability": "computed"
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"fips": {
-																			"description": "Specify FIPS settings.",
-																			"type": "object",
-																			"properties": {
-																				"tls": {
-																					"description": "Enforce cipher suites and TLS versions compliant with FIPS 140-2.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"host_selector": {
-																			"description": "Enable host selection in egress policies.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable filtering via hosts for egress policies.",
-																					"type": "boolean",
-																					"example": false,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"inspection": {
-																			"description": "Define the proxy inspection mode.",
-																			"type": "object",
-																			"properties": {
-																				"mode": {
-																					"description": "Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.",
-																					"type": "string",
-																					"example": "static",
-																					"enum": [
-																						"static",
-																						"dynamic"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"max_ttl_secs": {
-																			"description": "Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.",
-																			"type": "integer",
-																			"example": 3600,
-																			"maximum": 36000,
-																			"minimum": 60,
-																			"nullable": true,
-																			"x-auditable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"protocol_detection": {
-																			"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to detect protocols from the initial bytes of client traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"regions": {
-																			"description": "Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.",
-																			"type": "object",
-																			"example": {
-																				"wnam": {
-																					"certificate": {
-																						"id": "d1b364c5-1311-466e-a194-f0e943e0799f"
-																					},
-																					"tls_decrypt": {
-																						"enabled": true
-																					}
-																				}
-																			},
-																			"additionalProperties": {
-																				"description": "Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region.",
-																				"type": "object",
-																				"properties": {
-																					"certificate": {
-																						"description": "Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.",
-																						"type": "object",
-																						"properties": {
-																							"id": {
-																								"description": "Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.",
-																								"type": "string",
-																								"example": "d1b364c5-1311-466e-a194-f0e943e0799f",
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"required": [
-																							"id"
-																						],
-																						"x-stainless-terraform-configurability": "optional"
-																					},
-																					"tls_decrypt": {
-																						"description": "Specify whether to inspect encrypted HTTP traffic.",
-																						"type": "object",
-																						"properties": {
-																							"enabled": {
-																								"description": "Specify whether to inspect encrypted HTTP traffic.",
-																								"type": "boolean",
-																								"example": true,
-																								"x-auditable": true
-																							}
-																						},
-																						"nullable": true,
-																						"x-stainless-terraform-configurability": "optional"
-																					}
-																				},
-																				"required": [
-																					"tls_decrypt"
-																				]
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"sandbox": {
-																			"description": "Specify whether to enable the sandbox.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to enable the sandbox.",
-																					"type": "boolean",
-																					"example": true,
-																					"nullable": true,
-																					"x-auditable": true
-																				},
-																				"fallback_action": {
-																					"description": "Specify the action to take when the system cannot scan the file.",
-																					"type": "string",
-																					"enum": [
-																						"allow",
-																						"block"
-																					],
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		},
-																		"tls_decrypt": {
-																			"description": "Specify whether to inspect encrypted HTTP traffic.",
-																			"type": "object",
-																			"properties": {
-																				"enabled": {
-																					"description": "Specify whether to inspect encrypted HTTP traffic.",
-																					"type": "boolean",
-																					"example": true,
-																					"x-auditable": true
-																				}
-																			},
-																			"nullable": true,
-																			"x-stainless-terraform-configurability": "optional"
-																		}
-																	}
-																}
-															}
-														},
-														{
-															"properties": {
-																"created_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																},
-																"updated_at": {
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"readOnly": true
-																}
-															},
-															"type": "object"
-														}
-													]
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -8034,30 +5692,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -8377,207 +6057,17 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"redact_pii": {
-															"description": "Indicate whether to redact personally identifiable information from activity logging (PII fields include source IP, user email, user ID, device ID, URL, referrer, and user agent).",
-															"type": "boolean",
-															"example": true,
-															"default": false,
-															"x-auditable": true
-														},
-														"settings_by_rule_type": {
-															"description": "Configure logging settings for each rule type.",
-															"type": "object",
-															"properties": {
-																"dns": {
-																	"description": "Configure logging settings for DNS firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																},
-																"http": {
-																	"description": "Configure logging settings for HTTP/HTTPS firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																},
-																"l4": {
-																	"description": "Configure logging settings for Network firewall.",
-																	"allOf": [
-																		{
-																			"type": "object",
-																			"properties": {
-																				"log_all": {
-																					"description": "Specify whether to log all requests to this service.",
-																					"type": "boolean",
-																					"example": false,
-																					"default": false,
-																					"x-auditable": true
-																				},
-																				"log_blocks": {
-																					"description": "Specify whether to log only blocking requests to this service.",
-																					"type": "boolean",
-																					"example": true,
-																					"default": false,
-																					"x-auditable": true
-																				}
-																			}
-																		}
-																	]
-																}
-															}
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -8597,30 +6087,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

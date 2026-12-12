@@ -13905,6 +13905,1315 @@
 		],
 		"x-stability": "beta"
 	},
+	"POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork": {
+		"operationId": "artifacts_repos_shallow_fork",
+		"summary": "Shallow fork a repository",
+		"description": "Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.",
+		"parameters": [
+			{
+				"name": "namespace",
+				"in": "path",
+				"description": "Artifacts namespace name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 63,
+					"minLength": 2,
+					"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+				}
+			},
+			{
+				"name": "name",
+				"in": "path",
+				"description": "Repository name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"commit": {
+								"description": "40-character hexadecimal Git commit hash.",
+								"type": "string",
+								"pattern": "^[0-9a-fA-F]{40}$"
+							},
+							"message": {
+								"description": "Optional commit message for the parentless commit. Must not contain NUL bytes.",
+								"type": "string",
+								"maxLength": 65536,
+								"minLength": 1
+							},
+							"source": {
+								"description": "Source repository to copy the commit tree from.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"name": {
+										"description": "Source repository name.",
+										"type": "string",
+										"maxLength": 256,
+										"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+									},
+									"namespace": {
+										"description": "Source Artifacts namespace name.",
+										"type": "string",
+										"maxLength": 63,
+										"minLength": 2,
+										"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+									}
+								},
+								"required": [
+									"namespace",
+									"name"
+								]
+							}
+						},
+						"additionalProperties": false,
+						"required": [
+							"source",
+							"commit"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Shallow fork already applied.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"head": {
+											"description": "40-character hexadecimal SHA-1 of the new head commit.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										},
+										"objects": {
+											"description": "Number of Git objects stored in the target repository.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										},
+										"source_commit": {
+											"description": "40-character lowercase hexadecimal SHA-1 of the source commit.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										},
+										"tree": {
+											"description": "40-character hexadecimal SHA-1 of the copied root tree.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										}
+									},
+									"required": [
+										"head",
+										"tree",
+										"source_commit",
+										"objects"
+									]
+								},
+								"result_info": {
+									"anyOf": [
+										{
+											"properties": {
+												"count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"cursor": {
+													"type": "string"
+												},
+												"per_page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"cursor",
+												"per_page",
+												"count"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"per_page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"total_count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"total_pages": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"page",
+												"per_page",
+												"total_pages",
+												"count",
+												"total_count"
+											],
+											"type": "object"
+										}
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"201": {
+				"description": "Repository shallow forked.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"head": {
+											"description": "40-character hexadecimal SHA-1 of the new head commit.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										},
+										"objects": {
+											"description": "Number of Git objects stored in the target repository.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										},
+										"source_commit": {
+											"description": "40-character lowercase hexadecimal SHA-1 of the source commit.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										},
+										"tree": {
+											"description": "40-character hexadecimal SHA-1 of the copied root tree.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										}
+									},
+									"required": [
+										"head",
+										"tree",
+										"source_commit",
+										"objects"
+									]
+								},
+								"result_info": {
+									"anyOf": [
+										{
+											"properties": {
+												"count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"cursor": {
+													"type": "string"
+												},
+												"per_page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"cursor",
+												"per_page",
+												"count"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"per_page": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"total_count": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"total_pages": {
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"page",
+												"per_page",
+												"total_pages",
+												"count",
+												"total_count"
+											],
+											"type": "object"
+										}
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Authentication required.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Insufficient permissions.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Resource not found.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"409": {
+				"description": "Operation conflict.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"413": {
+				"description": "Request entity too large.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable entity.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal server error.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Service unavailable.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Artifacts"
+		],
+		"x-api-token-group": [
+			"Artifacts Edit"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "artifacts.namespaces.repos",
+		"x-fern-sdk-method-name": "shallow-fork",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "artifacts.namespaces.repos",
+		"x-forge-method-name": "shallow-fork",
+		"x-forge-oauth-scopes": [
+			"artifacts.write"
+		],
+		"x-stability": "beta"
+	},
 	"POST /accounts/{account_id}/artifacts/namespaces/{namespace}/tokens": {
 		"operationId": "artifacts_tokens_create",
 		"summary": "Create a repository token",

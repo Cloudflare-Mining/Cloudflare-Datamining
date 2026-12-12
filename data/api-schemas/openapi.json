@@ -29308,6 +29308,141 @@
 					}
 				]
 			},
+			"api-versioning_api-response-common": {
+				"type": "object",
+				"properties": {
+					"errors": {
+						"description": "Errors encountered while processing the request. Empty on success.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/api-versioning_messages"
+							}
+						]
+					},
+					"messages": {
+						"description": "Informational messages about the request.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/api-versioning_messages"
+							}
+						]
+					},
+					"success": {
+						"description": "Whether the API call was successful.",
+						"type": "boolean",
+						"example": true,
+						"enum": [
+							true
+						]
+					}
+				},
+				"required": [
+					"success",
+					"errors",
+					"messages"
+				]
+			},
+			"api-versioning_api-response-common-failure": {
+				"type": "object",
+				"properties": {
+					"errors": {
+						"description": "Errors that caused the request to fail. Contains at least one entry.",
+						"example": [
+							{
+								"code": 7003,
+								"message": "No route for the URI"
+							}
+						],
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/api-versioning_messages"
+							}
+						],
+						"minItems": 1
+					},
+					"messages": {
+						"description": "Informational messages about the request.",
+						"example": [],
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/api-versioning_messages"
+							}
+						]
+					},
+					"result": {
+						"description": "Always `null` on failure.",
+						"type": "object",
+						"enum": [
+							null
+						],
+						"nullable": true
+					},
+					"success": {
+						"description": "Whether the API call was successful.",
+						"type": "boolean",
+						"example": false,
+						"enum": [
+							false
+						]
+					}
+				},
+				"required": [
+					"success",
+					"errors",
+					"messages",
+					"result"
+				]
+			},
+			"api-versioning_messages": {
+				"type": "array",
+				"items": {
+					"properties": {
+						"code": {
+							"description": "Numeric code identifying the error or message.",
+							"type": "integer",
+							"minimum": 1000
+						},
+						"message": {
+							"description": "Human-readable description of the error or message.",
+							"type": "string"
+						}
+					},
+					"required": [
+						"code",
+						"message"
+					],
+					"type": "object",
+					"uniqueItems": true
+				},
+				"example": []
+			},
+			"api-versioning_release-calendar-entry": {
+				"description": "A single release in the API versioning calendar.",
+				"type": "object",
+				"properties": {
+					"train": {
+						"description": "The train name for this release. New trains occur roughly every six months but may happen more frequently when a specific need arises. Unversioned requests fall back to the earliest release on the calendar.",
+						"type": "string",
+						"example": "epoch"
+					},
+					"version": {
+						"description": "The composite version tag (`YYYY-MM-DD.train`) used in the `api-version` request header.",
+						"type": "string",
+						"example": "2026-10-01.epoch"
+					},
+					"version_date": {
+						"description": "The release date in `YYYY-MM-DD` format. All releases land on the first day of the month.",
+						"type": "string",
+						"format": "date",
+						"example": "2026-10-01"
+					}
+				},
+				"required": [
+					"version_date",
+					"train",
+					"version"
+				]
+			},
 			"argo-analytics_api-response-common": {
 				"type": "object",
 				"properties": {
@@ -32729,6 +32864,38 @@
 					"result"
 				]
 			},
+			"billable-usage-api_v2_dimension_filter": {
+				"description": "Values accepted for one usage dimension key.",
+				"type": "object",
+				"properties": {
+					"Key": {
+						"description": "Case-sensitive usage dimension key. `account_id` and `zone_id` are not supported, nor are keys starting with `tag#`; use `Tags` to filter by resource tags.",
+						"type": "string",
+						"example": "region",
+						"maxLength": 256,
+						"minLength": 1
+					},
+					"Values": {
+						"description": "Dimension values to match. Values are combined with OR and must be unique.",
+						"type": "array",
+						"items": {
+							"maxLength": 1024,
+							"type": "string"
+						},
+						"example": [
+							"WNAM"
+						],
+						"maxItems": 20,
+						"minItems": 1,
+						"uniqueItems": true
+					}
+				},
+				"additionalProperties": false,
+				"required": [
+					"Key",
+					"Values"
+				]
+			},
 			"billable-usage-api_v2_filter_by": {
 				"description": "Usage filters. Filters of different kinds are combined with AND, so a record must match every filter present to be returned.",
 				"type": "object",
@@ -32745,6 +32912,15 @@
 							"http_transferred_bytes"
 						],
 						"maxItems": 20,
+						"uniqueItems": true
+					},
+					"Dimensions": {
+						"description": "Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/billable-usage-api_v2_dimension_filter"
+						},
+						"maxItems": 10,
 						"uniqueItems": true
 					},
 					"ProductFamilyIds": {
@@ -68065,7 +68241,7 @@
 			"dns-settings_order": {
 				"description": "Field to order DNS views by.",
 				"type": "string",
-				"default": "type",
+				"default": "name",
 				"enum": [
 					"name",
 					"created_on",
@@ -139329,7 +139505,7 @@
 												"title": "Content Type"
 											},
 											"headers": {
-												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+												"description": "Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
 												"type": "array",
 												"items": {
 													"$ref": "#/components/schemas/rulesets_ResponseHeader"
@@ -141263,7 +141439,7 @@
 												"$ref": "#/components/schemas/rulesets_ServeErrorContentType"
 											},
 											"headers": {
-												"description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+												"description": "Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
 												"type": "array",
 												"items": {
 													"$ref": "#/components/schemas/rulesets_ResponseHeader"
@@ -171133,6 +171309,9 @@
 											"jsrpc",
 											"websocket",
 											"workflow",
+											"connect",
+											"custom",
+											"hibernate",
 											"unknown"
 										]
 									},
@@ -171262,6 +171441,9 @@
 											"jsrpc",
 											"websocket",
 											"workflow",
+											"connect",
+											"custom",
+											"hibernate",
 											"unknown"
 										]
 									},
@@ -180961,6 +181143,9 @@
 						"readOnly": true,
 						"x-auditable": true
 					},
+					"key_type": {
+						"$ref": "#/components/schemas/zero-trust-gateway_read_only_key_type"
+					},
 					"region": {
 						"$ref": "#/components/schemas/zero-trust-gateway_region"
 					},
@@ -182049,6 +182234,16 @@
 				},
 				"x-stainless-collection-type": "set"
 			},
+			"zero-trust-gateway_key_type": {
+				"description": "Specify the public key algorithm of a certificate authority.",
+				"type": "string",
+				"example": "rsa",
+				"enum": [
+					"rsa",
+					"ecdsa",
+					"mldsa"
+				]
+			},
 			"zero-trust-gateway_list_item_response_collection": {
 				"type": "object",
 				"allOf": [
@@ -182678,6 +182873,16 @@
 				"readOnly": true,
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed"
+			},
+			"zero-trust-gateway_read_only_key_type": {
+				"description": "Indicate the read-only public key algorithm of the certificate authority. Omitted for certificates without recorded key metadata.",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/zero-trust-gateway_key_type"
+					}
+				],
+				"readOnly": true,
+				"x-auditable": true
 			},
 			"zero-trust-gateway_read_only_timestamp": {
 				"type": "string",
@@ -193657,7 +193862,7 @@
 				}
 			},
 			"analytics-sql_UnprocessableQuery": {
-				"description": "The SQL query or its parameters are invalid, including invalid function arguments.",
+				"description": "The SQL query or its parameters are invalid, including invalid function arguments, or the queried dataset is not available in the region serving this account.\n",
 				"content": {
 					"text/plain": {
 						"schema": {
@@ -318766,6 +318971,1328 @@
 				}
 			]
 		},
+		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork": {
+			"parameters": [
+				{
+					"name": "account_id",
+					"in": "path",
+					"description": "Cloudflare account ID.",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"post": {
+				"operationId": "artifacts_repos_shallow_fork",
+				"summary": "Shallow fork a repository",
+				"description": "Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.",
+				"parameters": [
+					{
+						"name": "namespace",
+						"in": "path",
+						"description": "Artifacts namespace name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"maxLength": 63,
+							"minLength": 2,
+							"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+						}
+					},
+					{
+						"name": "name",
+						"in": "path",
+						"description": "Repository name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"commit": {
+										"description": "40-character hexadecimal Git commit hash.",
+										"type": "string",
+										"pattern": "^[0-9a-fA-F]{40}$"
+									},
+									"message": {
+										"description": "Optional commit message for the parentless commit. Must not contain NUL bytes.",
+										"type": "string",
+										"maxLength": 65536,
+										"minLength": 1
+									},
+									"source": {
+										"description": "Source repository to copy the commit tree from.",
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"name": {
+												"description": "Source repository name.",
+												"type": "string",
+												"maxLength": 256,
+												"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+											},
+											"namespace": {
+												"description": "Source Artifacts namespace name.",
+												"type": "string",
+												"maxLength": 63,
+												"minLength": 2,
+												"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+											}
+										},
+										"required": [
+											"namespace",
+											"name"
+										]
+									}
+								},
+								"additionalProperties": false,
+								"required": [
+									"source",
+									"commit"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Shallow fork already applied.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"properties": {
+												"head": {
+													"description": "40-character hexadecimal SHA-1 of the new head commit.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"objects": {
+													"description": "Number of Git objects stored in the target repository.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"source_commit": {
+													"description": "40-character lowercase hexadecimal SHA-1 of the source commit.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"tree": {
+													"description": "40-character hexadecimal SHA-1 of the copied root tree.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												}
+											},
+											"required": [
+												"head",
+												"tree",
+												"source_commit",
+												"objects"
+											]
+										},
+										"result_info": {
+											"anyOf": [
+												{
+													"properties": {
+														"count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"cursor": {
+															"type": "string"
+														},
+														"per_page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														}
+													},
+													"required": [
+														"cursor",
+														"per_page",
+														"count"
+													],
+													"type": "object"
+												},
+												{
+													"properties": {
+														"count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"per_page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"total_count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"total_pages": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														}
+													},
+													"required": [
+														"page",
+														"per_page",
+														"total_pages",
+														"count",
+														"total_count"
+													],
+													"type": "object"
+												}
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"201": {
+						"description": "Repository shallow forked.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"properties": {
+												"head": {
+													"description": "40-character hexadecimal SHA-1 of the new head commit.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"objects": {
+													"description": "Number of Git objects stored in the target repository.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"source_commit": {
+													"description": "40-character lowercase hexadecimal SHA-1 of the source commit.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"tree": {
+													"description": "40-character hexadecimal SHA-1 of the copied root tree.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												}
+											},
+											"required": [
+												"head",
+												"tree",
+												"source_commit",
+												"objects"
+											]
+										},
+										"result_info": {
+											"anyOf": [
+												{
+													"properties": {
+														"count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"cursor": {
+															"type": "string"
+														},
+														"per_page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														}
+													},
+													"required": [
+														"cursor",
+														"per_page",
+														"count"
+													],
+													"type": "object"
+												},
+												{
+													"properties": {
+														"count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"per_page": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"total_count": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														},
+														"total_pages": {
+															"type": "integer",
+															"maximum": 9007199254740991,
+															"minimum": -9007199254740991
+														}
+													},
+													"required": [
+														"page",
+														"per_page",
+														"total_pages",
+														"count",
+														"total_count"
+													],
+													"type": "object"
+												}
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad request.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Authentication required.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Insufficient permissions.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Resource not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Operation conflict.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "Request entity too large.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable entity.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Service unavailable.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Artifacts"
+				],
+				"x-api-token-group": [
+					"Artifacts Edit"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "artifacts.namespaces.repos",
+				"x-fern-sdk-method-name": "shallow-fork",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "artifacts.namespaces.repos",
+				"x-forge-method-name": "shallow-fork",
+				"x-forge-oauth-scopes": [
+					"artifacts.write"
+				],
+				"x-stability": "beta"
+			}
+		},
 		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens": {
 			"get": {
 				"operationId": "artifacts_repo_tokens_list",
@@ -333471,6 +334998,2206 @@
 				"x-forge-method-name": "timeseries",
 				"x-forge-skip": true,
 				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/browser-isolation/watermarks": {
+			"get": {
+				"operationId": "listWatermarks",
+				"summary": "List all watermarks for an account",
+				"description": "Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account identifier tag",
+						"required": true,
+						"schema": {
+							"description": "Account identifier tag",
+							"type": "string"
+						}
+					},
+					{
+						"name": "include_logo",
+						"in": "query",
+						"description": "Include base64-encoded logo in response (default: false)",
+						"schema": {
+							"description": "Include base64-encoded logo in response (default: false)",
+							"type": "string",
+							"default": "false",
+							"enum": [
+								"true",
+								"false"
+							]
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List of watermarks",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"created_at": {
+														"description": "ISO 8601 timestamp",
+														"type": "string",
+														"format": "date-time"
+													},
+													"etag": {
+														"description": "ETag for optimistic concurrency control",
+														"type": "string"
+													},
+													"id": {
+														"description": "Watermark UUID",
+														"type": "string",
+														"format": "uuid"
+													},
+													"logo": {
+														"description": "Base64-encoded logo image (only when include_logo=true)",
+														"type": "string"
+													},
+													"metadata": {
+														"type": "object",
+														"properties": {
+															"logo": {
+																"description": "Logo metadata (null if no logo)",
+																"type": "object",
+																"nullable": true,
+																"properties": {
+																	"format": {
+																		"description": "Logo format (e.g., png)",
+																		"type": "string"
+																	},
+																	"height": {
+																		"description": "Logo height in pixels",
+																		"type": "integer"
+																	},
+																	"size": {
+																		"description": "Logo file size in bytes",
+																		"type": "integer"
+																	},
+																	"width": {
+																		"description": "Logo width in pixels",
+																		"type": "integer"
+																	}
+																},
+																"required": [
+																	"width",
+																	"height",
+																	"size",
+																	"format"
+																]
+															},
+															"opacity": {
+																"description": "Opacity percentage (1-100)",
+																"type": "integer",
+																"maximum": 100,
+																"minimum": 1
+															},
+															"rotation": {
+																"description": "Rotation angle in degrees (0-45)",
+																"type": "integer",
+																"maximum": 45,
+																"minimum": 0
+															}
+														},
+														"required": [
+															"opacity",
+															"rotation",
+															"logo"
+														]
+													},
+													"name": {
+														"description": "Display name for the watermark",
+														"type": "string"
+													},
+													"text": {
+														"description": "Text template with placeholders like {{user.id}}",
+														"type": "string"
+													},
+													"updated_at": {
+														"description": "ISO 8601 timestamp",
+														"type": "string",
+														"format": "date-time"
+													}
+												},
+												"required": [
+													"id",
+													"name",
+													"metadata",
+													"created_at",
+													"updated_at",
+													"etag"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable Entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Watermarks"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "browser.watermarks",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "browser.watermarks",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"post": {
+				"operationId": "createWatermark",
+				"summary": "Create a new watermark",
+				"description": "Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account identifier tag",
+						"required": true,
+						"schema": {
+							"description": "Account identifier tag",
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"multipart/form-data": {
+							"encoding": {
+								"metadata": {
+									"contentType": "application/json"
+								}
+							},
+							"schema": {
+								"type": "object",
+								"properties": {
+									"logo": {
+										"description": "Optional PNG logo file",
+										"type": "string",
+										"format": "binary"
+									},
+									"metadata": {
+										"description": "Watermark fields, sent as a JSON-encoded part",
+										"type": "object",
+										"properties": {
+											"name": {
+												"description": "Display name for the watermark",
+												"type": "string",
+												"maxLength": 100,
+												"minLength": 1
+											},
+											"opacity": {
+												"description": "Opacity percentage (1-100)",
+												"type": "integer",
+												"maximum": 100,
+												"minimum": 1
+											},
+											"rotation": {
+												"description": "Rotation angle (0-45)",
+												"type": "integer",
+												"maximum": 45,
+												"minimum": 0
+											},
+											"text": {
+												"description": "Optional text template with placeholders",
+												"type": "string",
+												"maxLength": 150
+											}
+										},
+										"required": [
+											"name",
+											"opacity",
+											"rotation"
+										]
+									}
+								},
+								"required": [
+									"metadata"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Watermark created successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"created_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												},
+												"etag": {
+													"description": "ETag for optimistic concurrency control",
+													"type": "string"
+												},
+												"id": {
+													"description": "Watermark UUID",
+													"type": "string",
+													"format": "uuid"
+												},
+												"logo": {
+													"description": "Base64-encoded logo image (only when include_logo=true)",
+													"type": "string"
+												},
+												"metadata": {
+													"type": "object",
+													"properties": {
+														"logo": {
+															"description": "Logo metadata (null if no logo)",
+															"type": "object",
+															"nullable": true,
+															"properties": {
+																"format": {
+																	"description": "Logo format (e.g., png)",
+																	"type": "string"
+																},
+																"height": {
+																	"description": "Logo height in pixels",
+																	"type": "integer"
+																},
+																"size": {
+																	"description": "Logo file size in bytes",
+																	"type": "integer"
+																},
+																"width": {
+																	"description": "Logo width in pixels",
+																	"type": "integer"
+																}
+															},
+															"required": [
+																"width",
+																"height",
+																"size",
+																"format"
+															]
+														},
+														"opacity": {
+															"description": "Opacity percentage (1-100)",
+															"type": "integer",
+															"maximum": 100,
+															"minimum": 1
+														},
+														"rotation": {
+															"description": "Rotation angle in degrees (0-45)",
+															"type": "integer",
+															"maximum": 45,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"opacity",
+														"rotation",
+														"logo"
+													]
+												},
+												"name": {
+													"description": "Display name for the watermark",
+													"type": "string"
+												},
+												"text": {
+													"description": "Text template with placeholders like {{user.id}}",
+													"type": "string"
+												},
+												"updated_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"metadata",
+												"created_at",
+												"updated_at",
+												"etag"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable Entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Watermarks"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "browser.watermarks",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "browser.watermarks",
+				"x-forge-method-name": "create",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}": {
+			"delete": {
+				"operationId": "deleteWatermark",
+				"summary": "Delete a watermark",
+				"description": "Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account identifier tag",
+						"required": true,
+						"schema": {
+							"description": "Account identifier tag",
+							"type": "string"
+						}
+					},
+					{
+						"name": "watermarkId",
+						"in": "path",
+						"description": "Watermark UUID",
+						"required": true,
+						"schema": {
+							"description": "Watermark UUID",
+							"type": "string",
+							"format": "uuid"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Watermark deleted successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"deleted": {
+													"type": "boolean"
+												},
+												"id": {
+													"type": "string",
+													"format": "uuid"
+												}
+											},
+											"required": [
+												"id",
+												"deleted"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Watermark is still used by Gateway rules",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable Entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Gateway rules could not be checked",
+						"headers": {
+							"Retry-After": {
+								"description": "Seconds to wait before retrying",
+								"required": true,
+								"schema": {
+									"description": "Seconds to wait before retrying",
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Watermarks"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "browser.watermarks",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "browser.watermarks",
+				"x-forge-method-name": "delete",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				],
+				"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?"
+			},
+			"get": {
+				"operationId": "getWatermark",
+				"summary": "Get a specific watermark",
+				"description": "Returns details for a specific watermark including the base64-encoded logo.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account identifier tag",
+						"required": true,
+						"schema": {
+							"description": "Account identifier tag",
+							"type": "string"
+						}
+					},
+					{
+						"name": "watermarkId",
+						"in": "path",
+						"description": "Watermark UUID",
+						"required": true,
+						"schema": {
+							"description": "Watermark UUID",
+							"type": "string",
+							"format": "uuid"
+						}
+					},
+					{
+						"name": "include_logo",
+						"in": "query",
+						"description": "Include base64-encoded logo in response (default: false)",
+						"schema": {
+							"description": "Include base64-encoded logo in response (default: false)",
+							"type": "string",
+							"default": "false",
+							"enum": [
+								"true",
+								"false"
+							]
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Watermark details",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"created_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												},
+												"etag": {
+													"description": "ETag for optimistic concurrency control",
+													"type": "string"
+												},
+												"id": {
+													"description": "Watermark UUID",
+													"type": "string",
+													"format": "uuid"
+												},
+												"logo": {
+													"description": "Base64-encoded logo image (only when include_logo=true)",
+													"type": "string"
+												},
+												"metadata": {
+													"type": "object",
+													"properties": {
+														"logo": {
+															"description": "Logo metadata (null if no logo)",
+															"type": "object",
+															"nullable": true,
+															"properties": {
+																"format": {
+																	"description": "Logo format (e.g., png)",
+																	"type": "string"
+																},
+																"height": {
+																	"description": "Logo height in pixels",
+																	"type": "integer"
+																},
+																"size": {
+																	"description": "Logo file size in bytes",
+																	"type": "integer"
+																},
+																"width": {
+																	"description": "Logo width in pixels",
+																	"type": "integer"
+																}
+															},
+															"required": [
+																"width",
+																"height",
+																"size",
+																"format"
+															]
+														},
+														"opacity": {
+															"description": "Opacity percentage (1-100)",
+															"type": "integer",
+															"maximum": 100,
+															"minimum": 1
+														},
+														"rotation": {
+															"description": "Rotation angle in degrees (0-45)",
+															"type": "integer",
+															"maximum": 45,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"opacity",
+														"rotation",
+														"logo"
+													]
+												},
+												"name": {
+													"description": "Display name for the watermark",
+													"type": "string"
+												},
+												"text": {
+													"description": "Text template with placeholders like {{user.id}}",
+													"type": "string"
+												},
+												"updated_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"metadata",
+												"created_at",
+												"updated_at",
+												"etag"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable Entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Watermarks"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "browser.watermarks",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "browser.watermarks",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			},
+			"put": {
+				"operationId": "updateWatermark",
+				"summary": "Update a watermark",
+				"description": "Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account identifier tag",
+						"required": true,
+						"schema": {
+							"description": "Account identifier tag",
+							"type": "string"
+						}
+					},
+					{
+						"name": "watermarkId",
+						"in": "path",
+						"description": "Watermark UUID",
+						"required": true,
+						"schema": {
+							"description": "Watermark UUID",
+							"type": "string",
+							"format": "uuid"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"multipart/form-data": {
+							"encoding": {
+								"metadata": {
+									"contentType": "application/json"
+								}
+							},
+							"schema": {
+								"type": "object",
+								"properties": {
+									"logo": {
+										"description": "Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo.",
+										"type": "string",
+										"format": "binary"
+									},
+									"metadata": {
+										"description": "Watermark fields, sent as a JSON-encoded part",
+										"type": "object",
+										"properties": {
+											"name": {
+												"description": "Display name for the watermark",
+												"type": "string",
+												"maxLength": 100,
+												"minLength": 1
+											},
+											"opacity": {
+												"description": "Opacity percentage (1-100)",
+												"type": "integer",
+												"maximum": 100,
+												"minimum": 1
+											},
+											"rotation": {
+												"description": "Rotation angle (0-45)",
+												"type": "integer",
+												"maximum": 45,
+												"minimum": 0
+											},
+											"text": {
+												"description": "Optional text template with placeholders",
+												"type": "string",
+												"maxLength": 150
+											}
+										},
+										"required": [
+											"name",
+											"opacity",
+											"rotation"
+										]
+									}
+								},
+								"required": [
+									"metadata"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Watermark updated successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"created_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												},
+												"etag": {
+													"description": "ETag for optimistic concurrency control",
+													"type": "string"
+												},
+												"id": {
+													"description": "Watermark UUID",
+													"type": "string",
+													"format": "uuid"
+												},
+												"logo": {
+													"description": "Base64-encoded logo image (only when include_logo=true)",
+													"type": "string"
+												},
+												"metadata": {
+													"type": "object",
+													"properties": {
+														"logo": {
+															"description": "Logo metadata (null if no logo)",
+															"type": "object",
+															"nullable": true,
+															"properties": {
+																"format": {
+																	"description": "Logo format (e.g., png)",
+																	"type": "string"
+																},
+																"height": {
+																	"description": "Logo height in pixels",
+																	"type": "integer"
+																},
+																"size": {
+																	"description": "Logo file size in bytes",
+																	"type": "integer"
+																},
+																"width": {
+																	"description": "Logo width in pixels",
+																	"type": "integer"
+																}
+															},
+															"required": [
+																"width",
+																"height",
+																"size",
+																"format"
+															]
+														},
+														"opacity": {
+															"description": "Opacity percentage (1-100)",
+															"type": "integer",
+															"maximum": 100,
+															"minimum": 1
+														},
+														"rotation": {
+															"description": "Rotation angle in degrees (0-45)",
+															"type": "integer",
+															"maximum": 45,
+															"minimum": 0
+														}
+													},
+													"required": [
+														"opacity",
+														"rotation",
+														"logo"
+													]
+												},
+												"name": {
+													"description": "Display name for the watermark",
+													"type": "string"
+												},
+												"text": {
+													"description": "Text template with placeholders like {{user.id}}",
+													"type": "string"
+												},
+												"updated_at": {
+													"description": "ISO 8601 timestamp",
+													"type": "string",
+													"format": "date-time"
+												}
+											},
+											"required": [
+												"id",
+												"name",
+												"metadata",
+												"created_at",
+												"updated_at",
+												"etag"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"result"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"412": {
+						"description": "Precondition Failed",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Unprocessable Entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"428": {
+						"description": "Precondition Required",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Watermarks"
+				],
+				"x-api-token-group": [
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "browser.watermarks",
+				"x-fern-sdk-method-name": "replace",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "browser.watermarks",
+				"x-forge-method-name": "replace",
+				"x-forge-oauth-scopes": [
+					"teams.write"
+				]
 			}
 		},
 		"/accounts/{account_id}/browser-rendering/accessibilityTree": {
@@ -474574,17 +478301,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway_account"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -474645,17 +478362,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway_account"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -474716,14 +478423,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-7"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -474786,15 +478486,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_applications_review_status_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -474883,15 +478575,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_applications_review_status_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -474954,15 +478638,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475041,15 +478717,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475110,15 +478778,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475179,15 +478839,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-8"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475232,6 +478884,22 @@
 						"schema": {
 							"$ref": "#/components/schemas/zero-trust-gateway_identifier-2"
 						}
+					},
+					{
+						"name": "key_type",
+						"in": "query",
+						"description": "Return only certificates whose `key_type` matches this value. Certificates without a key type never match.",
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_key_type"
+						}
+					},
+					{
+						"name": "key_type_ne",
+						"in": "query",
+						"description": "Return only certificates whose `key_type` does not match this value. Certificates without a key type are included.",
+						"schema": {
+							"$ref": "#/components/schemas/zero-trust-gateway_key_type"
+						}
 					}
 				],
 				"responses": {
@@ -475250,15 +478918,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475328,15 +478988,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475405,14 +479057,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475479,15 +479124,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475558,14 +479195,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475634,15 +479264,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475703,14 +479325,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway_account_config"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475781,14 +479396,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway_account_config"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475857,14 +479465,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway_account_config"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475925,14 +479526,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_custom-certificate-settings"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -475996,15 +479590,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-2"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476069,14 +479655,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway-account-egress-cidr-pair-list-response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476215,15 +479794,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-3"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476312,15 +479883,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response_with_list_items"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476389,15 +479952,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476464,15 +480019,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_list_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476563,15 +480110,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_list_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476662,15 +480201,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_list_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476760,15 +480291,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_list_item_response_collection"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476851,15 +480374,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_csv_operation_single_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -476997,15 +480512,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-5"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477107,15 +480614,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-3"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477186,15 +480685,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477263,15 +480754,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-3"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477381,15 +480864,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-3"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477452,14 +480927,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway-account-logging-settings-response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477530,14 +480998,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_gateway-account-logging-settings-response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477598,15 +481059,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477679,15 +481132,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-2"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477773,15 +481218,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-10"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477873,15 +481310,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-7"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -477950,15 +481379,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -478025,15 +481446,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-7"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -478128,15 +481541,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-7"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -478783,15 +482188,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-9"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -478887,15 +482284,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-5"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -478964,18 +482353,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479042,18 +482420,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-5"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479140,15 +482507,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-5"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479290,18 +482649,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479395,15 +482743,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479516,18 +482856,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479596,15 +482925,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_empty_response"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479671,17 +482992,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479774,15 +483085,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479903,17 +483206,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -479982,15 +483275,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_single_response-4"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -480051,18 +483336,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"allOf": [
-										{
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_response_collection-6"
-										},
-										{
-											"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/zero-trust-gateway_api-response-common-failure"
 								}
 							}
 						}
@@ -488496,14 +491770,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_indicator_feed_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -488573,14 +491840,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_create_feed_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -488648,14 +491908,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_indicator_feed_metadata_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -488733,14 +491986,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_update_public_field_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -489077,14 +492323,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_upload_status_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -489156,14 +492395,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_permissions_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -489227,14 +492459,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_create_provider_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -489298,14 +492523,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_permissions_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -489360,14 +492578,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_permission_list_item_response"
-										},
-										{
-											"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
-										}
-									]
+									"$ref": "#/components/schemas/custom-indicator-feeds_api_response_common_failure"
 								}
 							}
 						}
@@ -596925,29 +600136,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"allOf": [
-												{
-													"$ref": "#/components/schemas/workers_api-response-collection"
-												},
-												{
-													"properties": {
-														"result": {
-															"type": "array",
-															"items": {
-																"$ref": "#/components/schemas/workers_namespace"
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"$ref": "#/components/schemas/workers_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/workers_api-response-common-failure"
 								}
 							}
 						}
@@ -597206,42 +600395,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"allOf": [
-												{
-													"$ref": "#/components/schemas/workers_api-response-collection"
-												},
-												{
-													"properties": {
-														"result": {
-															"type": "array",
-															"items": {
-																"$ref": "#/components/schemas/workers_object"
-															}
-														},
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Total results returned based on your list parameters.",
-																	"type": "number",
-																	"example": 1
-																},
-																"cursor": {
-																	"$ref": "#/components/schemas/workers_cursor"
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"$ref": "#/components/schemas/workers_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/workers_api-response-common-failure"
 								}
 							}
 						}
@@ -616468,14 +619622,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/workers_create-assets-upload-session-response"
-										},
-										{
-											"$ref": "#/components/schemas/workers_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/workers_api-response-common-failure"
 								}
 							}
 						}
@@ -619213,14 +622360,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/workers_versions-list-response"
-										},
-										{
-											"$ref": "#/components/schemas/workers_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/workers_api-response-common-failure"
 								}
 							}
 						}
@@ -619324,14 +622464,7 @@
 								"schema": {
 									"anyOf": [
 										{
-											"allOf": [
-												{
-													"$ref": "#/components/schemas/workers_versions-upload-response"
-												},
-												{
-													"$ref": "#/components/schemas/workers_api-response-common-failure"
-												}
-											]
+											"$ref": "#/components/schemas/workers_api-response-common-failure"
 										},
 										{
 											"$ref": "#/components/schemas/workers_exports_reconciliation_error_response"
@@ -619424,14 +622557,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/workers_versions-single-response"
-										},
-										{
-											"$ref": "#/components/schemas/workers_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/workers_api-response-common-failure"
 								}
 							}
 						}
@@ -637773,7 +640899,7 @@
 			"get": {
 				"operationId": "sql-api-introspection",
 				"summary": "List available analytics datasets",
-				"description": "Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.\n\nThe catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.\n\nWorkers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them.\n\nLog Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.\n",
+				"description": "Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account, except that datasets not available in the region serving the account (its region pin or a cluster cutover) are omitted. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.\n\nThe catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.\n\nWorkers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them.\n\nLog Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.\n",
 				"parameters": [
 					{
 						"name": "account_tag",
@@ -789066,6 +792192,119 @@
 				"x-forge-skip": true
 			}
 		},
+		"/versions/calendar": {
+			"get": {
+				"operationId": "api-versioning-release-calendar",
+				"summary": "List API release calendar",
+				"description": "Returns the release calendar for the Cloudflare API versioning system. Each entry contains a date, train name, and composite version tag that clients use in the `api-version` request header. Releases are grouped into named trains; new trains occur roughly every six months but may happen more frequently when a specific need arises. A release is listed from its release date (UTC); future releases are not advertised. Requests that omit the `api-version` header fall back to the earliest release on the calendar. The list grows by one entry with each release (roughly monthly), and the `rolling` entry moves to the newest release.",
+				"responses": {
+					"200": {
+						"description": "Release calendar response.",
+						"headers": {
+							"cache-control": {
+								"description": "Caching directive for the response.",
+								"schema": {
+									"type": "string",
+									"example": "public, max-age=300"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [],
+									"messages": [],
+									"result": [
+										{
+											"train": "epoch",
+											"version": "2026-10-01.epoch",
+											"version_date": "2026-10-01T00:00:00Z"
+										},
+										{
+											"train": "epoch",
+											"version": "2026-11-01.epoch",
+											"version_date": "2026-11-01T00:00:00Z"
+										},
+										{
+											"train": "epoch",
+											"version": "2026-12-01.epoch",
+											"version_date": "2026-12-01T00:00:00Z"
+										},
+										{
+											"train": "rolling",
+											"version": "2026-12-01.rolling",
+											"version_date": "2026-12-01T00:00:00Z"
+										}
+									],
+									"success": true
+								},
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/api-versioning_api-response-common"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Released versions in ascending date order, followed by one `rolling` entry dated at the newest release.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/api-versioning_release-calendar-entry"
+													}
+												}
+											},
+											"required": [
+												"result"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Release calendar response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/api-versioning_api-response-common-failure"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "Release calendar server error, for example when no release has happened yet or an internal error occurred.",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [
+										{
+											"code": 10007,
+											"message": "Internal server error"
+										}
+									],
+									"messages": [],
+									"result": null,
+									"success": false
+								},
+								"schema": {
+									"$ref": "#/components/schemas/api-versioning_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [],
+				"tags": [
+					"API Versioning"
+				],
+				"x-fern-sdk-group-name": "api-versioning",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-group-name": "api-versioning",
+				"x-forge-method-name": "list"
+			}
+		},
 		"/workers/builds/deploy_hooks/{deploy_hook_uuid}": {
 			"post": {
 				"operationId": "triggerDeployHook",
@@ -789576,6 +792815,8 @@
 					"Zone"
 				],
 				"x-api-token-group": [
+					"Hostname Bindings Write",
+					"Hostname Bindings Read",
 					"Observability Write",
 					"Observability Read",
 					"Zone Security Insights Partner Assets Read",
@@ -789655,9 +792896,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -789671,6 +792912,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -789678,7 +792921,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -789687,6 +792929,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",
@@ -806330,6 +809573,8 @@
 					"Account-Level Custom Nameservers Usage for a Zone"
 				],
 				"x-api-token-group": [
+					"Hostname Bindings Write",
+					"Hostname Bindings Read",
 					"Observability Write",
 					"Observability Read",
 					"Zone Security Insights Partner Assets Read",
@@ -806406,9 +809651,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -806422,6 +809667,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -806429,7 +809676,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -806438,6 +809684,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",
@@ -812425,9 +815672,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -812441,6 +815688,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -812448,7 +815697,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -812457,6 +815705,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",
@@ -819053,6 +822302,8 @@
 					"Zone Holds"
 				],
 				"x-api-token-group": [
+					"Hostname Bindings Write",
+					"Hostname Bindings Read",
 					"Observability Write",
 					"Observability Read",
 					"Zone Security Insights Partner Assets Read",
@@ -819121,9 +822372,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -819137,6 +822388,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -819144,7 +822397,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -819153,6 +822405,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",
@@ -821523,6 +824776,8 @@
 					"Keyless SSL for a Zone"
 				],
 				"x-api-token-group": [
+					"Hostname Bindings Write",
+					"Hostname Bindings Read",
 					"Observability Write",
 					"Observability Read",
 					"Zone Security Insights Partner Assets Read",
@@ -821602,9 +824857,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -821618,6 +824873,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -821625,7 +824882,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -821634,6 +824890,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",
@@ -823168,9 +826425,6 @@
 								"schema": {
 									"allOf": [
 										{
-											"$ref": "#/components/schemas/logpush_instant_logs_job_response_collection"
-										},
-										{
 											"$ref": "#/components/schemas/logpush_api-response-common-failure"
 										}
 									]
@@ -823268,9 +826522,6 @@
 							"application/json": {
 								"schema": {
 									"allOf": [
-										{
-											"$ref": "#/components/schemas/logpush_instant_logs_job_response_single"
-										},
 										{
 											"$ref": "#/components/schemas/logpush_api-response-common-failure"
 										}
@@ -832907,6 +836158,8 @@
 					"Page Rules"
 				],
 				"x-api-token-group": [
+					"Hostname Bindings Write",
+					"Hostname Bindings Read",
 					"Observability Write",
 					"Observability Read",
 					"Zone Security Insights Partner Assets Read",
@@ -832975,9 +836228,9 @@
 					"precursor.read",
 					"zaraz.read",
 					"apps.write",
+					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-domains.read",
 					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
@@ -832991,6 +836244,8 @@
 					"access-app.revoke",
 					"access.revoke",
 					"cache.purge",
+					"registrar-domains.read",
+					"hostname-bindings.write",
 					"load-balancers.write",
 					"page-rules.write",
 					"access-policy.read",
@@ -832998,7 +836253,6 @@
 					"logs.read",
 					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
-					"registrar-domains.admin",
 					"dns.read",
 					"zone-access.write",
 					"access.read",
@@ -833007,6 +836261,7 @@
 					"access-app.write",
 					"access-certificate.write",
 					"stream.read",
+					"registrar-domains.admin",
 					"access-policy.write",
 					"trust-and-safety.write",
 					"zone.write",

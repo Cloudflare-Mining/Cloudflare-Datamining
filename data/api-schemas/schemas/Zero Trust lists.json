@@ -120,121 +120,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object"
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -254,30 +149,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -623,240 +540,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												},
-												{
-													"properties": {
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Indicate the total number of results for the requested service.",
-																	"type": "number",
-																	"example": 1
-																},
-																"page": {
-																	"description": "Indicate the current page within a paginated list of results.",
-																	"type": "number",
-																	"example": 1
-																},
-																"per_page": {
-																	"description": "Indicate the number of results per page.",
-																	"type": "number",
-																	"example": 20
-																},
-																"total_count": {
-																	"description": "Indicate the total results available without any search parameters.",
-																	"type": "number",
-																	"example": 2000
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
-														"type": "object",
-														"properties": {
-															"count": {
-																"description": "Indicate the number of items in the list.",
-																"type": "number",
-																"example": 20,
-																"readOnly": true,
-																"x-stainless-terraform-configurability": "computed"
-															},
-															"created_at": {
-																"type": "string",
-																"format": "date-time",
-																"example": "2014-01-01T05:20:00.12345Z",
-																"readOnly": true
-															},
-															"description": {
-																"description": "Provide the list description.",
-																"type": "string",
-																"example": "The serial numbers for administrators",
-																"x-auditable": true,
-																"x-stainless-terraform-configurability": "computed_optional"
-															},
-															"id": {
-																"description": "Identify the API resource with a UUID.",
-																"type": "string",
-																"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-																"maxLength": 36,
-																"x-auditable": true
-															},
-															"items": {
-																"description": "Provide the list items.",
-																"type": "array",
-																"items": {
-																	"properties": {
-																		"created_at": {
-																			"type": "string",
-																			"format": "date-time",
-																			"example": "2014-01-01T05:20:00.12345Z",
-																			"readOnly": true
-																		},
-																		"description": {
-																			"description": "Provide the list item description (optional).",
-																			"type": "string",
-																			"example": "Austin office IP",
-																			"minimum": 0
-																		},
-																		"value": {
-																			"description": "Specify the item value.",
-																			"type": "string",
-																			"example": "8GE8721REF",
-																			"x-auditable": true
-																		}
-																	},
-																	"type": "object"
-																},
-																"x-stainless-collection-type": "set"
-															},
-															"name": {
-																"description": "Specify the list name.",
-																"type": "string",
-																"example": "Admin Serial Numbers",
-																"x-auditable": true
-															},
-															"type": {
-																"description": "Specify the list type.",
-																"type": "string",
-																"example": "SERIAL",
-																"enum": [
-																	"SERIAL",
-																	"URL",
-																	"DOMAIN",
-																	"EMAIL",
-																	"IP",
-																	"CATEGORY",
-																	"LOCATION",
-																	"DEVICE",
-																	"AAGUID"
-																],
-																"x-auditable": true
-															},
-															"updated_at": {
-																"type": "string",
-																"format": "date-time",
-																"example": "2014-01-01T05:20:00.12345Z",
-																"readOnly": true
-															}
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -876,30 +569,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1139,208 +854,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
-									"allOf": [
+							"properties": {
+								"errors": {
+									"example": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"count": {
-															"description": "Indicate the number of items in the list.",
-															"type": "number",
-															"example": 20,
-															"readOnly": true,
-															"x-stainless-terraform-configurability": "computed"
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"description": {
-															"description": "Provide the list description.",
-															"type": "string",
-															"example": "The serial numbers for administrators",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"id": {
-															"description": "Identify the API resource with a UUID.",
-															"type": "string",
-															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"items": {
-															"description": "Provide the list items.",
-															"type": "array",
-															"items": {
-																"properties": {
-																	"created_at": {
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"readOnly": true
-																	},
-																	"description": {
-																		"description": "Provide the list item description (optional).",
-																		"type": "string",
-																		"example": "Austin office IP",
-																		"minimum": 0
-																	},
-																	"value": {
-																		"description": "Specify the item value.",
-																		"type": "string",
-																		"example": "8GE8721REF",
-																		"x-auditable": true
-																	}
-																},
-																"type": "object"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"name": {
-															"description": "Specify the list name.",
-															"type": "string",
-															"example": "Admin Serial Numbers",
-															"x-auditable": true
-														},
-														"type": {
-															"description": "Specify the list type.",
-															"type": "string",
-															"example": "SERIAL",
-															"enum": [
-																"SERIAL",
-																"URL",
-																"DOMAIN",
-																"EMAIL",
-																"IP",
-																"CATEGORY",
-																"LOCATION",
-																"DEVICE",
-																"AAGUID"
-															],
-															"x-auditable": true
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
+											"code": 7003,
+											"message": "No route for the URI"
 										}
 									],
-									"x-auditable": true
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -1360,30 +883,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1647,211 +1192,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												},
-												{
-													"properties": {
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Indicate the total number of results for the requested service.",
-																	"type": "number",
-																	"example": 1
-																},
-																"page": {
-																	"description": "Indicate the current page within a paginated list of results.",
-																	"type": "number",
-																	"example": 1
-																},
-																"per_page": {
-																	"description": "Indicate the number of results per page.",
-																	"type": "number",
-																	"example": 20
-																},
-																"total_count": {
-																	"description": "Indicate the total results available without any search parameters.",
-																	"type": "number",
-																	"example": 2000
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"description": "Provide the list items.",
-													"type": "array",
-													"items": {
-														"properties": {
-															"created_at": {
-																"type": "string",
-																"format": "date-time",
-																"example": "2014-01-01T05:20:00.12345Z",
-																"readOnly": true
-															},
-															"description": {
-																"description": "Provide the list item description (optional).",
-																"type": "string",
-																"example": "Austin office IP",
-																"minimum": 0
-															},
-															"value": {
-																"description": "Specify the item value.",
-																"type": "string",
-																"example": "8GE8721REF",
-																"x-auditable": true
-															}
-														},
-														"type": "object"
-													},
-													"x-stainless-collection-type": "set"
-												}
-											},
-											"type": "object"
-										},
-										{
-											"properties": {
-												"result_info": {
-													"type": "object",
-													"properties": {
-														"count": {
-															"description": "Shows the total results returned based on your search parameters.",
-															"type": "number",
-															"example": 1
-														},
-														"page": {
-															"description": "Show the current page within paginated list of results.",
-															"type": "number",
-															"example": 1
-														},
-														"per_page": {
-															"description": "Show the number of results per page of results.",
-															"type": "number",
-															"example": 20
-														},
-														"total_count": {
-															"description": "Show the total results available without any search parameters.",
-															"type": "number",
-															"example": 2000
-														},
-														"total_pages": {
-															"description": "Indicate the total number of pages.",
-															"type": "number",
-															"example": 100
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -1871,30 +1221,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2178,208 +1550,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
-									"allOf": [
+							"properties": {
+								"errors": {
+									"example": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"count": {
-															"description": "Indicate the number of items in the list.",
-															"type": "number",
-															"example": 20,
-															"readOnly": true,
-															"x-stainless-terraform-configurability": "computed"
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"description": {
-															"description": "Provide the list description.",
-															"type": "string",
-															"example": "The serial numbers for administrators",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"id": {
-															"description": "Identify the API resource with a UUID.",
-															"type": "string",
-															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"items": {
-															"description": "Provide the list items.",
-															"type": "array",
-															"items": {
-																"properties": {
-																	"created_at": {
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"readOnly": true
-																	},
-																	"description": {
-																		"description": "Provide the list item description (optional).",
-																		"type": "string",
-																		"example": "Austin office IP",
-																		"minimum": 0
-																	},
-																	"value": {
-																		"description": "Specify the item value.",
-																		"type": "string",
-																		"example": "8GE8721REF",
-																		"x-auditable": true
-																	}
-																},
-																"type": "object"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"name": {
-															"description": "Specify the list name.",
-															"type": "string",
-															"example": "Admin Serial Numbers",
-															"x-auditable": true
-														},
-														"type": {
-															"description": "Specify the list type.",
-															"type": "string",
-															"example": "SERIAL",
-															"enum": [
-																"SERIAL",
-																"URL",
-																"DOMAIN",
-																"EMAIL",
-																"IP",
-																"CATEGORY",
-																"LOCATION",
-																"DEVICE",
-																"AAGUID"
-															],
-															"x-auditable": true
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
+											"code": 7003,
+											"message": "No route for the URI"
 										}
 									],
-									"x-auditable": true
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -2399,30 +1579,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2708,200 +1910,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"description": {
-															"description": "Provide the list description.",
-															"type": "string",
-															"example": "The serial numbers for administrators",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"id": {
-															"description": "Identify the API resource with a UUID.",
-															"type": "string",
-															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"items": {
-															"description": "Provide the list items.",
-															"type": "array",
-															"items": {
-																"properties": {
-																	"created_at": {
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"readOnly": true
-																	},
-																	"description": {
-																		"description": "Provide the list item description (optional).",
-																		"type": "string",
-																		"example": "Austin office IP",
-																		"minimum": 0
-																	},
-																	"value": {
-																		"description": "Specify the item value.",
-																		"type": "string",
-																		"example": "8GE8721REF",
-																		"x-auditable": true
-																	}
-																},
-																"type": "object"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"name": {
-															"description": "Specify the list name.",
-															"type": "string",
-															"example": "Admin Serial Numbers",
-															"x-auditable": true
-														},
-														"type": {
-															"description": "Specify the list type.",
-															"type": "string",
-															"example": "SERIAL",
-															"enum": [
-																"SERIAL",
-																"URL",
-																"DOMAIN",
-																"EMAIL",
-																"IP",
-																"CATEGORY",
-																"LOCATION",
-																"DEVICE",
-																"AAGUID"
-															],
-															"x-auditable": true
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -2921,30 +1939,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -3188,206 +2228,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"data": {
-															"type": "object",
-															"properties": {
-																"description": {
-																	"description": "Provide the list description.",
-																	"type": "string",
-																	"example": "The serial numbers for administrators",
-																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
-																},
-																"list_type": {
-																	"description": "Specify the list type.",
-																	"type": "string",
-																	"example": "SERIAL",
-																	"enum": [
-																		"SERIAL",
-																		"URL",
-																		"DOMAIN",
-																		"EMAIL",
-																		"IP",
-																		"CATEGORY",
-																		"LOCATION",
-																		"DEVICE",
-																		"AAGUID"
-																	],
-																	"x-auditable": true
-																},
-																"name": {
-																	"description": "Specify the list name.",
-																	"type": "string",
-																	"example": "Admin Serial Numbers",
-																	"x-auditable": true
-																}
-															}
-														},
-														"id": {
-															"description": "Identify the API resource with a UUID.",
-															"type": "string",
-															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"operation_type": {
-															"description": "The type of operation.",
-															"type": "string",
-															"example": "create_list",
-															"enum": [
-																"create_list"
-															]
-														},
-														"processing_error": {
-															"description": "A human-readable error message if the operation failed. Only present when the operation status is `failed`.",
-															"type": "string",
-															"nullable": true
-														},
-														"result": {
-															"description": "The result of the operation. Only present when the operation has completed successfully.",
-															"type": "string",
-															"nullable": true
-														},
-														"status": {
-															"description": "The status of the operation.",
-															"type": "string",
-															"example": "pending",
-															"enum": [
-																"pending",
-																"active",
-																"failed",
-																"complete"
-															]
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -3407,30 +2257,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -3720,208 +2592,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
-									"allOf": [
+							"properties": {
+								"errors": {
+									"example": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"count": {
-															"description": "Indicate the number of items in the list.",
-															"type": "number",
-															"example": 20,
-															"readOnly": true,
-															"x-stainless-terraform-configurability": "computed"
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														},
-														"description": {
-															"description": "Provide the list description.",
-															"type": "string",
-															"example": "The serial numbers for administrators",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"id": {
-															"description": "Identify the API resource with a UUID.",
-															"type": "string",
-															"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"items": {
-															"description": "Provide the list items.",
-															"type": "array",
-															"items": {
-																"properties": {
-																	"created_at": {
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"readOnly": true
-																	},
-																	"description": {
-																		"description": "Provide the list item description (optional).",
-																		"type": "string",
-																		"example": "Austin office IP",
-																		"minimum": 0
-																	},
-																	"value": {
-																		"description": "Specify the item value.",
-																		"type": "string",
-																		"example": "8GE8721REF",
-																		"x-auditable": true
-																	}
-																},
-																"type": "object"
-															},
-															"x-stainless-collection-type": "set"
-														},
-														"name": {
-															"description": "Specify the list name.",
-															"type": "string",
-															"example": "Admin Serial Numbers",
-															"x-auditable": true
-														},
-														"type": {
-															"description": "Specify the list type.",
-															"type": "string",
-															"example": "SERIAL",
-															"enum": [
-																"SERIAL",
-																"URL",
-																"DOMAIN",
-																"EMAIL",
-																"IP",
-																"CATEGORY",
-																"LOCATION",
-																"DEVICE",
-																"AAGUID"
-															],
-															"x-auditable": true
-														},
-														"updated_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"readOnly": true
-														}
-													}
-												}
-											},
-											"type": "object"
+											"code": 7003,
+											"message": "No route for the URI"
 										}
 									],
-									"x-auditable": true
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
+									"allOf": [
+										{
 											"type": "array",
 											"items": {
 												"properties": {
@@ -3941,30 +2621,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

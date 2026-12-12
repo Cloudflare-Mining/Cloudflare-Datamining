@@ -275,6 +275,17 @@
 			}
 		}
 	],
+	"PARAMETERS /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork": [
+		{
+			"name": "account_id",
+			"in": "path",
+			"description": "Cloudflare account ID.",
+			"required": true,
+			"schema": {
+				"type": "string"
+			}
+		}
+	],
 	"PARAMETERS /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens": [
 		{
 			"name": "account_id",

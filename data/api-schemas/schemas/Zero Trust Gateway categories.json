@@ -224,236 +224,16 @@
 					"application/json": {
 						"schema": {
 							"type": "object",
-							"allOf": [
-								{
-									"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Indicate whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
-													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												},
-												{
-													"properties": {
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Indicate the total number of results for the requested service.",
-																	"type": "number",
-																	"example": 1
-																},
-																"page": {
-																	"description": "Indicate the current page within a paginated list of results.",
-																	"type": "number",
-																	"example": 1
-																},
-																"per_page": {
-																	"description": "Indicate the number of results per page.",
-																	"type": "number",
-																	"example": 20
-																},
-																"total_count": {
-																	"description": "Indicate the total results available without any search parameters.",
-																	"type": "number",
-																	"example": 2000
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
-														"type": "object",
-														"properties": {
-															"beta": {
-																"description": "Indicate whether the category is in beta and subject to change.",
-																"type": "boolean",
-																"example": false,
-																"x-auditable": true
-															},
-															"class": {
-																"description": "Specify which account types can create policies for this category. `blocked` Blocks unconditionally for all accounts. `removalPending` Allows removal from policies but disables addition. `noBlock` Prevents blocking.",
-																"type": "string",
-																"example": "premium",
-																"enum": [
-																	"free",
-																	"premium",
-																	"blocked",
-																	"removalPending",
-																	"noBlock"
-																],
-																"x-auditable": true
-															},
-															"description": {
-																"description": "Provide a short summary of domains in the category.",
-																"type": "string",
-																"example": "Sites related to educational content that are not included in other categories such as Science, Technology or Educational institutions.",
-																"x-auditable": true
-															},
-															"id": {
-																"description": "Identify this category. Only one category per ID.",
-																"type": "integer",
-																"x-auditable": true
-															},
-															"name": {
-																"description": "Specify the category name.",
-																"type": "string",
-																"example": "Education"
-															},
-															"subcategories": {
-																"description": "Provide all subcategories for this category.",
-																"type": "array",
-																"items": {
-																	"type": "object",
-																	"properties": {
-																		"beta": {
-																			"description": "Indicate whether the category is in beta and subject to change.",
-																			"type": "boolean",
-																			"example": false,
-																			"x-auditable": true
-																		},
-																		"class": {
-																			"description": "Specify which account types can create policies for this category. `blocked` Blocks unconditionally for all accounts. `removalPending` Allows removal from policies but disables addition. `noBlock` Prevents blocking.",
-																			"type": "string",
-																			"example": "premium",
-																			"enum": [
-																				"free",
-																				"premium",
-																				"blocked",
-																				"removalPending",
-																				"noBlock"
-																			],
-																			"x-auditable": true
-																		},
-																		"description": {
-																			"description": "Provide a short summary of domains in the category.",
-																			"type": "string",
-																			"example": "Sites related to educational content that are not included in other categories such as Science, Technology or Educational institutions.",
-																			"x-auditable": true
-																		},
-																		"id": {
-																			"description": "Identify this category. Only one category per ID.",
-																			"type": "integer",
-																			"x-auditable": true
-																		},
-																		"name": {
-																			"description": "Specify the category name.",
-																			"type": "string",
-																			"example": "Education"
-																		}
-																	}
-																}
-															}
-														},
-														"readOnly": true
-													}
-												}
-											},
-											"type": "object"
-										}
-									]
-								},
-								{
-									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minItems": 1
-										},
-										"messages": {
 											"type": "array",
 											"items": {
 												"properties": {
@@ -473,30 +253,52 @@
 												"uniqueItems": true
 											},
 											"example": []
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Indicate whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
 										}
+									],
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
 									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Indicate whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

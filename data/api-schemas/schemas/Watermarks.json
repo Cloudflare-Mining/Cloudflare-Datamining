@@ -1,0 +1,2198 @@
+{
+	"DELETE /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}": {
+		"operationId": "deleteWatermark",
+		"summary": "Delete a watermark",
+		"description": "Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account identifier tag",
+				"required": true,
+				"schema": {
+					"description": "Account identifier tag",
+					"type": "string"
+				}
+			},
+			{
+				"name": "watermarkId",
+				"in": "path",
+				"description": "Watermark UUID",
+				"required": true,
+				"schema": {
+					"description": "Watermark UUID",
+					"type": "string",
+					"format": "uuid"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Watermark deleted successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"deleted": {
+											"type": "boolean"
+										},
+										"id": {
+											"type": "string",
+											"format": "uuid"
+										}
+									},
+									"required": [
+										"id",
+										"deleted"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"409": {
+				"description": "Watermark is still used by Gateway rules",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable Entity",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal Server Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Gateway rules could not be checked",
+				"headers": {
+					"Retry-After": {
+						"description": "Seconds to wait before retrying",
+						"required": true,
+						"schema": {
+							"description": "Seconds to wait before retrying",
+							"type": "string"
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Watermarks"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "browser.watermarks",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "browser.watermarks",
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		],
+		"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?"
+	},
+	"GET /accounts/{account_id}/browser-isolation/watermarks": {
+		"operationId": "listWatermarks",
+		"summary": "List all watermarks for an account",
+		"description": "Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account identifier tag",
+				"required": true,
+				"schema": {
+					"description": "Account identifier tag",
+					"type": "string"
+				}
+			},
+			{
+				"name": "include_logo",
+				"in": "query",
+				"description": "Include base64-encoded logo in response (default: false)",
+				"schema": {
+					"description": "Include base64-encoded logo in response (default: false)",
+					"type": "string",
+					"default": "false",
+					"enum": [
+						"true",
+						"false"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "List of watermarks",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"created_at": {
+												"description": "ISO 8601 timestamp",
+												"type": "string",
+												"format": "date-time"
+											},
+											"etag": {
+												"description": "ETag for optimistic concurrency control",
+												"type": "string"
+											},
+											"id": {
+												"description": "Watermark UUID",
+												"type": "string",
+												"format": "uuid"
+											},
+											"logo": {
+												"description": "Base64-encoded logo image (only when include_logo=true)",
+												"type": "string"
+											},
+											"metadata": {
+												"type": "object",
+												"properties": {
+													"logo": {
+														"description": "Logo metadata (null if no logo)",
+														"type": "object",
+														"nullable": true,
+														"properties": {
+															"format": {
+																"description": "Logo format (e.g., png)",
+																"type": "string"
+															},
+															"height": {
+																"description": "Logo height in pixels",
+																"type": "integer"
+															},
+															"size": {
+																"description": "Logo file size in bytes",
+																"type": "integer"
+															},
+															"width": {
+																"description": "Logo width in pixels",
+																"type": "integer"
+															}
+														},
+														"required": [
+															"width",
+															"height",
+															"size",
+															"format"
+														]
+													},
+													"opacity": {
+														"description": "Opacity percentage (1-100)",
+														"type": "integer",
+														"maximum": 100,
+														"minimum": 1
+													},
+													"rotation": {
+														"description": "Rotation angle in degrees (0-45)",
+														"type": "integer",
+														"maximum": 45,
+														"minimum": 0
+													}
+												},
+												"required": [
+													"opacity",
+													"rotation",
+													"logo"
+												]
+											},
+											"name": {
+												"description": "Display name for the watermark",
+												"type": "string"
+											},
+											"text": {
+												"description": "Text template with placeholders like {{user.id}}",
+												"type": "string"
+											},
+											"updated_at": {
+												"description": "ISO 8601 timestamp",
+												"type": "string",
+												"format": "date-time"
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"metadata",
+											"created_at",
+											"updated_at",
+											"etag"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable Entity",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal Server Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Watermarks"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "browser.watermarks",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "browser.watermarks",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"GET /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}": {
+		"operationId": "getWatermark",
+		"summary": "Get a specific watermark",
+		"description": "Returns details for a specific watermark including the base64-encoded logo.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account identifier tag",
+				"required": true,
+				"schema": {
+					"description": "Account identifier tag",
+					"type": "string"
+				}
+			},
+			{
+				"name": "watermarkId",
+				"in": "path",
+				"description": "Watermark UUID",
+				"required": true,
+				"schema": {
+					"description": "Watermark UUID",
+					"type": "string",
+					"format": "uuid"
+				}
+			},
+			{
+				"name": "include_logo",
+				"in": "query",
+				"description": "Include base64-encoded logo in response (default: false)",
+				"schema": {
+					"description": "Include base64-encoded logo in response (default: false)",
+					"type": "string",
+					"default": "false",
+					"enum": [
+						"true",
+						"false"
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Watermark details",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"created_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										},
+										"etag": {
+											"description": "ETag for optimistic concurrency control",
+											"type": "string"
+										},
+										"id": {
+											"description": "Watermark UUID",
+											"type": "string",
+											"format": "uuid"
+										},
+										"logo": {
+											"description": "Base64-encoded logo image (only when include_logo=true)",
+											"type": "string"
+										},
+										"metadata": {
+											"type": "object",
+											"properties": {
+												"logo": {
+													"description": "Logo metadata (null if no logo)",
+													"type": "object",
+													"nullable": true,
+													"properties": {
+														"format": {
+															"description": "Logo format (e.g., png)",
+															"type": "string"
+														},
+														"height": {
+															"description": "Logo height in pixels",
+															"type": "integer"
+														},
+														"size": {
+															"description": "Logo file size in bytes",
+															"type": "integer"
+														},
+														"width": {
+															"description": "Logo width in pixels",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"width",
+														"height",
+														"size",
+														"format"
+													]
+												},
+												"opacity": {
+													"description": "Opacity percentage (1-100)",
+													"type": "integer",
+													"maximum": 100,
+													"minimum": 1
+												},
+												"rotation": {
+													"description": "Rotation angle in degrees (0-45)",
+													"type": "integer",
+													"maximum": 45,
+													"minimum": 0
+												}
+											},
+											"required": [
+												"opacity",
+												"rotation",
+												"logo"
+											]
+										},
+										"name": {
+											"description": "Display name for the watermark",
+											"type": "string"
+										},
+										"text": {
+											"description": "Text template with placeholders like {{user.id}}",
+											"type": "string"
+										},
+										"updated_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"metadata",
+										"created_at",
+										"updated_at",
+										"etag"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable Entity",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal Server Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Watermarks"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "browser.watermarks",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "browser.watermarks",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"POST /accounts/{account_id}/browser-isolation/watermarks": {
+		"operationId": "createWatermark",
+		"summary": "Create a new watermark",
+		"description": "Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account identifier tag",
+				"required": true,
+				"schema": {
+					"description": "Account identifier tag",
+					"type": "string"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"multipart/form-data": {
+					"encoding": {
+						"metadata": {
+							"contentType": "application/json"
+						}
+					},
+					"schema": {
+						"type": "object",
+						"properties": {
+							"logo": {
+								"description": "Optional PNG logo file",
+								"type": "string",
+								"format": "binary"
+							},
+							"metadata": {
+								"description": "Watermark fields, sent as a JSON-encoded part",
+								"type": "object",
+								"properties": {
+									"name": {
+										"description": "Display name for the watermark",
+										"type": "string",
+										"maxLength": 100,
+										"minLength": 1
+									},
+									"opacity": {
+										"description": "Opacity percentage (1-100)",
+										"type": "integer",
+										"maximum": 100,
+										"minimum": 1
+									},
+									"rotation": {
+										"description": "Rotation angle (0-45)",
+										"type": "integer",
+										"maximum": 45,
+										"minimum": 0
+									},
+									"text": {
+										"description": "Optional text template with placeholders",
+										"type": "string",
+										"maxLength": 150
+									}
+								},
+								"required": [
+									"name",
+									"opacity",
+									"rotation"
+								]
+							}
+						},
+						"required": [
+							"metadata"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"201": {
+				"description": "Watermark created successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"created_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										},
+										"etag": {
+											"description": "ETag for optimistic concurrency control",
+											"type": "string"
+										},
+										"id": {
+											"description": "Watermark UUID",
+											"type": "string",
+											"format": "uuid"
+										},
+										"logo": {
+											"description": "Base64-encoded logo image (only when include_logo=true)",
+											"type": "string"
+										},
+										"metadata": {
+											"type": "object",
+											"properties": {
+												"logo": {
+													"description": "Logo metadata (null if no logo)",
+													"type": "object",
+													"nullable": true,
+													"properties": {
+														"format": {
+															"description": "Logo format (e.g., png)",
+															"type": "string"
+														},
+														"height": {
+															"description": "Logo height in pixels",
+															"type": "integer"
+														},
+														"size": {
+															"description": "Logo file size in bytes",
+															"type": "integer"
+														},
+														"width": {
+															"description": "Logo width in pixels",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"width",
+														"height",
+														"size",
+														"format"
+													]
+												},
+												"opacity": {
+													"description": "Opacity percentage (1-100)",
+													"type": "integer",
+													"maximum": 100,
+													"minimum": 1
+												},
+												"rotation": {
+													"description": "Rotation angle in degrees (0-45)",
+													"type": "integer",
+													"maximum": 45,
+													"minimum": 0
+												}
+											},
+											"required": [
+												"opacity",
+												"rotation",
+												"logo"
+											]
+										},
+										"name": {
+											"description": "Display name for the watermark",
+											"type": "string"
+										},
+										"text": {
+											"description": "Text template with placeholders like {{user.id}}",
+											"type": "string"
+										},
+										"updated_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"metadata",
+										"created_at",
+										"updated_at",
+										"etag"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable Entity",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal Server Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Watermarks"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "browser.watermarks",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "browser.watermarks",
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
+	},
+	"PUT /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}": {
+		"operationId": "updateWatermark",
+		"summary": "Update a watermark",
+		"description": "Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account identifier tag",
+				"required": true,
+				"schema": {
+					"description": "Account identifier tag",
+					"type": "string"
+				}
+			},
+			{
+				"name": "watermarkId",
+				"in": "path",
+				"description": "Watermark UUID",
+				"required": true,
+				"schema": {
+					"description": "Watermark UUID",
+					"type": "string",
+					"format": "uuid"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"multipart/form-data": {
+					"encoding": {
+						"metadata": {
+							"contentType": "application/json"
+						}
+					},
+					"schema": {
+						"type": "object",
+						"properties": {
+							"logo": {
+								"description": "Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo.",
+								"type": "string",
+								"format": "binary"
+							},
+							"metadata": {
+								"description": "Watermark fields, sent as a JSON-encoded part",
+								"type": "object",
+								"properties": {
+									"name": {
+										"description": "Display name for the watermark",
+										"type": "string",
+										"maxLength": 100,
+										"minLength": 1
+									},
+									"opacity": {
+										"description": "Opacity percentage (1-100)",
+										"type": "integer",
+										"maximum": 100,
+										"minimum": 1
+									},
+									"rotation": {
+										"description": "Rotation angle (0-45)",
+										"type": "integer",
+										"maximum": 45,
+										"minimum": 0
+									},
+									"text": {
+										"description": "Optional text template with placeholders",
+										"type": "string",
+										"maxLength": 150
+									}
+								},
+								"required": [
+									"name",
+									"opacity",
+									"rotation"
+								]
+							}
+						},
+						"required": [
+							"metadata"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Watermark updated successfully",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"result": {
+									"type": "object",
+									"properties": {
+										"created_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										},
+										"etag": {
+											"description": "ETag for optimistic concurrency control",
+											"type": "string"
+										},
+										"id": {
+											"description": "Watermark UUID",
+											"type": "string",
+											"format": "uuid"
+										},
+										"logo": {
+											"description": "Base64-encoded logo image (only when include_logo=true)",
+											"type": "string"
+										},
+										"metadata": {
+											"type": "object",
+											"properties": {
+												"logo": {
+													"description": "Logo metadata (null if no logo)",
+													"type": "object",
+													"nullable": true,
+													"properties": {
+														"format": {
+															"description": "Logo format (e.g., png)",
+															"type": "string"
+														},
+														"height": {
+															"description": "Logo height in pixels",
+															"type": "integer"
+														},
+														"size": {
+															"description": "Logo file size in bytes",
+															"type": "integer"
+														},
+														"width": {
+															"description": "Logo width in pixels",
+															"type": "integer"
+														}
+													},
+													"required": [
+														"width",
+														"height",
+														"size",
+														"format"
+													]
+												},
+												"opacity": {
+													"description": "Opacity percentage (1-100)",
+													"type": "integer",
+													"maximum": 100,
+													"minimum": 1
+												},
+												"rotation": {
+													"description": "Rotation angle in degrees (0-45)",
+													"type": "integer",
+													"maximum": 45,
+													"minimum": 0
+												}
+											},
+											"required": [
+												"opacity",
+												"rotation",
+												"logo"
+											]
+										},
+										"name": {
+											"description": "Display name for the watermark",
+											"type": "string"
+										},
+										"text": {
+											"description": "Text template with placeholders like {{user.id}}",
+											"type": "string"
+										},
+										"updated_at": {
+											"description": "ISO 8601 timestamp",
+											"type": "string",
+											"format": "date-time"
+										}
+									},
+									"required": [
+										"id",
+										"name",
+										"metadata",
+										"created_at",
+										"updated_at",
+										"etag"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"success",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"412": {
+				"description": "Precondition Failed",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"422": {
+				"description": "Unprocessable Entity",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"428": {
+				"description": "Precondition Required",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal Server Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Watermarks"
+		],
+		"x-api-token-group": [
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "browser.watermarks",
+		"x-fern-sdk-method-name": "replace",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "browser.watermarks",
+		"x-forge-method-name": "replace",
+		"x-forge-oauth-scopes": [
+			"teams.write"
+		]
+	}
+}
