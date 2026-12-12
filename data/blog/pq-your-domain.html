@@ -1,0 +1,254 @@
+<p>You’ve probably heard&nbsp;the news&nbsp;about the Internet’s urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, we’re working to accelerate the Internet’s PQ migration, so we wanted to share guidance, key actions, and new features we’re adding to protect sites proxied by Cloudflare right now. &nbsp;</p>
+<p>Before we get into it, here’s the most time-sensitive item: we’re reissuing the Cloudflare-managed certificates on the visitor-to-Cloudflare connection by January 15, 2027, well ahead of the <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome"><u>browsers</u></a>&nbsp;and <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"><u>Windows</u></a>&nbsp;deadline. If Cloudflare manages your certificate on this connection, there’s nothing you need to do. If you upload your own certificate, you may need to replace it by February 23, 2027; read on for more details.</p>
+<h2>Rapid changes to the Internet’s cryptography</h2>
+<p>Over the last few days, several events have created an urgent need to upgrade the Internet’s cryptography. On December 2, 2026, the US government called on organizations to <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and"><u>expeditiously upgrade</u></a>&nbsp;to post-quantum cryptography (PQC), in response to newly-disclosed mathematical weaknesses in classical cryptography. These weaknesses, which were discovered by AI and then <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and"><u>disclosed</u></a>&nbsp;to the U.S. government, can be exploited without a quantum computer. The math behind PQC does not have the same weaknesses as the math behind classical cryptography, which is why we are immediately transitioning to PQC.</p>
+<p>Several other announcements soon followed:</p>
+<ul>
+	<li>NIST urged organizations to <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"><u>aggressively accelerate</u></a>&nbsp;their PQ transition</li>
+	<li>We announced <a href="https://blog.cloudflare.com/project-quantum-leap"><u>Project Quantum Leap</u></a>&nbsp;and, with eight other technology companies, <a href="https://openai.com/index/joint-statement-post-quantum-cryptography"><u>signed a statement</u></a>&nbsp;in support of this transition&nbsp;</li>
+	<li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o/m/F3coxh88BgAJ"><u>Chrome’s Root Program</u></a>&nbsp;advised that on March 15, 2027, Chrome will reject any certificate whose chain contains a certificate authority (CA) key that uses the P-256 elliptic curve, which is not PQ &nbsp;</li>
+	<li><a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"><u>Windows Trusted Root Certificate Program</u></a>&nbsp;advised that Windows will distrust P-256 CA certificates on February 23, 2027, and Edge will do the same on March 15, 2027.</li>
+</ul>
+<p>We are ready for all of these changes. Cloudflare has been&nbsp;pioneering PQ cryptography <a href="https://blog.cloudflare.com/sidh-go"><u>since 2017</u></a>, and has been protecting the web with free TLS certificates <a href="https://blog.cloudflare.com/introducing-universal-ssl"><u>since 2014</u></a>. This post will start by covering the features available right now to protect sites proxied by Cloudflare, along with information on what you can do to update your settings on Cloudflare to take maximum advantage of these protections. Then, we’ll discuss advanced configurations and new features we are releasing, and finish with a guide to next steps you can take.</p>
+<h2>How sites are proxied by Cloudflare</h2>
+<p>A request to a site on Cloudflare rides on two separate TLS connections: one from the visitor to Cloudflare, and another one from Cloudflare to the site's origin server.</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/bmp;base64,Qk32BAAAAAAAADYAAAAoAAAACAAAAAgAAAABABgAAAAAAMAAAAATCwAAEwsAAAAAAAAAAAAA7uzs6ejo3+Dh2t3d3OHf4OPg3+Da2NfP9Ojo7+Xm493i2tvh3N7l4eDk4dvZ3dDJ/uno+OXn6t7m39zp3+Du5eHr6Nvd5s/I//Lx/+/x9ejx6eb16er68Oz39OXo89jS//////////n/+Pf/+fv///7///j5/+zm///////////////////////////////9////////////////////////////////////////////////////////////////" alt="" width="715" height="165" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=715&amp;h=165&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=640&amp;h=148&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=715&amp;h=165&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=750&amp;h=173&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=828&amp;h=191&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=1080&amp;h=249&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=1280&amp;h=295&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=1430&amp;h=330&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVDEE1XHHY6P8G9B8TBEC.png&amp;w=1999&amp;h=461&amp;q=100&amp;f=webp" data-lightbox-width="1999" data-lightbox-height="461" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="165" class="pt-portable-image-media"></div>
+</figure>
+<p>When thinking about PQ migration, there are two components to consider: post-quantum <em>encryption</em>, and post quantum <em>certificates and signatures.</em>&nbsp;Encryption protects the confidentiality of the data sent over the TLS connection. Certificates and signatures prove who is communicating at each end, and are important for preventing impersonation and unauthorized access. Both are needed for the PQ migration.</p>
+<p>Both PQ encryption and PQ certificates use&nbsp;<a href="https://www.cloudflare.com/learning/ssl/how-does-public-key-encryption-work"><u>public key cryptography</u></a>&nbsp;as part of the TLS handshake. The TLS record layer (where actual traffic is sent over TLS) uses <a href="https://www.cloudflare.com/learning/ssl/what-is-a-session-key"><u>symmetric cryptography</u></a>, which is already PQ, and thus does not need to change.</p>
+<p><br>Let’s walk through what you need to know about adding PQ encryption and authentication to each of the two TLS connections in the figure above.</p>
+<h2>PQ the Cloudflare-to-origin connection</h2>
+<p>For the Cloudflare-to-origin protection, we’ve fully supported PQ encryption and certificates since June&nbsp;2026.</p>
+<p>However, our measurements indicate that the majority of origin-bound traffic does not currently support PQ encryption, with fewer still supporting PQ signatures and certificates. In some situations, remedying this just requires a <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin"><u>simple upgrade of your origin server</u></a> to support PQ. If your origin server is PQ ready, make sure Cloudflare can connect to it over TLS 1.3 and you have the <a href="https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#compliance-requirements"><u>post-quantum hybrid compliance mode</u></a> enabled; Cloudflare will then force PQ encryption for all connections to your origin.</p>
+<p>And if your origin server does not yet support PQ? Read on to learn how to protect legacy origin servers with a post-quantum <a href="https://developers.cloudflare.com/tunnel"><u>Cloudflare Tunnel</u></a>.</p>
+<h2>PQ the visitor-to-Cloudflare connection</h2>
+<p>The visitor-to-Cloudflare connection has had PQ encryption on by default for years. In fact, over <a href="https://radar.cloudflare.com/post-quantum"><u>70% of the browser-generated traffic</u></a>&nbsp;that hits our network uses PQ encryption. Because PQ encryption is only possible with TLS 1.3, it’s worth checking that you haven’t disabled <a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/tls-13"><u>TLS 1.3</u></a>&nbsp;for any of your sites.</p>
+<p>What about the PQ certificates on the visitor to Cloudflare connection? Today, no operating system or browser supports public PQ certificates, and we’re working with browser vendors to launch a <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>post-quantum certificate system</u></a>&nbsp;for the public web&nbsp;in early 2027.</p>
+<p>But early 2027 is not today, and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o/m/F3coxh88BgAJ"><u>Chrome</u></a>, &nbsp;<a href="https://github.com/apple/apple-root-program/pull/3/commits"><u>Apple</u></a>&nbsp;and <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"><u>Edge</u></a>&nbsp;have advised that they will start rejecting any certificate issued by a CA using a P-256 elliptic curve on March 15, 2027, with <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"><u>Windows</u></a>&nbsp;doing the same on February 23, 2027.</p>
+<p>As we wait for the browsers to be ready to trust <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>post-quantum certificates</u></a>, the interim guidance is to replace certificate authority (CA) certificates that use P-256 elliptic curves with P-384. &nbsp;We should be clear that P-384 elliptic curves are not post-quantum. &nbsp;However, these P-384&nbsp;elliptic curves have longer key lengths, which provides an additional security margin until post-quantum CAs are ready to be trusted by the browsers.</p>
+<p>While all this is great for security, sites that miss the upgrade deadline will be blocked by the browsers. That is not good for site owners that are unprepared for the upgrade. And that’s why we are taking immediate action to update all sites proxied by Cloudflare as follows:</p>
+<ul>
+	<li>Every certificate we manage on the visitor-to-Cloudflare connection that uses a P-256 CA key in the certificate chain will be reissued. We will move it to a chain that uses only P-384 CA keys. This is what the browsers require.</li>
+	<li>Each certificate's own key will be moved from P-256 to P-384. The browsers only require this for CA keys, not for leaf certificates, but we’re doing it anyway.</li>
+	<li>We are not waiting for renewals. Every P-256 certificate&nbsp;is being reissued early, and we plan to finish by <strong>January 15, 2027</strong>, a full two months ahead of the browser deadline.</li>
+	<li>We’re renewing over a hundred million certificates. This is just an interim step until the <a href="https://blog.cloudflare.com/pq-ca-with-mtcs"><u>post-quantum certificate system</u></a>&nbsp;for the public web becomes available in early 2027.</li>
+</ul>
+<p>These steps will protect sites that use certificates managed by Cloudflare. <strong>For the minority of customers that manage their own certificates: you will need to <a href="https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading"><u>reissue</u></a>&nbsp;any certificate chains that use P-256 CAs yourself (or move to a <a href="https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/manage-certificates"><u>Cloudflare-managed certificate</u></a>) before February 23, 2027. </strong>Today is a good day to get started on that <a href="https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading"><u>action</u></a>.</p>
+<p>Now that we’ve covered the basics, we’ll get into details, advanced use cases and upcoming features. &nbsp;You can also skip all this technical detail, and instead just <a href="https://blog.cloudflare.com/pq-your-domain/#your-to-do-list-and-the-dates">jump to the end of the blog&nbsp;post</a> for a checklist of actions you could take next.</p>
+<h3>Speeding up the Internet with updates to BoringSSL</h3>
+<p>Moving from P-256 to P-384 makes ECDSA signing substantially more expensive, increasing CPU use and potentially connection setup latency. And we need to do this for over a hundred million certificates. Rather than accept that cost at face value, we developed new x86-64 and Arm64 assembly optimizations for BoringSSL, including faster field arithmetic and constant-time inversion. In BoringSSL’s benchmarks, the optimized implementation made P-384 signing 14 times faster than its generic implementation. We have submitted this work <a href="https://boringssl-review.googlesource.com/c/boringssl/+/107008"><u>upstream</u></a>&nbsp;where it is under review, so that we can help reduce the cost of P-384 for other organizations and projects that use BoringSSL.</p>
+<h2>Downgrade attacks and minimum TLS versions</h2>
+<p>The only <a href="https://www.rfc-editor.org/info/rfc10024"><u>recommended algorithm</u></a>&nbsp;for PQ encryption with TLS 1.3 is a key agreement called X25519MLKEM768. Here’s how to check that this webpage (or any webpage) is using X25519MLKEM768 with Chrome. Right click → Inspect → Security and look for the below.</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/bmp;base64,Qk32BAAAAAAAADYAAAAoAAAACAAAAAgAAAABABgAAAAAAMAAAAATCwAAEwsAAAAAAAAAAAAANTQ6NDQ4MzQyLzArKSkmJCAkIRskIR0jODM+ODU9ODk4NjcxMC8sKSQoJR4mJB8mOzNCPTdBPj49PD84NjYxLigsKSApKCMpPjRDPzpCQUNAQEU8OTs1MSsuKyIqKicqPjdAQD5AQkhAQEk9Oj02MSsuKyIqKykqPTo7PkE8QEo+Pko7Nz00LiksKSAoKispOz02PEM4Pkw7PEs5NDwzKyYqJx8mKSwoOj4zPEQ2PU05Oks4MzwyKiUpJh4lKS0o" alt="" width="715" height="447" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=715&amp;h=447&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=640&amp;h=400&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=715&amp;h=447&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=750&amp;h=469&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=828&amp;h=518&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=1080&amp;h=675&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=1280&amp;h=800&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=1430&amp;h=894&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3N2REM7WRZC22CH0ANZX6A3.01M3N2RFMTG3YKV35BPB8P96XN.png&amp;w=1320&amp;h=826&amp;q=100&amp;f=webp" data-lightbox-width="1320" data-lightbox-height="826" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="447" class="pt-portable-image-media"></div>
+</figure>
+<p>You can only get PQ encryption when TLS 1.3 is used; TLS 1.2 and below does not support it.</p>
+<p>We just want to flag something that many people may understandably miss. If you have TLS 1.3 <a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/tls-13"><u>activated</u></a>&nbsp;on the visitor to Cloudflare connection, Cloudflare will connect with PQ encryption to any clients that also support PQ encryption. <em>And</em>&nbsp;this connection will be secure against downgrade attacks, because TLS 1.3 prevents an attacker from forcing a connection to downgrade to a weaker algorithm (i.e. a non-PQ algorithm) during the <a href="https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake"><u>ClientHello</u></a>&nbsp;message. <a href="https://blog.cloudflare.com/rfc-8446-aka-tls-1-3/#signing-the-entire-transcript"><u>This protection</u></a>, which has been built into TLS 1.3 from the very beginning, means that modern clients are protected by PQ encryption, while legacy clients (that don’t support TLS 1.3 and/or PQ encryption) can still connect to the site.</p>
+<p>Nevertheless, you may decide that this moment demands setting a <a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls"><u>minimum TLS version</u></a>&nbsp;to TLS 1.3. Because this setting means that certain legacy clients may not be able to connect to your website, it makes sense to check who you might be excluding before flipping the “minimum TLS 1.3” switch. If you use Logpush, check the <a href="https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/#clientsslprotocol"><u>ClientSSLProtocol</u></a>&nbsp;field to measure how many requests still arrive over TLS 1.2 or earlier. You can pair this with <a href="https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/#clientrequestuseragent"><u>ClientRequestUserAgent</u></a>&nbsp;to identify the clients that may be affected before changing the minimum version.</p>
+<h3>What’s coming next</h3>
+<p>Over the last few days, we’ve heard from organizations that want an even stricter rule: if a client cannot negotiate TLS 1.3 with PQ encryption, it cannot connect to the site. This request is mostly coming from enterprises and financial institutions that are comfortable requiring their end users to run modern browsers, and are comfortable disconnecting older legacy clients.</p>
+<p>This strategy may not make sense for every site; for example, a retailer might prefer to accept older clients rather than turn away visitors. Because every site has its own compatibility requirements, we’re making this rule option available to everyone, even for free accounts. Watch the Cloudflare <a href="https://developers.cloudflare.com/changelog"><u>Changelog</u></a>&nbsp;for a release of this feature before the end of December.</p>
+<h3>What else to expect</h3>
+<p>We’re also adding more fine-grained tooling that can be used to coax&nbsp;clients towards PQ. This way you can present an HTML page, rather than outright blocking them by setting minimum TLS requirements. Specifically, we’re working on adding the negotiated TLS key exchange group to <a href="https://developers.cloudflare.com/ruleset-engine"><u>Rulesets</u></a>&nbsp;and Cloudflare <a href="https://developers.cloudflare.com/workers"><u>Workers</u></a>, so you can apply your own TLS policy&nbsp;to a sensitive path like /login without changing the TLS settings for the rest of your site. &nbsp;This feature will become available during the week of December 13, 2026. Watch the <a href="https://developers.cloudflare.com/changelog"><u>Changelog</u></a>&nbsp;for updates.</p>
+<p>With this new feature, you could start by logging requests that use a known classical key exchange, then challenge those requests with a WAF custom rule. If you want a stricter policy, you could block HTTP requests to /login unless the client negotiated an approved post-quantum group.</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/bmp;base64,Qk32BAAAAAAAADYAAAAoAAAACAAAAAgAAAABABgAAAAAAMAAAAATCwAAEwsAAAAAAAAAAAAA/////f789PTz8fDv9vb0+/v5+Pj27u7t/////v799fX08fHw9vb1+/v6+Pj37+/u/////v//9fb28vPy9/j3/P38+fr58PHw////////9vj48/T1+Pn6/f7/+vv88fPz////////9/n78/b4+Pv9/v//+/7/8vX2////////9/v+8/f6+f3//////P//8/f6////////9/z/9Pj8+f7//////f//9Pj8////////9/z/9Pj9+v7//////f//9Pj9" alt="" width="715" height="677" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=715&amp;h=677&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=640&amp;h=606&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=715&amp;h=677&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=750&amp;h=710&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=828&amp;h=784&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=1080&amp;h=1023&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=1280&amp;h=1212&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=1430&amp;h=1354&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDNCDFCAN5NA2ZGNWP3NH.png&amp;w=1496&amp;h=1416&amp;q=100&amp;f=webp" data-lightbox-width="1496" data-lightbox-height="1416" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="677" class="pt-portable-image-media"></div>
+</figure>
+<p>You could also use a Worker to show a banner asking visitors to update their browser or client, or pass the negotiated group in a request header so your origin can decide how to respond.</p>
+<p>These options run after the TLS handshake, when Cloudflare can see the request path. This is in contrast to a minimum TLS setting, which applies to the whole hostname because the path isn’t available during the handshake. &nbsp;</p>
+<h2>Cloudflare Tunnel to protect your origin</h2>
+<p>Let’s move on to the origin connection. Today, <a href="https://radar.cloudflare.com/post-quantum#origin-server-post-quantum-readiness"><u>more than 30%</u></a> of traffic from Cloudflare to customer origins is protected by post-quantum encryption. If yours is <em>not</em>&nbsp;one of them yet (check <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin"><u>here</u></a>), here's another option: put it behind <a href="https://developers.cloudflare.com/tunnel"><u>Cloudflare Tunnel</u></a>. Cloudflare Tunnel could be a good solution for those wishing to protect origin servers that cannot easily be updated.</p>
+<p>Here’s what it looks like:</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/bmp;base64,Qk32BAAAAAAAADYAAAAoAAAACAAAAAgAAAABABgAAAAAAMAAAAATCwAAEwsAAAAAAAAAAAAA8fP07e3v5ePm4N/j4eTp5Ojs4uLj3dTT9/j28vLx6Ofp4eLn4ebt5Onv4+Ll39TS///6+vr27u7v5ujv5ev06O716Obq5dfV////////+Pj57/L57vX+8ff+8e/y7uDe/////////////P7//P///////vv++e3s//////////////////////////////z7////////////////////////////////////////////////////////////////" alt="" width="715" height="201" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=715&amp;h=201&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=640&amp;h=180&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=715&amp;h=201&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=750&amp;h=211&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=828&amp;h=233&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=1080&amp;h=304&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=1280&amp;h=360&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=1430&amp;h=402&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M3MRVEF8KS1WD417688VR9XM.png&amp;w=1999&amp;h=563&amp;q=100&amp;f=webp" data-lightbox-width="1999" data-lightbox-height="563" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="201" class="pt-portable-image-media"></div>
+</figure>
+<p>The connection from <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared"><u>cloudflared</u></a>&nbsp;to Cloudflare already uses X25519MLKEM768, protecting that connection with PQ encryption without requiring changes to your origin server. As you can see, with this configuration, everything is PQ encrypted except the communication from the cloudflared software agent to the origin server itself. But the cloudflared can be installed “close to” or even on the origin server itself, which minimizes this exposure.</p>
+<h3>What’s coming next</h3>
+<p>We are also working to add PQ authentication to Tunnel using PQ certificates.</p>
+<p>You might wonder how this is possible, given that as of December 2026, no public root store on any browser or OS can trust <em>any </em>PQ certificates. To get around this, we are using a <em>private</em>&nbsp;ML-DSA CA, which signs certificates using the post-quantum ML-DSA algorithm. Our internal CA already supports issuing ML-DSA certificates, and will package the corresponding ML-DSA trust anchor in the cloudflared software agent; this allows us to verify ML-DSA certificates directly without depending on support from any root stores. &nbsp;</p>
+<p>Customers will be able to enable PQ certificates in Cloudflare Tunnel via a configuration&nbsp;flag&nbsp;in January 2027, with this setting becoming generally available by default in February; again, watch our <a href="https://developers.cloudflare.com/changelog"><u>Changelog</u></a>&nbsp;for updates.</p>
+<h2>A direct PQ origin connection</h2>
+<p>If you don't want to use Cloudflare Tunnel, you can still PQ encrypt the direct connection to your origin today. Here, the configuration changes a little bit: on this connection Cloudflare is the client, the origin server is the server. This means that the origin server determines whether or not we can negotiate PQ encryption. If your server does not support TLS 1.3 PQ encryption and certificates, we can't upgrade it for you, and the connection will not be PQ.</p>
+<p>But we can notice if your origin server is PQ ready, and if so start negotiating PQ with it.</p>
+<h3>PQ encryption is (usually) one software update away</h3>
+<p><a href="https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange"><u>Automatic key exchange</u></a>&nbsp;is on for every zone, on every plan (and if it’s not for whatever reason, it’s available to be <a href="https://dash.cloudflare.com/?to=%2F%3Aaccount%2F%3Azone%2Fssl-tls"><u>configured</u></a>).&nbsp;About once a month&nbsp;it scans your origin server to learn which key agreements it supports. When it finds X25519MLKEM768, Cloudflare sends that key share in the initial ClientHello of every new connection, establishing PQ encryption with no extra round trip and no setting to change. This already protects <a href="https://blog.cloudflare.com/automatic-key-exchange-for-origins"><u>more than 45 billion connections</u></a>&nbsp;to origins a day.</p>
+<p>For PQ encryption to be negotiated, your origin's TLS software has to support TLS 1.3 with X25519MLKEM768. OpenSSL 3.5 and later turn it on by default, and in our docs you can find a more complete <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support"><u>list of the other libraries</u></a>&nbsp;that support PQ. But just turning it on for the origin may not mean it’s actually enabled end-to-end. Check everything that terminates TLS in front of the origin as well: load balancers, WAF appliances and other middleboxes. Then test it from any machine with (for example) OpenSSL 3.5:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>openssl s_client -connect origin.example.com:443 -groups X25519MLKEM768 -brief</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<script type="module">
+	globalThis.process ??= {}, globalThis.process.env ??= {}, document.querySelectorAll(`[data-code-copy]`).forEach(e => {
+		let t = e.closest(`.emdash-code`)?.querySelector(`pre code`);
+		if (!t) return;
+		let n = e.dataset.copyLabel ?? ``,
+			r = e.dataset.copiedLabel ?? ``,
+			i = null;
+		e.addEventListener(`click`, () => {
+			navigator.clipboard.writeText(t.textContent ?? ``).then(() => {
+				e.setAttribute(`data-copied`, ``), e.setAttribute(`aria-label`, r), i && clearTimeout(i), i = setTimeout(() => {
+					e.removeAttribute(`data-copied`), e.setAttribute(`aria-label`, n), i = null
+				}, 1500)
+			}).catch(e => {
+				console.warn(`code-copy: clipboard write failed`, e)
+			})
+		})
+	});
+</script>
+<p>If the output includes <code>Negotiated TLS1.3 group: X25519MLKEM768</code>, your origin is ready and the next Automatic key exchange scan will find it. We are currently working on an on-demand scanner to allow you to help tell Cloudflare when you’ve updated your origin and will announce availability by March 2027. Follow the <a href="https://developers.cloudflare.com/changelog"><u>Changelog</u></a>&nbsp;for more updates.</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22rgb(243%2C243%2C243)%22%2F%3E%3C%2Fsvg%3E" alt="" width="715" height="592" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=715&amp;h=592&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=640&amp;h=530&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=715&amp;h=592&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=750&amp;h=621&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=828&amp;h=686&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=1080&amp;h=894&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=1280&amp;h=1060&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=1430&amp;h=1184&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9GSDWB5X7AJB28J4XDASQ6C.png&amp;w=1999&amp;h=1654&amp;q=100&amp;f=webp" data-lightbox-width="1999" data-lightbox-height="1654" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="592" class="pt-portable-image-media"></div>
+</figure>
+<p>If you want a guarantee and not a preference, go to <a href="https://dash.cloudflare.com/?to=%2F%3Aaccount%2F%3Azone%2Fssl-tls"><u>SSL/TLS &gt; Overview</u></a>&nbsp;in the dashboard. Select “configure” and under <strong>Origin connection &amp; post-quantum encryption, choose the <a href="https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#compliance-requirements"><u>Post-quantum hybrid</u></a>&nbsp;compliance requirement</strong>. On TLS 1.3 connections, Cloudflare will then offer your origin nothing but PQ encryption. A TLS 1.3 origin that doesn’t support it gets a <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525"><u>525 error</u></a>&nbsp;rather than a classical connection, and so does any <code>fetch()</code>&nbsp;from a Worker on that zone. To avoid 525 errors, you should first run the test above before you select <a href="https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#compliance-requirements"><u>post-quantum hybrid</u></a>&nbsp;compliance.</p>
+<h3>PQ certificates: possible today with your own CA</h3>
+<p>Encryption keeps the traffic private. Certificates prove who is communicating at each end.</p>
+<p>First, it’s important that you adjust your settings to specify how Cloudflare should validate your origin certificate. For example, in Cloudflare’s <a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes"><u>encryption modes</u></a>, selecting&nbsp;<a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full"><u>Full mode</u></a>&nbsp;means that Cloudflare encrypts the connection but accepts any certificate your origin presents. <a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict"><u>Full (strict)</u></a>&nbsp;verifies the certificate is unexpired and is issued by a publicly trusted CA, by Cloudflare Origin CA, or by a CA in your Custom Origin Trust Store.</p>
+<p>As we mentioned earlier, there are no browser or OS root stores that trust a public PQ certificate authority (CA), so we again rely on <em>private </em>ML-DSA certificates (for now). That works here because you control both ends: you can configure the CA that Cloudflare trusts for your zone, and also the certificate served by your origin server. In fact, on the origin side we have two features that have <a href="https://developers.cloudflare.com/changelog/post/2026-06-17-pqc-mldsa-aop-cots"><u>accepted ML-DSA certificates</u></a>&nbsp;since June 2026:</p>
+<ul>
+	<li><strong>Your origin proves itself to Cloudflare.</strong>&nbsp;Upload your ML-DSA CA to <a href="https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store"><u>Custom Origin Trust Store</u></a>, and Cloudflare accepts only origin certificates that chain to it. This is part of <a href="https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager"><u>Advanced Certificate Manager</u></a>&nbsp;and needs Full (strict).</li>
+	<li><strong>Cloudflare proves itself to your origin.</strong>&nbsp;Upload an ML-DSA client certificate to <a href="https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull"><u>Authenticated Origin Pulls</u></a>, for a zone or for a hostname, and Cloudflare presents it on every connection. This is free on every plan.</li>
+</ul>
+<p>On your side, configure the origin to require the ML-DSA client certificate and reject anything else. Our <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures"><u>guide</u></a>&nbsp;has the OpenSSL commands and the NGINX configuration, and the <a href="https://blog.cloudflare.com/post-quantum-authentication-to-origins"><u>launch post</u></a>&nbsp;explains how it works under the hood.</p>
+<p>So if your origin negotiates X25519MLKEM768, presents an ML-DSA certificate that chains to your Custom Origin Trust Store, and requires our ML-DSA client certificate, you are all set. The connection from Cloudflare to your origin is post-quantum today: encrypted, and authenticated in both directions. &nbsp;</p>
+<h3>Coming soon, PQ Origin CA</h3>
+<p>This setup we just described requires you to run your own private ML-DSA CA. Customers who do not want to operate their own CA can use <a href="https://developers.cloudflare.com/ssl/origin-configuration/origin-ca"><u>Cloudflare Origin CA</u>.</a> With Origin CA, Cloudflare issues a certificate for the origin hostname, the customer installs it on the origin server, and Cloudflare verifies it when connecting in Full (strict) mode. Today, Origin CA issues classical certificates. In January 2027, customers will also be able to issue private ML-DSA certificates from Origin CA, making PQ authentication available without having to operate their own private CA.</p>
+<h2>Your to-do list, and the dates</h2>
+<p>Here’s a summary of everything we covered in this post.</p>
+<div class="emdash-table-wrapper">
+	<table class="emdash-table" style="min-width: 288px;">
+		<tbody>
+			<tr>
+				<td>
+					<p><strong>If you...</strong></p>
+				</td>
+				<td>
+					<p><strong>Do this</strong></p>
+				</td>
+				<td>
+					<p><strong>How</strong></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Want PQ encryption for your visitors</p>
+				</td>
+				<td>
+					<p>Nothing, if TLS 1.3 is on. It is by default.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/tls-13">TLS 1.3</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Want to turn away visitors who can't do PQ encryption</p>
+				</td>
+				<td>
+					<p>As a first step, set the minimum TLS version to 1.3 today. It turns away TLS 1.2 and older, but not TLS 1.3 clients without PQ encryption. The setting that requires PQ encryption arrives before the end of December.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls">Minimum TLS version</a>, <a href="https://developers.cloudflare.com/changelog">Changelog</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Use the certificates that Cloudflare manages</p>
+				</td>
+				<td>
+					<p>Nothing. We are reissuing them on P-384 by January 15, 2027.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl">Universal SSL</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Upload your own certificates</p>
+				</td>
+				<td>
+					<p>Check each chain for a CA with a P-256 key, and replace the certificate before February 23, 2027.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates">Custom certificates</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Can't change your origin's TLS software</p>
+				</td>
+				<td>
+					<p>Put the origin behind Cloudflare Tunnel.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/tunnel">Cloudflare Tunnel</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Can change your origin</p>
+				</td>
+				<td>
+					<p>Turn on Full (strict). Move to TLS 1.3 with X25519MLKEM768, then test it.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict">Full (strict)</a>, <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin">PQ to your origin</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Want PQ certificates to your origin now</p>
+				</td>
+				<td>
+					<p>Use Custom Origin Trust Store and Authenticated Origin Pulls with your own private ML-DSA CA.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures">Step-by-step guide</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Use Origin CA certificates</p>
+				</td>
+				<td>
+					<p>Plan to install an ML-DSA certificate when we release them.</p>
+				</td>
+				<td>
+					<p><a href="https://developers.cloudflare.com/ssl/origin-configuration/origin-ca">Origin CA</a><br>Watch our <a href="https://developers.cloudflare.com/changelog">Changelog</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Check how much of your traffic is PQ already</p>
+				</td>
+				<td>
+					<p>Check the dashboard or logpush</p>
+				</td>
+				<td>
+					<p><a href="https://blog.cloudflare.com/post-quantum-visibility">PQ visibility</a></p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<p>Test any hostname for PQ readiness</p>
+				</td>
+				<td>
+					<p>Use Cloudflare radar<br></p>
+				</td>
+				<td>
+					<p><a href="https://radar.cloudflare.com/post-quantum#website-support">Cloudflare Radar</a></p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+<p>Here are the important dates to keep in mind:</p>
+<ul>
+	<li><strong>January 15, 2027</strong>: every visitor-to-Cloudflare certificate Cloudflare manages will be on P-384.</li>
+	<li><strong>February 23, 2027</strong>: <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"><u>Windows stops trusting P-256 roots</u></a>. &nbsp;If you manage your own certificates on Cloudflare that rely on P-256 CAs, make sure to move to a Cloudflare-managed certificate, or reissue your own certificate, by this date!</li>
+	<li><strong>March 15, 2027</strong>: <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o/m/F3coxh88BgAJ"><u>Chrome</u></a>, Apple, and Microsoft Edge reject certificate chains that contain a P-256 CA key.</li>
+</ul>
+<p>You can follow every product's PQ status on our <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products"><u>post-quantum product documentation</u></a>, and watch our <a href="https://developers.cloudflare.com/changelog"><u>Changelog</u></a>&nbsp;for the forthcoming features discussed in this blog. &nbsp;Many more updates are coming as we continue onwards with <a href="https://blog.cloudflare.com/project-quantum-leap"><u>Project Quantum Leap</u></a>.</p>
