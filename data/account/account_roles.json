@@ -1,5 +1,24 @@
 [
 	{
+		"id": "d67b3755c02c0dee7e42ec69bfb089a1",
+		"name": "Registrar Domains Admin",
+		"description": "Can manage Cloudflare Registrar domains, including registration, transfer, and renewal.",
+		"permissions": {
+			"domain": {
+				"read": true,
+				"edit": false
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
 		"id": "c317ccbf0c1c0ab97769de02b682ad56",
 		"name": "Zero Trust Gateway Profiles Admin",
 		"description": "Can view and edit all Zero Trust Gateway Traffic Profiles.",
@@ -1731,25 +1750,6 @@
 		"id": "b132489b39eeff72d2fbe7d75d16228d",
 		"name": "Zero Trust Gateway Egress Policies Admin",
 		"description": "Can view and edit all Zero Trust Gateway Egress Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "9eef21266e31dac7a0553123bde80383",
-		"name": "Zero Trust Gateway Firewall Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway Firewall Policies, including DNS, HTTP and Network Policies.",
 		"permissions": {
 			"teams": {
 				"read": true,

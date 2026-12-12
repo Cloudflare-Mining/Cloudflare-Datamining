@@ -2210,6 +2210,26 @@
 		"is_selectable": true
 	},
 	{
+		"id": "002a83a4ae9f431a90dbad5132a523a2",
+		"name": "Hostname Bindings Read",
+		"description": "Grants read access to hostname bindings",
+		"scopes": [
+			"com.cloudflare.api.account.zone"
+		],
+		"category": "cache_and_performance",
+		"is_selectable": true
+	},
+	{
+		"id": "8848ce06bab743dc944c0eac2eb49415",
+		"name": "Hostname Bindings Write",
+		"description": "Grants read and write access to hostname bindings",
+		"scopes": [
+			"com.cloudflare.api.account.zone"
+		],
+		"category": "cache_and_performance",
+		"is_selectable": true
+	},
+	{
 		"id": "6b60a5a87cae475da7e76e77e4209dd5",
 		"name": "HTTP Applications Read",
 		"description": "Grants read-only access to HTTP Applications",
