@@ -3,36 +3,36 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations:&nbsp;</strong>Austin, TX; New York City</p>
-<p><strong>About the team</strong></p>
-<p>You will join the Customer Compliance Team, which is focused on building trust with customers through sharing information about Cloudflare’s security program and policies. We assist our Customers, Sales teams, and Legal teams in understanding Cloudflare’s security posture. In this role, you will develop into an SME across Cloudflare’s products, infrastructure, and controls.</p>
-<p>As part of this mission, you will actively build with and leverage Cloudflare’s proprietary, in-house AI platforms and developer tooling to eliminate manual bottlenecks, scale compliance operations, and dramatically accelerate our response times to customer inquiries.</p>
-<h4><strong>What you'll do</strong></h4>
-<ul>
-	<li><strong>Security Questionnaires &amp; RFPs:</strong> Take ownership of filling out complex customer security questionnaires, RFPs, and technical assessments. You will do this by orchestrating our internal AI generation pipelines to draft responses, paired with your own expert human-in-the-loop validation to ensure high accuracy.</li>
-	<li><strong>Engage with Customers on Security Topics:</strong> Act as a trusted security advisor by engaging directly with enterprise customers on security topics. You will meet with customer security teams to resolve deep architectural inquiries, answer specific security questions, and assist legal teams with security terms in contract negotiations.</li>
-	<li><strong>Facilitate Customer Audits:</strong> Host, coordinate, and facilitate both on-site and virtual customer audits when customers execute their right to audit, guiding them through our security controls, processes, and compliance evidence.</li>
-	<li><strong>Build with In-House AI Tools:</strong> Design, configure, and iterate on custom workflows and compliance assistants using Cloudflare’s internally built AI platforms to automate questionnaire triage and security evidence retrieval.</li>
-	<li><strong>Curate AI-Ready Ground Truth Data:</strong> Structure, audit, and maintain authoritative knowledge repositories covering SOC 2, PCI DSS, ISO 27001, and global security regulations, ensuring our in-house AI models retrieve verified, up-to-date compliance data.</li>
-	<li><strong>Public Enablement &amp; Trust Portal:</strong> Collaborate with marketing and engineering to mature our customer Trust Portal and self-service resources, making it easy for prospects and enterprise customers to evaluate our security posture independently.</li>
-	<li><strong>Author Public Security Content:</strong> Research, write, and maintain public-facing white papers, security blogs, and compliance mappings aligned with Cloudflare’s evolving product suite and global regulatory shifts.</li>
-</ul>
+<p><strong>Available Locations: </strong>Austin, TX</p>
+<p><strong>About the Department</strong><strong><br></strong></p>
+<p>Cloudflare’s Enterprise Integrations Engineering Team designs, builds, and maintains integrations across a wide range of SaaS applications used throughout the organization. Our mission is to create scalable, reliable, and maintainable systems that ensure data flows securely and efficiently between platforms. With several high-impact projects always in motion, the ability to manage shifting priorities, communicate clearly, and collaborate effectively is essential.</p>
+<p>Our team is highly collaborative, values continuous learning, and supports each other through shared ownership and open communication. We work closely with both technical and business teams, conduct regular retrospectives, and look for ways to improve how we build and deliver integrations.</p>
+<h4><strong>What You’ll Do</strong></h4>
+<p>We’re looking for a software engineer to join our Enterprise Integrations Team. You’ll work on building and maintaining integration workflows between Cloudflare and a variety of SaaS applications. This includes taking work from concept through implementation, including gathering requirements, writing technical specifications, development, testing, and deployment.</p>
+<p>You’ll collaborate closely with internal teams to ensure integrations meet business needs and are built following engineering best practices. As you grow in the role, you’ll have the opportunity to lead larger initiatives and own projects from end to end.</p>
 <h4><strong>Desirable Skills, Knowledge, and Experience:</strong></h4>
 <ul>
-	<li><strong>5–10 years of experience</strong> in security compliance, GRC, technical audit management, IT risk consulting, or customer-facing security assurance.</li>
-	<li><strong>Demonstrated ability to build with AI:</strong> A hands-on builder mindset with proven experience experimenting with, building on, or configuring AI workflows (e.g., prompt engineering, retrieval-augmented generation concepts, API-based automations, or internal agent configurations) rather than relying solely on packaged third-party software.</li>
-	<li><strong>Control frameworks:</strong> Solid understanding of security risk and compliance frameworks such as PCI DSS, ISO 27001, SOC 2, and&nbsp; NIST SP 800-53</li>
-	<li><strong>Technical writing &amp; translation:</strong> Strong written communication skills with the ability to translate complex networking, infrastructure, and cryptographic concepts into clear, plain-language customer responses and white papers.</li>
-	<li><strong>Customer-facing communication:</strong> Highly comfortable and articulate when presenting to or answering questions from external customers, sales executives, and legal counsel.</li>
-	<li><strong>Cross-functional leadership:</strong> Comfort partnering across Sales, Product, Legal, and internal Platform/AI Engineering teams to drive projects forward.</li>
-	<li><strong>Technical curiosity:</strong> Familiarity with data structures, markdown, APIs, or basic scripting (e.g., Python, SQL, or shell) to prototype solutions and inspect model outputs effectively.</li>
-	<li><strong>Bonus points:</strong> Practical cloud/network engineering experience, deep familiarity with global privacy regulations (GDPR, CCPA), or experience establishing automated operational metrics.</li>
+	<li>Bachelor’s degree in Computer Science or a related field, or equivalent work experience</li>
+	<li>Minimum of 3 years of professional experience as a software engineer</li>
+	<li>Experience working with internal stakeholders to solve business problems through integration solutions</li>
+	<li>Proficiency in Go</li>
+	<li>Experience building RESTful APIs with proper service security practices</li>
+	<li>Experience working with observability tools such as Grafana, Prometheus, Sentry, or Kibana</li>
+	<li>Experience with Kubernetes</li>
+	<li>Experience with GitLab or other CI/CD tools</li>
+	<li>Willingness to participate in an on-call rotation with 10+ engineers</li>
+</ul>
+<p><strong>Bonus Points:</strong><strong><br></strong></p>
+<ul>
+	<li>Experience working with ERP systems such as Oracle or NetSuite</li>
+	<li>Experience working in an Agile Scrum environment</li>
+	<li>Familiarity with tools like Jira and Confluence</li>
+	<li>Familiarity with integration patterns such as pub/sub, CDM (Common Data Model), and batch processing</li>
+	<li>Experience working with PostgreSQL&nbsp;</li>
+	<li>Experience with Cloudflare Developer’s Platform</li>
 </ul>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
-<ul>
-	<li><span data-sheets-root="1">For New York City based hires: estimated annual salary of $125,000 - $172,000</span></li>
-</ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p><strong>Benefits</strong></p>
