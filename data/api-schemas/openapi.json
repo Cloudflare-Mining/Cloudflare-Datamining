@@ -341153,12 +341153,16 @@
 														"additionalProperties": false,
 														"properties": {
 															"html": {
-																"description": "HTML content of the crawled URL. Null if unreadable.",
+																"description": "HTML content of the crawled URL. Null if unreadable or too large to inline.",
 																"type": "string",
 																"nullable": true
 															},
+															"id": {
+																"description": "Record ID within the crawl job.",
+																"type": "integer"
+															},
 															"json": {
-																"description": "JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable.",
+																"description": "JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.",
 																"anyOf": [
 																	{
 																		"additionalProperties": {
@@ -341181,7 +341185,7 @@
 																]
 															},
 															"markdown": {
-																"description": "Markdown of the content of the crawled URL. Null if unreadable.",
+																"description": "Markdown of the content of the crawled URL. Null if unreadable or too large to inline.",
 																"type": "string",
 																"nullable": true
 															},
@@ -341268,6 +341272,7 @@
 															}
 														},
 														"required": [
+															"id",
 															"url",
 															"status"
 														],
@@ -341494,6 +341499,290 @@
 				"x-fern-sdk-method-name": "get",
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "browser-run.crawl",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"browser-rendering.read",
+					"browser-rendering.write",
+					"ai-search.index",
+					"rag.run"
+				]
+			}
+		},
+		"/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}": {
+			"get": {
+				"operationId": "brapi-get_CrawlRecordAsset",
+				"summary": "Get crawl record asset.",
+				"description": "Streams the raw stored output for a single format of a crawl record.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Account ID.",
+						"required": true,
+						"schema": {
+							"description": "Account ID.",
+							"type": "string"
+						}
+					},
+					{
+						"name": "job_id",
+						"in": "path",
+						"description": "Crawl job ID.",
+						"required": true,
+						"schema": {
+							"description": "Crawl job ID.",
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					{
+						"name": "record_id",
+						"in": "path",
+						"description": "Crawl record ID.",
+						"required": true,
+						"schema": {
+							"description": "Crawl record ID.",
+							"type": "integer",
+							"exclusiveMinimum": true,
+							"minimum": 0
+						}
+					},
+					{
+						"name": "format",
+						"in": "path",
+						"description": "Crawl output format to download.",
+						"required": true,
+						"schema": {
+							"description": "Crawl output format to download.",
+							"type": "string",
+							"enum": [
+								"html",
+								"markdown",
+								"json"
+							]
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Streams the stored asset as UTF-8 text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"description": "JSON content.",
+									"type": "string"
+								}
+							},
+							"text/html": {
+								"schema": {
+									"description": "HTML content.",
+									"type": "string"
+								}
+							},
+							"text/markdown": {
+								"schema": {
+									"description": "Markdown content.",
+									"type": "string"
+								}
+							},
+							"text/plain": {
+								"schema": {
+									"description": "Raw text when JSON extraction failed.",
+									"type": "string"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "The request contains invalid parameters.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Crawl job or record asset not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Crawl record asset temporarily unavailable, please retry.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error code.",
+														"type": "number"
+													},
+													"message": {
+														"description": "Error message.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"message",
+													"code"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"description": "Response status.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"success"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": [],
+						"api_token": []
+					}
+				],
+				"tags": [
+					"brapi"
+				],
+				"x-api-token-group": [
+					"AI Search Index Engine",
+					"Auto Rag Write Run Engine",
+					"Browser Run Write",
+					"Browser Run Read"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"com.cloudflare.api.account.brapi.read"
+					],
+					"type": "string"
+				},
+				"x-cfPlanAvailability": {
+					"business": true,
+					"enterprise": true,
+					"free": true,
+					"pro": true
+				},
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "browser-run.crawl.records",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "browser-run.crawl.records",
 				"x-forge-method-name": "get",
 				"x-forge-oauth-scopes": [
 					"browser-rendering.read",
