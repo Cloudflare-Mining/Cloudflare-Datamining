@@ -243747,13 +243747,15 @@
 														"type": "integer",
 														"minimum": 0,
 														"nullable": true,
-														"x-auditable": true
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "optional"
 													},
 													"rate_limiting_limit": {
 														"type": "integer",
 														"minimum": 0,
 														"nullable": true,
-														"x-auditable": true
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "optional"
 													},
 													"rate_limiting_technique": {
 														"type": "string",
@@ -244578,13 +244580,15 @@
 										"type": "integer",
 										"minimum": 0,
 										"nullable": true,
-										"x-auditable": true
+										"x-auditable": true,
+										"x-stainless-terraform-configurability": "optional"
 									},
 									"rate_limiting_limit": {
 										"type": "integer",
 										"minimum": 0,
 										"nullable": true,
-										"x-auditable": true
+										"x-auditable": true,
+										"x-stainless-terraform-configurability": "optional"
 									},
 									"rate_limiting_technique": {
 										"type": "string",
@@ -245324,13 +245328,15 @@
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_limit": {
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_technique": {
 													"type": "string",
@@ -265712,13 +265718,15 @@
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_limit": {
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_technique": {
 													"type": "string",
@@ -266636,13 +266644,15 @@
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_limit": {
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_technique": {
 													"type": "string",
@@ -267511,13 +267521,15 @@
 										"type": "integer",
 										"minimum": 0,
 										"nullable": true,
-										"x-auditable": true
+										"x-auditable": true,
+										"x-stainless-terraform-configurability": "optional"
 									},
 									"rate_limiting_limit": {
 										"type": "integer",
 										"minimum": 0,
 										"nullable": true,
-										"x-auditable": true
+										"x-auditable": true,
+										"x-stainless-terraform-configurability": "optional"
 									},
 									"rate_limiting_technique": {
 										"type": "string",
@@ -268245,13 +268257,15 @@
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_limit": {
 													"type": "integer",
 													"minimum": 0,
 													"nullable": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "optional"
 												},
 												"rate_limiting_technique": {
 													"type": "string",
@@ -798428,14 +798442,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-topics"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
 								}
 							}
 						}
@@ -798506,14 +798513,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-topics"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
 								}
 							}
 						}
@@ -798575,14 +798575,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-settings"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
 								}
 							}
 						}
@@ -798653,14 +798646,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-settings"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
 								}
 							}
 						}
@@ -799186,14 +799172,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/api-shield_schema_response_discovery"
-										},
-										{
-											"$ref": "#/components/schemas/api-shield_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/api-shield_api-response-common-failure"
 								}
 							}
 						}
@@ -806888,14 +806867,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
 								}
 							}
 						}
@@ -806982,14 +806954,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
 								}
 							}
 						}
@@ -807060,14 +807025,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
 								}
 							}
 						}
@@ -807156,14 +807114,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
 								}
 							}
 						}
@@ -825353,14 +825304,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-status"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}
@@ -825435,14 +825379,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-status"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}
@@ -825506,14 +825443,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-detection-collection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}
@@ -825588,14 +825518,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-detection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}
@@ -825736,14 +825659,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-detection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}
@@ -825826,14 +825742,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/wad-public_response-custom-detection"
-										},
-										{
-											"$ref": "#/components/schemas/wad-public_api-response-common-failure"
-										}
-									]
+									"$ref": "#/components/schemas/wad-public_api-response-common-failure"
 								}
 							}
 						}

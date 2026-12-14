@@ -516,13 +516,15 @@
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_limit": {
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_technique": {
 											"type": "string",
@@ -1453,13 +1455,15 @@
 												"type": "integer",
 												"minimum": 0,
 												"nullable": true,
-												"x-auditable": true
+												"x-auditable": true,
+												"x-stainless-terraform-configurability": "optional"
 											},
 											"rate_limiting_limit": {
 												"type": "integer",
 												"minimum": 0,
 												"nullable": true,
-												"x-auditable": true
+												"x-auditable": true,
+												"x-stainless-terraform-configurability": "optional"
 											},
 											"rate_limiting_technique": {
 												"type": "string",
@@ -2489,13 +2493,15 @@
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_limit": {
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_technique": {
 											"type": "string",
@@ -3357,13 +3363,15 @@
 								"type": "integer",
 								"minimum": 0,
 								"nullable": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "optional"
 							},
 							"rate_limiting_limit": {
 								"type": "integer",
 								"minimum": 0,
 								"nullable": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "optional"
 							},
 							"rate_limiting_technique": {
 								"type": "string",
@@ -4103,13 +4111,15 @@
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_limit": {
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_technique": {
 											"type": "string",
@@ -4935,13 +4945,15 @@
 								"type": "integer",
 								"minimum": 0,
 								"nullable": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "optional"
 							},
 							"rate_limiting_limit": {
 								"type": "integer",
 								"minimum": 0,
 								"nullable": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "optional"
 							},
 							"rate_limiting_technique": {
 								"type": "string",
@@ -5669,13 +5681,15 @@
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_limit": {
 											"type": "integer",
 											"minimum": 0,
 											"nullable": true,
-											"x-auditable": true
+											"x-auditable": true,
+											"x-stainless-terraform-configurability": "optional"
 										},
 										"rate_limiting_technique": {
 											"type": "string",
