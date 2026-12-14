@@ -2,7 +2,7 @@
 	"name": "@cloudflare/workerd-windows-64",
 	"dist-tags": {
 		"beta": "0.20250124.2",
-		"latest": "1.20261210.1"
+		"latest": "1.20261211.1"
 	},
 	"versions": {
 		"0.20230404.0": {
@@ -14342,8 +14342,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQC4qPRirPgAMUvUExNljcfKl4xaFY3ucsQK8DiGiqtrhgIgNNKB4xMiqsuBZb+/95laEaoCnWPVemqQ1Q2ft7I6Jmo="
+						"sig": "MEUCIQC4qPRirPgAMUvUExNljcfKl4xaFY3ucsQK8DiGiqtrhgIgNNKB4xMiqsuBZb+/95laEaoCnWPVemqQ1Q2ft7I6Jmo=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -14353,6 +14353,36 @@
 					}
 				},
 				"unpackedSize": 109337715
+			},
+			"engines": {
+				"node": ">=16"
+			}
+		},
+		"1.20261211.1": {
+			"name": "@cloudflare/workerd-windows-64",
+			"version": "1.20261211.1",
+			"dist": {
+				"shasum": "f9c4c6fa6dc010ddd2f301a224b4daef77c8ba20",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workerd-windows-64/-/workerd-windows-64-1.20261211.1.tgz",
+				"fileCount": 3,
+				"integrity": "sha512-fudEUQ0WzKRhu7ngR/jWbSUZXFSOpxyFr5UYuR7Y7vvuV3r334EOhmoU6VBcVSufmZH7zSFIs0pNYQ6jHhMhWg==",
+				"signatures": [
+					{
+						"sig": "MEUCIBnA9JBmm7dGP9bnYTVgMf5fuYcuXKt2Os3YEsuLC6TAAiEA3B+g8coAGJYcANieUydBtQM1EGBLFMIzeLTlP4k+JL4=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCzZYIoVTTlsi4u4d4t8j/FoEgnaNCH54ob9q2lM/1ofAIhALGl8mqmIM9cjKwRHCPphIIoCpDT+EyveBIXqpAif/07"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkerd-windows-64@1.20261211.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 110223475
 			},
 			"engines": {
 				"node": ">=16"

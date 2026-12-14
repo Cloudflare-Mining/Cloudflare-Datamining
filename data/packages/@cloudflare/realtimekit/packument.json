@@ -2,8 +2,8 @@
 	"name": "@cloudflare/realtimekit",
 	"dist-tags": {
 		"agent": "1.1.7-agent.1",
-		"staging": "2.2.1-staging.1",
-		"latest": "2.2.0"
+		"latest": "2.2.0",
+		"staging": "2.2.1-staging.2"
 	},
 	"versions": {
 		"0.0.0": {
@@ -9087,11 +9087,50 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDBbeBkYf88tR0lraELU/Q5pJ9z5uD9gAHgcTzb5rSfDwIhAPfbuNdPZcX7JH1hTnCBdt5oKtd5iqlWPXNPxVOd8oHg"
+						"sig": "MEYCIQDBbeBkYf88tR0lraELU/Q5pJ9z5uD9gAHgcTzb5rSfDwIhAPfbuNdPZcX7JH1hTnCBdt5oKtd5iqlWPXNPxVOd8oHg",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 5196640
+			}
+		},
+		"2.2.1-staging.2": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.1-staging.2",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "2.15.1",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-proto-entities": "2.116.0"
+			},
+			"dist": {
+				"shasum": "d7961a9d5340c27559551b9f81e19ef8837c7fa4",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.1-staging.2.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-bHy7KhjipdvO2gcHkpkUArlrDspa769a05USFDwye+S2d3bX2R2+AMzHQh2F6TYh2yUcqZcffof6DiOlhhSL/Q==",
+				"signatures": [
+					{
+						"sig": "MEYCIQC7NBbta/zawbdwmXAZHE1KVzEnH/PuR6T1a2Rk3/enJwIhAPdhV7JlJiZAQ+GTxVwZyPcuTtHq/jiKlppq18DOJcDB",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDdhFFm79aO94kQkTFKhzuST9sr0ilEA7Gsi+f5v2mgnAIhALVzGrgdVC3L8toNgntoZ9wQ+J2WlAwSLJFP3pESuHZX"
+					}
+				],
+				"unpackedSize": 4839157
 			}
 		}
 	}

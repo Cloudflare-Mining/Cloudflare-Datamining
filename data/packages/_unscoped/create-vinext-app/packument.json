@@ -2,7 +2,7 @@
 	"name": "create-vinext-app",
 	"dist-tags": {
 		"beta": "1.0.0-beta.0",
-		"latest": "1.1.0"
+		"latest": "1.4.9"
 	},
 	"versions": {
 		"0.0.1": {
@@ -273,8 +273,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIBcTuGTwawSXlX2h9rV3cAkLmKYmerzgFnd26dir/XjxAiEAiJOQ109+8umZ0KHsp6ikuv1/lSLmGC0JfvuH1bAKnxk="
+						"sig": "MEUCIBcTuGTwawSXlX2h9rV3cAkLmKYmerzgFnd26dir/XjxAiEAiJOQ109+8umZ0KHsp6ikuv1/lSLmGC0JfvuH1bAKnxk=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -284,6 +284,46 @@
 					}
 				},
 				"unpackedSize": 362553
+			},
+			"engines": {
+				"node": ">=22"
+			}
+		},
+		"1.4.9": {
+			"name": "create-vinext-app",
+			"version": "1.4.9",
+			"devDependencies": {
+				"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+				"vite-plus": "1.10.0",
+				"@types/node": "^25.9.2",
+				"am-i-vibing": "^0.5.0",
+				"magic-string": "^0.30.21"
+			},
+			"bin": {
+				"create-vinext-app": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "e8ef49112cfd23955191f25aa99e7774790c148d",
+				"tarball": "https://registry.npmjs.org/create-vinext-app/-/create-vinext-app-1.4.9.tgz",
+				"fileCount": 44,
+				"integrity": "sha512-M1vv4SxgJhd6otk1KdyisiKrB8KAXnUOI6jL6ep4HF66CHQxn9T9l3R5pzfQHLGX1pWCT6HEPF4nSk3e/s5qbA==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDpeJ8pef8em1knfZwNpATCtg+eXGf8g+5crfC9OnUDOQIhAON+O07uxND7er5WhvQoV2hiLTvscrOWPuYmq11AoEBK",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDVST3OoAPpB1VZRr2j2dJZNpkcMm7gNCVX+4fIQUxS2wIgdWu1YtrbWSsL5kevFRu/hBfgfDvhyIfPT/I4hfVFhfs="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/create-vinext-app@1.4.9",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 414207
 			},
 			"engines": {
 				"node": ">=22"
