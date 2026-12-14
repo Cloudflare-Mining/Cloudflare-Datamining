@@ -322,7 +322,6 @@ export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   FixedLengthStream: typeof FixedLengthStream;
   IdentityTransformStream: typeof IdentityTransformStream;
   HTMLRewriter: typeof HTMLRewriter;
-  Datagram: typeof Datagram;
   Performance: typeof Performance;
   PerformanceEntry: typeof PerformanceEntry;
   PerformanceMark: typeof PerformanceMark;
@@ -3494,10 +3493,6 @@ export interface TlsOptions {
 export interface SocketInfo {
   remoteAddress?: string;
   localAddress?: string;
-}
-export declare class Datagram {
-  constructor(data: Uint8Array);
-  get data(): Uint8Array;
 }
 export interface ExecOutput {
   readonly stdout: ArrayBuffer;
@@ -15493,16 +15488,19 @@ export interface AwsCredentialBindingResponse {
 /**
  * A `federated_credentials` binding with `provider: "gcp"`. It sends requests
  * to Google APIs with a Google access token: the federated token, a service
- * account's, or a Workspace user's through domain-wide delegation. The Worker
- * never holds the token or the OIDC token it was exchanged for.
+ * account's, or a Workspace user's through domain-wide delegation. With
+ * `target_url`, it instead sends requests to that private Cloud Run service
+ * with the service account's ID token for it. The Worker never holds the
+ * token or the OIDC token it was exchanged for.
  *
  * A binding error, such as `gcp_host_not_allowed`, is thrown as an `Error`
  * whose message starts with the code.
  */
 export interface GcpCredentialBinding {
   /**
-   * Sends the request to Google with the binding's access token, and returns
-   * Google's response. Only HTTPS requests to `*.googleapis.com` are sent.
+   * Sends the request with the binding's token and returns the response
+   * unchanged. Only HTTPS requests to `*.googleapis.com` are sent, or, with
+   * `target_url`, only requests to that Cloud Run service URL.
    */
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
