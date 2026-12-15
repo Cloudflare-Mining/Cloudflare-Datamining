@@ -2001,6 +2001,14 @@
 														"description": "English question; only `{targets}` and `{regions}` are substituted.",
 														"type": "string"
 													},
+													"recommended_event_source": {
+														"description": "The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.",
+														"type": "string",
+														"enum": [
+															"operational",
+															"analytics"
+														]
+													},
 													"recommended_sectors": {
 														"type": "array",
 														"items": {
@@ -2119,6 +2127,7 @@
 													"motivations",
 													"profile_context",
 													"event_rules",
+													"recommended_event_source",
 													"recommended_sectors",
 													"coverage_notes"
 												]

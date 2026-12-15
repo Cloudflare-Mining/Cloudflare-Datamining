@@ -10136,6 +10136,9 @@
 					"allow_email_alias": {
 						"$ref": "#/components/schemas/access_allow_email_alias"
 					},
+					"capabilities": {
+						"$ref": "#/components/schemas/access_ssh_capabilities"
+					},
 					"usernames": {
 						"$ref": "#/components/schemas/access_usernames"
 					}
@@ -19127,6 +19130,41 @@
 				"example": true,
 				"x-auditable": true
 			},
+			"access_ssh_capabilities": {
+				"description": "Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.",
+				"type": "object",
+				"properties": {
+					"exec": {
+						"description": "Allows remote command execution, including rsync and legacy scp.",
+						"type": "boolean",
+						"x-auditable": true
+					},
+					"local_port_forwarding": {
+						"description": "Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings.",
+						"type": "boolean",
+						"x-auditable": true
+					},
+					"sftp": {
+						"description": "Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`.",
+						"type": "boolean",
+						"x-auditable": true
+					},
+					"shell": {
+						"description": "Allows an interactive shell.",
+						"type": "boolean",
+						"x-auditable": true
+					}
+				},
+				"example": {
+					"exec": true,
+					"local_port_forwarding": false,
+					"sftp": false,
+					"shell": true
+				},
+				"additionalProperties": false,
+				"nullable": true,
+				"title": "SSH Capabilities"
+			},
 			"access_ssh_props": {
 				"allOf": [
 					{
@@ -25358,43 +25396,6 @@
 				],
 				"x-stainless-collection-type": "set"
 			},
-			"alexandria_application_tags": {
-				"description": "Tags as key-value pairs. An empty value makes a key-only tag.",
-				"type": "object",
-				"example": {
-					"env": "prod",
-					"vc": ""
-				},
-				"additionalProperties": {
-					"type": "string"
-				}
-			},
-			"alexandria_application_tags_response": {
-				"allOf": [
-					{
-						"$ref": "#/components/schemas/alexandria_api-response-common"
-					},
-					{
-						"properties": {
-							"result": {
-								"type": "object",
-								"properties": {
-									"tags": {
-										"$ref": "#/components/schemas/alexandria_application_tags"
-									}
-								},
-								"required": [
-									"tags"
-								]
-							}
-						},
-						"required": [
-							"result"
-						],
-						"type": "object"
-					}
-				]
-			},
 			"alexandria_application_type": {
 				"description": "Returns the application type.",
 				"type": "string",
@@ -25750,18 +25751,6 @@
 					"uniqueItems": true
 				},
 				"example": []
-			},
-			"alexandria_set_application_tags_request": {
-				"type": "object",
-				"properties": {
-					"tags": {
-						"$ref": "#/components/schemas/alexandria_application_tags"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"tags"
-				]
 			},
 			"alexandria_update_application_request": {
 				"description": "Update the network matchers for the application. The service preserves omitted\nmatcher lists; send an empty array to clear a list. The resulting application must\ncontain at least one hostname or IP subnet. Support domains and port/protocol pairs\ndo not satisfy this requirement.\nA NUL character (U+0000) in any string value returns `400`.\n",
@@ -46541,6 +46530,14 @@
 						"description": "English question; only `{targets}` and `{regions}` are substituted.",
 						"type": "string"
 					},
+					"recommended_event_source": {
+						"description": "The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.",
+						"type": "string",
+						"enum": [
+							"operational",
+							"analytics"
+						]
+					},
 					"recommended_sectors": {
 						"type": "array",
 						"items": {
@@ -46659,6 +46656,7 @@
 					"motivations",
 					"profile_context",
 					"event_rules",
+					"recommended_event_source",
 					"recommended_sectors",
 					"coverage_notes"
 				]
@@ -68929,66 +68927,12 @@
 				],
 				"x-auditable": true
 			},
-			"domain-connect_PostData": {
-				"type": "object",
-				"properties": {
-					"domain": {
-						"type": "string"
-					},
-					"hash": {
-						"type": "string"
-					},
-					"sig": {
-						"type": "string"
-					}
-				}
-			},
 			"domain-connect_httpError": {
 				"type": "object",
 				"properties": {
 					"error": {
 						"type": "string",
 						"example": "Error message"
-					}
-				}
-			},
-			"domain-connect_httpStatus": {
-				"type": "object",
-				"properties": {
-					"status": {
-						"type": "string",
-						"example": "verified"
-					}
-				}
-			},
-			"domain-connect_neededByStratus": {
-				"type": "object",
-				"properties": {
-					"logo": {
-						"type": "string"
-					},
-					"template": {
-						"type": "object"
-					},
-					"template_spec": {
-						"$ref": "#/components/schemas/domain-connect_templateSpec"
-					}
-				}
-			},
-			"domain-connect_templateSpec": {
-				"type": "object",
-				"properties": {
-					"accountTags": {
-						"type": "array",
-						"items": {
-							"type": "string"
-						}
-					},
-					"proxied": {
-						"type": "boolean"
-					},
-					"status": {
-						"type": "integer"
 					}
 				}
 			},
@@ -78855,6 +78799,10 @@
 						},
 						"maxProperties": 32
 					},
+					"public": {
+						"description": "Whether the flag can be evaluated without credentials.",
+						"type": "boolean"
+					},
 					"rules": {
 						"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
 						"type": "array",
@@ -78894,12 +78842,43 @@
 					"default_variation",
 					"variations",
 					"rules",
-					"enabled"
+					"enabled",
+					"public"
 				]
 			},
 			"flagship_FlagDefinitions": {
 				"type": "object",
 				"properties": {
+					"eventStreams": {
+						"description": "Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.",
+						"type": "array",
+						"items": {
+							"properties": {
+								"inactivityDelaySec": {
+									"type": "integer",
+									"exclusiveMinimum": true,
+									"minimum": 0
+								},
+								"type": {
+									"type": "string",
+									"enum": [
+										"sse"
+									]
+								},
+								"url": {
+									"description": "Single-use, ticket-authenticated SSE URL.",
+									"type": "string",
+									"format": "uri"
+								}
+							},
+							"required": [
+								"type",
+								"url",
+								"inactivityDelaySec"
+							],
+							"type": "object"
+						}
+					},
 					"flags": {
 						"type": "object",
 						"additionalProperties": {
@@ -78938,6 +78917,13 @@
 									},
 									"maxProperties": 32
 								},
+								"public": {
+									"description": "Present only on flags that can be evaluated without credentials.",
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								},
 								"rules": {
 									"type": "array",
 									"items": {
@@ -78961,10 +78947,24 @@
 							],
 							"type": "object"
 						}
+					},
+					"metadata": {
+						"type": "object",
+						"properties": {
+							"version": {
+								"description": "Hash of the configuration used for this response.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{64}$"
+							}
+						},
+						"required": [
+							"version"
+						]
 					}
 				},
 				"required": [
-					"flags"
+					"flags",
+					"metadata"
 				]
 			},
 			"flagship_FlagsPage": {
@@ -79122,6 +79122,36 @@
 			"flagship_OfrepBulkEvaluationResponse": {
 				"type": "object",
 				"properties": {
+					"eventStreams": {
+						"description": "Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.",
+						"type": "array",
+						"items": {
+							"properties": {
+								"inactivityDelaySec": {
+									"type": "integer",
+									"exclusiveMinimum": true,
+									"minimum": 0
+								},
+								"type": {
+									"type": "string",
+									"enum": [
+										"sse"
+									]
+								},
+								"url": {
+									"description": "Single-use, ticket-authenticated SSE URL.",
+									"type": "string",
+									"format": "uri"
+								}
+							},
+							"required": [
+								"type",
+								"url",
+								"inactivityDelaySec"
+							],
+							"type": "object"
+						}
+					},
 					"flags": {
 						"description": "One entry per flag in the app. A flag with an invalid config is reported as a failure entry.",
 						"type": "array",
@@ -79135,10 +79165,24 @@
 								}
 							]
 						}
+					},
+					"metadata": {
+						"type": "object",
+						"properties": {
+							"version": {
+								"description": "Hash of the configuration used for this response.",
+								"type": "string",
+								"pattern": "^[0-9a-f]{64}$"
+							}
+						},
+						"required": [
+							"version"
+						]
 					}
 				},
 				"required": [
-					"flags"
+					"flags",
+					"metadata"
 				]
 			},
 			"flagship_OfrepEvaluationFailure": {
@@ -171093,6 +171137,23 @@
 					"dry"
 				]
 			},
+			"workers-observability_span_link": {
+				"type": "object",
+				"properties": {
+					"spanId": {
+						"description": "Span ID of the linked span.",
+						"type": "string"
+					},
+					"traceId": {
+						"description": "Trace ID of the linked span.",
+						"type": "string"
+					}
+				},
+				"required": [
+					"traceId",
+					"spanId"
+				]
+			},
 			"workers-observability_telemetry_event": {
 				"description": "A single telemetry event representing a log line, span, or metric data point emitted by a Worker.",
 				"type": "object",
@@ -171530,6 +171591,13 @@
 					"dataset": {
 						"description": "The dataset this event belongs to (e.g. cloudflare-workers).",
 						"type": "string"
+					},
+					"links": {
+						"description": "Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/workers-observability_span_link"
+						}
 					},
 					"source": {
 						"description": "Raw log payload. May be a string or a structured object depending on how the log was emitted.",
@@ -172597,7 +172665,8 @@
 											"description": "The base64-encoded module content.",
 											"type": "string",
 											"format": "byte",
-											"example": "ZXhwb3J0IGRlZmF1bHQgewogIGFzeW5jIGZldGNoKHJlcXVlc3QsIGVudiwgY3R4KSB7CiAgICByZXR1cm4gbmV3IFJlc3BvbnNlKCdIZWxsbyBXb3JsZCEnKQogIH0KfQ=="
+											"example": "ZXhwb3J0IGRlZmF1bHQgewogIGFzeW5jIGZldGNoKHJlcXVlc3QsIGVudiwgY3R4KSB7CiAgICByZXR1cm4gbmV3IFJlc3BvbnNlKCdIZWxsbyBXb3JsZCEnKQogIH0KfQ==",
+											"x-auditable": false
 										},
 										"content_type": {
 											"description": "The content type of the module.",
@@ -172925,7 +172994,8 @@
 									"description": "The base64-encoded module content.",
 									"type": "string",
 									"format": "byte",
-									"example": "ZXhwb3J0IGRlZmF1bHQgewogIGFzeW5jIGZldGNoKHJlcXVlc3QsIGVudiwgY3R4KSB7CiAgICByZXR1cm4gbmV3IFJlc3BvbnNlKCdIZWxsbyBXb3JsZCEnKQogIH0KfQ=="
+									"example": "ZXhwb3J0IGRlZmF1bHQgewogIGFzeW5jIGZldGNoKHJlcXVlc3QsIGVudiwgY3R4KSB7CiAgICByZXR1cm4gbmV3IFJlc3BvbnNlKCdIZWxsbyBXb3JsZCEnKQogIH0KfQ==",
+									"x-auditable": false
 								},
 								"content_type": {
 									"description": "The content type of the module.",
@@ -243708,7 +243778,7 @@
 														"items": {
 															"properties": {
 																"authorization": {
-																	"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+																	"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 																	"type": "string",
 																	"maxLength": 256
 																},
@@ -244541,7 +244611,7 @@
 										"items": {
 											"properties": {
 												"authorization": {
-													"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+													"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 													"type": "string",
 													"maxLength": 256
 												},
@@ -245289,7 +245359,7 @@
 													"items": {
 														"properties": {
 															"authorization": {
-																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 																"type": "string",
 																"maxLength": 256
 															},
@@ -265679,7 +265749,7 @@
 													"items": {
 														"properties": {
 															"authorization": {
-																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 																"type": "string",
 																"maxLength": 256
 															},
@@ -266605,7 +266675,7 @@
 													"items": {
 														"properties": {
 															"authorization": {
-																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 																"type": "string",
 																"maxLength": 256
 															},
@@ -267482,7 +267552,7 @@
 										"items": {
 											"properties": {
 												"authorization": {
-													"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+													"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 													"type": "string",
 													"maxLength": 256
 												},
@@ -268218,7 +268288,7 @@
 													"items": {
 														"properties": {
 															"authorization": {
-																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
+																"description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.",
 																"type": "string",
 																"maxLength": 256
 															},
@@ -270356,18 +270426,21 @@
 													"period_ms": {
 														"type": "integer",
 														"maximum": 3600000,
-														"minimum": 60000
+														"minimum": 60000,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"requests": {
 														"type": "integer",
-														"minimum": 1
+														"minimum": 1,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"technique": {
 														"type": "string",
 														"enum": [
 															"fixed",
 															"sliding"
-														]
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													}
 												},
 												"x-stainless-terraform-configurability": "computed_optional"
@@ -271197,18 +271270,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -272371,18 +272447,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -273376,18 +273455,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -274285,18 +274367,21 @@
 													"period_ms": {
 														"type": "integer",
 														"maximum": 3600000,
-														"minimum": 60000
+														"minimum": 60000,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"requests": {
 														"type": "integer",
-														"minimum": 1
+														"minimum": 1,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"technique": {
 														"type": "string",
 														"enum": [
 															"fixed",
 															"sliding"
-														]
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													}
 												},
 												"x-stainless-terraform-configurability": "computed_optional"
@@ -275137,18 +275222,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -284077,18 +284165,21 @@
 													"period_ms": {
 														"type": "integer",
 														"maximum": 3600000,
-														"minimum": 60000
+														"minimum": 60000,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"requests": {
 														"type": "integer",
-														"minimum": 1
+														"minimum": 1,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"technique": {
 														"type": "string",
 														"enum": [
 															"fixed",
 															"sliding"
-														]
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													}
 												},
 												"x-stainless-terraform-configurability": "computed_optional"
@@ -284918,18 +285009,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -286122,18 +286216,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -287147,18 +287244,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -288372,18 +288472,21 @@
 													"period_ms": {
 														"type": "integer",
 														"maximum": 3600000,
-														"minimum": 60000
+														"minimum": 60000,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"requests": {
 														"type": "integer",
-														"minimum": 1
+														"minimum": 1,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"technique": {
 														"type": "string",
 														"enum": [
 															"fixed",
 															"sliding"
-														]
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													}
 												},
 												"x-stainless-terraform-configurability": "computed_optional"
@@ -289224,18 +289327,21 @@
 																"period_ms": {
 																	"type": "integer",
 																	"maximum": 3600000,
-																	"minimum": 60000
+																	"minimum": 60000,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"requests": {
 																	"type": "integer",
-																	"minimum": 1
+																	"minimum": 1,
+																	"x-stainless-terraform-configurability": "computed_optional"
 																},
 																"technique": {
 																	"type": "string",
 																	"enum": [
 																		"fixed",
 																		"sliding"
-																	]
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
 																}
 															},
 															"x-stainless-terraform-configurability": "computed_optional"
@@ -315125,7 +315231,9 @@
 									"name": {
 										"type": "string",
 										"maxLength": 256,
-										"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+										"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+										"x-fern-property-name": "targetName",
+										"x-forge-property-name": "targetName"
 									},
 									"read_only": {
 										"type": "boolean"
@@ -318985,6 +319093,846 @@
 				}
 			]
 		},
+		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/refs": {
+			"get": {
+				"operationId": "artifacts_repos_refs_list",
+				"summary": "List repository refs",
+				"description": "Returns HEAD target metadata and a cursor-paginated list of repository refs (branches, tags, and other refs). `peeled_hash` is populated when an annotated tag peels to a commit within peel limits; omitting `peeled_hash` does not imply a tag is lightweight (tags targeting trees/blobs or exceeding peel limits omit it).",
+				"parameters": [
+					{
+						"name": "namespace",
+						"in": "path",
+						"description": "Artifacts namespace name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"maxLength": 63,
+							"minLength": 2,
+							"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+						}
+					},
+					{
+						"name": "name",
+						"in": "path",
+						"description": "Repository name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+						}
+					},
+					{
+						"name": "prefix",
+						"in": "query",
+						"description": "Optional ref prefix filter starting with `refs/` (up to 256 UTF-8 bytes), e.g. `refs/heads/` or `refs/tags/`.",
+						"schema": {
+							"type": "string",
+							"maxLength": 256,
+							"minLength": 5
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"description": "Maximum number of refs to return per page.",
+						"schema": {
+							"type": "integer",
+							"default": 100,
+							"maximum": 100,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque pagination cursor returned in `result_info.cursor` of the previous page.",
+						"schema": {
+							"type": "string",
+							"maxLength": 16384,
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Repository HEAD target and ref entries.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"properties": {
+												"head": {
+													"description": "Repository symbolic HEAD target and stored object hash.",
+													"type": "object",
+													"properties": {
+														"hash": {
+															"description": "Stored object SHA-1 without tag peeling, or null when the HEAD target does not exist.",
+															"type": "string",
+															"nullable": true,
+															"pattern": "^[0-9a-f]{40}$"
+														},
+														"target": {
+															"description": "Full symbolic HEAD target ref name, e.g. refs/heads/main.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"target",
+														"hash"
+													]
+												},
+												"refs": {
+													"description": "Page of repository refs in ascending UTF-8 code-point order.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"hash": {
+																"description": "40-character lowercase SHA-1 object hash stored by the ref.",
+																"type": "string",
+																"pattern": "^[0-9a-f]{40}$"
+															},
+															"kind": {
+																"description": "Coarse Git ref classification.",
+																"type": "string",
+																"enum": [
+																	"branch",
+																	"tag",
+																	"other"
+																]
+															},
+															"name": {
+																"description": "Full Git ref name, e.g. refs/heads/main or refs/tags/v1.0.0.",
+																"type": "string"
+															},
+															"peeled_hash": {
+																"description": "40-character lowercase SHA-1 of the target commit when an annotated tag peels to a commit within peel limits; omitted for lightweight tags, tags targeting non-commit objects (trees or blobs), or unpeelable tags.",
+																"type": "string",
+																"pattern": "^[0-9a-f]{40}$"
+															},
+															"short_name": {
+																"description": "Display ref name with refs/heads/ or refs/tags/ stripped; equals name otherwise.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"name",
+															"short_name",
+															"kind",
+															"hash"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"head",
+												"refs"
+											]
+										},
+										"result_info": {
+											"type": "object",
+											"properties": {
+												"count": {
+													"description": "Number of entries returned on this page.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"cursor": {
+													"description": "Opaque pagination cursor for the next page; omitted on the final page.",
+													"type": "string"
+												},
+												"per_page": {
+													"description": "Requested maximum number of entries per page.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"per_page",
+												"count"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad request.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Authentication required.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Insufficient permissions.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Resource not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Service unavailable.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Artifacts"
+				],
+				"x-api-token-group": [
+					"Artifacts Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "artifacts.namespaces.repos.refs",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "artifacts.namespaces.repos.refs",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"artifacts.read",
+					"artifacts.write",
+					"ai-search.index"
+				],
+				"x-stability": "beta"
+			},
+			"parameters": [
+				{
+					"name": "account_id",
+					"in": "path",
+					"description": "Cloudflare account ID.",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			]
+		},
 		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork": {
 			"parameters": [
 				{
@@ -321160,6 +322108,888 @@
 				}
 			]
 		},
+		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree": {
+			"get": {
+				"operationId": "artifacts_repos_tree_list",
+				"summary": "List a Git tree by ref and path",
+				"description": "Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).",
+				"parameters": [
+					{
+						"name": "namespace",
+						"in": "path",
+						"description": "Artifacts namespace name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"maxLength": 63,
+							"minLength": 2,
+							"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+						}
+					},
+					{
+						"name": "name",
+						"in": "path",
+						"description": "Repository name.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+						}
+					},
+					{
+						"name": "ref",
+						"in": "query",
+						"description": "Git ref, branch, tag, or commit hash. Defaults to HEAD.",
+						"schema": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					{
+						"name": "path",
+						"in": "query",
+						"description": "Optional directory path relative to the repository root.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "recursive",
+						"in": "query",
+						"description": "When true, recursively expands subdirectories up to max_depth.",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"true",
+								"false",
+								"1",
+								"0"
+							]
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"description": "Maximum number of entries returned per page (1–1000, default 1000).",
+						"schema": {
+							"type": "integer",
+							"default": 1000,
+							"maximum": 1000,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "max_depth",
+						"in": "query",
+						"description": "Maximum directory depth when recursive=true (1–64, default 64).",
+						"schema": {
+							"type": "integer",
+							"default": 64,
+							"maximum": 64,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque cursor from the previous page’s `result_info.cursor`. Repeat the original `ref`, `path`, `recursive`, and `max_depth` or the request returns 400. An omitted ref and `HEAD` are equivalent. Pagination stays on the original tree snapshot even if the branch moves.",
+						"schema": {
+							"type": "string",
+							"maxLength": 8192,
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Resolved tree listing.",
+						"headers": {
+							"cache-control": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"properties": {
+												"entries": {
+													"description": "Entries under the resolved tree for this page.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"hash": {
+																"type": "string",
+																"pattern": "^[0-9a-f]{40}$"
+															},
+															"mode": {
+																"type": "string"
+															},
+															"name": {
+																"type": "string"
+															},
+															"path": {
+																"description": "Path relative to the resolved directory (equals name at the top level).",
+																"type": "string"
+															},
+															"size": {
+																"description": "Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.",
+																"type": "integer",
+																"maximum": 9007199254740991,
+																"minimum": 0
+															},
+															"type": {
+																"type": "string",
+																"enum": [
+																	"tree",
+																	"blob",
+																	"symlink",
+																	"gitlink",
+																	"exec"
+																]
+															}
+														},
+														"required": [
+															"name",
+															"mode",
+															"hash",
+															"type",
+															"path"
+														],
+														"type": "object"
+													}
+												},
+												"incomplete": {
+													"description": "Present and true when this page hit a backfill cutoff, skipped a missing subtree, or omitted optional blob sizes (such as loose blobs or entries beyond the per-request size lookup cap). Because missing subtrees and loose-blob size omissions are persistent, callers should not retry automatically in a loop.",
+													"type": "boolean"
+												},
+												"path": {
+													"description": "Normalized directory path relative to the repository root (empty string for root).",
+													"type": "string"
+												},
+												"tree_hash": {
+													"description": "40-character lowercase SHA-1 hash of the resolved tree object.",
+													"type": "string",
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"truncated": {
+													"description": "True when more entries remain (see result_info.cursor) or recursive traversal stopped at max_depth.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"tree_hash",
+												"path",
+												"truncated",
+												"entries"
+											]
+										},
+										"result_info": {
+											"type": "object",
+											"properties": {
+												"count": {
+													"description": "Number of entries returned on this page.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												},
+												"cursor": {
+													"description": "Opaque pagination cursor for the next page; omitted on the final page.",
+													"type": "string"
+												},
+												"per_page": {
+													"description": "Requested maximum number of entries per page.",
+													"type": "integer",
+													"maximum": 9007199254740991,
+													"minimum": -9007199254740991
+												}
+											},
+											"required": [
+												"per_page",
+												"count"
+											]
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad request.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Authentication required.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Insufficient permissions.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Resource not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Service unavailable.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"minItems": 1
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": -9007199254740991
+													},
+													"documentation_url": {
+														"type": "string",
+														"format": "uri"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Artifacts"
+				],
+				"x-api-token-group": [
+					"Artifacts Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "artifacts.namespaces.repos.trees",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "artifacts.namespaces.repos.trees",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"artifacts.read",
+					"artifacts.write",
+					"ai-search.index"
+				],
+				"x-stability": "beta"
+			},
+			"parameters": [
+				{
+					"name": "account_id",
+					"in": "path",
+					"description": "Cloudflare account ID.",
+					"required": true,
+					"schema": {
+						"type": "string"
+					}
+				}
+			]
+		},
 		"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}": {
 			"get": {
 				"operationId": "artifacts_repos_tree_get",
@@ -321291,6 +323121,12 @@
 													},
 													"name": {
 														"type": "string"
+													},
+													"size": {
+														"description": "Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.",
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": 0
 													},
 													"type": {
 														"type": "string",
@@ -357636,8 +359472,8 @@
 		"/accounts/{account_id}/calls/apps": {
 			"get": {
 				"operationId": "calls-apps-list",
-				"summary": "List apps",
-				"description": "Lists all apps in the Cloudflare account",
+				"summary": "List apps (deprecated endpoint)",
+				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -357670,6 +359506,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -357685,11 +359522,11 @@
 					"Calls Write",
 					"Calls Read"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.sfu.apps.legacy",
 				"x-fern-sdk-method-name": "list",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.sfu.apps.legacy",
 				"x-forge-method-name": "list",
 				"x-forge-oauth-scopes": [
 					"calls.read",
@@ -357697,12 +359534,13 @@
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			},
 			"post": {
 				"operationId": "calls-apps-create-a-new-app",
-				"summary": "Create an SFU app",
-				"description": "Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks.",
+				"summary": "Create an SFU app (deprecated endpoint)",
+				"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -357745,6 +359583,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -357758,24 +359597,25 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.sfu.apps.legacy",
 				"x-fern-sdk-method-name": "create",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.sfu.apps.legacy",
 				"x-forge-method-name": "create",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			}
 		},
 		"/accounts/{account_id}/calls/apps/{app_id}": {
 			"delete": {
 				"operationId": "calls-apps-delete-app",
-				"summary": "Delete an SFU app",
-				"description": "Deletes a Realtime SFU app.",
+				"summary": "Delete an SFU app (deprecated endpoint)",
+				"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -357812,6 +359652,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -357825,23 +359666,24 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.sfu.apps.legacy",
 				"x-fern-sdk-method-name": "delete",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.sfu.apps.legacy",
 				"x-forge-method-name": "delete",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-forge-require-confirmation": "This operation permanently deletes the SFU app."
+				"x-forge-require-confirmation": "This operation permanently deletes the SFU app.",
+				"x-stainless-skip": true
 			},
 			"get": {
 				"operationId": "calls-apps-retrieve-app-details",
-				"summary": "Retrieve SFU app details",
-				"description": "Fetches details for a single Realtime SFU app.",
+				"summary": "Retrieve SFU app details (deprecated endpoint)",
+				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -357882,6 +359724,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -357897,11 +359740,11 @@
 					"Calls Write",
 					"Calls Read"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.sfu.apps.legacy",
 				"x-fern-sdk-method-name": "get",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.sfu.apps.legacy",
 				"x-forge-method-name": "get",
 				"x-forge-oauth-scopes": [
 					"calls.read",
@@ -357909,12 +359752,13 @@
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			},
 			"put": {
 				"operationId": "calls-apps-update-app-details",
-				"summary": "Update SFU app details",
-				"description": "Updates details for a single Realtime SFU app.",
+				"summary": "Update SFU app details (deprecated endpoint)",
+				"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -357965,6 +359809,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -357978,24 +359823,25 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.sfu.apps.legacy",
 				"x-fern-sdk-method-name": "update",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.sfu.apps.legacy",
 				"x-forge-method-name": "update",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			}
 		},
 		"/accounts/{account_id}/calls/turn_keys": {
 			"get": {
 				"operationId": "calls-turn-key-list",
-				"summary": "List TURN keys",
-				"description": "Lists all TURN keys in the Cloudflare account.",
+				"summary": "List TURN keys (deprecated endpoint)",
+				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -358028,6 +359874,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -358043,11 +359890,11 @@
 					"Calls Write",
 					"Calls Read"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.turn.keys.legacy",
 				"x-fern-sdk-method-name": "list",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.turn.keys.legacy",
 				"x-forge-method-name": "list",
 				"x-forge-oauth-scopes": [
 					"calls.read",
@@ -358055,12 +359902,13 @@
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			},
 			"post": {
 				"operationId": "calls-turn-key-create",
-				"summary": "Create a TURN key",
-				"description": "Creates a new Realtime TURN key.",
+				"summary": "Create a TURN key (deprecated endpoint)",
+				"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -358103,6 +359951,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -358116,24 +359965,25 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.turn.keys.legacy",
 				"x-fern-sdk-method-name": "create",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.turn.keys.legacy",
 				"x-forge-method-name": "create",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			}
 		},
 		"/accounts/{account_id}/calls/turn_keys/{key_id}": {
 			"delete": {
 				"operationId": "calls-delete-turn-key",
-				"summary": "Delete TURN key",
-				"description": "Deletes a Realtime TURN key.",
+				"summary": "Delete TURN key (deprecated endpoint)",
+				"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -358170,6 +360020,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -358183,23 +360034,24 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.turn.keys.legacy",
 				"x-fern-sdk-method-name": "delete",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.turn.keys.legacy",
 				"x-forge-method-name": "delete",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-forge-require-confirmation": "This operation permanently deletes the TURN key. Clients using it can no longer generate credentials."
+				"x-forge-require-confirmation": "This operation permanently deletes the TURN key. Clients using it can no longer generate credentials.",
+				"x-stainless-skip": true
 			},
 			"get": {
 				"operationId": "calls-retrieve-turn-key-details",
-				"summary": "Retrieve TURN key details",
-				"description": "Fetches details for a single TURN key.",
+				"summary": "Retrieve TURN key details (deprecated endpoint)",
+				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -358240,6 +360092,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -358255,11 +360108,11 @@
 					"Calls Write",
 					"Calls Read"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.turn.keys.legacy",
 				"x-fern-sdk-method-name": "get",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.turn.keys.legacy",
 				"x-forge-method-name": "get",
 				"x-forge-oauth-scopes": [
 					"calls.read",
@@ -358267,12 +360120,13 @@
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			},
 			"put": {
 				"operationId": "calls-update-turn-key",
-				"summary": "Update TURN key details",
-				"description": "Updates details for a single TURN key.",
+				"summary": "Update TURN key details (deprecated endpoint)",
+				"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -358323,6 +360177,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -358336,17 +360191,18 @@
 					"Realtime",
 					"Calls Write"
 				],
-				"x-fern-availability": "generally-available",
-				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "realtime.turn.keys.legacy",
 				"x-fern-sdk-method-name": "update",
-				"x-forge-availability": "generally-available",
-				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "realtime.turn.keys.legacy",
 				"x-forge-method-name": "update",
 				"x-forge-oauth-scopes": [
 					"calls.write",
 					"realtime.write",
 					"realtime.admin"
-				]
+				],
+				"x-stainless-skip": true
 			}
 		},
 		"/accounts/{account_id}/cfd_tunnel": {
@@ -366694,6 +368550,20 @@
 										"type": "string",
 										"example": "Domain Resolution"
 									},
+									"datasetAttributes": {
+										"description": "Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.",
+										"type": "object",
+										"example": {
+											"attack_steps": [
+												"discovery",
+												"mapping"
+											],
+											"user_agents": [
+												"Mozilla/5.0 (compatible; ExampleScanner/1.0)"
+											]
+										},
+										"additionalProperties": true
+									},
 									"datasetId": {
 										"type": "string",
 										"example": "durableObjectName"
@@ -367104,6 +368974,20 @@
 												"category": {
 													"type": "string",
 													"example": "Domain Resolution"
+												},
+												"datasetAttributes": {
+													"description": "Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.",
+													"type": "object",
+													"example": {
+														"attack_steps": [
+															"discovery",
+															"mapping"
+														],
+														"user_agents": [
+															"Mozilla/5.0 (compatible; ExampleScanner/1.0)"
+														]
+													},
+													"additionalProperties": true
 												},
 												"datasetId": {
 													"type": "string",
@@ -371591,6 +373475,7 @@
 										"type": "boolean"
 									},
 									"indicators": {
+										"description": "Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.",
 										"type": "array",
 										"items": {
 											"properties": {
@@ -476052,7 +477937,7 @@
 			"get": {
 				"operationId": "flagship_get_definitions",
 				"summary": "Get flag definitions",
-				"description": "Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.",
+				"description": "Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -476075,12 +477960,34 @@
 						}
 					},
 					{
+						"name": "flagConfigEtag",
+						"in": "query",
+						"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+						"schema": {
+							"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+							"type": "string",
+							"pattern": "^[0-9a-f]{64}$"
+						}
+					},
+					{
 						"name": "If-None-Match",
 						"in": "header",
 						"description": "Previously returned ETag, or `*`.",
 						"schema": {
 							"description": "Previously returned ETag, or `*`.",
 							"type": "string"
+						}
+					},
+					{
+						"name": "Flagship-Event-Stream",
+						"in": "header",
+						"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+						"schema": {
+							"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+							"type": "string",
+							"enum": [
+								"sse"
+							]
 						}
 					}
 				],
@@ -476110,6 +478017,31 @@
 								"description": "Strong entity tag for the current definitions payload.",
 								"schema": {
 									"type": "string"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid `flagConfigEtag`.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "string"
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"success",
+										"error"
+									]
 								}
 							}
 						}
@@ -476813,7 +478745,7 @@
 			"post": {
 				"operationId": "flagship_create_flag",
 				"summary": "Create flag",
-				"description": "Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.",
+				"description": "Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -476883,6 +478815,10 @@
 										},
 										"maxProperties": 32,
 										"nullable": true
+									},
+									"public": {
+										"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+										"type": "boolean"
 									},
 									"rules": {
 										"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -477453,7 +479389,7 @@
 			"patch": {
 				"operationId": "flagship_patch_flag",
 				"summary": "Partially update flag",
-				"description": "Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.",
+				"description": "Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -477526,6 +479462,10 @@
 										},
 										"maxProperties": 32,
 										"nullable": true
+									},
+									"public": {
+										"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+										"type": "boolean"
 									}
 								},
 								"additionalProperties": false
@@ -477766,6 +479706,10 @@
 										},
 										"maxProperties": 32,
 										"nullable": true
+									},
+									"public": {
+										"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+										"type": "boolean"
 									},
 									"rules": {
 										"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -478175,7 +480119,7 @@
 			"post": {
 				"operationId": "flagship_ofrep_evaluate_flags",
 				"summary": "Evaluate all flags (OFREP)",
-				"description": "Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.",
+				"description": "Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -478198,12 +480142,34 @@
 						}
 					},
 					{
+						"name": "flagConfigEtag",
+						"in": "query",
+						"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+						"schema": {
+							"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+							"type": "string",
+							"pattern": "^[0-9a-f]{64}$"
+						}
+					},
+					{
 						"name": "If-None-Match",
 						"in": "header",
 						"description": "Previously returned ETag, or `*`.",
 						"schema": {
 							"description": "Previously returned ETag, or `*`.",
 							"type": "string"
+						}
+					},
+					{
+						"name": "Flagship-Event-Stream",
+						"in": "header",
+						"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+						"schema": {
+							"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+							"type": "string",
+							"enum": [
+								"sse"
+							]
 						}
 					}
 				],
@@ -478248,7 +480214,7 @@
 						}
 					},
 					"400": {
-						"description": "Malformed JSON, non-object body, or invalid context.",
+						"description": "Malformed JSON, non-object body, invalid context, or invalid `flagConfigEtag`.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -478309,6 +480275,16 @@
 					},
 					"404": {
 						"description": "App not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/flagship_OfrepEvaluationFailure"
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "Request body exceeds 64 KiB.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -478501,6 +480477,16 @@
 					},
 					"404": {
 						"description": "Flag or app not found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/flagship_OfrepEvaluationFailure"
+								}
+							}
+						}
+					},
+					"413": {
+						"description": "Request body exceeds 64 KiB.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -541358,7 +543344,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"description": "The key (name) of the object to delete. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+							"description": "The key (name) of the object to delete. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 							"type": "string"
 						},
 						"allowReserved": true,
@@ -541452,7 +543438,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"description": "The key (name) of the object to retrieve. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+							"description": "The key (name) of the object to retrieve. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 							"type": "string"
 						},
 						"allowReserved": true,
@@ -541599,7 +543585,7 @@
 						"in": "path",
 						"required": true,
 						"schema": {
-							"description": "The key (name) to assign to the object. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+							"description": "The key (name) to assign to the object. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 							"type": "string"
 						},
 						"allowReserved": true,
@@ -548247,6 +550233,606 @@
 					"realtime.write",
 					"realtime.admin"
 				]
+			}
+		},
+		"/accounts/{account_id}/realtime/sfu_apps": {
+			"get": {
+				"operationId": "realtime-sfu-apps-list",
+				"summary": "List apps",
+				"description": "Lists all apps in the Cloudflare account",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List apps response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_app_response_collection"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List apps response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime SFU Apps"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-method-name": "list"
+			},
+			"post": {
+				"operationId": "realtime-sfu-apps-create",
+				"summary": "Create an SFU app",
+				"description": "Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/calls_app_editable_fields"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created a new app",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_app_response_single_with_secret"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Create app response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime SFU Apps"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-method-name": "create"
+			}
+		},
+		"/accounts/{account_id}/realtime/sfu_apps/{app_id}": {
+			"delete": {
+				"operationId": "realtime-sfu-apps-delete",
+				"summary": "Delete an SFU app",
+				"description": "Deletes a Realtime SFU app.",
+				"parameters": [
+					{
+						"name": "app_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Delete app response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_app_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Delete app response failure",
+						"content": {
+							"application/json": {}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime SFU Apps"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-method-name": "delete",
+				"x-forge-require-confirmation": "This operation permanently deletes the SFU app."
+			},
+			"get": {
+				"operationId": "realtime-sfu-apps-get",
+				"summary": "Retrieve SFU app details",
+				"description": "Fetches details for a single Realtime SFU app.",
+				"parameters": [
+					{
+						"name": "app_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieve app details response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_app_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Retrieve app details response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime SFU Apps"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-method-name": "get"
+			},
+			"put": {
+				"operationId": "realtime-sfu-apps-update",
+				"summary": "Update SFU app details",
+				"description": "Updates details for a single Realtime SFU app.",
+				"parameters": [
+					{
+						"name": "app_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/calls_app_editable_fields"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Edit app details response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_app_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Edit app details response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime SFU Apps"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.sfu.apps",
+				"x-fern-sdk-method-name": "update",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.sfu.apps",
+				"x-forge-method-name": "update"
+			}
+		},
+		"/accounts/{account_id}/realtime/turn_keys": {
+			"get": {
+				"operationId": "realtime-turn-keys-list",
+				"summary": "List TURN keys",
+				"description": "Lists all TURN keys in the Cloudflare account.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "List TURN keys response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_turn_key_collection"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "List TURN keys response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime TURN Keys"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-method-name": "list"
+			},
+			"post": {
+				"operationId": "realtime-turn-keys-create",
+				"summary": "Create a TURN key",
+				"description": "Creates a new Realtime TURN key.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/calls_turn_key_editable_fields"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created a new TURN key",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_turn_key_single_with_secret"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Create TURN key response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime TURN Keys"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-sdk-method-name": "create",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-method-name": "create"
+			}
+		},
+		"/accounts/{account_id}/realtime/turn_keys/{key_id}": {
+			"delete": {
+				"operationId": "realtime-turn-keys-delete",
+				"summary": "Delete TURN key",
+				"description": "Deletes a Realtime TURN key.",
+				"parameters": [
+					{
+						"name": "key_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Delete TURN key response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_turn_key_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Delete TURN key response failure",
+						"content": {
+							"application/json": {}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime TURN Keys"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-sdk-method-name": "delete",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-method-name": "delete",
+				"x-forge-require-confirmation": "This operation permanently deletes the TURN key. Clients using it can no longer generate credentials."
+			},
+			"get": {
+				"operationId": "realtime-turn-keys-get",
+				"summary": "Retrieve TURN key details",
+				"description": "Fetches details for a single TURN key.",
+				"parameters": [
+					{
+						"name": "key_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieve TURN key details response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_turn_key_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Retrieve TURN key details failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime TURN Keys"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-method-name": "get"
+			},
+			"put": {
+				"operationId": "realtime-turn-keys-update",
+				"summary": "Update TURN key details",
+				"description": "Updates details for a single TURN key.",
+				"parameters": [
+					{
+						"name": "key_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_identifier"
+						}
+					},
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/calls_account_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/calls_turn_key_editable_fields"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Update TURN key details response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_turn_key_response_single"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Update TURN key details response failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/calls_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Realtime TURN Keys"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "realtime.turn.keys",
+				"x-fern-sdk-method-name": "update",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "realtime.turn.keys",
+				"x-forge-method-name": "update"
 			}
 		},
 		"/accounts/{account_id}/receipts/{receipt_id}/pdf": {
@@ -555503,128 +558089,6 @@
 					"teams.read",
 					"teams.write"
 				]
-			}
-		},
-		"/accounts/{account_id}/resource-library/applications/{id}/tags": {
-			"put": {
-				"operationId": "setResourceLibraryApplicationTags",
-				"summary": "Set application tags",
-				"description": "Replace the account's tags on an application. The request holds the full tag set: keys that are left out are removed, and an empty `tags` object removes every tag. An empty value makes a key-only tag.\nAny application available to the account can be tagged, including global applications. Tags belong to the account, so other accounts do not see them.\nTagging an application needs the same permission as editing it. Tag-based rules match tags exactly, by key and value, and are case-sensitive.\nWhen two requests for the same application overlap, the one that finishes last decides the tags, and the other may fail.\n",
-				"parameters": [
-					{
-						"name": "account_id",
-						"in": "path",
-						"description": "Account ID.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						},
-						"example": "023e105f4ecef8ad9ca31a8372d0c353"
-					},
-					{
-						"name": "id",
-						"in": "path",
-						"description": "Application ID.",
-						"required": true,
-						"schema": {
-							"$ref": "#/components/schemas/alexandria_application_id"
-						}
-					}
-				],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/alexandria_set_application_tags_request"
-							}
-						}
-					}
-				},
-				"responses": {
-					"200": {
-						"description": "The application's tags after the change.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_application_tags_response"
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "The authenticated principal does not have access to the requested account, or cannot edit applications.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_api_response_common_failure"
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "The application is not available to the account.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_api_response_common_failure"
-								}
-							}
-						}
-					},
-					"422": {
-						"description": "The account has reached its limit of tagged resources.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_api_response_common_failure"
-								}
-							}
-						}
-					},
-					"502": {
-						"description": "The tag service was unavailable or did not confirm the write. The tags may or may not have changed: if the service applied the write but its answer was lost, the new tags are in place. Sending the request again replaces the full tag set, so it is safe, but it also replaces any change made in between.\n",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_api_response_common_failure"
-								}
-							}
-						}
-					},
-					"4XX": {
-						"description": "Set application tags response failure, such as an invalid key or value, or more tags than an application can hold.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/alexandria_api_response_common_failure"
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					},
-					{
-						"api_email": [],
-						"api_key": []
-					}
-				],
-				"tags": [
-					"Applications"
-				],
-				"x-api-token-group": [
-					"Zero Trust Write",
-					"Resource Library Write"
-				],
-				"x-fern-availability": "beta",
-				"x-fern-sdk-group-name": "accounts.applications.tags",
-				"x-fern-sdk-method-name": "update",
-				"x-forge-availability": "beta",
-				"x-forge-group-name": "accounts.applications.tags",
-				"x-forge-method-name": "update"
 			}
 		},
 		"/accounts/{account_id}/resource-library/applications/lookup": {
@@ -628749,6 +631213,62 @@
 															"rollingBack"
 														]
 													},
+													"trigger": {
+														"type": "object",
+														"properties": {
+															"event": {
+																"description": "Describes the event that created the instance, for an event trigger.",
+																"type": "object",
+																"properties": {
+																	"source": {
+																		"description": "Lists the fields of the event source that trigger filters match on, named as in trigger filters.",
+																		"type": "object",
+																		"example": {
+																			"namespace": "default",
+																			"repo_name": "my-repo"
+																		},
+																		"additionalProperties": {
+																			"anyOf": [
+																				{
+																					"maxLength": 1024,
+																					"type": "string"
+																				},
+																				{
+																					"type": "number"
+																				},
+																				{
+																					"type": "boolean"
+																				}
+																			]
+																		}
+																	},
+																	"type": {
+																		"description": "Specifies the type of the event that created the instance.",
+																		"type": "string",
+																		"example": "cf.artifacts.repo.pushed",
+																		"maxLength": 128
+																	}
+																},
+																"required": [
+																	"type",
+																	"source"
+																]
+															},
+															"source": {
+																"type": "string",
+																"enum": [
+																	"unknown",
+																	"api",
+																	"binding",
+																	"event",
+																	"cron"
+																]
+															}
+														},
+														"required": [
+															"source"
+														]
+													},
 													"trigger_source": {
 														"type": "string",
 														"enum": [
@@ -630132,6 +632652,44 @@
 												"trigger": {
 													"type": "object",
 													"properties": {
+														"event": {
+															"description": "Describes the event that created the instance, for an event trigger.",
+															"type": "object",
+															"properties": {
+																"source": {
+																	"description": "Lists the fields of the event source that trigger filters match on, named as in trigger filters.",
+																	"type": "object",
+																	"example": {
+																		"namespace": "default",
+																		"repo_name": "my-repo"
+																	},
+																	"additionalProperties": {
+																		"anyOf": [
+																			{
+																				"maxLength": 1024,
+																				"type": "string"
+																			},
+																			{
+																				"type": "number"
+																			},
+																			{
+																				"type": "boolean"
+																			}
+																		]
+																	}
+																},
+																"type": {
+																	"description": "Specifies the type of the event that created the instance.",
+																	"type": "string",
+																	"example": "cf.artifacts.repo.pushed",
+																	"maxLength": 128
+																}
+															},
+															"required": [
+																"type",
+																"source"
+															]
+														},
 														"source": {
 															"type": "string",
 															"enum": [
@@ -634874,12 +637432,65 @@
 																						"type": "string"
 																					},
 																					"options": {
-																						"description": "Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).",
+																						"description": "Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included.",
 																						"type": "object",
 																						"properties": {
 																							"allow_failure": {
 																								"type": "boolean",
 																								"nullable": true
+																							},
+																							"cache": {
+																								"description": "The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto (\"auto\").",
+																								"nullable": true,
+																								"oneOf": [
+																									{
+																										"properties": {
+																											"mode": {
+																												"type": "string",
+																												"enum": [
+																													"off"
+																												]
+																											}
+																										},
+																										"required": [
+																											"mode"
+																										],
+																										"type": "object"
+																									},
+																									{
+																										"properties": {
+																											"key": {
+																												"type": "string",
+																												"nullable": true
+																											},
+																											"mode": {
+																												"type": "string",
+																												"enum": [
+																													"manual"
+																												]
+																											}
+																										},
+																										"required": [
+																											"mode",
+																											"key"
+																										],
+																										"type": "object"
+																									},
+																									{
+																										"properties": {
+																											"mode": {
+																												"type": "string",
+																												"enum": [
+																													"auto"
+																												]
+																											}
+																										},
+																										"required": [
+																											"mode"
+																										],
+																										"type": "object"
+																									}
+																								]
 																							},
 																							"command": {
 																								"type": "string",
@@ -642605,6 +645216,145 @@
 				"x-forge-method-name": "get",
 				"x-forge-skip": true,
 				"x-stability": "beta"
+			}
+		},
+		"/dns/domainconnect/v2/{domain}/settings": {
+			"get": {
+				"operationId": "getDomainSettings",
+				"summary": "Provide settings if domain is served by Cloudflare",
+				"description": "Checks whether a domain is in Quicksilver and returns its settings.",
+				"parameters": [
+					{
+						"name": "domain",
+						"in": "path",
+						"description": "Domain name.",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Ok.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/domain-connect_httpError"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal Server Error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/domain-connect_httpError"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"api"
+				],
+				"x-api-token-group": [],
+				"x-fern-ignore": true,
+				"x-fern-sdk-group-name": "dns.domainconnect",
+				"x-fern-sdk-method-name": "get-domain-settings",
+				"x-forge-group-name": "dns.domainconnect",
+				"x-forge-method-name": "get-domain-settings",
+				"x-forge-skip": true
+			}
+		},
+		"/dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}": {
+			"get": {
+				"operationId": "getProviderTemplate",
+				"summary": "Serve a provider template",
+				"description": "Providers are the external parties that are configured to interact with Cloudflare.",
+				"parameters": [
+					{
+						"name": "provider",
+						"in": "path",
+						"description": "Provider name.",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "service",
+						"in": "path",
+						"description": "Service name.",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "dump",
+						"in": "query",
+						"description": "Dump raw template.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Ok.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"additionalProperties": true
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/domain-connect_httpError"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"api"
+				],
+				"x-api-token-group": [],
+				"x-fern-ignore": true,
+				"x-fern-sdk-group-name": "dns.domainconnect",
+				"x-fern-sdk-method-name": "get-provider-template",
+				"x-forge-group-name": "dns.domainconnect",
+				"x-forge-method-name": "get-provider-template",
+				"x-forge-skip": true
 			}
 		},
 		"/feedback/diagnosis": {
@@ -792204,297 +794954,6 @@
 				"x-forge-method-name": "verify"
 			}
 		},
-		"/v1/verify": {
-			"post": {
-				"operationId": "postVerify",
-				"summary": "Request domain connect validation",
-				"description": "Validates a Domain Connect signed request using DNS TXT public keys.",
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/domain-connect_PostData"
-							}
-						}
-					}
-				},
-				"responses": {
-					"200": {
-						"description": "Ok.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpStatus"
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "Bad Request."
-					},
-					"403": {
-						"description": "Forbidden."
-					},
-					"404": {
-						"description": "Not Found."
-					},
-					"417": {
-						"description": "Expectation Failed."
-					},
-					"502": {
-						"description": "Bad Gateway."
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					}
-				],
-				"tags": [
-					"api"
-				],
-				"x-api-token-group": [],
-				"x-fern-ignore": true,
-				"x-fern-sdk-group-name": "dns.domainconnect",
-				"x-fern-sdk-method-name": "post-verify",
-				"x-forge-group-name": "dns.domainconnect",
-				"x-forge-method-name": "post-verify",
-				"x-forge-skip": true
-			}
-		},
-		"/v2/{domain}/settings": {
-			"get": {
-				"operationId": "getDomainSettings",
-				"summary": "Provide settings if domain is served by Cloudflare",
-				"description": "Checks whether a domain is in Quicksilver and returns its settings.",
-				"parameters": [
-					{
-						"name": "domain",
-						"in": "path",
-						"description": "Domain name.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Ok.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"additionalProperties": true
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not Found.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					},
-					"500": {
-						"description": "Internal Server Error.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					}
-				],
-				"tags": [
-					"api"
-				],
-				"x-api-token-group": [],
-				"x-fern-ignore": true,
-				"x-fern-sdk-group-name": "dns.domainconnect",
-				"x-fern-sdk-method-name": "get-domain-settings",
-				"x-forge-group-name": "dns.domainconnect",
-				"x-forge-method-name": "get-domain-settings",
-				"x-forge-skip": true
-			}
-		},
-		"/v2/domainTemplates/providers/{provider}/services/{service}": {
-			"get": {
-				"operationId": "getProviderTemplate",
-				"summary": "Serve a provider template",
-				"description": "Providers are the external parties that are configured to interact with Cloudflare.",
-				"parameters": [
-					{
-						"name": "provider",
-						"in": "path",
-						"description": "Provider name.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					},
-					{
-						"name": "service",
-						"in": "path",
-						"description": "Service name.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					},
-					{
-						"name": "dump",
-						"in": "query",
-						"description": "Dump raw template.",
-						"schema": {
-							"type": "string"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Ok.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"additionalProperties": true
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not Found.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					}
-				],
-				"tags": [
-					"api"
-				],
-				"x-api-token-group": [],
-				"x-fern-ignore": true,
-				"x-fern-sdk-group-name": "dns.domainconnect",
-				"x-fern-sdk-method-name": "get-provider-template",
-				"x-forge-group-name": "dns.domainconnect",
-				"x-forge-method-name": "get-provider-template",
-				"x-forge-skip": true
-			}
-		},
-		"/v2/provconf/{provider}/{service}/{account}": {
-			"get": {
-				"operationId": "getProviderConfiguration",
-				"summary": "Serve a provider configuration",
-				"description": "Provides Stratus with extra information about domain connect provider(s).",
-				"parameters": [
-					{
-						"name": "provider",
-						"in": "path",
-						"description": "Provider ID.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					},
-					{
-						"name": "service",
-						"in": "path",
-						"description": "Service ID.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					},
-					{
-						"name": "account",
-						"in": "path",
-						"description": "Account ID.",
-						"required": true,
-						"schema": {
-							"type": "string"
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Ok.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_neededByStratus"
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "Bad Request.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "Forbidden.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not Found.",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/domain-connect_httpError"
-								}
-							}
-						}
-					}
-				},
-				"security": [
-					{
-						"api_token": []
-					}
-				],
-				"tags": [
-					"api"
-				],
-				"x-api-token-group": [],
-				"x-fern-ignore": true,
-				"x-fern-sdk-group-name": "dns.domainconnect",
-				"x-fern-sdk-method-name": "get-provider-configuration",
-				"x-forge-group-name": "dns.domainconnect",
-				"x-forge-method-name": "get-provider-configuration",
-				"x-forge-skip": true
-			}
-		},
 		"/versions/calendar": {
 			"get": {
 				"operationId": "api-versioning-release-calendar",
@@ -793202,11 +795661,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -793222,9 +795681,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",
@@ -809894,11 +812353,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -809914,9 +812373,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",
@@ -811395,7 +813854,7 @@
 			"get": {
 				"operationId": "dns-records-for-a-zone-list-dns-records",
 				"summary": "List DNS Records",
-				"description": "List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length.\n",
+				"description": "List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Repeat the same filters and sort settings on each continuation request. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length.\n",
 				"parameters": [
 					{
 						"name": "zone_id",
@@ -815915,11 +818374,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -815935,9 +818394,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",
@@ -822615,11 +825074,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -822635,9 +825094,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",
@@ -825100,11 +827559,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -825120,9 +827579,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",
@@ -836429,11 +838888,11 @@
 					"hostname-bindings.read",
 					"load-balancers.read",
 					"page-rules.read",
-					"registrar-sandbox-domains.read",
 					"zone-security-center-partner-assets.read",
 					"precursor.write",
 					"zaraz.edit",
 					"zone-access.revoke",
+					"registrar-sandbox-domains.read",
 					"zaraz.write",
 					"access-app.read",
 					"fraud-detection-pii.read",
@@ -836449,9 +838908,9 @@
 					"access-policy.read",
 					"analytics.read",
 					"logs.read",
-					"registrar-sandbox-domains.admin",
 					"teams-pii.read",
 					"dns.read",
+					"registrar-sandbox-domains.admin",
 					"zone-access.write",
 					"access.read",
 					"trust-and-safety.read",

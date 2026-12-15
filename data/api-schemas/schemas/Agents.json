@@ -2091,6 +2091,27 @@
 												"description": "The dataset this event belongs to (e.g. cloudflare-workers).",
 												"type": "string"
 											},
+											"links": {
+												"description": "Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail.",
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"spanId": {
+															"description": "Span ID of the linked span.",
+															"type": "string"
+														},
+														"traceId": {
+															"description": "Trace ID of the linked span.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"traceId",
+														"spanId"
+													]
+												}
+											},
 											"source": {
 												"description": "Raw log payload. May be a string or a structured object depending on how the log was emitted.",
 												"anyOf": [

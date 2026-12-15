@@ -479,7 +479,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"description": "The key (name) of the object to delete. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+					"description": "The key (name) of the object to delete. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 					"type": "string"
 				},
 				"allowReserved": true,
@@ -1056,7 +1056,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"description": "The key (name) of the object to retrieve. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+					"description": "The key (name) of the object to retrieve. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 					"type": "string"
 				},
 				"allowReserved": true,
@@ -1281,7 +1281,7 @@
 				"in": "path",
 				"required": true,
 				"schema": {
-					"description": "The key (name) to assign to the object. May contain slashes for path-like keys.\nSlashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded\n(i.e. `%2F`); other reserved characters should be percent-encoded as usual.\n",
+					"description": "The key (name) to assign to the object. May contain slashes for path-like keys.\nA slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the\nsame key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes\nencoded, because URL parsing resolves those segments, and a key that is exactly `.`\nor `..` can't be used on this route. Percent-encode other reserved characters,\nincluding `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.\n",
 					"type": "string"
 				},
 				"allowReserved": true,

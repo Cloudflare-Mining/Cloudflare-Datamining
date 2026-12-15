@@ -2,7 +2,7 @@
 	"GET /accounts/{account_id}/flagship/apps/{app_id}/definitions": {
 		"operationId": "flagship_get_definitions",
 		"summary": "Get flag definitions",
-		"description": "Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.",
+		"description": "Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -25,12 +25,34 @@
 				}
 			},
 			{
+				"name": "flagConfigEtag",
+				"in": "query",
+				"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+				"schema": {
+					"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+					"type": "string",
+					"pattern": "^[0-9a-f]{64}$"
+				}
+			},
+			{
 				"name": "If-None-Match",
 				"in": "header",
 				"description": "Previously returned ETag, or `*`.",
 				"schema": {
 					"description": "Previously returned ETag, or `*`.",
 					"type": "string"
+				}
+			},
+			{
+				"name": "Flagship-Event-Stream",
+				"in": "header",
+				"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+				"schema": {
+					"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+					"type": "string",
+					"enum": [
+						"sse"
+					]
 				}
 			}
 		],
@@ -50,6 +72,36 @@
 						"schema": {
 							"type": "object",
 							"properties": {
+								"eventStreams": {
+									"description": "Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.",
+									"type": "array",
+									"items": {
+										"properties": {
+											"inactivityDelaySec": {
+												"type": "integer",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											},
+											"type": {
+												"type": "string",
+												"enum": [
+													"sse"
+												]
+											},
+											"url": {
+												"description": "Single-use, ticket-authenticated SSE URL.",
+												"type": "string",
+												"format": "uri"
+											}
+										},
+										"required": [
+											"type",
+											"url",
+											"inactivityDelaySec"
+										],
+										"type": "object"
+									}
+								},
 								"flags": {
 									"type": "object",
 									"additionalProperties": {
@@ -87,6 +139,13 @@
 													]
 												},
 												"maxProperties": 32
+											},
+											"public": {
+												"description": "Present only on flags that can be evaluated without credentials.",
+												"type": "boolean",
+												"enum": [
+													true
+												]
 											},
 											"rules": {
 												"type": "array",
@@ -629,10 +688,24 @@
 										],
 										"type": "object"
 									}
+								},
+								"metadata": {
+									"type": "object",
+									"properties": {
+										"version": {
+											"description": "Hash of the configuration used for this response.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{64}$"
+										}
+									},
+									"required": [
+										"version"
+									]
 								}
 							},
 							"required": [
-								"flags"
+								"flags",
+								"metadata"
 							]
 						}
 					}
@@ -645,6 +718,31 @@
 						"description": "Strong entity tag for the current definitions payload.",
 						"schema": {
 							"type": "string"
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Invalid `flagConfigEtag`.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"error": {
+									"type": "string"
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"error"
+							]
 						}
 					}
 				}

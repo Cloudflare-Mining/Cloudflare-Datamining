@@ -1231,7 +1231,7 @@
 	"POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags": {
 		"operationId": "flagship_ofrep_evaluate_flags",
 		"summary": "Evaluate all flags (OFREP)",
-		"description": "Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.",
+		"description": "Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1254,12 +1254,34 @@
 				}
 			},
 			{
+				"name": "flagConfigEtag",
+				"in": "query",
+				"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+				"schema": {
+					"description": "Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.",
+					"type": "string",
+					"pattern": "^[0-9a-f]{64}$"
+				}
+			},
+			{
 				"name": "If-None-Match",
 				"in": "header",
 				"description": "Previously returned ETag, or `*`.",
 				"schema": {
 					"description": "Previously returned ETag, or `*`.",
 					"type": "string"
+				}
+			},
+			{
+				"name": "Flagship-Event-Stream",
+				"in": "header",
+				"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+				"schema": {
+					"description": "Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.",
+					"type": "string",
+					"enum": [
+						"sse"
+					]
 				}
 			}
 		],
@@ -1318,6 +1340,36 @@
 						"schema": {
 							"type": "object",
 							"properties": {
+								"eventStreams": {
+									"description": "Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.",
+									"type": "array",
+									"items": {
+										"properties": {
+											"inactivityDelaySec": {
+												"type": "integer",
+												"exclusiveMinimum": true,
+												"minimum": 0
+											},
+											"type": {
+												"type": "string",
+												"enum": [
+													"sse"
+												]
+											},
+											"url": {
+												"description": "Single-use, ticket-authenticated SSE URL.",
+												"type": "string",
+												"format": "uri"
+											}
+										},
+										"required": [
+											"type",
+											"url",
+											"inactivityDelaySec"
+										],
+										"type": "object"
+									}
+								},
 								"flags": {
 									"description": "One entry per flag in the app. A flag with an invalid config is reported as a failure entry.",
 									"type": "array",
@@ -1422,10 +1474,24 @@
 											}
 										]
 									}
+								},
+								"metadata": {
+									"type": "object",
+									"properties": {
+										"version": {
+											"description": "Hash of the configuration used for this response.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{64}$"
+										}
+									},
+									"required": [
+										"version"
+									]
 								}
 							},
 							"required": [
-								"flags"
+								"flags",
+								"metadata"
 							]
 						}
 					}
@@ -1443,7 +1509,7 @@
 				}
 			},
 			"400": {
-				"description": "Malformed JSON, non-object body, or invalid context.",
+				"description": "Malformed JSON, non-object body, invalid context, or invalid `flagConfigEtag`.",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -1530,6 +1596,42 @@
 			},
 			"404": {
 				"description": "App not found.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errorCode": {
+									"description": "OpenFeature error code for the failed evaluation.",
+									"type": "string",
+									"enum": [
+										"PROVIDER_NOT_READY",
+										"FLAG_NOT_FOUND",
+										"PARSE_ERROR",
+										"TYPE_MISMATCH",
+										"TARGETING_KEY_MISSING",
+										"INVALID_CONTEXT",
+										"GENERAL"
+									]
+								},
+								"errorDetails": {
+									"description": "Human-readable description of the failure.",
+									"type": "string"
+								},
+								"key": {
+									"description": "Key of the flag that failed. Omitted on request-level errors.",
+									"type": "string"
+								}
+							},
+							"required": [
+								"errorCode"
+							]
+						}
+					}
+				}
+			},
+			"413": {
+				"description": "Request body exceeds 64 KiB.",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -1918,6 +2020,42 @@
 			},
 			"404": {
 				"description": "Flag or app not found.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errorCode": {
+									"description": "OpenFeature error code for the failed evaluation.",
+									"type": "string",
+									"enum": [
+										"PROVIDER_NOT_READY",
+										"FLAG_NOT_FOUND",
+										"PARSE_ERROR",
+										"TYPE_MISMATCH",
+										"TARGETING_KEY_MISSING",
+										"INVALID_CONTEXT",
+										"GENERAL"
+									]
+								},
+								"errorDetails": {
+									"description": "Human-readable description of the failure.",
+									"type": "string"
+								},
+								"key": {
+									"description": "Key of the flag that failed. Omitted on request-level errors.",
+									"type": "string"
+								}
+							},
+							"required": [
+								"errorCode"
+							]
+						}
+					}
+				}
+			},
+			"413": {
+				"description": "Request body exceeds 64 KiB.",
 				"content": {
 					"application/json": {
 						"schema": {

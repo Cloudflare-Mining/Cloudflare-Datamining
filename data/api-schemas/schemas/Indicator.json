@@ -3255,6 +3255,7 @@
 								"type": "boolean"
 							},
 							"indicators": {
+								"description": "Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.",
 								"type": "array",
 								"items": {
 									"properties": {

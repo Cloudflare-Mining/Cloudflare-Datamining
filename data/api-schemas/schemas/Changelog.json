@@ -140,6 +140,10 @@
 																},
 																"maxProperties": 32
 															},
+															"public": {
+																"description": "Whether the flag can be evaluated without credentials.",
+																"type": "boolean"
+															},
 															"rules": {
 																"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
 																"type": "array",
@@ -703,7 +707,8 @@
 															"default_variation",
 															"variations",
 															"rules",
-															"enabled"
+															"enabled",
+															"public"
 														]
 													},
 													"event": {
@@ -767,6 +772,10 @@
 																	]
 																},
 																"maxProperties": 32
+															},
+															"public": {
+																"description": "Whether the flag can be evaluated without credentials.",
+																"type": "boolean"
 															},
 															"rules": {
 																"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -1331,7 +1340,8 @@
 															"default_variation",
 															"variations",
 															"rules",
-															"enabled"
+															"enabled",
+															"public"
 														]
 													},
 													"event": {
@@ -1395,6 +1405,10 @@
 																	]
 																},
 																"maxProperties": 32
+															},
+															"public": {
+																"description": "Whether the flag can be evaluated without credentials.",
+																"type": "boolean"
 															},
 															"rules": {
 																"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -1959,7 +1973,8 @@
 															"default_variation",
 															"variations",
 															"rules",
-															"enabled"
+															"enabled",
+															"public"
 														]
 													},
 													"diff": {

@@ -6600,6 +6600,20 @@
 								"type": "string",
 								"example": "Domain Resolution"
 							},
+							"datasetAttributes": {
+								"description": "Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.",
+								"type": "object",
+								"example": {
+									"attack_steps": [
+										"discovery",
+										"mapping"
+									],
+									"user_agents": [
+										"Mozilla/5.0 (compatible; ExampleScanner/1.0)"
+									]
+								},
+								"additionalProperties": true
+							},
 							"datasetId": {
 								"type": "string",
 								"example": "durableObjectName"
@@ -7008,6 +7022,20 @@
 										"category": {
 											"type": "string",
 											"example": "Domain Resolution"
+										},
+										"datasetAttributes": {
+											"description": "Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.",
+											"type": "object",
+											"example": {
+												"attack_steps": [
+													"discovery",
+													"mapping"
+												],
+												"user_agents": [
+													"Mozilla/5.0 (compatible; ExampleScanner/1.0)"
+												]
+											},
+											"additionalProperties": true
 										},
 										"datasetId": {
 											"type": "string",

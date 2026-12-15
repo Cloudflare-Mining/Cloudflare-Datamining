@@ -597,6 +597,10 @@
 												},
 												"maxProperties": 32
 											},
+											"public": {
+												"description": "Whether the flag can be evaluated without credentials.",
+												"type": "boolean"
+											},
 											"rules": {
 												"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
 												"type": "array",
@@ -1160,7 +1164,8 @@
 											"default_variation",
 											"variations",
 											"rules",
-											"enabled"
+											"enabled",
+											"public"
 										]
 									}
 								},
@@ -1687,6 +1692,10 @@
 												]
 											},
 											"maxProperties": 32
+										},
+										"public": {
+											"description": "Whether the flag can be evaluated without credentials.",
+											"type": "boolean"
 										},
 										"rules": {
 											"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -2251,7 +2260,8 @@
 										"default_variation",
 										"variations",
 										"rules",
-										"enabled"
+										"enabled",
+										"public"
 									]
 								},
 								"success": {
@@ -2646,7 +2656,7 @@
 	"PATCH /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}": {
 		"operationId": "flagship_patch_flag",
 		"summary": "Partially update flag",
-		"description": "Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.",
+		"description": "Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -2719,6 +2729,10 @@
 								},
 								"maxProperties": 32,
 								"nullable": true
+							},
+							"public": {
+								"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+								"type": "boolean"
 							}
 						},
 						"additionalProperties": false
@@ -2804,6 +2818,10 @@
 												]
 											},
 											"maxProperties": 32
+										},
+										"public": {
+											"description": "Whether the flag can be evaluated without credentials.",
+											"type": "boolean"
 										},
 										"rules": {
 											"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -3368,7 +3386,8 @@
 										"default_variation",
 										"variations",
 										"rules",
-										"enabled"
+										"enabled",
+										"public"
 									]
 								},
 								"success": {
@@ -3761,7 +3780,7 @@
 	"POST /accounts/{account_id}/flagship/apps/{app_id}/flags": {
 		"operationId": "flagship_create_flag",
 		"summary": "Create flag",
-		"description": "Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.",
+		"description": "Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -3831,6 +3850,10 @@
 								},
 								"maxProperties": 32,
 								"nullable": true
+							},
+							"public": {
+								"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+								"type": "boolean"
 							},
 							"rules": {
 								"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -4474,6 +4497,10 @@
 											},
 											"maxProperties": 32
 										},
+										"public": {
+											"description": "Whether the flag can be evaluated without credentials.",
+											"type": "boolean"
+										},
 										"rules": {
 											"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
 											"type": "array",
@@ -5037,7 +5064,8 @@
 										"default_variation",
 										"variations",
 										"rules",
-										"enabled"
+										"enabled",
+										"public"
 									]
 								},
 								"success": {
@@ -5510,6 +5538,10 @@
 								},
 								"maxProperties": 32,
 								"nullable": true
+							},
+							"public": {
+								"description": "When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).",
+								"type": "boolean"
 							},
 							"rules": {
 								"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
@@ -6153,6 +6185,10 @@
 											},
 											"maxProperties": 32
 										},
+										"public": {
+											"description": "Whether the flag can be evaluated without credentials.",
+											"type": "boolean"
+										},
 										"rules": {
 											"description": "Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.",
 											"type": "array",
@@ -6716,7 +6752,8 @@
 										"default_variation",
 										"variations",
 										"rules",
-										"enabled"
+										"enabled",
+										"public"
 									]
 								},
 								"success": {

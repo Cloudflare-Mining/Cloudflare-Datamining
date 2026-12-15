@@ -2388,6 +2388,62 @@
 													"rollingBack"
 												]
 											},
+											"trigger": {
+												"type": "object",
+												"properties": {
+													"event": {
+														"description": "Describes the event that created the instance, for an event trigger.",
+														"type": "object",
+														"properties": {
+															"source": {
+																"description": "Lists the fields of the event source that trigger filters match on, named as in trigger filters.",
+																"type": "object",
+																"example": {
+																	"namespace": "default",
+																	"repo_name": "my-repo"
+																},
+																"additionalProperties": {
+																	"anyOf": [
+																		{
+																			"maxLength": 1024,
+																			"type": "string"
+																		},
+																		{
+																			"type": "number"
+																		},
+																		{
+																			"type": "boolean"
+																		}
+																	]
+																}
+															},
+															"type": {
+																"description": "Specifies the type of the event that created the instance.",
+																"type": "string",
+																"example": "cf.artifacts.repo.pushed",
+																"maxLength": 128
+															}
+														},
+														"required": [
+															"type",
+															"source"
+														]
+													},
+													"source": {
+														"type": "string",
+														"enum": [
+															"unknown",
+															"api",
+															"binding",
+															"event",
+															"cron"
+														]
+													}
+												},
+												"required": [
+													"source"
+												]
+											},
 											"trigger_source": {
 												"type": "string",
 												"enum": [
@@ -3137,6 +3193,44 @@
 										"trigger": {
 											"type": "object",
 											"properties": {
+												"event": {
+													"description": "Describes the event that created the instance, for an event trigger.",
+													"type": "object",
+													"properties": {
+														"source": {
+															"description": "Lists the fields of the event source that trigger filters match on, named as in trigger filters.",
+															"type": "object",
+															"example": {
+																"namespace": "default",
+																"repo_name": "my-repo"
+															},
+															"additionalProperties": {
+																"anyOf": [
+																	{
+																		"maxLength": 1024,
+																		"type": "string"
+																	},
+																	{
+																		"type": "number"
+																	},
+																	{
+																		"type": "boolean"
+																	}
+																]
+															}
+														},
+														"type": {
+															"description": "Specifies the type of the event that created the instance.",
+															"type": "string",
+															"example": "cf.artifacts.repo.pushed",
+															"maxLength": 128
+														}
+													},
+													"required": [
+														"type",
+														"source"
+													]
+												},
 												"source": {
 													"type": "string",
 													"enum": [
@@ -5976,12 +6070,65 @@
 																				"type": "string"
 																			},
 																			"options": {
-																				"description": "Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).",
+																				"description": "Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included.",
 																				"type": "object",
 																				"properties": {
 																					"allow_failure": {
 																						"type": "boolean",
 																						"nullable": true
+																					},
+																					"cache": {
+																						"description": "The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto (\"auto\").",
+																						"nullable": true,
+																						"oneOf": [
+																							{
+																								"properties": {
+																									"mode": {
+																										"type": "string",
+																										"enum": [
+																											"off"
+																										]
+																									}
+																								},
+																								"required": [
+																									"mode"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"properties": {
+																									"key": {
+																										"type": "string",
+																										"nullable": true
+																									},
+																									"mode": {
+																										"type": "string",
+																										"enum": [
+																											"manual"
+																										]
+																									}
+																								},
+																								"required": [
+																									"mode",
+																									"key"
+																								],
+																								"type": "object"
+																							},
+																							{
+																								"properties": {
+																									"mode": {
+																										"type": "string",
+																										"enum": [
+																											"auto"
+																										]
+																									}
+																								},
+																								"required": [
+																									"mode"
+																								],
+																								"type": "object"
+																							}
+																						]
 																					},
 																					"command": {
 																						"type": "string",

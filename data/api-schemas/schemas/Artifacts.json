@@ -8186,6 +8186,833 @@
 		],
 		"x-stability": "beta"
 	},
+	"GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/refs": {
+		"operationId": "artifacts_repos_refs_list",
+		"summary": "List repository refs",
+		"description": "Returns HEAD target metadata and a cursor-paginated list of repository refs (branches, tags, and other refs). `peeled_hash` is populated when an annotated tag peels to a commit within peel limits; omitting `peeled_hash` does not imply a tag is lightweight (tags targeting trees/blobs or exceeding peel limits omit it).",
+		"parameters": [
+			{
+				"name": "namespace",
+				"in": "path",
+				"description": "Artifacts namespace name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 63,
+					"minLength": 2,
+					"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+				}
+			},
+			{
+				"name": "name",
+				"in": "path",
+				"description": "Repository name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+				}
+			},
+			{
+				"name": "prefix",
+				"in": "query",
+				"description": "Optional ref prefix filter starting with `refs/` (up to 256 UTF-8 bytes), e.g. `refs/heads/` or `refs/tags/`.",
+				"schema": {
+					"type": "string",
+					"maxLength": 256,
+					"minLength": 5
+				}
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"description": "Maximum number of refs to return per page.",
+				"schema": {
+					"type": "integer",
+					"default": 100,
+					"maximum": 100,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "Opaque pagination cursor returned in `result_info.cursor` of the previous page.",
+				"schema": {
+					"type": "string",
+					"maxLength": 16384,
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Repository HEAD target and ref entries.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"head": {
+											"description": "Repository symbolic HEAD target and stored object hash.",
+											"type": "object",
+											"properties": {
+												"hash": {
+													"description": "Stored object SHA-1 without tag peeling, or null when the HEAD target does not exist.",
+													"type": "string",
+													"nullable": true,
+													"pattern": "^[0-9a-f]{40}$"
+												},
+												"target": {
+													"description": "Full symbolic HEAD target ref name, e.g. refs/heads/main.",
+													"type": "string"
+												}
+											},
+											"required": [
+												"target",
+												"hash"
+											]
+										},
+										"refs": {
+											"description": "Page of repository refs in ascending UTF-8 code-point order.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"hash": {
+														"description": "40-character lowercase SHA-1 object hash stored by the ref.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{40}$"
+													},
+													"kind": {
+														"description": "Coarse Git ref classification.",
+														"type": "string",
+														"enum": [
+															"branch",
+															"tag",
+															"other"
+														]
+													},
+													"name": {
+														"description": "Full Git ref name, e.g. refs/heads/main or refs/tags/v1.0.0.",
+														"type": "string"
+													},
+													"peeled_hash": {
+														"description": "40-character lowercase SHA-1 of the target commit when an annotated tag peels to a commit within peel limits; omitted for lightweight tags, tags targeting non-commit objects (trees or blobs), or unpeelable tags.",
+														"type": "string",
+														"pattern": "^[0-9a-f]{40}$"
+													},
+													"short_name": {
+														"description": "Display ref name with refs/heads/ or refs/tags/ stripped; equals name otherwise.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"name",
+													"short_name",
+													"kind",
+													"hash"
+												],
+												"type": "object"
+											}
+										}
+									},
+									"required": [
+										"head",
+										"refs"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of entries returned on this page.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										},
+										"cursor": {
+											"description": "Opaque pagination cursor for the next page; omitted on the final page.",
+											"type": "string"
+										},
+										"per_page": {
+											"description": "Requested maximum number of entries per page.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										}
+									},
+									"required": [
+										"per_page",
+										"count"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Authentication required.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Insufficient permissions.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Resource not found.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal server error.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Service unavailable.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Artifacts"
+		],
+		"x-api-token-group": [
+			"Artifacts Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "artifacts.namespaces.repos.refs",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "artifacts.namespaces.repos.refs",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"artifacts.read",
+			"artifacts.write",
+			"ai-search.index"
+		],
+		"x-stability": "beta"
+	},
 	"GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens": {
 		"operationId": "artifacts_repo_tokens_list",
 		"summary": "List repository tokens",
@@ -9026,6 +9853,875 @@
 		],
 		"x-stability": "beta"
 	},
+	"GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree": {
+		"operationId": "artifacts_repos_tree_list",
+		"summary": "List a Git tree by ref and path",
+		"description": "Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).",
+		"parameters": [
+			{
+				"name": "namespace",
+				"in": "path",
+				"description": "Artifacts namespace name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"maxLength": 63,
+					"minLength": 2,
+					"pattern": "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$"
+				}
+			},
+			{
+				"name": "name",
+				"in": "path",
+				"description": "Repository name.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+				}
+			},
+			{
+				"name": "ref",
+				"in": "query",
+				"description": "Git ref, branch, tag, or commit hash. Defaults to HEAD.",
+				"schema": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			{
+				"name": "path",
+				"in": "query",
+				"description": "Optional directory path relative to the repository root.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "recursive",
+				"in": "query",
+				"description": "When true, recursively expands subdirectories up to max_depth.",
+				"schema": {
+					"type": "string",
+					"enum": [
+						"true",
+						"false",
+						"1",
+						"0"
+					]
+				}
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"description": "Maximum number of entries returned per page (1–1000, default 1000).",
+				"schema": {
+					"type": "integer",
+					"default": 1000,
+					"maximum": 1000,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "max_depth",
+				"in": "query",
+				"description": "Maximum directory depth when recursive=true (1–64, default 64).",
+				"schema": {
+					"type": "integer",
+					"default": 64,
+					"maximum": 64,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "Opaque cursor from the previous page’s `result_info.cursor`. Repeat the original `ref`, `path`, `recursive`, and `max_depth` or the request returns 400. An omitted ref and `HEAD` are equivalent. Pagination stays on the original tree snapshot even if the branch moves.",
+				"schema": {
+					"type": "string",
+					"maxLength": 8192,
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Resolved tree listing.",
+				"headers": {
+					"cache-control": {
+						"schema": {
+							"type": "string"
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"entries": {
+											"description": "Entries under the resolved tree for this page.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"hash": {
+														"type": "string",
+														"pattern": "^[0-9a-f]{40}$"
+													},
+													"mode": {
+														"type": "string"
+													},
+													"name": {
+														"type": "string"
+													},
+													"path": {
+														"description": "Path relative to the resolved directory (equals name at the top level).",
+														"type": "string"
+													},
+													"size": {
+														"description": "Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.",
+														"type": "integer",
+														"maximum": 9007199254740991,
+														"minimum": 0
+													},
+													"type": {
+														"type": "string",
+														"enum": [
+															"tree",
+															"blob",
+															"symlink",
+															"gitlink",
+															"exec"
+														]
+													}
+												},
+												"required": [
+													"name",
+													"mode",
+													"hash",
+													"type",
+													"path"
+												],
+												"type": "object"
+											}
+										},
+										"incomplete": {
+											"description": "Present and true when this page hit a backfill cutoff, skipped a missing subtree, or omitted optional blob sizes (such as loose blobs or entries beyond the per-request size lookup cap). Because missing subtrees and loose-blob size omissions are persistent, callers should not retry automatically in a loop.",
+											"type": "boolean"
+										},
+										"path": {
+											"description": "Normalized directory path relative to the repository root (empty string for root).",
+											"type": "string"
+										},
+										"tree_hash": {
+											"description": "40-character lowercase SHA-1 hash of the resolved tree object.",
+											"type": "string",
+											"pattern": "^[0-9a-f]{40}$"
+										},
+										"truncated": {
+											"description": "True when more entries remain (see result_info.cursor) or recursive traversal stopped at max_depth.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"tree_hash",
+										"path",
+										"truncated",
+										"entries"
+									]
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of entries returned on this page.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										},
+										"cursor": {
+											"description": "Opaque pagination cursor for the next page; omitted on the final page.",
+											"type": "string"
+										},
+										"per_page": {
+											"description": "Requested maximum number of entries per page.",
+											"type": "integer",
+											"maximum": 9007199254740991,
+											"minimum": -9007199254740991
+										}
+									},
+									"required": [
+										"per_page",
+										"count"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Authentication required.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Insufficient permissions.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Resource not found.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal server error.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Service unavailable.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"minItems": 1
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": -9007199254740991
+											},
+											"documentation_url": {
+												"type": "string",
+												"format": "uri"
+											},
+											"message": {
+												"type": "string"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Artifacts"
+		],
+		"x-api-token-group": [
+			"Artifacts Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "artifacts.namespaces.repos.trees",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "artifacts.namespaces.repos.trees",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"artifacts.read",
+			"artifacts.write",
+			"ai-search.index"
+		],
+		"x-stability": "beta"
+	},
 	"GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}": {
 		"operationId": "artifacts_repos_tree_get",
 		"summary": "Read a Git tree",
@@ -9156,6 +10852,12 @@
 											},
 											"name": {
 												"type": "string"
+											},
+											"size": {
+												"description": "Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.",
+												"type": "integer",
+												"maximum": 9007199254740991,
+												"minimum": 0
 											},
 											"type": {
 												"type": "string",
@@ -11529,7 +13231,9 @@
 							"name": {
 								"type": "string",
 								"maxLength": 256,
-								"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+								"pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+								"x-fern-property-name": "targetName",
+								"x-forge-property-name": "targetName"
 							},
 							"read_only": {
 								"type": "boolean"
