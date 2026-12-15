@@ -232,24 +232,8 @@ export declare namespace WebAssembly {
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope)
  */
 export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
-  DOMException: typeof DOMException;
   WorkerGlobalScope: typeof WorkerGlobalScope;
   EventTarget: typeof EventTarget;
-  setTimeout(callback: (...args: any[]) => void, msDelay?: number): number;
-  setTimeout<Args extends any[]>(
-    callback: (...args: Args) => void,
-    msDelay?: number,
-    ...args: Args
-  ): number;
-  clearTimeout(timeoutId: number | null): void;
-  setInterval(callback: (...args: any[]) => void, msDelay?: number): number;
-  setInterval<Args extends any[]>(
-    callback: (...args: Args) => void,
-    msDelay?: number,
-    ...args: Args
-  ): number;
-  clearInterval(timeoutId: number | null): void;
-  queueMicrotask(task: Function): void;
   reportError(error: any): void;
   fetch(
     input: RequestInfo | URL,
@@ -260,7 +244,6 @@ export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   scheduler: Scheduler;
   performance: Performance;
   Cloudflare: Cloudflare;
-  readonly origin: string;
   Event: typeof Event;
   ExtendableEvent: typeof ExtendableEvent;
   CustomEvent: typeof CustomEvent;
@@ -328,9 +311,12 @@ export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   PerformanceResourceTiming: typeof PerformanceResourceTiming;
   PerformanceObserver: typeof PerformanceObserver;
   PerformanceObserverEntryList: typeof PerformanceObserverEntryList;
+  DOMException: typeof DOMException;
+  QuotaExceededError: typeof QuotaExceededError;
   MessageChannel: typeof MessageChannel;
   MessagePort: typeof MessagePort;
   EventSource: typeof EventSource;
+  readonly origin: string;
   self: ServiceWorkerGlobalScope;
 }
 export declare function addEventListener<
@@ -355,34 +341,6 @@ export declare function removeEventListener<
 export declare function dispatchEvent(
   event: WorkerGlobalScopeEventMap[keyof WorkerGlobalScopeEventMap],
 ): boolean;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setTimeout) */
-export declare function setTimeout(
-  callback: (...args: any[]) => void,
-  msDelay?: number,
-): number;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setTimeout) */
-export declare function setTimeout<Args extends any[]>(
-  callback: (...args: Args) => void,
-  msDelay?: number,
-  ...args: Args
-): number;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/clearTimeout) */
-export declare function clearTimeout(timeoutId: number | null): void;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setInterval) */
-export declare function setInterval(
-  callback: (...args: any[]) => void,
-  msDelay?: number,
-): number;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setInterval) */
-export declare function setInterval<Args extends any[]>(
-  callback: (...args: Args) => void,
-  msDelay?: number,
-  ...args: Args
-): number;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/clearInterval) */
-export declare function clearInterval(timeoutId: number | null): void;
-/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/queueMicrotask) */
-export declare function queueMicrotask(task: Function): void;
 /* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/reportError) */
 export declare function reportError(error: any): void;
 /* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetch) */
@@ -415,8 +373,8 @@ export declare const scheduler: Scheduler;
  */
 export declare const performance: Performance;
 export declare const Cloudflare: Cloudflare;
-export declare const origin: string;
 export declare const navigator: Navigator;
+export declare const origin: string;
 export declare const self: ServiceWorkerGlobalScope;
 export interface TestController {}
 export interface ExecutionContext<Props = unknown> {
@@ -813,14 +771,6 @@ export interface FacetStartupOptions<
 }
 export interface DurableObjectStateVersion {
   cohort?: string;
-}
-export interface AnalyticsEngineDataset {
-  writeDataPoint(event?: AnalyticsEngineDataPoint): void;
-}
-export interface AnalyticsEngineDataPoint {
-  indexes?: ((ArrayBuffer | string) | null)[];
-  doubles?: number[];
-  blobs?: ((ArrayBuffer | string) | null)[];
 }
 /**
  * The **`Event`** interface represents an event which takes place on an EventTarget.
@@ -4602,6 +4552,21 @@ export declare var DOMException: {
   readonly INVALID_NODE_TYPE_ERR: 24;
   readonly DATA_CLONE_ERR: 25;
 };
+export interface QuotaExceededError extends DOMException {
+  readonly quota: number | null;
+  readonly requested: number | null;
+}
+export declare var QuotaExceededError: {
+  prototype: QuotaExceededError;
+  new (
+    message?: string,
+    options?: QuotaExceededErrorOptions,
+  ): QuotaExceededError;
+};
+export interface QuotaExceededErrorOptions {
+  quota?: number;
+  requested?: number;
+}
 /**
  * The **`URL`** interface is used to parse, construct, normalize, and encode URLs. It works by providing properties which allow you to easily read and modify the components of a URL.
  *
@@ -12842,6 +12807,14 @@ export declare abstract class AiGateway {
   ): Promise<Response>;
   getUrl(provider?: AIGatewayProviders | string): Promise<string>; // eslint-disable-line
 }
+export interface AnalyticsEngineDataset {
+  writeDataPoint(event?: AnalyticsEngineDataPoint): void;
+}
+export interface AnalyticsEngineDataPoint {
+  indexes?: ((ArrayBuffer | string) | null)[];
+  doubles?: number[];
+  blobs?: ((ArrayBuffer | string) | null)[];
+}
 /** A parameter accepted by an Analytics SQL query. */
 export type AnalyticsSQLParameter = string | number | boolean | null;
 /** An Analytics SQL query and its optional positional or named parameters. */
@@ -18520,6 +18493,51 @@ export declare function structuredClone<T>(
   value: T,
   options?: StructuredSerializeOptions,
 ): T;
+export interface ServiceWorkerGlobalScope {
+  setTimeout(callback: (...args: any[]) => void, msDelay?: number): number;
+  setTimeout<Args extends any[]>(
+    callback: (...args: Args) => void,
+    msDelay?: number,
+    ...args: Args
+  ): number;
+  clearTimeout(timeoutId: number | null): void;
+  setInterval(callback: (...args: any[]) => void, msDelay?: number): number;
+  setInterval<Args extends any[]>(
+    callback: (...args: Args) => void,
+    msDelay?: number,
+    ...args: Args
+  ): number;
+  clearInterval(timeoutId: number | null): void;
+  queueMicrotask(task: Function): void;
+}
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setTimeout) */
+export declare function setTimeout(
+  callback: (...args: any[]) => void,
+  msDelay?: number,
+): number;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setTimeout) */
+export declare function setTimeout<Args extends any[]>(
+  callback: (...args: Args) => void,
+  msDelay?: number,
+  ...args: Args
+): number;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/clearTimeout) */
+export declare function clearTimeout(timeoutId: number | null): void;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setInterval) */
+export declare function setInterval(
+  callback: (...args: any[]) => void,
+  msDelay?: number,
+): number;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setInterval) */
+export declare function setInterval<Args extends any[]>(
+  callback: (...args: Args) => void,
+  msDelay?: number,
+  ...args: Args
+): number;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/clearInterval) */
+export declare function clearInterval(timeoutId: number | null): void;
+/* [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/queueMicrotask) */
+export declare function queueMicrotask(task: Function): void;
 export type MarkdownDocument = {
   name: string;
   blob: Blob;
