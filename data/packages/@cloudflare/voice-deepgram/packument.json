@@ -2,7 +2,7 @@
 	"name": "@cloudflare/voice-deepgram",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.2.0"
+		"latest": "0.2.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -94,8 +94,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCtaFXOQQylL7CER0jVbeNvVrN6rGKWzYrLlW2ErXLVVQIhAI0RlHZ0zi1/cikH9npky7h0h2QW0DVOIer6NrCxIS7A"
+						"sig": "MEYCIQCtaFXOQQylL7CER0jVbeNvVrN6rGKWzYrLlW2ErXLVVQIhAI0RlHZ0zi1/cikH9npky7h0h2QW0DVOIer6NrCxIS7A",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -105,6 +105,39 @@
 					}
 				},
 				"unpackedSize": 28912
+			}
+		},
+		"0.2.1": {
+			"name": "@cloudflare/voice-deepgram",
+			"version": "0.2.1",
+			"devDependencies": {
+				"agents": "0.36.2"
+			},
+			"peerDependencies": {
+				"agents": ">=0.23.0 <2.0.0"
+			},
+			"dist": {
+				"shasum": "425219a444092e265a4976ed2dc830d51ffa9493",
+				"tarball": "https://registry.npmjs.org/@cloudflare/voice-deepgram/-/voice-deepgram-0.2.1.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-TMyWJHHfraeQbPCJTQYWsfXzxbANTVI4uO3Sy9vbcPYfSxpO+AwSd9qiBTg33lirXRoQ0qFyF8qvH5XIGZeN6Q==",
+				"signatures": [
+					{
+						"sig": "MEUCIG6pTFQle3bDRABPuwC30+SLN5a1cuiDi8wXVYRLkb62AiEAtKyWUikd4CwwKdqIfOOEyWPchd1mMVGzn02K8gWs36I=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDXZreca8ns6aXFlRpz4xV/Jg4xqO63MoJ8jXO8GW/eMQIgKd/+J8v7X26UriuOlm4T1kINe4oG2M28bRtmKKxuYoY="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-deepgram@0.2.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 29042
 			}
 		}
 	}

@@ -5,6 +5,48 @@ Notable changes to `cloudflare-forge` (the Rust crate) and
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0,
 a breaking change bumps the minor and a non-breaking change bumps the patch.
 
+## [0.5.0] - 2026-12-14
+
+### Breaking changes
+
+- Rebuild WebAssembly plugins against `forge:plugin@0.6.0` to support the
+  new `extensions` fields. ([#187](https://github.com/cloudflare/forge/pull/187))
+- `forge generate`, `forge inspect methods`, and `forge normalize` now
+  require `.json`, `.yaml`, or `.yml` filenames. Rename other files or use
+  `-` for stdin where supported. ([#214](https://github.com/cloudflare/forge/pull/214))
+
+### Added
+
+- Read YAML 1.2 in `generate`, `inspect methods`, `normalize`, Rust
+  (`forge::Syntax`), and JavaScript (`parse()`). `normalize` preserves
+  YAML indentation. ([#214](https://github.com/cloudflare/forge/pull/214))
+- Access extensions on `Forge`, `Field`, `Model`, `Body`, `Response`, and
+  `Content` in Rust and JavaScript. ([#187](https://github.com/cloudflare/forge/pull/187))
+- `forge openapi overlay` can fail when any action matches nothing
+  (`--fail-on-unmatched-action`) or when an entire overlay matches nothing
+  (`--fail-on-unmatched-overlay`). Both flags default to off.
+  ([#226](https://github.com/cloudflare/forge/pull/226))
+
+### Deprecated
+
+- Replace `forge generate <SPEC>` with `forge generate --input <SPEC>` or
+  `forge generate -i <SPEC>`. The positional form still works but warns.
+  ([#208](https://github.com/cloudflare/forge/pull/208))
+
+### Changed
+
+- `forge normalize` warns about unsupported extensions from selected
+  sources without changing `--check` exit status.
+  ([#212](https://github.com/cloudflare/forge/pull/212))
+- Updated Wasmtime and `wasmtime-wasi` to 51 and `wit-bindgen` to 0.64.
+  ([#221](https://github.com/cloudflare/forge/pull/221))
+
+### Fixed
+
+- `forge openapi overlay` handles YAML specs larger than 250,000 nodes,
+  preserves indentation, and keeps `yes`, `no`, `on`, and `off` as strings.
+  ([#214](https://github.com/cloudflare/forge/pull/214))
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
@@ -38,4 +80,5 @@ a breaking change bumps the minor and a non-breaking change bumps the patch.
 Earlier release notes live in the
 [GitHub release list](https://github.com/cloudflare/forge/releases?q=forge%40).
 
+[0.5.0]: https://github.com/cloudflare/forge/compare/forge@0.4.0...forge@0.5.0
 [0.4.0]: https://github.com/cloudflare/forge/compare/forge@0.3.0...forge@0.4.0

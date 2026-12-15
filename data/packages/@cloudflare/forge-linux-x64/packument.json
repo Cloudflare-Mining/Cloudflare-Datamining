@@ -2,7 +2,7 @@
 	"name": "@cloudflare/forge-linux-x64",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.4.0"
+		"latest": "0.5.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -111,8 +111,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCICMJvlXA0HFIp52mLXXmVDIaAGIdP6NLR3vexW9LnoASAiEAkii21KL7vF85ZFsn8IDY0jgfPBWTpRUN4lxHn5lXFBQ="
+						"sig": "MEUCICMJvlXA0HFIp52mLXXmVDIaAGIdP6NLR3vexW9LnoASAiEAkii21KL7vF85ZFsn8IDY0jgfPBWTpRUN4lxHn5lXFBQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -122,6 +122,33 @@
 					}
 				},
 				"unpackedSize": 16471903
+			}
+		},
+		"0.5.0": {
+			"name": "@cloudflare/forge-linux-x64",
+			"version": "0.5.0",
+			"dist": {
+				"shasum": "ff56e088b07ae21ab35cf397e7da1cc7592c85e1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/forge-linux-x64/-/forge-linux-x64-0.5.0.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-5SbP2ks+nJxv539bKW6HcGv7sSQWtVVno0Ln69HlqU76iIvnUrUyoJ8K0EM5JFlenfshMuI/mUMPLApKkkuCWw==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDsvjGPsNBez4TepVLLYHgpSXrx/TlYG2WG9qrHY7VZtAIgPokKmlFXBzsO9POkmL2MIIrNxGo2DREIeVpfYZ1qsh0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIBOWQsf2z6b6ziCsdYL/wh/Zl63cmyKwRGMsnnnkYbWsAiEAo8ct1jWMTe1ScdLhQkaNDDAsnN1X81/dqBQBYvIEePc="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fforge-linux-x64@0.5.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 17594207
 			}
 		}
 	}
