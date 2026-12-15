@@ -402,7 +402,7 @@
 		"enabled": true
 	},
 	"basin-fedramp": {
-		"enabled": false
+		"enabled": true
 	},
 	"basin-rename": {
 		"enabled": true
@@ -1648,6 +1648,9 @@
 	"flagship": {
 		"enabled": true
 	},
+	"flagship-usage-dash": {
+		"enabled": true
+	},
 	"fractus-calls": {
 		"enabled": false
 	},
@@ -2209,7 +2212,7 @@
 		"enabled": true
 	},
 	"obs-logs-remove-graphql-datasets": {
-		"enabled": false
+		"enabled": true
 	},
 	"obs-plat-workers-analytics-revamp": {
 		"enabled": true
@@ -2672,6 +2675,9 @@
 	"pt-add-an-acct": {
 		"enabled": true
 	},
+	"pt-org-policies-2fa-ui": {
+		"enabled": false
+	},
 	"pt-org-roles": {
 		"enabled": true
 	},
@@ -2824,9 +2830,6 @@
 		"enabled": false
 	},
 	"registrar-domain-privacy-modes": {
-		"enabled": false
-	},
-	"registrar-manage-domains-redesign": {
 		"enabled": false
 	},
 	"registrar-verified-email-selector": {
@@ -3103,6 +3106,9 @@
 	},
 	"ssl-frh-internal-client-certificates": {
 		"enabled": true
+	},
+	"ssl-kumo-flow": {
+		"enabled": false
 	},
 	"ssl-origins-migration": {
 		"enabled": true
@@ -3615,6 +3621,9 @@
 		"enabled": true
 	},
 	"workflows-fed-dashboard": {
+		"enabled": true
+	},
+	"workflows-rewind": {
 		"enabled": true
 	},
 	"workflows-rollback": {
