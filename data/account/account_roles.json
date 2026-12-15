@@ -1,5 +1,43 @@
 [
 	{
+		"id": "7aa2fc28034e435b18e551875f9c9a9f",
+		"name": "Registrar Sandbox Domains Admin",
+		"description": "Can manage Cloudflare Registrar Sandbox Domains.",
+		"permissions": {
+			"domain": {
+				"read": true,
+				"edit": false
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
+		"id": "fcf88b2737703a9401ecb28824fc469f",
+		"name": "Registrar Sandbox Domains Read",
+		"description": "Can view Cloudflare Registrar Sandbox Domains.",
+		"permissions": {
+			"domain": {
+				"read": true,
+				"edit": false
+			},
+			"zone": {
+				"read": true,
+				"edit": false
+			},
+			"organization": {
+				"read": true,
+				"edit": false
+			}
+		}
+	},
+	{
 		"id": "d67b3755c02c0dee7e42ec69bfb089a1",
 		"name": "Registrar Domains Admin",
 		"description": "Can manage Cloudflare Registrar domains, including registration, transfer, and renewal.",
@@ -1712,44 +1750,6 @@
 		"id": "c478be1e04b16542be392c5ecbb68e28",
 		"name": "Zero Trust Gateway Policies Admin",
 		"description": "Can view and edit all Zero Trust Gateway Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "604fb22c9d05e6e0fcf119868c440024",
-		"name": "Zero Trust Gateway DNS Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway DNS Policies.",
-		"permissions": {
-			"teams": {
-				"read": true,
-				"edit": true
-			},
-			"zone": {
-				"read": true,
-				"edit": false
-			},
-			"organization": {
-				"read": true,
-				"edit": false
-			}
-		}
-	},
-	{
-		"id": "b132489b39eeff72d2fbe7d75d16228d",
-		"name": "Zero Trust Gateway Egress Policies Admin",
-		"description": "Can view and edit all Zero Trust Gateway Egress Policies.",
 		"permissions": {
 			"teams": {
 				"read": true,

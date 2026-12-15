@@ -3570,6 +3570,26 @@
 		"is_selectable": true
 	},
 	{
+		"id": "af4ff077cd37415da772896735cce8e6",
+		"name": "Switchboard Read",
+		"description": "Grants read access to Switchboard event catalogue and rules",
+		"scopes": [
+			"com.cloudflare.api.account"
+		],
+		"category": "developer_platform",
+		"is_selectable": true
+	},
+	{
+		"id": "df1dbca2fed6405e9070cb89d1874caf",
+		"name": "Switchboard Write",
+		"description": "Grants read and write access to Switchboard rules",
+		"scopes": [
+			"com.cloudflare.api.account"
+		],
+		"category": "developer_platform",
+		"is_selectable": true
+	},
+	{
 		"id": "18ac4526dc844013a799d8406a0ebb12",
 		"name": "Tag Read",
 		"description": "Grants access to reading resource tags",
