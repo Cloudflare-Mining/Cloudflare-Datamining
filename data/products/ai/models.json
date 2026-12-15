@@ -441,6 +441,94 @@
 		]
 	},
 	{
+		"id": "c185e0ab-b416-486e-aa94-ad8bddc67080",
+		"source": 1,
+		"name": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+		"description": "We introduce DeepSeek-V4.1-Flash, a multimodal Mixture-of-Experts (MoE) model with 552B backbone parameters and support for contexts of up to one million tokens. The model natively processes images and text, and generates text autoregressively.",
+		"task": {
+			"id": "c329a1f9-323d-4e91-b2aa-582dd4188d34",
+			"name": "Text Generation",
+			"description": "Family of generative text models, such as large language models (LLM), that can be adapted for a variety of natural language tasks."
+		},
+		"created_at": "2026-12-14 12:44:58.557",
+		"tags": [],
+		"properties": [
+			{
+				"property_id": "require_workers_paid",
+				"value": "true"
+			},
+			{
+				"property_id": "context_window",
+				"value": "1048576"
+			},
+			{
+				"property_id": "function_calling",
+				"value": "true"
+			},
+			{
+				"property_id": "hugging_face_id",
+				"value": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+			},
+			{
+				"property_id": "openrouter_slug",
+				"value": "deepseek/deepseek-v4.1-flash-1214"
+			},
+			{
+				"property_id": "reasoning",
+				"value": "true"
+			},
+			{
+				"property_id": "reasoning_effort",
+				"value": {
+					"supported_efforts": [
+						"max",
+						"high",
+						"low",
+						"none"
+					],
+					"default_effort": "high",
+					"default_enabled": true,
+					"mandatory": false,
+					"normalizes_to": {
+						"null": "high",
+						"auto": "high",
+						"minimal": "none",
+						"medium": "high",
+						"xhigh": "max"
+					}
+				}
+			},
+			{
+				"property_id": "terms",
+				"value": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE"
+			},
+			{
+				"property_id": "vision",
+				"value": "true"
+			},
+			{
+				"property_id": "price",
+				"value": [
+					{
+						"unit": "per M input tokens",
+						"price": 0.3,
+						"currency": "USD"
+					},
+					{
+						"unit": "per M output tokens",
+						"price": 1.2,
+						"currency": "USD"
+					},
+					{
+						"unit": "per M cached input tokens",
+						"price": 0.006,
+						"currency": "USD"
+					}
+				]
+			}
+		]
+	},
+	{
 		"id": "c05fea67-c5a9-49ca-a7ab-446a0d62cb7a",
 		"source": 1,
 		"name": "@cf/zai-org/glm-5.3",
