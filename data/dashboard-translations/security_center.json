@@ -2902,7 +2902,7 @@
 	"security_center.tags.view.categories": "Categories",
 	"security_center.tags.view.tags": "Tags",
 	"security_center.vulnerability_intelligence.title": "Vulnerability Intelligence",
-	"security_center.vulnerability_intelligence.description": "CVEs referenced in HTTP request URLs across Cloudflare's global network. These include vulnerability scanning and exploitation attempts as well as benign requests, such as people looking up a CVE. Request counts are estimated from sampled traffic and aggregated hourly. CVEs seen in fewer than 3 sampled requests in the 30 days up to the end of the selected time range (or the whole range, if longer) are excluded.",
+	"security_center.vulnerability_intelligence.description": "CVE IDs that appear in HTTP request URLs across Cloudflare's global network, such as in scanner probes, links, or searches. Counts show how often a CVE is referenced, not how often it is exploited. Request counts are estimated from sampled traffic and aggregated hourly. CVEs seen in fewer than 3 sampled requests in the 30 days up to the end of the selected time range (or the whole range, if longer) are excluded.",
 	"security_center.vulnerability_intelligence.table.search_placeholder": "Search the results on this page…",
 	"security_center.vulnerability_intelligence.table.headers.cve_id": "CVE ID",
 	"security_center.vulnerability_intelligence.table.headers.total_requests": "Requests",
