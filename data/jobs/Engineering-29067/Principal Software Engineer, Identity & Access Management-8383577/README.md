@@ -4,6 +4,7 @@
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
 <h3><strong>About the Role</strong></h3>
+<p>This hybrid role is available in Austin, TX, Atlanta, GA, Denver, CO, Seattle, WA, and Washington, D.C.</p>
 <p>Cloudflare runs one of the world's largest networks, and every API call that configures it, from any customer, integration, or internal service, starts by proving who is calling and what they're allowed to do. The IAM team owns the authentication and authorization systems behind that: the identity layer of the Control Plane operating at global scale. Our surface spans things like login and SSO, OAuth and API tokens, account membership, roles and permissions, and SCIM provisioning.</p>
 <p>We’re hiring a hands-on Principal Engineer to shape the technical direction of Cloudflare’s IAM platform and lead complex initiatives across teams. You’ll work from architecture through production code and rollout, evolving services under live traffic to deliver new customer capabilities, greater scale, edge-native execution, and support for data residency requirements. You’ll help teams make sound tradeoffs between security, correctness, latency, and availability.</p>
 <h3><strong>Responsibilities</strong></h3>
@@ -60,6 +61,20 @@
 		<p><strong>Security mindset:</strong> A background in security engineering or formal verification of protocol implementations.</p>
 	</li>
 </ul>
+<h3>Compensation</h3>
+<p>Estimated annual base salary varies by work location.</p>
+<ul>
+	<li>Denver, CO — $200,000–$275,000</li>
+	<li>Seattle, WA and Washington, D.C. — $220,000–$303,000</li>
+</ul>
+<p>This role is eligible for Cloudflare’s equity plan.</p>
+<h3>U.S. Benefits</h3>
+<ul>
+	<li>Medical coverage with prescription benefits, dental and vision coverage, flexible spending and commuter accounts, fertility and family-building benefits, mental health support, an employee assistance program, and travel medical coverage.</li>
+	<li>Short- and long-term disability coverage, life and accident insurance, a 401(k), and an employee stock participation plan.</li>
+	<li>Flexible paid vacation and sick time, plus parental, pregnancy health, medical, and bereavement leave.</li>
+</ul>
+<p>To be considered for Denver, apply through this posting by January 13, 2027.</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

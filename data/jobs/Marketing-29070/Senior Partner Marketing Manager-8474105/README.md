@@ -3,42 +3,82 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong></p>
+<p><strong>Available Locations: NYC Metro OR Remote, US</strong></p>
+<p><strong>About the role</strong></p>
+<p>Cloudflare's partners sell, build, and deploy our platform with their customers. This role owns the marketing motion that makes those partners successful: co-marketing campaigns, partner-funded events, MDF program execution, and the enablement that lets partner marketing teams talk about Cloudflare accurately.</p>
+<p>You are the partner's primary marketing contact and the day-to-day marketing counterpart to our Partner Account Managers. You decide which co-marketing plays earn budget, and you are accountable for proving they moved pipeline.</p>
+<h4><strong>What you'll do</strong></h4>
 <ul>
-	<li><strong>Austin, TX</strong></li>
-	<li><strong>San Francisco, CA</strong></li>
-	<li><strong>New York, NY</strong></li>
+	<li>
+		<p>Own co-marketing campaigns for a portfolio of priority US partners: plan, launch, and optimize joint campaigns across email, paid, events, content, and social.</p>
+	</li>
+	<li>
+		<p>Run the MDF lifecycle end to end: intake, approval routing, budget tracking, and proof-of-execution (POE) closure within agreed SLAs.</p>
+	</li>
+	<li>
+		<p>Execute partner events, including partner-hosted webinars, roadshows, and field events, from agenda and speaker briefs through post-event follow-up.</p>
+	</li>
+	<li>
+		<p>Build partner enablement kits and messaging that partners can use without rewriting. Partner-first, not vendor pitch decks with a logo added.</p>
+	</li>
+	<li>
+		<p>Measure and report on joint pipeline, campaign performance, and MDF return for partner business reviews and quarterly planning.</p>
+	</li>
+	<li>
+		<p>Partner with PAMs, Product Marketing, Demand Gen, and Partner Programs to align plays to partner priorities and our field motion.</p>
+	</li>
+	<li>
+		<p>Keep the partner calendar honest: surface blockers early, give partners clear deadlines, and never push approvals onto their calendar without warning.</p>
+	</li>
 </ul>
-<p><strong>Application Deadline</strong>: December 8, 2026</p>
-<h2><span style="font-size: 10pt;"><strong>About the Team</strong></span></h2>
-<p>The Strategy organization operates as a high-velocity engine at the intersection of business, technology, and go-to-market execution, driving enterprise growth, global expansion, market innovation, and strategic execution. Our multi-disciplinary team spans seven core strategic pillars: Network &amp; Infrastructure Strategy, Industry Solutions, Strategic Partnerships, International Expansion, Executive Customer Engagements, Corporate Development &amp; M&amp;A, and the new business model of the Internet. As primary connective tissue across the enterprise, we collaborate closely with Sales, Product &amp; Engineering, Finance, Legal, and Policy to translate corporate vision into measurable, real-world execution.</p>
-<p><strong>About the Role</strong></p>
-<p>We are looking for a talented individual who thrives in fast-paced, high-growth environments to join the Strategy team, focused primarily on M&amp;A with additional exposure to partnership efforts when needed. We are a small, high-agency team responsible for sourcing and executing on acquisitions and partnerships that help accelerate Cloudflare’s growth.&nbsp;</p>
-<p>In order to succeed in this role, candidates should demonstrate strong M&amp;A sourcing/evaluation/execution experience, ability to understand technical concepts and businesses, and ability to proactively drive cross-functional initiatives end-to-end with limited oversight.</p>
-<p><strong>Responsibilities</strong></p>
+<h4><strong>Responsibilities</strong></h4>
 <ul>
-	<li>Play a key role on all phases of M&amp;A from ideation through execution.</li>
-	<li>Partner with M&amp;A team and with R&amp;D / GTM leaders to evaluate M&amp;A opportunities, with cross-functional teams to execute deals, and with the M&amp;A integration team to ensure post-close success.</li>
-	<li>Drive deal execution process end-to-end, including financial / strategic analysis of potential transactions, supporting negotiation processes, and leading internal deal teams.</li>
-	<li>Lead or support new partnership efforts and other strategy projects as needed.</li>
+	<li>
+		<p>Owns a partner portfolio end to end with minimal supervision and makes sound tactical calls on budget and timing.</p>
+	</li>
+	<li>
+		<p>Decides which plays to run and can defend the decision with pipeline or partner-outcome data.</p>
+	</li>
+	<li>
+		<p>Raises risks early, closes POE gaps before they become escalations, and leaves partners and internal teams with a clearer plan than they had.</p>
+	</li>
+	<li>
+		<p>Improves the program: reusable templates, cleaner MDF workflows, and better reporting that outlast the individual campaign.</p>
+	</li>
+	<li>
+		<p>Acts as a trusted advisor to partner marketing teams, not only an executor of vendor requests.</p>
+	</li>
 </ul>
-<p><strong>Requirements</strong></p>
+<h4><strong>Desirable Skills, Knowledge, and Experience:</strong></h4>
 <ul>
-	<li>7+ years of professional or military experience that includes <strong>investment banking/investing </strong>and <strong>corporate development </strong>at high-growth B2B technology companies.</li>
-	<li><strong>Technical aptitude &amp; product fluency</strong>: Deep familiarity with and excitement about the Internet infrastructure landscape, such as the AI, cybersecurity, infrastructure, developer tools, and other B2B SaaS markets.</li>
-	<li><strong>Ownership &amp; ability to execute</strong>: Experience leading or playing key role in M&amp;A processes end-to-end, from sourcing and strategic evaluation through closing.</li>
-	<li><strong>Intellectual curiosity &amp; analytical mindset</strong>: Naturally curious problem-solver who thrives on unraveling ambiguous technical and business challenges, distilling them into clear choices and actionable plans, and ensuring smooth execution on those plans.</li>
+	<li>
+		<p>6+ years in partner marketing, channel marketing, field marketing, or demand generation in B2B technology, with clear ownership of partner-facing programs.</p>
+	</li>
+	<li>
+		<p>Hands-on experience running co-marketing with channel partners, including MDF or equivalent co-op fund management.</p>
+	</li>
+	<li>
+		<p>Track record of tying marketing activity to pipeline and revenue, and presenting that data to leadership.</p>
+	</li>
+	<li>
+		<p>Strong project management: you run multiple campaigns across multiple partners without dropping a POE or an approval.</p>
+	</li>
+	<li>
+		<p>Clear written communication. You write checklists, tables, and templates as easily as narrative, and you calibrate tone for partner executives, PAMs, and finance.</p>
+	</li>
+	<li>
+		<p>Comfort with CRM and marketing tooling (Salesforce, marketing automation, and reporting dashboards).</p>
+	</li>
+	<li>
+		<p>Familiarity with cloud, security, or networking markets is a strong plus.</p>
+	</li>
 </ul>
-<p>&nbsp;</p>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li>
-		<p data-path-to-node="1,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $177,000 - $243,000.</p>
-	</li>
-	<li>
-		<p data-path-to-node="1,2,0">For New York City based hires: Estimated annual salary of $169,000 - $232,000.</p>
-	</li>
+	<li>For Colorado, Illinois, Maryland and Minnesota based hires: Estimated annual salary of $123,000 - $169,000.</li>
+	<li>For New York City, Washington, Washington D.C. and California (excluding Bay Area) based hires: Estimated annual salary of $135,000-$186,000.</li>
+	<li>For Bay Area based hires: Estimated annual salary of $142,000-$195,000</li>
 </ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
