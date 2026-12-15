@@ -4491,6 +4491,17 @@
 					"prototype": "undefined"
 				}
 			},
+			"randomUUIDv7": {
+				"__proto": "function",
+				"__type": "function",
+				"length": "number",
+				"name": "string",
+				"_prototype": {
+					"length": "undefined",
+					"name": "undefined",
+					"prototype": "undefined"
+				}
+			},
 			"generatePrime": {
 				"__proto": "function",
 				"__type": "function",
@@ -7269,70 +7280,6 @@
 						"length": "number",
 						"name": "string",
 						"_prototype": {}
-					},
-					"asIndexedPairs": {
-						"__proto": "function",
-						"__type": "function",
-						"length": "number",
-						"name": "string",
-						"_prototype": {
-							"_events": "object",
-							"_readableState": "object",
-							"_maxListeners": "undefined",
-							"domain": "object",
-							"_read": "function",
-							"_destroy": "function",
-							"length": "undefined",
-							"name": "undefined",
-							"prototype": "undefined",
-							"ReadableState": "undefined",
-							"_fromList": "undefined",
-							"toWeb": "undefined",
-							"fromWeb": "undefined",
-							"wrap": "function",
-							"from": "undefined",
-							"destroy": "function",
-							"_undestroy": "function",
-							"push": "function",
-							"unshift": "function",
-							"isPaused": "function",
-							"setEncoding": "function",
-							"read": "function",
-							"pipe": "function",
-							"unpipe": "function",
-							"on": "function",
-							"addListener": "function",
-							"removeListener": "function",
-							"off": "function",
-							"removeAllListeners": "function",
-							"resume": "function",
-							"pause": "function",
-							"iterator": "function",
-							"map": "function",
-							"asIndexedPairs": "function",
-							"drop": "function",
-							"filter": "function",
-							"flatMap": "function",
-							"take": "function",
-							"every": "function",
-							"forEach": "function",
-							"reduce": "function",
-							"toArray": "function",
-							"some": "function",
-							"find": "function",
-							"compose": "function",
-							"_eventsCount": "number",
-							"setMaxListeners": "function",
-							"getMaxListeners": "function",
-							"emit": "function",
-							"prependListener": "function",
-							"once": "function",
-							"prependOnceListener": "function",
-							"listeners": "function",
-							"rawListeners": "function",
-							"listenerCount": "function",
-							"eventNames": "function"
-						}
 					}
 				},
 				"fromWeb": "function",
@@ -7671,13 +7618,6 @@
 						"_prototype": {}
 					},
 					"wrap": {
-						"__proto": "function",
-						"__type": "function",
-						"length": "number",
-						"name": "string",
-						"_prototype": {}
-					},
-					"iterator": {
 						"__proto": "function",
 						"__type": "function",
 						"length": "number",
@@ -15208,6 +15148,28 @@
 				"createObjectURL": "function",
 				"revokeObjectURL": "function"
 			},
+			"URLPattern": {
+				"__proto": "function",
+				"__type": "function",
+				"length": "number",
+				"name": "string",
+				"_prototype": {
+					"length": "undefined",
+					"name": "undefined",
+					"prototype": "undefined",
+					"protocol": "string",
+					"username": "string",
+					"password": "string",
+					"hostname": "string",
+					"port": "string",
+					"pathname": "string",
+					"search": "string",
+					"hash": "string",
+					"hasRegExpGroups": "boolean",
+					"test": "function",
+					"exec": "function"
+				}
+			},
 			"URLSearchParams": {
 				"__proto": "function",
 				"__type": "function",
@@ -15322,6 +15284,28 @@
 					"parse": "function",
 					"createObjectURL": "function",
 					"revokeObjectURL": "function"
+				},
+				"URLPattern": {
+					"__proto": "function",
+					"__type": "function",
+					"length": "number",
+					"name": "string",
+					"_prototype": {
+						"length": "undefined",
+						"name": "undefined",
+						"prototype": "undefined",
+						"protocol": "string",
+						"username": "string",
+						"password": "string",
+						"hostname": "string",
+						"port": "string",
+						"pathname": "string",
+						"search": "string",
+						"hash": "string",
+						"hasRegExpGroups": "boolean",
+						"test": "function",
+						"exec": "function"
+					}
 				},
 				"URLSearchParams": {
 					"__proto": "function",
@@ -16178,7 +16162,11 @@
 				"__type": "function",
 				"length": "number",
 				"name": "string",
-				"_prototype": {}
+				"_prototype": {
+					"length": "undefined",
+					"name": "undefined",
+					"prototype": "undefined"
+				}
 			},
 			"log": {
 				"__proto": "function",
