@@ -1,8 +1,8 @@
 {
 	"name": "@cloudflare/realtimekit-angular-ui",
 	"dist-tags": {
-		"latest": "2.2.0",
-		"staging": "2.2.0-staging.12"
+		"staging": "2.2.1-staging.1",
+		"latest": "2.2.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -3875,8 +3875,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIBLsTrqjhO5KNY1WKiOQLwuou3T0fcjyDc+8Ow6XBkRqAiBpJ3qYr/61JYPLv1rJlzs6l5R7ceoc704ty6rljnsweA=="
+						"sig": "MEQCIBLsTrqjhO5KNY1WKiOQLwuou3T0fcjyDc+8Ow6XBkRqAiBpJ3qYr/61JYPLv1rJlzs6l5R7ceoc704ty6rljnsweA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3886,6 +3886,41 @@
 					}
 				},
 				"unpackedSize": 1709920
+			}
+		},
+		"2.2.1-staging.1": {
+			"name": "@cloudflare/realtimekit-angular-ui",
+			"version": "2.2.1-staging.1",
+			"dependencies": {
+				"tslib": "^2.3.0",
+				"@cloudflare/realtimekit-ui": "2.2.1-staging.1"
+			},
+			"peerDependencies": {
+				"@angular/core": ">=12",
+				"@angular/common": ">=12"
+			},
+			"dist": {
+				"shasum": "57b6660e2a6487acd67fc1df2343e8833791af2f",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-angular-ui/-/realtimekit-angular-ui-2.2.1-staging.1.tgz",
+				"fileCount": 18,
+				"integrity": "sha512-jr7WDIH36au5L0+xAtv8B+2BlASHm9mfPEEoIYpqIDO4aPbjxIlMPWW20dHzWgdQH7IHdgZSKTrmc4djJoiSmw==",
+				"signatures": [
+					{
+						"sig": "MEUCIBd8/eF8ldLauBLu0fj1TCud50qv9pK/TUVntua9RQYIAiEAoGu/L9NfeJP8532Kd0dXP7MuMtMVOEK+GBN1gH9l1EU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIHfu+QIjxB+y5WqUwNkSCcrW4Ej8swCbvhAnU7GLqrisAiEAqOISCRDe3sHKBR7GyZK40AtFK2quGFRM6cny3J9Tt00="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-angular-ui@2.2.1-staging.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1709917
 			}
 		}
 	}

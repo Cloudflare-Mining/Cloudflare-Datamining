@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/ai-chat",
 	"dist-tags": {
-		"latest": "0.12.6"
+		"latest": "0.13.0"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2597,8 +2597,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCICZ9iH3+y+bWyNi5WZkkIglX1fYrscY2nrJzymcroRfbAiEAvk1PIPNkmoB2D4T6OKa5U0DXxe9ktREiFB3aeaHMb9Q="
+						"sig": "MEUCICZ9iH3+y+bWyNi5WZkkIglX1fYrscY2nrJzymcroRfbAiEAvk1PIPNkmoB2D4T6OKa5U0DXxe9ktREiFB3aeaHMb9Q=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2608,6 +2608,96 @@
 					}
 				},
 				"unpackedSize": 347751
+			}
+		},
+		"0.12.7": {
+			"name": "@cloudflare/ai-chat",
+			"version": "0.12.7",
+			"dependencies": {
+				"nanoid": "^5.1.16"
+			},
+			"devDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.6.7",
+				"react": "^19.2.7",
+				"agents": "^0.36.3",
+				"@types/react": "^19.2.17",
+				"@ai-sdk/react": "^4.0.0",
+				"@playwright/test": "^1.61.1"
+			},
+			"peerDependencies": {
+				"ai": "^6.0.0 || ^7.0.0",
+				"react": "^19.0.0",
+				"agents": ">=0.36.3 <1.0.0",
+				"@ai-sdk/react": "^3.0.0 || ^4.0.0"
+			},
+			"dist": {
+				"shasum": "6d43965bfef21df8dbae16cb9d1445bf282a80d9",
+				"tarball": "https://registry.npmjs.org/@cloudflare/ai-chat/-/ai-chat-0.12.7.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-fJrtl1pkmVLNMz1q3U0pJkcSiivjHf4ly7xfWQHCRMdJBgxZvDoZLPq8B4mIhhvyCXlB3fVe/jFM7CDdE6hU1w==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDW5KbapLc/sHxa2yS7w0Pn8vF3pHoppGA++WkrNs7GsgIgHbA97VU/yfD2TRZTrZYVpaZ73fLTJEJn4+L4UfeyHHM=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIQCdEz7OuogzzZLfDxv+AjjaQuX+HOY3oF00qRBd/+muwAIge5ipDvamaYHhp92BwBgykvQfW1+xgadNNyuTan9Y1To=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fai-chat@0.12.7",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 349815
+			}
+		},
+		"0.13.0": {
+			"name": "@cloudflare/ai-chat",
+			"version": "0.13.0",
+			"dependencies": {
+				"nanoid": "^5.1.16"
+			},
+			"devDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.6.7",
+				"react": "^19.2.7",
+				"agents": "^0.37.0",
+				"@types/react": "^19.2.17",
+				"@ai-sdk/react": "^4.0.0",
+				"@playwright/test": "^1.61.1"
+			},
+			"peerDependencies": {
+				"ai": "^6.0.0 || ^7.0.0",
+				"react": "^19.0.0",
+				"agents": ">=0.37.0 <1.0.0",
+				"@ai-sdk/react": "^3.0.0 || ^4.0.0"
+			},
+			"dist": {
+				"shasum": "a3f89b38f017987029736c51ac8584d821b066b1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/ai-chat/-/ai-chat-0.13.0.tgz",
+				"fileCount": 13,
+				"integrity": "sha512-tbiknXFdtNT/KlbiTZ9qGQjJ8Gy2VbD+aGOY6eH+4XrTr12gCDY8BpXSMXQlGjlEbZJK76rxFYqtL8oNL7m6zw==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCjOvS1Ru4Q3Nt+2bkzrVSp/siKap+oIKuS3JlI9aPyUwIgGfKNri1vU0CjS/DOmjwmdjGn/us9Ndj2yXijaD1JGQk=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDTHS0G05GCSvrQnCxz3IdVc+BNaUvu06zLciLKz+/IaQIgBu9DRbvl6FsejIUwH3sDi4fBeObq8AXh1J5wxym19lw="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fai-chat@0.13.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 350973
 			}
 		}
 	}

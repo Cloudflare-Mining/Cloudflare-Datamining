@@ -1,8 +1,8 @@
 {
 	"name": "@cloudflare/realtimekit-ui",
 	"dist-tags": {
-		"latest": "2.2.0",
-		"staging": "2.2.0-staging.12"
+		"staging": "2.2.1-staging.1",
+		"latest": "2.2.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -3898,8 +3898,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDkOuz932d2gMhifTY13pPZwNxewNYfvHQPjA5OXcj0YAIgIgkQbphvHySHGAP4zG/unuYI0MA4DR056nHcCkYv9A0="
+						"sig": "MEUCIQDkOuz932d2gMhifTY13pPZwNxewNYfvHQPjA5OXcj0YAIgIgkQbphvHySHGAP4zG/unuYI0MA4DR056nHcCkYv9A0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3909,6 +3909,39 @@
 					}
 				},
 				"unpackedSize": 29913227
+			}
+		},
+		"2.2.1-staging.1": {
+			"name": "@cloudflare/realtimekit-ui",
+			"version": "2.2.1-staging.1",
+			"dependencies": {
+				"hark": "^1.2.3",
+				"lodash-es": "^4.17.21",
+				"@floating-ui/dom": "^1.7.4",
+				"resize-observer-polyfill": "^1.5.1"
+			},
+			"dist": {
+				"shasum": "afb76f40e6a4dc57c2cc454ff84c02fad69eebff",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-ui/-/realtimekit-ui-2.2.1-staging.1.tgz",
+				"fileCount": 1261,
+				"integrity": "sha512-2W2Zu5bjFWkzPjuM64OW/nylEp+CgRqtqzhHI1nlRlPutUQFcvZ/wPrD9qLlWcxsmAWab8hU1hl3H37kkeMpJw==",
+				"signatures": [
+					{
+						"sig": "MEQCIAHzrOczfa1JmExDSOnlEe7Egnk+BvANlmZ+G2eEEm1cAiAqG8T1tgv67UA1TMCD+VphfEOxF9+AKrNUgkOFHPtA7A==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIG1muGwLQd2nD/nJXWUw9NIUXyZVXl0P8nf+HJVAG46NAiEAk3/y241xqz+gQ/ZPv2IyNYlAm63dc0iW3DDKRYmJU8w="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2frealtimekit-ui@2.2.1-staging.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 24466519
 			}
 		}
 	}

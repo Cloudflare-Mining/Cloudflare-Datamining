@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/realtimekit-proto-entities",
 	"dist-tags": {
-		"latest": "2.117.0"
+		"latest": "2.118.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -315,11 +315,54 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQD5T9tHwccLGDIri/TJk4ewF036tvZ+Z/wmTia3Y8UwWQIhAPSRaHg4Vy15Ghtov2Ngo0rR5zB8U6jI5U9pHkNdN/4m"
+						"sig": "MEYCIQD5T9tHwccLGDIri/TJk4ewF036tvZ+Z/wmTia3Y8UwWQIhAPSRaHg4Vy15Ghtov2Ngo0rR5zB8U6jI5U9pHkNdN/4m",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 1261193
+			}
+		},
+		"2.118.0": {
+			"name": "@cloudflare/realtimekit-proto-entities",
+			"version": "2.118.0",
+			"dependencies": {
+				"@grpc/grpc-js": "^1.10.1"
+			},
+			"devDependencies": {
+				"rimraf": "^3.0.2",
+				"copyfiles": "^2.4.1",
+				"protolint": "0.57.0",
+				"typescript": "^4.6.3",
+				"@types/node": "^20.11.20",
+				"semantic-release": "^20.1.0",
+				"@protobuf-ts/plugin": "^2.7.0",
+				"@protobuf-ts/protoc": "2.7.0",
+				"fix-esm-import-path": "^1.3.1",
+				"@semantic-release/npm": "^9.0.1",
+				"@semantic-release/exec": "^6.0.3",
+				"@semantic-release/gitlab": "^13.0.0",
+				"@semantic-release/commit-analyzer": "^9.0.2",
+				"@semantic-release/release-notes-generator": "^10.0.3"
+			},
+			"peerDependencies": {
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"dist": {
+				"shasum": "f2716403b5e06e2eb2378ae7e83c9f12d90fb178",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-proto-entities/-/realtimekit-proto-entities-2.118.0.tgz",
+				"fileCount": 157,
+				"integrity": "sha512-jivDmKsyTLKkwCMSoR7BAJDacdUZLnk0zduTjS6gwZ+j68dWr1RJuaVaUeUikZjetpoytreeuG3qgjSkbLkN/Q==",
+				"signatures": [
+					{
+						"sig": "MEUCIFac9QPAtIRiLb8Z56voODkEPxonFGwoRxLX5iPNKNGBAiEAriIaeU7ZVYdNhid2S+mNNVk40rPK1lGI35Q+L1fpCuo=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIDnUKjgbLegKy9eJPL8Bd4oJh4C1iw0586/JaCE65X4zAiBGNl5xhwJ9TzwJgWY/Ok7FKjKWYxj7uMcHL0W7yKOTJg=="
+					}
+				],
+				"unpackedSize": 1262073
 			}
 		}
 	}
