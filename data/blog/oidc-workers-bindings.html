@@ -1,0 +1,467 @@
+<p>Static API tokens are a liability: if one leaks, it stays valid until you notice and revoke it.</p>
+<p><a href="https://openid.net/developers/how-connect-works"><u>OpenID Connect (OIDC)</u></a>&nbsp;workload identity narrows that window by replacing static keys with short-lived tokens. But OIDC still leaves two secrets in your application's hands — the OIDC token your platform signs, and the short-lived credential the external service returns. If either token leaks, an attacker may be able to use it before it expires.</p>
+<p>This is the same boundary problem that teams building AI agents and sandboxes are grappling with right now. To keep secrets out of untrusted code, the industry has converged on credential-injecting egress proxies — keeping API keys outside the sandbox and injecting them only on outbound requests to allowlisted hosts. That keeps keys out of the sandbox, but most egress proxies still hold long-lived static keys (or raw OIDC tokens) in memory.</p>
+<p>We looked at both problems and asked: how can we enforce that boundary directly in the Cloudflare Workers runtime? How can we keep both the OIDC token and the short-lived provider credential completely out of your Worker's reach, to prevent vulnerabilities?</p>
+<p>The answer, on Cloudflare, is <a href="https://blog.cloudflare.com/workers-environment-live-object-bindings"><u>capability bindings</u></a>. Capability bindings already eliminate credential leaks for Cloudflare services — when you bind a Worker to a KV namespace or D1 database, your Worker never sees an API key, and you cannot leak an API key if there is no API key. But until now, that guarantee stopped the moment your Worker talked to an external cloud or inference provider.</p>
+<p>And so today we’re making <a href="https://developers.cloudflare.com/workers/configuration/federated-credentials"><u>two new bindings available in the Cloudflare Workers runtime</u></a>, in open beta:</p>
+<ul>
+	<li><strong>Federated credential bindings&nbsp;(</strong><code>federated_credentials</code><strong>)</strong>&nbsp;extend capability bindings across cloud boundaries by exposing a scoped <code>fetch()</code>&nbsp;API, with built-in support for AWS, Google Cloud, Anthropic, and OpenAI today, and more providers coming soon.</li>
+	<li><strong>OIDC token bindings (</strong><code>oidc_tokens</code><strong>)</strong>&nbsp;return a raw signed OIDC JWT via <code>getToken()</code>&nbsp;for custom providers and internal APIs.</li>
+</ul>
+<h2>Your code calls fetch(). The Workers runtime handles auth</h2>
+<p>With <code>federated_credentials</code>, you get the security guarantees of a credential-injecting egress proxy directly in your Worker — with no sidecar container, no certificate authority to manage, and zero static keys.</p>
+<p>Here is what it looks like in practice. For example, to connect a Worker to AWS, start by declaring a <code>federated_credentials</code>&nbsp;binding on your Worker and deploying it:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// cloudflare.config.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-24292e-fff"> { bindings, defineConfig } </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "cf/config"</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-005cc5-fff"> *</span><span class="sk-d73a49-a0a0a0"> as</span><span class="sk-24292e-fff"> entrypoint </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "./src/index.ts"</span><span class="sk-d73a49-a0a0a0"> with</span><span class="sk-24292e-fff"> { type: </span><span class="sk-032f62-99ffe4">"cf-worker"</span><span class="sk-24292e-fff"> };</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-6f42c1-ffc799"> defineConfig</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">  worker: {</span></span>
+<span class="line"><span class="sk-24292e-fff">    name: </span><span class="sk-032f62-99ffe4">"orders-worker"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    entrypoint,</span></span>
+<span class="line"><span class="sk-24292e-fff">    compatibilityDate: </span><span class="sk-032f62-99ffe4">"2026-12-07"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    env: {</span></span>
+<span class="line"><span class="sk-24292e-fff">      ORDERS_AWS: bindings.</span><span class="sk-6f42c1-ffc799">federatedCredential</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">        provider: </span><span class="sk-032f62-99ffe4">"aws"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">        roleArn: </span><span class="sk-032f62-99ffe4">"arn:aws:iam::123456789012:role/orders-worker"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">        region: </span><span class="sk-032f62-99ffe4">"eu-west-1"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      }),</span></span>
+<span class="line"><span class="sk-24292e-fff">    },</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">});</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<script type="module">
+	globalThis.process ??= {}, globalThis.process.env ??= {}, document.querySelectorAll(`[data-code-copy]`).forEach(e => {
+		let t = e.closest(`.emdash-code`)?.querySelector(`pre code`);
+		if (!t) return;
+		let n = e.dataset.copyLabel ?? ``,
+			r = e.dataset.copiedLabel ?? ``,
+			i = null;
+		e.addEventListener(`click`, () => {
+			navigator.clipboard.writeText(t.textContent ?? ``).then(() => {
+				e.setAttribute(`data-copied`, ``), e.setAttribute(`aria-label`, r), i && clearTimeout(i), i = setTimeout(() => {
+					e.removeAttribute(`data-copied`), e.setAttribute(`aria-label`, n), i = null
+				}, 1500)
+			}).catch(e => {
+				console.warn(`code-copy: clipboard write failed`, e)
+			})
+		})
+	});
+</script>
+<p>Cloudflare assigns your Worker a permanent <code>&lt;WORKER_ID&gt;</code>&nbsp;on its first deploy (retrievable with <code>cf workers get &lt;WORKER_NAME&gt;</code>&nbsp;or the Cloudflare API). That ID stays the same if you rename the Worker, and changes if you delete and recreate it — so deleting and recreating a Worker with the same name can never hijack an existing role.</p>
+<p>Next, register the Cloudflare <code>/federated</code>&nbsp;issuer as an IAM OIDC identity provider in AWS and pin your IAM role trust policy to that Worker's subject:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-24292e-fff">{</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "Version"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"2012-10-17"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "Statement"</span><span class="sk-24292e-fff">: [</span></span>
+<span class="line"><span class="sk-24292e-fff">    {</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">      "Effect"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"Allow"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">      "Principal"</span><span class="sk-24292e-fff">: {</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">        "Federated"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"arn:aws:iam::123456789012:oidc-provider/oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;/federated"</span></span>
+<span class="line"><span class="sk-24292e-fff">      },</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">      "Action"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"sts:AssumeRoleWithWebIdentity"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">      "Condition"</span><span class="sk-24292e-fff">: {</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">        "Bool"</span><span class="sk-24292e-fff">: { </span><span class="sk-005cc5-ffc799">"sts:RoleAuthorizedByIdp"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"true"</span><span class="sk-24292e-fff"> },</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-005cc5-ffc799">        "StringEquals"</span><span class="sk-24292e-fff">: {</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">          "oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;/federated:aud"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"sts.amazonaws.com"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">          "oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;/federated:sub"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"worker:&lt;WORKER_ID&gt;"</span></span>
+<span class="line"><span class="sk-24292e-fff">        }</span></span>
+<span class="line"><span class="sk-24292e-fff">      }</span></span>
+<span class="line"><span class="sk-24292e-fff">    }</span></span>
+<span class="line"><span class="sk-24292e-fff">  ]</span></span>
+<span class="line"><span class="sk-24292e-fff">}</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>And with that, your Worker gets a <code>fetch()</code>&nbsp;API that signs requests with AWS SigV4 automatically:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  async</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(</span><span class="sk-e36209-fff">_request</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Request</span><span class="sk-24292e-fff">, </span><span class="sk-e36209-fff">env</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Env</span><span class="sk-24292e-fff">)</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Promise</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Response</span><span class="sk-24292e-fff">&gt; {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> s3Response</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-24292e-fff"> env.</span><span class="sk-005cc5-fff">ORDERS_AWS</span><span class="sk-24292e-fff">.</span><span class="sk-6f42c1-ffc799">fetch</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json"</span><span class="sk-24292e-fff">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    return</span><span class="sk-24292e-fff"> Response.</span><span class="sk-6f42c1-ffc799">json</span><span class="sk-24292e-fff">({ s3Status: s3Response.status });</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">} </span><span class="sk-d73a49-a0a0a0">satisfies</span><span class="sk-6f42c1-ffc799"> ExportedHandler</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Env</span><span class="sk-24292e-fff">&gt;;</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>The same pattern above works for inference providers like Anthropic and OpenAI, meaning you no longer have to store long-lived API keys as secrets:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-24292e-fff"> Anthropic </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "@anthropic-ai/sdk"</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  async</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(</span><span class="sk-e36209-fff">_request</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Request</span><span class="sk-24292e-fff">, </span><span class="sk-e36209-fff">env</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Env</span><span class="sk-24292e-fff">)</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Promise</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Response</span><span class="sk-24292e-fff">&gt; {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> anthropic</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Anthropic</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-6a737d-8b8b8b94">      // The binding strips the placeholder value before forwarding.</span></span>
+<span class="line"><span class="sk-24292e-fff">      apiKey: </span><span class="sk-032f62-99ffe4">"oidc-managed"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-6f42c1-ffc799">      fetch</span><span class="sk-24292e-fff">: (</span><span class="sk-e36209-fff">url</span><span class="sk-24292e-fff">, </span><span class="sk-e36209-fff">init</span><span class="sk-24292e-fff">) </span><span class="sk-d73a49-a0a0a0">=&gt;</span><span class="sk-24292e-fff"> env.</span><span class="sk-005cc5-fff">ANTHROPIC</span><span class="sk-24292e-fff">.</span><span class="sk-6f42c1-ffc799">fetch</span><span class="sk-24292e-fff">(url, init),</span></span>
+<span class="line"><span class="sk-24292e-fff">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> message</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-24292e-fff"> anthropic.messages.</span><span class="sk-6f42c1-ffc799">create</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">      model: </span><span class="sk-032f62-99ffe4">"claude-sonnet-5-5"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      max_tokens: </span><span class="sk-005cc5-ffc799">256</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      messages: [{ role: </span><span class="sk-032f62-99ffe4">"user"</span><span class="sk-24292e-fff">, content: </span><span class="sk-032f62-99ffe4">"Summarize today's order volume."</span><span class="sk-24292e-fff"> }],</span></span>
+<span class="line"><span class="sk-24292e-fff">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    return</span><span class="sk-24292e-fff"> Response.</span><span class="sk-6f42c1-ffc799">json</span><span class="sk-24292e-fff">(message);</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">} </span><span class="sk-d73a49-a0a0a0">satisfies</span><span class="sk-6f42c1-ffc799"> ExportedHandler</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Env</span><span class="sk-24292e-fff">&gt;;</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h2>Why both egress proxies and standard OIDC still leave secrets at risk</h2>
+<p>When engineering teams move away from static keys inside application code or agent sandboxes, they usually land on one of two approaches: a credential-injecting egress proxy holding static keys, or standard OIDC workload identity inside their application or proxy.</p>
+<p>Both are steps forward, but both leave sensitive credentials in userland memory:</p>
+<div id="html-block-96nbtt0id" class="html-block">
+	<table class="heatmap emdash-table" style="border-collapse:collapse;width:100%">
+		<tbody>
+			<tr>
+				<th style="padding:10px 14px;font-weight:700;color:color-mix(in oklab, var(--text) 70%, transparent)">Approach</th>
+				<th style="padding:10px 14px;font-weight:700">Static API keys stored?</th>
+				<th style="padding:10px 14px;font-weight:700">Secrets in app / sandbox memory?</th>
+				<th style="padding:10px 14px;font-weight:700">Secrets in egress proxy memory?</th>
+				<th style="padding:10px 14px;font-weight:700">Handles token exchange &amp; SigV4?</th>
+				<th style="padding:10px 14px;font-weight:700">Cloud-enforced non-extractability?</th>
+			</tr>
+			<tr>
+				<td style="padding:10px 14px">Static keys in app or sandbox</td>
+				<td class="red" style="padding:10px 14px;color:#ffffff">Yes</td>
+				<td class="red" style="padding:10px 14px;color:#ffffff">Yes</td>
+				<td style="padding:10px 14px">N/A</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Manual / SDK</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">No</td>
+			</tr>
+			<tr>
+				<td style="padding:10px 14px">DIY egress proxy with static keys</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Yes (in proxy / vault)</td>
+				<td class="green" style="padding:10px 14px;color:#111111">No</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Yes (long-lived static keys)</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Usually only static headers</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">No</td>
+			</tr>
+			<tr>
+				<td style="padding:10px 14px">Standard OIDC in app or proxy</td>
+				<td class="green" style="padding:10px 14px;color:#111111">No</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Yes (if run in app)</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Yes (if run in proxy)</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">Manual / heavyweight SDK</td>
+				<td class="yellow" style="padding:10px 14px;color:#111111">No</td>
+			</tr>
+			<tr>
+				<td style="padding:10px 14px"><code>federated_credentials</code> binding</td>
+				<td class="green" style="padding:10px 14px;color:#111111">No</td>
+				<td class="green" style="padding:10px 14px;color:#111111">No</td>
+				<td class="green" style="padding:10px 14px;color:#111111">No</td>
+				<td class="green" style="padding:10px 14px;color:#111111">Built in</td>
+				<td class="green" style="padding:10px 14px;color:#111111">Yes (<code>/federated</code> issuer)</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+<p>With standard OIDC, the code that handles the exchange holds two secrets in memory, whether it runs in your app or in an egress proxy:</p>
+<ol>
+	<li>The signed OIDC JWT returned by the identity provider (IdP)</li>
+	<li>The temporary credential returned by the external provider (e.g.,&nbsp;OpenAI or Google Cloud)</li>
+</ol>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/bmp;base64,Qk32BAAAAAAAADYAAAAoAAAACAAAAAgAAAABABgAAAAAAMAAAAATCwAAEwsAAAAAAAAAAAAA///89/j46Obu4Nzo5uLo7evp6url3t7d////+/v76ujx4t7q6OXr8O/s7u7p4uPj////////7+325uLv7Onv9fTx9PTv6erp////////9fT87On18/D1/Pr4+/r28PHx/////////Pv/9PL9+/j9///////99/j3/////////////Pv//////////////f37///////////////////////////////+////////////////////////////////" alt="" width="715" height="338" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=715&amp;h=338&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=640&amp;h=303&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=715&amp;h=338&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=750&amp;h=355&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=828&amp;h=391&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=1080&amp;h=511&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=1280&amp;h=605&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=1430&amp;h=676&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A2YFVN5YYCD8XMRT6SAC.png&amp;w=1999&amp;h=944&amp;q=100&amp;f=webp" data-lightbox-width="1999" data-lightbox-height="944" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="338" class="pt-portable-image-media"></div>
+</figure>
+<p>Even a short-lived credential can leak. Here are three ways that can happen in your application or egress proxy:</p>
+<ul>
+	<li><strong>Accidental logging</strong>: Debug logs, error traces, or observability pipelines capture an Authorization header or token payload.</li>
+	<li><strong>SSRF and redirect replay</strong>: An application or proxy is tricked into following a 302 redirect or mismatching a host allowlist, forwarding a live credential to an attacker-controlled domain.</li>
+	<li><strong>Supply chain and prompt-injection exfiltration</strong>: A compromised npm package, malicious MCP tool, or injected instruction reads the credential out of memory and sends it elsewhere.</li>
+</ul>
+<p>On top of these security risks, everyone ends up reimplementing the same plumbing: fetching a JWT, posting to a provider token endpoint, caching credentials with a refresh margin, and handling retries. You’re forced to either use heavyweight SDKs that abstract this away, or implement it yourself.</p>
+<h2>How <code>federated_credentials</code>&nbsp;keeps tokens out of your Worker’s memory</h2>
+<p>Your Worker’s isolate never shares memory with the code that signs OIDC JWTs or exchanges provider credentials. Cloudflare handles OIDC signing, token exchange, caching, and request authentication outside your Worker's execution context.</p>
+<figure class="emdash-image pt-portable-image">
+	<div class="pt-portable-image-frame" data-image-placeholder-frame=""><img class="pt-portable-image-placeholder" data-image-placeholder="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22rgb(243%2C243%2C243)%22%2F%3E%3C%2Fsvg%3E" alt="" width="715" height="348" loading="eager" decoding="async" aria-hidden="true"><img src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=715&amp;h=348&amp;f=webp&amp;fit=cover&amp;position=center" srcset="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=640&amp;h=311&amp;f=webp&amp;fit=cover&amp;position=center 640w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=715&amp;h=348&amp;f=webp&amp;fit=cover&amp;position=center 715w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=750&amp;h=365&amp;f=webp&amp;fit=cover&amp;position=center 750w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=828&amp;h=403&amp;f=webp&amp;fit=cover&amp;position=center 828w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=1080&amp;h=526&amp;f=webp&amp;fit=cover&amp;position=center 1080w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=1280&amp;h=623&amp;f=webp&amp;fit=cover&amp;position=center 1280w, /_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=1430&amp;h=696&amp;f=webp&amp;fit=cover&amp;position=center 1430w" alt="" loading="lazy" decoding="async" data-image-placeholder-media="true" data-lightbox-src="/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M9Y4A4RMYS19PK4SPS9P9C58.png&amp;w=1999&amp;h=974&amp;q=100&amp;f=webp" data-lightbox-width="1999" data-lightbox-height="974" sizes="(min-width: 715px) 715px, 100vw" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="715" height="348" class="pt-portable-image-media"></div>
+</figure>
+<p>The only thing your application receives is an <code>env.&lt;BINDING&gt;.fetch(request)</code>&nbsp;binding — which it can only use to call the configured provider (such as&nbsp;Google Cloud, OpenAI, etc.).</p>
+<p>When your Worker calls the <code>env.&lt;BINDING&gt;.fetch(request) </code>binding, the following steps happen:</p>
+<ol>
+	<li><strong>Validate the destination first.</strong>&nbsp;Before signing a token or calling a provider exchange endpoint, the binding rejects non-HTTPS URLs, custom ports, URL userinfo, and any host outside the provider's allowlist.</li>
+	<li><strong>Sign and exchange on a cache miss.</strong>&nbsp;If no fresh credential exists in the OIDC binding isolate's in-memory cache, Cloudflare signs a fresh five-minute OIDC JWT and exchanges it with the provider's token endpoint.</li>
+	<li><strong>Strip caller credentials and block redirects.</strong>&nbsp;The binding sets <code>redirect: "manual"</code>&nbsp;on every request. It strips <code>Authorization</code>&nbsp;and provider-specific headers such as <code>X-Amz-Security-Token</code>&nbsp;for AWS and <code>x-api-key</code>&nbsp;for Anthropic. It also removes signatures and tokens from the query string. An upstream 302 response can never trick the runtime into replaying an authorization header against an attacker's domain.</li>
+	<li><strong>Authenticate and forward the request.</strong>&nbsp;For AWS, the binding signs the request with AWS Signature Version 4 (SigV4) using the temporary STS credentials and sets <code>Authorization</code>, <code>X-Amz-Date</code>, and <code>X-Amz-Security-Token</code>. For Google APIs, Anthropic, and OpenAI, it puts the access token in the <code>Authorization</code>&nbsp;header. For Cloud Run, it puts the Google-signed ID token in <code>X-Serverless-Authorization</code>. The runtime sends the request and returns the Response to your Worker, without the OIDC JWT or the provider credential ever entering your Worker's memory.</li>
+</ol>
+<p>Each signed JWT identifies the Cloudflare account and the specific Worker making the request. For example:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-24292e-fff">{</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "iss"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"https://oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;/federated"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "sub"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"worker:&lt;WORKER_ID&gt;"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "aud"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"sts.amazonaws.com"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "https://aws.amazon.com/roles"</span><span class="sk-24292e-fff">: [</span><span class="sk-032f62-99ffe4">"arn:aws:iam::123456789012:role/orders-worker"</span><span class="sk-24292e-fff">],</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "https://aws.amazon.com/role_session_name"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"worker-&lt;WORKER_ID&gt;"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "https://aws.amazon.com/session_duration"</span><span class="sk-24292e-fff">: </span><span class="sk-005cc5-ffc799">900</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "iat"</span><span class="sk-24292e-fff">: </span><span class="sk-005cc5-ffc799">1796500000</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "exp"</span><span class="sk-24292e-fff">: </span><span class="sk-005cc5-ffc799">1796500300</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-005cc5-ffc799">  "jti"</span><span class="sk-24292e-fff">: </span><span class="sk-032f62-99ffe4">"9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"</span></span>
+<span class="line"><span class="sk-24292e-fff">}</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h2>Build your own binding to any provider, using <code>oidc_tokens</code>&nbsp;and Workers RPC</h2>
+<p>Today, <code>federated_credentials</code>&nbsp;supports AWS, Google Cloud, Anthropic, and OpenAI. What if you need to call another provider, or an internal API?&nbsp;What if you’re building your own egress proxy for sandboxes and untrusted code?</p>
+<p>We’ve built a <u>separate</u>&nbsp;binding for this —&nbsp;<code>oidc_tokens</code>. Rather than <code>fetch()</code>, <code>oidc_tokens</code>&nbsp;provides a <code>getToken()</code>&nbsp;method, which signs and returns a fresh JWT.</p>
+<p>Because <code>getToken()</code>&nbsp;puts a raw JWT in Worker memory, you should avoid adding <code>oidc_tokens</code>&nbsp;bindings to every application Worker. Instead, create a separate Worker with the <code>oidc_tokens</code>&nbsp;binding, and have other Workers call it via a <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings"><u>Service binding</u></a>. From the perspective of your application Workers, you get the same non-extractable security boundary as a <code>federated_credentials</code>&nbsp;binding, for any provider. Only your gateway Worker handles the JWT and the access token.</p>
+<p>For example, let’s say your teams need to read invoice JSON files from Azure Blob Storage without storing Azure client secrets or exposing tokens to calling Workers.</p>
+<p>First, configure the gateway Worker:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// cloudflare.config.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-24292e-fff"> { bindings, defineConfig } </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "cf/config"</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-005cc5-fff"> *</span><span class="sk-d73a49-a0a0a0"> as</span><span class="sk-24292e-fff"> entrypoint </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "./src/index.ts"</span><span class="sk-d73a49-a0a0a0"> with</span><span class="sk-24292e-fff"> { type: </span><span class="sk-032f62-99ffe4">"cf-worker"</span><span class="sk-24292e-fff"> };</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-6f42c1-ffc799"> defineConfig</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">  worker: {</span></span>
+<span class="line"><span class="sk-24292e-fff">    name: </span><span class="sk-032f62-99ffe4">"azure-storage-gateway"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    entrypoint,</span></span>
+<span class="line"><span class="sk-24292e-fff">    compatibilityDate: </span><span class="sk-032f62-99ffe4">"2026-12-07"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    workersDev: </span><span class="sk-005cc5-ffc799">false</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    env: {</span></span>
+<span class="line"><span class="sk-24292e-fff">      AZURE_TENANT_ID: bindings.</span><span class="sk-6f42c1-ffc799">text</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"00000000-0000-0000-0000-000000000000"</span><span class="sk-24292e-fff">),</span></span>
+<span class="line"><span class="sk-24292e-fff">      AZURE_CLIENT_ID: bindings.</span><span class="sk-6f42c1-ffc799">text</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"11111111-1111-1111-1111-111111111111"</span><span class="sk-24292e-fff">),</span></span>
+<span class="line"><span class="sk-24292e-fff">      AZURE_STORAGE_ACCOUNT: bindings.</span><span class="sk-6f42c1-ffc799">text</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"acmeinvoices"</span><span class="sk-24292e-fff">),</span></span>
+<span class="line"><span class="sk-24292e-fff">      AZURE_OIDC: bindings.</span><span class="sk-6f42c1-ffc799">oidcToken</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">        audience: </span><span class="sk-032f62-99ffe4">"api://AzureADTokenExchange"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">        alg: </span><span class="sk-032f62-99ffe4">"RS256"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      }),</span></span>
+<span class="line"><span class="sk-24292e-fff">    },</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">});</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>Note two settings in that config: <code>alg: "RS256"</code>&nbsp;(because Microsoft Entra ID requires RSA signatures, whereas <code>oidc_tokens</code>&nbsp;defaults to <code>ES256</code>) and <code>workersDev: false</code>&nbsp;(so the gateway has no public URL and can only be reached by Workers in your account via a Service binding).</p>
+<p>When you deploy this Worker with <code>cf deploy</code>&nbsp;(or <code>wrangler deploy</code>), the CLI prints its issuer (<code>https://oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;</code>) and subject (<code>worker:&lt;WORKER_ID&gt;</code>). Register those values in a federated identity credential on your Microsoft Entra ID app registration, and grant that app read access to your storage container.</p>
+<p>Next, write the gateway Worker:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// src/index.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">interface</span><span class="sk-6f42c1-ffc799"> CachedToken</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-e36209-fff">  accessToken</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-005cc5-ffc799"> string</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-e36209-fff">  fetchedAtMs</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-005cc5-ffc799"> number</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-e36209-fff">  refreshAtMs</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-005cc5-ffc799"> number</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-24292e-fff">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">let</span><span class="sk-24292e-fff"> cachedToken</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> CachedToken</span><span class="sk-d73a49-a0a0a0"> |</span><span class="sk-005cc5-ffc799"> undefined</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">async</span><span class="sk-d73a49-a0a0a0"> function</span><span class="sk-6f42c1-ffc799"> getAzureStorageToken</span><span class="sk-24292e-fff">(</span><span class="sk-e36209-fff">env</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Env</span><span class="sk-24292e-fff">)</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Promise</span><span class="sk-24292e-fff">&lt;</span><span class="sk-005cc5-ffc799">string</span><span class="sk-24292e-fff">&gt; {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> now</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-24292e-fff"> Date.</span><span class="sk-6f42c1-ffc799">now</span><span class="sk-24292e-fff">();</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  if</span><span class="sk-24292e-fff"> (cachedToken </span><span class="sk-d73a49-a0a0a0">&amp;&amp;</span><span class="sk-24292e-fff"> now </span><span class="sk-d73a49-a0a0a0">&lt;</span><span class="sk-24292e-fff"> cachedToken.refreshAtMs) {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    return</span><span class="sk-24292e-fff"> cachedToken.accessToken;</span></span>
+<span class="line"><span class="sk-24292e-fff">  }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> assertion</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-24292e-fff"> env.</span><span class="sk-005cc5-fff">AZURE_OIDC</span><span class="sk-24292e-fff">.</span><span class="sk-6f42c1-ffc799">getToken</span><span class="sk-24292e-fff">();</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> tokenUrl</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-032f62-99ffe4"> `https://login.microsoftonline.com/${</span><span class="sk-24292e-fff">env</span><span class="sk-032f62-99ffe4">.</span><span class="sk-005cc5-fff">AZURE_TENANT_ID</span><span class="sk-032f62-99ffe4">}/oauth2/v2.0/token`</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> response</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(tokenUrl, {</span></span>
+<span class="line"><span class="sk-24292e-fff">    method: </span><span class="sk-032f62-99ffe4">"POST"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    body: </span><span class="sk-d73a49-a0a0a0">new</span><span class="sk-6f42c1-ffc799"> URLSearchParams</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">      client_id: env.</span><span class="sk-005cc5-fff">AZURE_CLIENT_ID</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      scope: </span><span class="sk-032f62-99ffe4">"https://storage.azure.com/.default"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      grant_type: </span><span class="sk-032f62-99ffe4">"client_credentials"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      client_assertion_type:</span></span>
+<span class="line"><span class="sk-032f62-99ffe4">        "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      client_assertion: assertion,</span></span>
+<span class="line"><span class="sk-24292e-fff">    }),</span></span>
+<span class="line"><span class="sk-24292e-fff">    redirect: </span><span class="sk-032f62-99ffe4">"manual"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">  });</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  if</span><span class="sk-24292e-fff"> (</span><span class="sk-d73a49-a0a0a0">!</span><span class="sk-24292e-fff">response.ok) {</span></span>
+<span class="line"><span class="sk-24292e-fff">    cachedToken </span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-005cc5-fff"> undefined</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    throw</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Error</span><span class="sk-24292e-fff">(</span></span>
+<span class="line"><span class="sk-032f62-99ffe4">      `Microsoft Entra ID token exchange failed (${</span><span class="sk-24292e-fff">response</span><span class="sk-032f62-99ffe4">.</span><span class="sk-24292e-fff">status</span><span class="sk-032f62-99ffe4">})`</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    );</span></span>
+<span class="line"><span class="sk-24292e-fff">  }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> data</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-24292e-fff"> (</span><span class="sk-d73a49-a0a0a0">await</span><span class="sk-24292e-fff"> response.</span><span class="sk-6f42c1-ffc799">json</span><span class="sk-24292e-fff">()) </span><span class="sk-d73a49-a0a0a0">as</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-e36209-fff">    access_token</span><span class="sk-d73a49-a0a0a0">?:</span><span class="sk-005cc5-ffc799"> unknown</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-e36209-fff">    expires_in</span><span class="sk-d73a49-a0a0a0">?:</span><span class="sk-005cc5-ffc799"> unknown</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-24292e-fff">  };</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  if</span><span class="sk-24292e-fff"> (</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    typeof</span><span class="sk-24292e-fff"> data.access_token </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> "string"</span><span class="sk-d73a49-a0a0a0"> ||</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    !</span><span class="sk-24292e-fff">data.access_token </span><span class="sk-d73a49-a0a0a0">||</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    typeof</span><span class="sk-24292e-fff"> data.expires_in </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> "number"</span><span class="sk-d73a49-a0a0a0"> ||</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    !</span><span class="sk-24292e-fff">Number.</span><span class="sk-6f42c1-ffc799">isFinite</span><span class="sk-24292e-fff">(data.expires_in) </span><span class="sk-d73a49-a0a0a0">||</span></span>
+<span class="line"><span class="sk-24292e-fff">    data.expires_in </span><span class="sk-d73a49-a0a0a0">&lt;=</span><span class="sk-005cc5-ffc799"> 0</span></span>
+<span class="line"><span class="sk-24292e-fff">  ) {</span></span>
+<span class="line"><span class="sk-24292e-fff">    cachedToken </span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-005cc5-fff"> undefined</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    throw</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Error</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"Invalid Microsoft Entra ID token response"</span><span class="sk-24292e-fff">);</span></span>
+<span class="line"><span class="sk-24292e-fff">  }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> lifetimeMs</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-24292e-fff"> data.expires_in </span><span class="sk-d73a49-a0a0a0">*</span><span class="sk-005cc5-ffc799"> 1000</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  const</span><span class="sk-005cc5-fff"> refreshMarginMs</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-24292e-fff"> Math.</span><span class="sk-6f42c1-ffc799">min</span><span class="sk-24292e-fff">(</span><span class="sk-005cc5-ffc799">5</span><span class="sk-d73a49-a0a0a0"> *</span><span class="sk-005cc5-ffc799"> 60_000</span><span class="sk-24292e-fff">, Math.</span><span class="sk-6f42c1-ffc799">max</span><span class="sk-24292e-fff">(</span><span class="sk-005cc5-ffc799">0</span><span class="sk-24292e-fff">, lifetimeMs </span><span class="sk-d73a49-a0a0a0">/</span><span class="sk-005cc5-ffc799"> 3</span><span class="sk-24292e-fff">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-24292e-fff">  cachedToken </span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-24292e-fff">    accessToken: data.access_token,</span></span>
+<span class="line"><span class="sk-24292e-fff">    fetchedAtMs: now,</span></span>
+<span class="line"><span class="sk-24292e-fff">    refreshAtMs: now </span><span class="sk-d73a49-a0a0a0">+</span><span class="sk-24292e-fff"> lifetimeMs </span><span class="sk-d73a49-a0a0a0">-</span><span class="sk-24292e-fff"> refreshMarginMs,</span></span>
+<span class="line"><span class="sk-24292e-fff">  };</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  return</span><span class="sk-24292e-fff"> cachedToken.accessToken;</span></span>
+<span class="line"><span class="sk-24292e-fff">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  async</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(</span><span class="sk-e36209-fff">request</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Request</span><span class="sk-24292e-fff">, </span><span class="sk-e36209-fff">env</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Env</span><span class="sk-24292e-fff">)</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Promise</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Response</span><span class="sk-24292e-fff">&gt; {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> url</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> URL</span><span class="sk-24292e-fff">(request.url);</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> allowedHost</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-032f62-99ffe4"> `${</span><span class="sk-24292e-fff">env</span><span class="sk-032f62-99ffe4">.</span><span class="sk-005cc5-fff">AZURE_STORAGE_ACCOUNT</span><span class="sk-032f62-99ffe4">}.blob.core.windows.net`</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    if</span><span class="sk-24292e-fff"> (</span></span>
+<span class="line"><span class="sk-24292e-fff">      url.protocol </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> "https:"</span><span class="sk-d73a49-a0a0a0"> ||</span></span>
+<span class="line"><span class="sk-24292e-fff">      url.hostname </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-24292e-fff"> allowedHost </span><span class="sk-d73a49-a0a0a0">||</span></span>
+<span class="line"><span class="sk-24292e-fff">      url.port </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> ""</span><span class="sk-d73a49-a0a0a0"> ||</span></span>
+<span class="line"><span class="sk-24292e-fff">      url.username </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> ""</span><span class="sk-d73a49-a0a0a0"> ||</span></span>
+<span class="line"><span class="sk-24292e-fff">      url.password </span><span class="sk-d73a49-a0a0a0">!==</span><span class="sk-032f62-99ffe4"> ""</span></span>
+<span class="line"><span class="sk-24292e-fff">    ) {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">      return</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Response</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"Destination host not allowed"</span><span class="sk-24292e-fff">, { status: </span><span class="sk-005cc5-ffc799">403</span><span class="sk-24292e-fff"> });</span></span>
+<span class="line"><span class="sk-24292e-fff">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> accessToken</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-6f42c1-ffc799"> getAzureStorageToken</span><span class="sk-24292e-fff">(env);</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> headers</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Headers</span><span class="sk-24292e-fff">(request.headers);</span></span>
+<span class="line"><span class="sk-24292e-fff">    headers.</span><span class="sk-6f42c1-ffc799">set</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"Authorization"</span><span class="sk-24292e-fff">, </span><span class="sk-032f62-99ffe4">`Bearer ${</span><span class="sk-24292e-fff">accessToken</span><span class="sk-032f62-99ffe4">}`</span><span class="sk-24292e-fff">);</span></span>
+<span class="line"><span class="sk-24292e-fff">    headers.</span><span class="sk-6f42c1-ffc799">set</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"x-ms-version"</span><span class="sk-24292e-fff">, </span><span class="sk-032f62-99ffe4">"2024-11-04"</span><span class="sk-24292e-fff">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> response</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(url, {</span></span>
+<span class="line"><span class="sk-24292e-fff">      method: request.method,</span></span>
+<span class="line"><span class="sk-24292e-fff">      headers,</span></span>
+<span class="line"><span class="sk-24292e-fff">      body:</span></span>
+<span class="line"><span class="sk-24292e-fff">        request.method </span><span class="sk-d73a49-a0a0a0">===</span><span class="sk-032f62-99ffe4"> "GET"</span><span class="sk-d73a49-a0a0a0"> ||</span><span class="sk-24292e-fff"> request.method </span><span class="sk-d73a49-a0a0a0">===</span><span class="sk-032f62-99ffe4"> "HEAD"</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">          ?</span><span class="sk-005cc5-fff"> undefined</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">          :</span><span class="sk-24292e-fff"> request.body,</span></span>
+<span class="line"><span class="sk-24292e-fff">      redirect: </span><span class="sk-032f62-99ffe4">"manual"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    if</span><span class="sk-24292e-fff"> (</span></span>
+<span class="line"><span class="sk-24292e-fff">      response.status </span><span class="sk-d73a49-a0a0a0">===</span><span class="sk-005cc5-ffc799"> 401</span><span class="sk-d73a49-a0a0a0"> &amp;&amp;</span></span>
+<span class="line"><span class="sk-24292e-fff">      cachedToken </span><span class="sk-d73a49-a0a0a0">&amp;&amp;</span></span>
+<span class="line"><span class="sk-24292e-fff">      Date.</span><span class="sk-6f42c1-ffc799">now</span><span class="sk-24292e-fff">() </span><span class="sk-d73a49-a0a0a0">-</span><span class="sk-24292e-fff"> cachedToken.fetchedAtMs </span><span class="sk-d73a49-a0a0a0">&gt;=</span><span class="sk-005cc5-ffc799"> 60_000</span></span>
+<span class="line"><span class="sk-24292e-fff">    ) {</span></span>
+<span class="line"><span class="sk-24292e-fff">      cachedToken </span><span class="sk-d73a49-a0a0a0">=</span><span class="sk-005cc5-fff"> undefined</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-24292e-fff">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    return</span><span class="sk-24292e-fff"> response;</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">} </span><span class="sk-d73a49-a0a0a0">satisfies</span><span class="sk-6f42c1-ffc799"> ExportedHandler</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Env</span><span class="sk-24292e-fff">&gt;;</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>The gateway enforces the Blob Storage host allowlist, overwrites any caller-supplied <code>Authorization</code>&nbsp;header, blocks redirects with <code>redirect: "manual"</code>, and evicts cached tokens on <code>401</code>&nbsp;responses. It never returns the <code>env.AZURE_OIDC</code>&nbsp;binding or a raw token back to the caller.</p>
+<p>Now configure a separate Worker, and bind it to the gateway:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// cloudflare.config.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-24292e-fff"> { bindings, defineConfig } </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "cf/config"</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-005cc5-fff"> *</span><span class="sk-d73a49-a0a0a0"> as</span><span class="sk-24292e-fff"> entrypoint </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "./src/index.ts"</span><span class="sk-d73a49-a0a0a0"> with</span><span class="sk-24292e-fff"> { type: </span><span class="sk-032f62-99ffe4">"cf-worker"</span><span class="sk-24292e-fff"> };</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-6f42c1-ffc799"> defineConfig</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">  worker: {</span></span>
+<span class="line"><span class="sk-24292e-fff">    name: </span><span class="sk-032f62-99ffe4">"billing-app"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    entrypoint,</span></span>
+<span class="line"><span class="sk-24292e-fff">    compatibilityDate: </span><span class="sk-032f62-99ffe4">"2026-12-07"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    env: {</span></span>
+<span class="line"><span class="sk-24292e-fff">      AZURE_STORAGE: bindings.</span><span class="sk-6f42c1-ffc799">worker</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">        worker: </span><span class="sk-032f62-99ffe4">"azure-storage-gateway"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      }),</span></span>
+<span class="line"><span class="sk-24292e-fff">    },</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">});</span></span>
+<span class="line"></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>You can then call <code>env.AZURE_STORAGE.fetch()</code>&nbsp;from that application Worker — the same way you call a built-in <code>federated_credentials</code>&nbsp;binding:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// src/index.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-24292e-fff"> {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">  async</span><span class="sk-6f42c1-ffc799"> fetch</span><span class="sk-24292e-fff">(</span><span class="sk-e36209-fff">request</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Request</span><span class="sk-24292e-fff">, </span><span class="sk-e36209-fff">env</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Env</span><span class="sk-24292e-fff">)</span><span class="sk-d73a49-a0a0a0">:</span><span class="sk-6f42c1-ffc799"> Promise</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Response</span><span class="sk-24292e-fff">&gt; {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> invoiceId</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> URL</span><span class="sk-24292e-fff">(request.url).searchParams.</span><span class="sk-6f42c1-ffc799">get</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"id"</span><span class="sk-24292e-fff">);</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    if</span><span class="sk-24292e-fff"> (</span><span class="sk-d73a49-a0a0a0">!</span><span class="sk-24292e-fff">invoiceId </span><span class="sk-d73a49-a0a0a0">||</span><span class="sk-d73a49-a0a0a0"> !</span><span class="sk-032f62-a0a0a0">/</span><span class="sk-d73a49-a0a0a0">^</span><span class="sk-005cc5-a0a0a0">[a-z0-9_-]</span><span class="sk-d73a49-a0a0a0">{1,64}$</span><span class="sk-032f62-a0a0a0">/</span><span class="sk-d73a49-ffc799">i</span><span class="sk-24292e-fff">.</span><span class="sk-6f42c1-ffc799">test</span><span class="sk-24292e-fff">(invoiceId)) {</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">      return</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Response</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"Invalid id parameter"</span><span class="sk-24292e-fff">, { status: </span><span class="sk-005cc5-ffc799">400</span><span class="sk-24292e-fff"> });</span></span>
+<span class="line"><span class="sk-24292e-fff">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    const</span><span class="sk-005cc5-fff"> blobResponse</span><span class="sk-d73a49-a0a0a0"> =</span><span class="sk-d73a49-a0a0a0"> await</span><span class="sk-24292e-fff"> env.</span><span class="sk-005cc5-fff">AZURE_STORAGE</span><span class="sk-24292e-fff">.</span><span class="sk-6f42c1-ffc799">fetch</span><span class="sk-24292e-fff">(</span></span>
+<span class="line"><span class="sk-032f62-99ffe4">      `https://acmeinvoices.blob.core.windows.net/invoices/${</span><span class="sk-24292e-fff">invoiceId</span><span class="sk-032f62-99ffe4">}.json`</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    );</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">    return</span><span class="sk-d73a49-a0a0a0"> new</span><span class="sk-6f42c1-ffc799"> Response</span><span class="sk-24292e-fff">(blobResponse.body, {</span></span>
+<span class="line"><span class="sk-24292e-fff">      status: blobResponse.status,</span></span>
+<span class="line"><span class="sk-24292e-fff">      headers: { </span><span class="sk-032f62-99ffe4">"Content-Type"</span><span class="sk-24292e-fff">: blobResponse.headers.</span><span class="sk-6f42c1-ffc799">get</span><span class="sk-24292e-fff">(</span><span class="sk-032f62-99ffe4">"Content-Type"</span><span class="sk-24292e-fff">) </span><span class="sk-d73a49-a0a0a0">??</span><span class="sk-032f62-99ffe4"> "application/octet-stream"</span><span class="sk-24292e-fff"> },</span></span>
+<span class="line"><span class="sk-24292e-fff">    });</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">} </span><span class="sk-d73a49-a0a0a0">satisfies</span><span class="sk-6f42c1-ffc799"> ExportedHandler</span><span class="sk-24292e-fff">&lt;</span><span class="sk-6f42c1-ffc799">Env</span><span class="sk-24292e-fff">&gt;;</span></span>
+<span class="line"></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>Application teams get a drop-in <code>fetch()</code>&nbsp;binding with zero network overhead between Workers. Neither the OIDC JWT nor the exchanged Azure access token ever enters the application’s Worker, and your platform team enforces the host allowlist, token exchange, and audit logging in one place. You can even restrict callers to specific domain operations instead of HTTP requests, by exposing methods over <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc"><u>Workers RPC</u></a>. And you can restrict who can view or edit the gateway Worker that handles the OIDC exchange, using <a href="https://blog.cloudflare.com/workers-granular-authorization"><u>Worker-level access controls</u></a>.</p>
+<h3>Why <code>federated_credentials</code>&nbsp;and <code>oidc_tokens</code>&nbsp;are separate bindings with separate issuers</h3>
+<p>Cloudflare Workers implements two separate OIDC bindings on purpose:</p>
+<ul>
+	<li><code>federated_credentials</code>&nbsp;exposes <code>fetch()</code>, and signs tokens with <code>https://oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;/federated</code>.</li>
+	<li><code>oidc_tokens</code>&nbsp;exposes <code>getToken()</code>, and signs tokens with <code>https://oidc.cloudflare.com/accounts/&lt;ACCOUNT_ID&gt;</code>.</li>
+</ul>
+<p>Both issuers publish their own <code>/.well-known/openid-configuration</code>&nbsp;document pointing <code>jwks_uri</code>&nbsp;to your account's JWKS.</p>
+<p>This might sound like a boring implementation detail, but it is what allows your cloud trust policy to enforce non-extractability. For example, on the AWS side, you’d register only the <code>/federated</code>&nbsp;issuer as an IAM OIDC identity provider and reference it in your IAM role trust policy. This has the effect of requiring that <code>federated_credentials</code>&nbsp;must be used, and blocks the use of the raw <code>oidc_tokens</code>&nbsp;API, when calling AWS from your Worker. Whether that policy grants access to a specific Worker (by matching the sub claim) or to every Worker in your Cloudflare account, application developers deploying to that account can never see or accidentally leak the OIDC token or the short-lived STS credentials.</p>
+<p>Consider what could happen if this weren’t the case, and your AWS IAM role trusted a single shared issuer for both bindings. Even if your production Worker used <code>federated_credentials</code>, if an attacker compromised a deploy token, they could add an <code>oidc_tokens</code>&nbsp;binding to the Worker, call <code>env.MY_TOKEN.getToken()</code>, exchange the JWT for raw STS credentials, and exfiltrate them outside Cloudflare — bypassing host allowlists, redirect blocks, and role-chaining restrictions.</p>
+<h3>Test in Worker Previews without risking using production credentials</h3>
+<p>When you're iterating on a branch, you don't want preview code accidentally assuming production IAM roles. <a href="https://blog.cloudflare.com/worker-previews"><u>Worker Previews</u></a>&nbsp;give each branch an isolated, production-like deployment under the same Worker — and <code>federated_credentials</code>&nbsp;and <code>oidc_tokens</code>&nbsp;preserve that boundary at the identity layer.</p>
+<p>First, Previews do not inherit production <code>federated_credentials</code>&nbsp;or <code>oidc_tokens</code>&nbsp;bindings. If you use <code>wrangler.jsonc</code>, configure Preview bindings under <code>previews.federated_credentials</code>&nbsp;or <code>previews.oidc_tokens</code>. In <code>cloudflare.config.ts</code>, use <code>isPreview</code>&nbsp;to select the staging role for Previews and the production role otherwise:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span class="sk-6a737d-8b8b8b94">// cloudflare.config.ts</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-24292e-fff"> { bindings, defineConfig } </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "cf/config"</span><span class="sk-24292e-fff">;</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">import</span><span class="sk-005cc5-fff"> *</span><span class="sk-d73a49-a0a0a0"> as</span><span class="sk-24292e-fff"> entrypoint </span><span class="sk-d73a49-a0a0a0">from</span><span class="sk-032f62-99ffe4"> "./src/index.ts"</span><span class="sk-d73a49-a0a0a0"> with</span><span class="sk-24292e-fff"> { type: </span><span class="sk-032f62-99ffe4">"cf-worker"</span><span class="sk-24292e-fff"> };</span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">export</span><span class="sk-d73a49-a0a0a0"> default</span><span class="sk-6f42c1-ffc799"> defineConfig</span><span class="sk-24292e-fff">(({ </span><span class="sk-e36209-fff">isPreview</span><span class="sk-24292e-fff"> }) </span><span class="sk-d73a49-a0a0a0">=&gt;</span><span class="sk-24292e-fff"> ({</span></span>
+<span class="line"><span class="sk-24292e-fff">  worker: {</span></span>
+<span class="line"><span class="sk-24292e-fff">    name: </span><span class="sk-032f62-99ffe4">"orders-worker"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    entrypoint,</span></span>
+<span class="line"><span class="sk-24292e-fff">    compatibilityDate: </span><span class="sk-032f62-99ffe4">"2026-12-07"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">    env: {</span></span>
+<span class="line"><span class="sk-24292e-fff">      ORDERS_AWS: bindings.</span><span class="sk-6f42c1-ffc799">federatedCredential</span><span class="sk-24292e-fff">({</span></span>
+<span class="line"><span class="sk-24292e-fff">        provider: </span><span class="sk-032f62-99ffe4">"aws"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">        roleArn: isPreview</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">          ?</span><span class="sk-032f62-99ffe4"> "arn:aws:iam::123456789012:role/orders-worker-staging"</span></span>
+<span class="line"><span class="sk-d73a49-a0a0a0">          :</span><span class="sk-032f62-99ffe4"> "arn:aws:iam::123456789012:role/orders-worker"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">        region: </span><span class="sk-032f62-99ffe4">"eu-west-1"</span><span class="sk-24292e-fff">,</span></span>
+<span class="line"><span class="sk-24292e-fff">      }),</span></span>
+<span class="line"><span class="sk-24292e-fff">    },</span></span>
+<span class="line"><span class="sk-24292e-fff">  },</span></span>
+<span class="line"><span class="sk-24292e-fff">}));</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<p>Second, Preview deployments receive a distinct cryptographic identity in every signed JWT: <code>sub</code>&nbsp;becomes <code>worker:&lt;WORKER_ID&gt;:preview:&lt;PREVIEW_ID&gt;</code>, <code>execution</code>&nbsp;is set to <code>"preview"</code>, and <code>preview_id</code>&nbsp;identifies the Preview. In your production role’s trust policy, use <code>StringEquals</code>&nbsp;to match <code>sub</code>&nbsp;to <code>worker:&lt;WORKER_ID&gt;</code>&nbsp;exactly. That excludes Preview tokens.</p>
+<p>We’re also adding support for local development, via <a href="https://developers.cloudflare.com/workers/local-development/#remote-bindings"><u>remote bindings</u></a>. Once you’ve deployed your Worker at least once, you’ll be able to run your code locally while Cloudflare signs tokens with a distinct subject: <code>worker:&lt;WORKER_ID&gt;:dev</code>.</p>
+<p>Point the binding at a test role that trusts that exact subject, then set <code>dev: { remote: true }</code>&nbsp;on the binding in <code>cloudflare.config.ts</code>&nbsp;or <code>remote: true</code>&nbsp;in <code>wrangler.jsonc</code>. Both your Preview and production policies will reject these tokens —&nbsp;only your test policy will accept them. This lets you make requests to services that support OIDC from local development machines or agent sandboxes.</p>
+<h2>Built for the post-quantum transition</h2>
+<p>We recently accelerated our timeline to make Cloudflare fully post-quantum by the end of 2027 under <a href="https://blog.cloudflare.com/project-quantum-leap"><u>Project Quantum Leap</u></a>, including post-quantum JWT support across our interfaces by the end of Q2 2027.</p>
+<p>Today, OIDC bindings sign and advertise tokens with classical <code>ES256</code>&nbsp;or <code>RS256</code>&nbsp;signatures. If a quantum computer or cryptographic advance were to compromise those algorithms, an attacker could forge valid tokens and assume cloud roles. Defending against that risk means moving to post-quantum signature algorithms like <code>ML-DSA</code>&nbsp;(<a href="https://www.rfc-editor.org/info/rfc9964"><u>RFC 9964</u></a>).</p>
+<p>Upgrading workload identity across a fleet of services usually means updating signing code, key management, and auth libraries in every repository. With federated credential bindings, Cloudflare manages token signing, key rotation, JWKS publication, and provider token exchange for you. Cloudflare still needs to add post-quantum issuance and key discovery to Workers OIDC, and major cloud and AI providers do not yet verify ML-DSA OIDC tokens. As we and those providers ship support, Cloudflare can roll out post-quantum signing without you rewriting application code or updating auth libraries.</p>
+<h2>Get started</h2>
+<p>The <code>federated_credentials</code>&nbsp;and <code>oidc_tokens </code>bindings are in open beta. The Cloudflare developer docs include step-by-step guides for configuring each provider — AWS IAM, Google Cloud, Anthropic, and OpenAI — with trust policy examples and SDK setup. Start with the <a href="https://developers.cloudflare.com/workers/configuration/federated-credentials"><u>federated credentials documentation</u></a>&nbsp; to begin&nbsp;connecting to external services without static credentials.</p>
+<p>We’d love to hear which providers you want us to add built-in support for next. Tell us on X, and follow <a href="https://x.com/CloudflareDev"><u>@cloudflaredev</u></a>. We want to do everything possible to let developers building on Cloudflare replace the need for static API keys.</p>
+<h6></h6>
+<p></p>

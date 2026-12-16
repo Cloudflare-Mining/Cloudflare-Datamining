@@ -1,0 +1,53 @@
+{
+	"initialReadingTime": "11",
+	"locale": "en-us",
+	"post": {
+		"authors": [
+			{
+				"name": "globalThis.process??={},globalThis.process.env??={};function e(e){let t=e.closest(`[data-avatar]`);t&&!t.classList.contains(`avatar--fallback`)&&t.classList.add(`avatar--fallback`)}document.addEventListener(`error`,t=>{let n=t.target;n instanceof HTMLImageElement&&e(n)},!0),document.querySelectorAll(`[data-avatar] img`).forEach(t=>{t.complete&&t.naturalWidth===0&&e(t)});",
+				"slug": "eric-falcao"
+			},
+			{
+				"name": "André Cruz",
+				"slug": "andre-cruz"
+			},
+			{
+				"name": "Brendan Irvine-Broque",
+				"slug": "brendan-irvine-broque"
+			}
+		],
+		"excerpt": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+		"feature_image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9Y49ZS85M83HP79W72V1HSP.png",
+		"published_at": "2026-12-16T14:00:00.000Z",
+		"slug": "oidc-workers-bindings",
+		"tags": [
+			{
+				"name": "Authentication",
+				"slug": "authentication"
+			},
+			{
+				"name": "Cloudflare Workers",
+				"slug": "workers"
+			},
+			{
+				"name": "Developer Platform",
+				"slug": "developer-platform"
+			},
+			{
+				"name": "Identity",
+				"slug": "identity"
+			},
+			{
+				"name": "Product News",
+				"slug": "product-news"
+			},
+			{
+				"name": "Security",
+				"slug": "security"
+			}
+		],
+		"title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+		"updated_at": "2026-12-16T14:00:14.663Z",
+		"url": "https://blog.cloudflare.com/oidc-workers-bindings/"
+	}
+}
