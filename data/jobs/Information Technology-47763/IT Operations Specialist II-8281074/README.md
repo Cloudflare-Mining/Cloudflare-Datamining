@@ -3,80 +3,43 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>About the Role:</strong></p>
-<p>You will work closely with Cloudflare's Infrastructure team as well as with external vendors and partners to support the rapid growth and maintenance of our data center infrastructure. You will be responsible for coordinating the distribution and delivery of data center hardware to and from our data centers within the region. You will participate in the development and implementation of consistent processes and performance measurements, utilizing business intelligence and AI tools.</p>
-<p>You will support the team globally on infrastructure projects such as data center expansions, hardware renewals, reverse logistics and spare parts fulfillment.&nbsp;</p>
-<p>This is a role that requires understanding of warehousing, transportation, and requires experience with data analysis and AI tools. You will support our partners within a complex and fast moving global supply chain.</p>
-<p><strong>This is a highly collaborative position that will require coordinating with:</strong></p>
+<p><strong>Available Locations:&nbsp;</strong>London, UK</p>
+<p><strong>Role summary</strong></p>
+<p>As an IT Operations Specialist II (P3), you will serve as a seasoned onsite technical lead for workplace technology at our corporate office, operating with high autonomy to resolve complex issues, streamline operations, and maintain reliable daily infrastructure. Working primarily in a macOS and Google Workspace environment alongside Windows and Linux endpoints, you will own advanced troubleshooting, AV reliability, end-to-end hire-to-retire lifecycle operations, and physical asset governance. You will also design and refine AI-assisted support workflows and Knowledge Base (KB) standards to scale team efficiency. Partnering closely with IT engineering, Security, HR, and Places &amp; Office, you will translate operational needs into dependable processes and support critical events and escalations across the site.</p>
+<p><strong>Role responsibilities</strong></p>
 <ul>
-	<li>
-		<p>Warehousing providers, freight forwarders, importer of record partners, customs brokers and data center partners to plan and execute on the delivery of data center hardware.</p>
-	</li>
-	<li>
-		<p>External vendors including hardware manufacturers, rack integrators and contract vendors, across time zones, in support of our 200+ and growing data center locations.</p>
-	</li>
-	<li>
-		<p>Internal teams such as Data Center Engineering, Capacity Planning, Trade Compliance, Hardware Sourcing, and Procurement.</p>
-	</li>
+	<li>Serve as an advanced onsite escalation point for employee walk-ups, complex tickets, and multi-system hardware/OS troubleshooting across macOS, Windows, and Linux endpoints, conducting root-cause analysis on recurring issues.</li>
+	<li>Partner with IT engineering and Security teams to roll out infrastructure updates, enforce endpoint and access policies, and execute standardized operational procedures across the office fleet.</li>
+	<li>Own end-to-end hire-to-retire IT operations—including hardware provisioning, account lifecycle, new-hire IT orientation leadership, timely offboarding asset recovery, and access revocation—while auditing workflow accuracy and turnaround times.</li>
+	<li>Administer and audit user accounts, role-based permissions, organizational units, and group access across Google Workspace and connected corporate SaaS applications.</li>
+	<li>Direct physical IT asset lifecycle management, including inventory accuracy, hardware check-in/check-out controls, periodic stock audits, vendor coordination, and compliant, secure device disposal.</li>
+	<li>Build and refine repeatable workflows using internal AI tools to triage and summarize incidents, accelerate ticket resolution, and maintain accurate, up-to-date self-service Knowledge Base (KB) documentation and runbooks.</li>
+	<li>Maintain and troubleshoot office conference room and AV systems (Google Meet Hardware and Zoom Rooms) and lead technical preparation and live execution for corporate town halls, hybrid meetings, and department events.</li>
+	<li>Mentor junior IT operations or service desk teammates on troubleshooting methodology, ticket quality, and onsite standards.</li>
+	<li>Participate in a scheduled on-call rotation (evenings and weekends) to lead or coordinate response for critical after-hours P1/P2 incidents, system outages, and urgent executive support needs.</li>
 </ul>
-<p><strong>Examples of desirable skills, knowledge and experience:</strong></p>
+<p>This is an in-office/onsite position. This role may require flexibility to be on-call outside of standard working hours to address technical issues as needed.</p>
+<p><strong>Role requirements (must-have skills)</strong></p>
 <ul>
-	<li>
-		<p>Post-secondary degree in a technical or business management field.</p>
-	</li>
-	<li>
-		<p>A minimum of 3 years of experience working with global supply chains and logistics is necessary.</p>
-	</li>
-	<li>
-		<p>Ability to be proactive with ability to learn fast and execute on multiple tasks simultaneously.</p>
-	</li>
-	<li>
-		<p>Ability to recognize areas for improvements in operational processes in a rapidly changing environment.</p>
-	</li>
-	<li>
-		<p>Python, LLM usage and AI tooling experience.</p>
-	</li>
-	<li>
-		<p>Possess strong verbal and written communication skills, problem-solving skills, attention to detail, and interpersonal skills.</p>
-	</li>
+	<li>3–5+ years of hands-on corporate IT support or systems operations experience, with a track record of resolving escalated technical issues independently.</li>
+	<li>Deep hands-on expertise troubleshooting macOS hardware, software, and enterprise configurations, paired with practical endpoint management experience using MDM platforms (such as Jamf Pro or Kandji).</li>
+	<li>Strong working knowledge of Windows OS and solid Linux desktop administration or command-line (CLI) troubleshooting.</li>
+	<li>Proven administrative experience with Google Workspace (User lifecycle, Shared Drives, Groups, Admin Console) and enterprise identity/access workflows.</li>
+	<li>Hands-on experience managing tickets, queues, and workflows in corporate ITSM platforms (such as Jira Service Management or Zendesk).</li>
+	<li>Practical experience supporting conference room AV systems (such as Google Meet Hardware or Zoom Rooms) and live event AV/technical setups.</li>
+	<li>Willingness and availability to work onsite 5 days a week and participate in a scheduled on-call rotation for after-hours P1/P2 and executive support.</li>
+	<li>Strong initiative in using internal AI tools and assistants to streamline diagnostics, ticket workflows, and technical documentation.</li>
+	<li>Clear written and verbal communication skills, strong stakeholder management across cross-functional teams, and confidence leading new-hire orientations and training sessions.</li>
+	<li>Application requires a current resume/CV detailing relevant IT workplace support and operations experience.</li>
 </ul>
-<p><strong>Desirable, but not required:</strong></p>
+<p><strong>Bonus points (nice-to-have skills)</strong></p>
 <ul>
-	<li>
-		<p>Experience supporting data centers or other Networking/IT hardware and infrastructure.</p>
-	</li>
-	<li>
-		<p>Multi-lingual, preferably in Spanish.</p>
-	</li>
+	<li>Experience automating routine IT tasks or reporting using shell scripting (Bash/Zsh), Python, or API/MDM workflows.</li>
+	<li>Familiarity with corporate network fundamentals (Wi-Fi, DNS, DHCP, VPN, network switch ports) and endpoint security/compliance controls.</li>
+	<li>Relevant technical certifications such as Apple Certified Support Professional (ACSP), Jamf Certified Tech/Admin, Google Workspace Administrator, or ITIL 4 Foundation.</li>
 </ul>
-<p>&nbsp;</p>
-<p><strong>Compensation</strong><br>Compensation may be adjusted depending on work location.</p>
-<p><strong>Equity</strong><br>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p><strong>Benefits</strong></p>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p><strong>Health &amp; Welfare Benefits</strong></p>
-<ul>
-	<li>Medical/Rx Insurance</li>
-	<li>Dental Insurance</li>
-	<li>Vision Insurance</li>
-	<li>Flexible Spending Accounts</li>
-	<li>Commuter Spending Accounts</li>
-	<li>Fertility &amp; Family Forming Benefits</li>
-	<li>On-demand mental health support and Employee Assistance Program</li>
-	<li>Global Travel Medical Insurance</li>
-</ul>
-<p><strong>Financial Benefits</strong></p>
-<ul>
-	<li>Short and Long Term Disability Insurance</li>
-	<li>Life &amp; Accident Insurance</li>
-	<li>401(k) Retirement Savings Plan</li>
-	<li>Employee Stock Participation Plan</li>
-</ul>
-<p><strong>Time Off</strong></p>
-<ul>
-	<li>Flexible paid time off covering vacation and sick leave</li>
-	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
-</ul>
+<h4><strong data-path-to-node="3" data-index-in-node="0">Equity</strong></h4>
+<p data-path-to-node="4">This role is eligible to participate in Cloudflare’s equity plan.</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>

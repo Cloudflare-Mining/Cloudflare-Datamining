@@ -21,6 +21,7 @@
 <p><strong>Examples Of Desirable Skills, Knowledge And Experience</strong></p>
 <ul>
 	<li>Bachelor’s degree in Computer Engineering, Electrical Engineering, or Computer Science</li>
+	<li>8+ years experience developing tooling to manage a bare metal server fleet</li>
 	<li>Desire to learn about the Cloudflare hardware used by almost 20% of all web sites</li>
 	<li>Desire to learn how a diverse server fleet is managed at scale</li>
 	<li>Desire to learn the tools Cloudflare uses to maintain and monitor our hardware</li>
