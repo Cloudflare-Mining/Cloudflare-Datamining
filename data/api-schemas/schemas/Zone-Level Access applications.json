@@ -902,6 +902,16 @@
 																		"default": true,
 																		"x-auditable": true
 																	},
+																	"assertion_alg": {
+																		"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																		"type": "string",
+																		"example": "ML-DSA-44",
+																		"enum": [
+																			"RS256",
+																			"ML-DSA-44"
+																		],
+																		"x-auditable": true
+																	},
 																	"auto_redirect_to_identity": {
 																		"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																		"type": "boolean",
@@ -1525,6 +1535,16 @@
 																		"type": "boolean",
 																		"example": true,
 																		"default": true,
+																		"x-auditable": true
+																	},
+																	"assertion_alg": {
+																		"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																		"type": "string",
+																		"example": "ML-DSA-44",
+																		"enum": [
+																			"RS256",
+																			"ML-DSA-44"
+																		],
 																		"x-auditable": true
 																	},
 																	"auto_redirect_to_identity": {
@@ -2355,6 +2375,16 @@
 																				"default": true,
 																				"x-auditable": true
 																			},
+																			"assertion_alg": {
+																				"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																				"type": "string",
+																				"example": "ML-DSA-44",
+																				"enum": [
+																					"RS256",
+																					"ML-DSA-44"
+																				],
+																				"x-auditable": true
+																			},
 																			"auto_redirect_to_identity": {
 																				"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																				"type": "boolean",
@@ -3001,6 +3031,16 @@
 																				"default": true,
 																				"x-auditable": true
 																			},
+																			"assertion_alg": {
+																				"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																				"type": "string",
+																				"example": "ML-DSA-44",
+																				"enum": [
+																					"RS256",
+																					"ML-DSA-44"
+																				],
+																				"x-auditable": true
+																			},
 																			"auto_redirect_to_identity": {
 																				"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																				"type": "boolean",
@@ -3634,6 +3674,16 @@
 																					"x-auditable": true
 																				}
 																			},
+																			"assertion_alg": {
+																				"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																				"type": "string",
+																				"example": "ML-DSA-44",
+																				"enum": [
+																					"RS256",
+																					"ML-DSA-44"
+																				],
+																				"x-auditable": true
+																			},
 																			"auto_redirect_to_identity": {
 																				"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																				"type": "boolean",
@@ -4147,6 +4197,16 @@
 																					"type": "string",
 																					"x-auditable": true
 																				}
+																			},
+																			"assertion_alg": {
+																				"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																				"type": "string",
+																				"example": "ML-DSA-44",
+																				"enum": [
+																					"RS256",
+																					"ML-DSA-44"
+																				],
+																				"x-auditable": true
 																			},
 																			"auto_redirect_to_identity": {
 																				"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -4662,6 +4722,16 @@
 																					"x-auditable": true
 																				}
 																			},
+																			"assertion_alg": {
+																				"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																				"type": "string",
+																				"example": "ML-DSA-44",
+																				"enum": [
+																					"RS256",
+																					"ML-DSA-44"
+																				],
+																				"x-auditable": true
+																			},
 																			"auto_redirect_to_identity": {
 																				"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																				"type": "boolean",
@@ -5167,6 +5237,16 @@
 																	"app_launcher_visible": {
 																		"type": "boolean",
 																		"default": true,
+																		"x-auditable": true
+																	},
+																	"assertion_alg": {
+																		"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																		"type": "string",
+																		"example": "ML-DSA-44",
+																		"enum": [
+																			"RS256",
+																			"ML-DSA-44"
+																		],
 																		"x-auditable": true
 																	},
 																	"domain": {
@@ -5958,6 +6038,16 @@
 																	"default": true,
 																	"x-auditable": true
 																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
+																	"x-auditable": true
+																},
 																"auto_redirect_to_identity": {
 																	"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																	"type": "boolean",
@@ -6581,6 +6671,16 @@
 																	"type": "boolean",
 																	"example": true,
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"auto_redirect_to_identity": {
@@ -7411,6 +7511,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -8057,6 +8167,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -8690,6 +8810,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -9203,6 +9333,16 @@
 																				"type": "string",
 																				"x-auditable": true
 																			}
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -9718,6 +9858,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -10223,6 +10373,16 @@
 																"app_launcher_visible": {
 																	"type": "boolean",
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"domain": {
@@ -11618,6 +11778,16 @@
 												"default": true,
 												"x-auditable": true
 											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
+												"x-auditable": true
+											},
 											"auto_redirect_to_identity": {
 												"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 												"type": "boolean",
@@ -12241,6 +12411,16 @@
 												"type": "boolean",
 												"example": true,
 												"default": true,
+												"x-auditable": true
+											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
 												"x-auditable": true
 											},
 											"auto_redirect_to_identity": {
@@ -13071,6 +13251,16 @@
 														"default": true,
 														"x-auditable": true
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -13717,6 +13907,16 @@
 														"default": true,
 														"x-auditable": true
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -14350,6 +14550,16 @@
 															"x-auditable": true
 														}
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -14863,6 +15073,16 @@
 															"type": "string",
 															"x-auditable": true
 														}
+													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
 													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -15378,6 +15598,16 @@
 															"x-auditable": true
 														}
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -15883,6 +16113,16 @@
 											"app_launcher_visible": {
 												"type": "boolean",
 												"default": true,
+												"x-auditable": true
+											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
 												"x-auditable": true
 											},
 											"domain": {
@@ -16472,6 +16712,16 @@
 																			"type": "boolean",
 																			"example": true,
 																			"default": true,
+																			"x-auditable": true
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
 																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
@@ -17097,6 +17347,16 @@
 																			"type": "boolean",
 																			"example": true,
 																			"default": true,
+																			"x-auditable": true
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
 																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
@@ -17927,6 +18187,16 @@
 																					"default": true,
 																					"x-auditable": true
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -18573,6 +18843,16 @@
 																					"default": true,
 																					"x-auditable": true
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -19206,6 +19486,16 @@
 																						"x-auditable": true
 																					}
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -19719,6 +20009,16 @@
 																						"type": "string",
 																						"x-auditable": true
 																					}
+																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
 																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -20234,6 +20534,16 @@
 																						"x-auditable": true
 																					}
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -20741,6 +21051,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"domain": {
 																			"description": "The URL or domain of the bookmark.",
 																			"type": "string",
@@ -21233,6 +21553,16 @@
 																	"type": "boolean",
 																	"example": true,
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"auto_redirect_to_identity": {
@@ -21858,6 +22188,16 @@
 																	"type": "boolean",
 																	"example": true,
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"auto_redirect_to_identity": {
@@ -22688,6 +23028,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -23334,6 +23684,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -23967,6 +24327,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -24480,6 +24850,16 @@
 																				"type": "string",
 																				"x-auditable": true
 																			}
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -24995,6 +25375,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -25500,6 +25890,16 @@
 																"app_launcher_visible": {
 																	"type": "boolean",
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"domain": {
@@ -26404,6 +26804,16 @@
 												"default": true,
 												"x-auditable": true
 											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
+												"x-auditable": true
+											},
 											"auto_redirect_to_identity": {
 												"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 												"type": "boolean",
@@ -27027,6 +27437,16 @@
 												"type": "boolean",
 												"example": true,
 												"default": true,
+												"x-auditable": true
+											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
 												"x-auditable": true
 											},
 											"auto_redirect_to_identity": {
@@ -27857,6 +28277,16 @@
 														"default": true,
 														"x-auditable": true
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -28503,6 +28933,16 @@
 														"default": true,
 														"x-auditable": true
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -29136,6 +29576,16 @@
 															"x-auditable": true
 														}
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -29649,6 +30099,16 @@
 															"type": "string",
 															"x-auditable": true
 														}
+													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
 													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -30164,6 +30624,16 @@
 															"x-auditable": true
 														}
 													},
+													"assertion_alg": {
+														"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+														"type": "string",
+														"example": "ML-DSA-44",
+														"enum": [
+															"RS256",
+															"ML-DSA-44"
+														],
+														"x-auditable": true
+													},
 													"auto_redirect_to_identity": {
 														"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 														"type": "boolean",
@@ -30669,6 +31139,16 @@
 											"app_launcher_visible": {
 												"type": "boolean",
 												"default": true,
+												"x-auditable": true
+											},
+											"assertion_alg": {
+												"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+												"type": "string",
+												"example": "ML-DSA-44",
+												"enum": [
+													"RS256",
+													"ML-DSA-44"
+												],
 												"x-auditable": true
 											},
 											"domain": {
@@ -31258,6 +31738,16 @@
 																			"type": "boolean",
 																			"example": true,
 																			"default": true,
+																			"x-auditable": true
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
 																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
@@ -31883,6 +32373,16 @@
 																			"type": "boolean",
 																			"example": true,
 																			"default": true,
+																			"x-auditable": true
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
 																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
@@ -32713,6 +33213,16 @@
 																					"default": true,
 																					"x-auditable": true
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -33359,6 +33869,16 @@
 																					"default": true,
 																					"x-auditable": true
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -33992,6 +34512,16 @@
 																						"x-auditable": true
 																					}
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -34505,6 +35035,16 @@
 																						"type": "string",
 																						"x-auditable": true
 																					}
+																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
 																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -35020,6 +35560,16 @@
 																						"x-auditable": true
 																					}
 																				},
+																				"assertion_alg": {
+																					"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																					"type": "string",
+																					"example": "ML-DSA-44",
+																					"enum": [
+																						"RS256",
+																						"ML-DSA-44"
+																					],
+																					"x-auditable": true
+																				},
 																				"auto_redirect_to_identity": {
 																					"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																					"type": "boolean",
@@ -35527,6 +36077,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"domain": {
 																			"description": "The URL or domain of the bookmark.",
 																			"type": "string",
@@ -36019,6 +36579,16 @@
 																	"type": "boolean",
 																	"example": true,
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"auto_redirect_to_identity": {
@@ -36644,6 +37214,16 @@
 																	"type": "boolean",
 																	"example": true,
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"auto_redirect_to_identity": {
@@ -37474,6 +38054,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -38120,6 +38710,16 @@
 																			"default": true,
 																			"x-auditable": true
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -38753,6 +39353,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -39266,6 +39876,16 @@
 																				"type": "string",
 																				"x-auditable": true
 																			}
+																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
 																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
@@ -39781,6 +40401,16 @@
 																				"x-auditable": true
 																			}
 																		},
+																		"assertion_alg": {
+																			"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																			"type": "string",
+																			"example": "ML-DSA-44",
+																			"enum": [
+																				"RS256",
+																				"ML-DSA-44"
+																			],
+																			"x-auditable": true
+																		},
 																		"auto_redirect_to_identity": {
 																			"description": "When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.",
 																			"type": "boolean",
@@ -40286,6 +40916,16 @@
 																"app_launcher_visible": {
 																	"type": "boolean",
 																	"default": true,
+																	"x-auditable": true
+																},
+																"assertion_alg": {
+																	"description": "The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.",
+																	"type": "string",
+																	"example": "ML-DSA-44",
+																	"enum": [
+																		"RS256",
+																		"ML-DSA-44"
+																	],
 																	"x-auditable": true
 																},
 																"domain": {

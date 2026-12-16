@@ -174,108 +174,17 @@
 				}
 			},
 			"401": {
-				"description": "Authentication required",
+				"description": "Authentication or required permission missing",
 				"content": {
 					"application/json": {
 						"examples": {
 							"unauthorized": {
-								"summary": "Missing or invalid authentication",
+								"summary": "Missing or invalid authentication, or missing zone_settings:read permission",
 								"value": {
 									"errors": [
 										{
 											"code": 1009,
 											"message": "auth.not_authorized"
-										}
-									],
-									"messages": [],
-									"result": null,
-									"success": false
-								}
-							}
-						},
-						"schema": {
-							"description": "API error response envelope.",
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"description": "An API response message or error.",
-										"type": "object",
-										"properties": {
-											"code": {
-												"description": "Error or message code.",
-												"type": "integer",
-												"example": 1001
-											},
-											"message": {
-												"description": "Human-readable message.",
-												"type": "string",
-												"example": "missing_value"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"description": "An API response message or error.",
-										"type": "object",
-										"properties": {
-											"code": {
-												"description": "Error or message code.",
-												"type": "integer",
-												"example": 1001
-											},
-											"message": {
-												"description": "Human-readable message.",
-												"type": "string",
-												"example": "missing_value"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									},
-									"example": []
-								},
-								"result": {
-									"description": "Always null for error responses.",
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"description": "Whether the API call was successful.",
-									"type": "boolean",
-									"example": false
-								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages"
-							]
-						}
-					}
-				}
-			},
-			"403": {
-				"description": "Insufficient permissions",
-				"content": {
-					"application/json": {
-						"examples": {
-							"forbidden": {
-								"summary": "Missing zone_settings:read permission",
-								"value": {
-									"errors": [
-										{
-											"code": 1010,
-											"message": "auth.forbidden"
 										}
 									],
 									"messages": [],
@@ -800,12 +709,12 @@
 				}
 			},
 			"401": {
-				"description": "Authentication required",
+				"description": "Authentication or required permission missing",
 				"content": {
 					"application/json": {
 						"examples": {
 							"unauthorized": {
-								"summary": "Missing or invalid authentication",
+								"summary": "Missing or invalid authentication, or missing zone_settings:edit permission",
 								"value": {
 									"errors": [
 										{
@@ -891,12 +800,12 @@
 				}
 			},
 			"403": {
-				"description": "Insufficient permissions or NEL feature not enabled",
+				"description": "NEL feature not enabled",
 				"content": {
 					"application/json": {
 						"examples": {
 							"forbidden": {
-								"summary": "Missing zone_settings:edit permission or NEL feature not enabled",
+								"summary": "NEL feature not enabled",
 								"value": {
 									"errors": [
 										{

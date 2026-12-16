@@ -55,6 +55,11 @@
 											"type": "object",
 											"additionalProperties": false,
 											"properties": {
+												"identity_tracking": {
+													"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+													"type": "boolean",
+													"example": true
+												},
 												"oidc_audience": {
 													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
 													"type": "string",
@@ -81,6 +86,15 @@
 													"type": "string",
 													"x-stainless-terraform-configurability": "computed"
 												},
+												"source_identity": {
+													"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+													"type": "string",
+													"example": "uuid",
+													"enum": [
+														"uuid",
+														"email"
+													]
+												},
 												"sts_region": {
 													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
 													"type": "string",
@@ -91,6 +105,8 @@
 											"required": [
 												"role_arn",
 												"sts_region",
+												"identity_tracking",
+												"source_identity",
 												"oidc_issuer",
 												"oidc_audience",
 												"oidc_subject",
@@ -316,6 +332,11 @@
 												"type": "object",
 												"additionalProperties": false,
 												"properties": {
+													"identity_tracking": {
+														"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+														"type": "boolean",
+														"example": true
+													},
 													"oidc_audience": {
 														"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
 														"type": "string",
@@ -342,6 +363,15 @@
 														"type": "string",
 														"x-stainless-terraform-configurability": "computed"
 													},
+													"source_identity": {
+														"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+														"type": "string",
+														"example": "uuid",
+														"enum": [
+															"uuid",
+															"email"
+														]
+													},
 													"sts_region": {
 														"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
 														"type": "string",
@@ -352,6 +382,8 @@
 												"required": [
 													"role_arn",
 													"sts_region",
+													"identity_tracking",
+													"source_identity",
 													"oidc_issuer",
 													"oidc_audience",
 													"oidc_subject",
@@ -566,6 +598,11 @@
 											"type": "object",
 											"additionalProperties": false,
 											"properties": {
+												"identity_tracking": {
+													"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+													"type": "boolean",
+													"example": true
+												},
 												"oidc_audience": {
 													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
 													"type": "string",
@@ -592,6 +629,15 @@
 													"type": "string",
 													"x-stainless-terraform-configurability": "computed"
 												},
+												"source_identity": {
+													"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+													"type": "string",
+													"example": "uuid",
+													"enum": [
+														"uuid",
+														"email"
+													]
+												},
 												"sts_region": {
 													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
 													"type": "string",
@@ -602,6 +648,8 @@
 											"required": [
 												"role_arn",
 												"sts_region",
+												"identity_tracking",
+												"source_identity",
 												"oidc_issuer",
 												"oidc_audience",
 												"oidc_subject",
@@ -804,11 +852,25 @@
 										"type": "object",
 										"additionalProperties": false,
 										"properties": {
+											"identity_tracking": {
+												"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+												"type": "boolean",
+												"example": true
+											},
 											"role_arn": {
 												"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
 												"type": "string",
 												"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
 												"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+											},
+											"source_identity": {
+												"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+												"type": "string",
+												"example": "uuid",
+												"enum": [
+													"uuid",
+													"email"
+												]
 											},
 											"sts_region": {
 												"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -911,6 +973,11 @@
 											"type": "object",
 											"additionalProperties": false,
 											"properties": {
+												"identity_tracking": {
+													"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+													"type": "boolean",
+													"example": true
+												},
 												"oidc_audience": {
 													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
 													"type": "string",
@@ -937,6 +1004,15 @@
 													"type": "string",
 													"x-stainless-terraform-configurability": "computed"
 												},
+												"source_identity": {
+													"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+													"type": "string",
+													"example": "uuid",
+													"enum": [
+														"uuid",
+														"email"
+													]
+												},
 												"sts_region": {
 													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
 													"type": "string",
@@ -947,6 +1023,8 @@
 											"required": [
 												"role_arn",
 												"sts_region",
+												"identity_tracking",
+												"source_identity",
 												"oidc_issuer",
 												"oidc_audience",
 												"oidc_subject",
@@ -1376,8 +1454,8 @@
 	},
 	"PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}": {
 		"operationId": "aig-config-update-providers",
-		"summary": "Rotate a provider key",
-		"description": "Replaces the stored API key of a provider key configuration. Only the key can change.",
+		"summary": "Update a provider config",
+		"description": "Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1417,17 +1495,35 @@
 					"schema": {
 						"type": "object",
 						"properties": {
+							"aws_role": {
+								"description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"identity_tracking": {
+										"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+										"type": "boolean",
+										"example": true
+									},
+									"source_identity": {
+										"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+										"type": "string",
+										"example": "uuid",
+										"enum": [
+											"uuid",
+											"email"
+										]
+									}
+								}
+							},
 							"secret": {
-								"description": "Provider API key to store in the Secrets Store configured on the gateway.",
+								"description": "Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.",
 								"type": "string",
 								"x-auditable": false,
 								"x-forge-sensitive": true,
 								"x-sensitive": true
 							}
-						},
-						"required": [
-							"secret"
-						]
+						}
 					}
 				}
 			}
@@ -1451,6 +1547,11 @@
 											"type": "object",
 											"additionalProperties": false,
 											"properties": {
+												"identity_tracking": {
+													"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
+													"type": "boolean",
+													"example": true
+												},
 												"oidc_audience": {
 													"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
 													"type": "string",
@@ -1477,6 +1578,15 @@
 													"type": "string",
 													"x-stainless-terraform-configurability": "computed"
 												},
+												"source_identity": {
+													"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
+													"type": "string",
+													"example": "uuid",
+													"enum": [
+														"uuid",
+														"email"
+													]
+												},
 												"sts_region": {
 													"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
 													"type": "string",
@@ -1487,6 +1597,8 @@
 											"required": [
 												"role_arn",
 												"sts_region",
+												"identity_tracking",
+												"source_identity",
 												"oidc_issuer",
 												"oidc_audience",
 												"oidc_subject",

@@ -1111,7 +1111,7 @@
 															"modified": {
 																"description": "When MITRE last changed it, `YYYY-MM-DD`.",
 																"type": "string",
-																"example": "2025-04-03T00:00:00Z"
+																"example": "2025-04-03"
 															},
 															"name": {
 																"description": "MITRE's name; left out for IDs its catalog doesn't list.",
@@ -1295,7 +1295,7 @@
 															"submitted": {
 																"description": "When MITRE added it, `YYYY-MM-DD`.",
 																"type": "string",
-																"example": "2006-07-19T00:00:00Z"
+																"example": "2006-07-19"
 															},
 															"taxonomyMappings": {
 																"description": "Entries in other taxonomies it maps to.",
@@ -1552,7 +1552,7 @@
 													"date": {
 														"description": "The day, `YYYY-MM-DD`.",
 														"type": "string",
-														"example": "2025-03-17T00:00:00Z"
+														"example": "2025-03-17"
 													},
 													"model": {
 														"description": "The new model's version, as FIRST names it; `MODEL` only.",
@@ -1583,7 +1583,7 @@
 													"date": {
 														"description": "The day the score and percentile took effect, `YYYY-MM-DD`.",
 														"type": "string",
-														"example": "2024-04-13T00:00:00Z"
+														"example": "2024-04-13"
 													},
 													"percentile": {
 														"description": "Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.",
@@ -1613,7 +1613,7 @@
 										"until": {
 											"description": "The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.",
 											"type": "string",
-											"example": "2026-11-26T00:00:00Z",
+											"example": "2026-11-26",
 											"nullable": true
 										}
 									},
@@ -1899,7 +1899,7 @@
 												"modified": {
 													"description": "When MITRE last changed it, `YYYY-MM-DD`.",
 													"type": "string",
-													"example": "2025-04-03T00:00:00Z"
+													"example": "2025-04-03"
 												},
 												"name": {
 													"description": "MITRE's name.",
@@ -2046,7 +2046,7 @@
 												"submitted": {
 													"description": "When MITRE added it, `YYYY-MM-DD`.",
 													"type": "string",
-													"example": "2006-07-19T00:00:00Z"
+													"example": "2006-07-19"
 												},
 												"taxonomyMappings": {
 													"description": "Entries in other taxonomies it maps to.",
@@ -2425,7 +2425,7 @@
 												"modified": {
 													"description": "When MITRE last changed it, `YYYY-MM-DD`.",
 													"type": "string",
-													"example": "2025-04-03T00:00:00Z"
+													"example": "2025-04-03"
 												},
 												"name": {
 													"description": "MITRE's name.",
@@ -2682,7 +2682,7 @@
 												"submitted": {
 													"description": "When MITRE added it, `YYYY-MM-DD`.",
 													"type": "string",
-													"example": "2006-07-19T00:00:00Z"
+													"example": "2006-07-19"
 												},
 												"taxonomyMappings": {
 													"description": "Entries in other taxonomies it maps to.",

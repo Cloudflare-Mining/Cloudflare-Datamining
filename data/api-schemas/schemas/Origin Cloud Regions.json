@@ -326,7 +326,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -343,7 +343,7 @@
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "delete-v1",
 		"x-forge-skip": true,
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"DELETE /zones/{zone_id}/cache/origin_cloud_regions/batch": {
 		"operationId": "origin-cloud-regions-batch-delete",
@@ -827,7 +827,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -844,7 +844,7 @@
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "bulk-delete-v1",
 		"x-forge-skip": true,
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"DELETE /zones/{zone_id}/origin/cloud_regions/{origin_ip}": {
 		"operationId": "origin-cloud-regions-v2-delete",
@@ -1812,7 +1812,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -1827,7 +1827,7 @@
 		"x-forge-availability": "deprecated",
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "list-v1",
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"GET /zones/{zone_id}/cache/origin_cloud_regions/{origin_ip}": {
 		"operationId": "origin-cloud-regions-get",
@@ -2156,7 +2156,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -2173,7 +2173,7 @@
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "get-v1",
 		"x-forge-skip": true,
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"GET /zones/{zone_id}/cache/origin_cloud_regions/supported_regions": {
 		"operationId": "origin-cloud-regions-supported-regions",
@@ -2471,7 +2471,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -2488,7 +2488,7 @@
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "supported-regions-v1",
 		"x-forge-skip": true,
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"GET /zones/{zone_id}/origin/cloud_regions": {
 		"operationId": "origin-cloud-regions-v2-list",
@@ -3924,7 +3924,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -3939,7 +3939,7 @@
 		"x-forge-availability": "deprecated",
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "edit-v1",
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"PATCH /zones/{zone_id}/cache/origin_cloud_regions/batch": {
 		"operationId": "origin-cloud-regions-batch-upsert",
@@ -4489,7 +4489,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -4506,7 +4506,7 @@
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "bulk-edit-v1",
 		"x-forge-skip": true,
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"POST /zones/{zone_id}/cache/origin_cloud_regions": {
 		"operationId": "origin-cloud-regions-create",
@@ -4902,7 +4902,7 @@
 		"x-cfDeprecation": {
 			"description": "Use the v2 endpoints under `/zones/{zone_id}/origin/cloud_regions` instead. The v2 API uses idempotent PUT semantics for create+update, provides a flat response shape, and is the supported path for Terraform and SDK clients. The v1 endpoints under `/zones/{zone_id}/cache/origin_cloud_regions` will be removed on 2026-10-01.",
 			"display": true,
-			"eol": "2026-10-01T00:00:00Z",
+			"eol": "2026-10-01",
 			"id": "opcr_v1_deprecation"
 		},
 		"x-cfPlanAvailability": {
@@ -4917,7 +4917,7 @@
 		"x-forge-availability": "deprecated",
 		"x-forge-group-name": "cache.origin-cloud-regions",
 		"x-forge-method-name": "create-v1",
-		"x-sunset": "2026-10-01T00:00:00Z"
+		"x-sunset": "2026-10-01"
 	},
 	"PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip}": {
 		"operationId": "origin-cloud-regions-v2-upsert",

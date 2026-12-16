@@ -2725,7 +2725,7 @@
 														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-														"x-sunset": "2026-07-01T00:00:00Z"
+														"x-sunset": "2026-07-01"
 													},
 													"is_regex": {
 														"type": "boolean",
@@ -2739,7 +2739,7 @@
 														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-														"x-sunset": "2026-07-01T00:00:00Z"
+														"x-sunset": "2026-07-01"
 													},
 													"is_spoof": {
 														"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -2748,7 +2748,7 @@
 														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-														"x-sunset": "2026-07-01T00:00:00Z"
+														"x-sunset": "2026-07-01"
 													},
 													"is_trusted_sender": {
 														"description": "Bypasses all detections and link following for messages from this sender.",
@@ -2769,7 +2769,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"allOf": [
@@ -3126,7 +3126,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_regex": {
 													"type": "boolean",
@@ -3140,7 +3140,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_spoof": {
 													"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -3149,7 +3149,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_trusted_sender": {
 													"description": "Bypasses all detections and link following for messages from this sender.",
@@ -3170,7 +3170,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -3652,7 +3652,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"allOf": [
@@ -3998,7 +3998,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -5423,7 +5423,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"lookback_hops": {
 														"type": "integer",
@@ -5931,7 +5931,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"lookback_hops": {
 													"type": "integer",
@@ -6685,7 +6685,7 @@
 														"deprecated": true,
 														"nullable": true,
 														"x-stainless-deprecation-message": "This field is deprecated.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"id": {
 														"allOf": [
@@ -6718,7 +6718,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"allOf": [
@@ -7049,7 +7049,7 @@
 													"deprecated": true,
 													"nullable": true,
 													"x-stainless-deprecation-message": "This field is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"id": {
 													"allOf": [
@@ -7082,7 +7082,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -7522,7 +7522,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"allOf": [
@@ -7851,7 +7851,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -8292,7 +8292,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"allOf": [
@@ -8630,7 +8630,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -8998,7 +8998,7 @@
 														"readOnly": true,
 														"x-auditable": true,
 														"x-stainless-deprecation-message": "Use `modified_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"modified_at": {
 														"type": "string",
@@ -9310,7 +9310,7 @@
 													"readOnly": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"type": "string",
@@ -9554,7 +9554,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_regex": {
 										"type": "boolean",
@@ -9568,7 +9568,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_spoof": {
 										"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -9577,7 +9577,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_trusted_sender": {
 										"description": "Bypasses all detections and link following for messages from this sender.",
@@ -9598,7 +9598,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -9806,7 +9806,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_regex": {
 													"type": "boolean",
@@ -9820,7 +9820,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_spoof": {
 													"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -9829,7 +9829,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_trusted_sender": {
 													"description": "Bypasses all detections and link following for messages from this sender.",
@@ -9850,7 +9850,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -10115,7 +10115,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -10312,7 +10312,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -11352,7 +11352,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"lookback_hops": {
 													"type": "integer",
@@ -11629,7 +11629,7 @@
 										"deprecated": true,
 										"nullable": true,
 										"x-stainless-deprecation-message": "This field is deprecated.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"id": {
 										"allOf": [
@@ -11662,7 +11662,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -11844,7 +11844,7 @@
 													"deprecated": true,
 													"nullable": true,
 													"x-stainless-deprecation-message": "This field is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"id": {
 													"allOf": [
@@ -11877,7 +11877,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -12137,7 +12137,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -12317,7 +12317,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -12555,7 +12555,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -12744,7 +12744,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -13084,7 +13084,7 @@
 													"readOnly": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"type": "string",
@@ -13326,7 +13326,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_regex": {
 										"type": "boolean",
@@ -13340,7 +13340,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_spoof": {
 										"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -13349,7 +13349,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_trusted_sender": {
 										"description": "Bypasses all detections and link following for messages from this sender.",
@@ -13370,7 +13370,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -13586,7 +13586,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_regex": {
 													"type": "boolean",
@@ -13600,7 +13600,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_spoof": {
 													"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -13609,7 +13609,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_trusted_sender": {
 													"description": "Bypasses all detections and link following for messages from this sender.",
@@ -13630,7 +13630,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -13923,7 +13923,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_regex": {
 															"type": "boolean",
@@ -13937,7 +13937,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_spoof": {
 															"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -13946,7 +13946,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_trusted_sender": {
 															"description": "Bypasses all detections and link following for messages from this sender.",
@@ -13967,7 +13967,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -14105,7 +14105,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_regex": {
 													"type": "boolean",
@@ -14119,7 +14119,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_spoof": {
 													"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -14128,7 +14128,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_trusted_sender": {
 													"description": "Bypasses all detections and link following for messages from this sender.",
@@ -14149,7 +14149,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -14276,7 +14276,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_regex": {
 															"type": "boolean",
@@ -14290,7 +14290,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_spoof": {
 															"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -14299,7 +14299,7 @@
 															"deprecated": true,
 															"x-auditable": true,
 															"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-															"x-sunset": "2026-07-01T00:00:00Z"
+															"x-sunset": "2026-07-01"
 														},
 														"is_trusted_sender": {
 															"description": "Bypasses all detections and link following for messages from this sender.",
@@ -14320,7 +14320,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -14590,7 +14590,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_regex": {
 																"type": "boolean",
@@ -14604,7 +14604,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_spoof": {
 																"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -14613,7 +14613,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_trusted_sender": {
 																"description": "Bypasses all detections and link following for messages from this sender.",
@@ -14634,7 +14634,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -14743,7 +14743,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_regex": {
 																"type": "boolean",
@@ -14757,7 +14757,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_spoof": {
 																"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -14766,7 +14766,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_trusted_sender": {
 																"description": "Bypasses all detections and link following for messages from this sender.",
@@ -14787,7 +14787,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -14896,7 +14896,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_regex": {
 																"type": "boolean",
@@ -14910,7 +14910,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_spoof": {
 																"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -14919,7 +14919,7 @@
 																"deprecated": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-																"x-sunset": "2026-07-01T00:00:00Z"
+																"x-sunset": "2026-07-01"
 															},
 															"is_trusted_sender": {
 																"description": "Bypasses all detections and link following for messages from this sender.",
@@ -14940,7 +14940,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -15209,7 +15209,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -15410,7 +15410,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -15692,7 +15692,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -15819,7 +15819,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -15931,7 +15931,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -16186,7 +16186,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -16284,7 +16284,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -16382,7 +16382,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -18432,7 +18432,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"lookback_hops": {
 													"type": "integer",
@@ -19445,7 +19445,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"lookback_hops": {
 																"type": "integer",
@@ -19705,7 +19705,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"lookback_hops": {
 																"type": "integer",
@@ -19965,7 +19965,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"lookback_hops": {
 																"type": "integer",
@@ -20252,7 +20252,7 @@
 										"deprecated": true,
 										"nullable": true,
 										"x-stainless-deprecation-message": "This field is deprecated.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"id": {
 										"allOf": [
@@ -20285,7 +20285,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -20471,7 +20471,7 @@
 													"deprecated": true,
 													"nullable": true,
 													"x-stainless-deprecation-message": "This field is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"id": {
 													"allOf": [
@@ -20504,7 +20504,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -20764,7 +20764,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -20947,7 +20947,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -21497,7 +21497,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -21691,7 +21691,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -21965,7 +21965,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -22084,7 +22084,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -22189,7 +22189,7 @@
 															"deprecated": true,
 															"readOnly": true,
 															"x-stainless-deprecation-message": "Use `modified_at` instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"modified_at": {
 															"allOf": [
@@ -22437,7 +22437,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -22527,7 +22527,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -22617,7 +22617,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"allOf": [
@@ -22963,7 +22963,7 @@
 													"readOnly": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"type": "string",
@@ -23465,7 +23465,7 @@
 																"readOnly": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"type": "string",
@@ -23529,7 +23529,7 @@
 																"readOnly": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"type": "string",
@@ -23593,7 +23593,7 @@
 																"readOnly": true,
 																"x-auditable": true,
 																"x-stainless-deprecation-message": "Use `modified_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"modified_at": {
 																"type": "string",
@@ -23848,7 +23848,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_regex": {
 										"type": "boolean",
@@ -23862,7 +23862,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_spoof": {
 										"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -23871,7 +23871,7 @@
 										"deprecated": true,
 										"x-auditable": true,
 										"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-										"x-sunset": "2026-07-01T00:00:00Z"
+										"x-sunset": "2026-07-01"
 									},
 									"is_trusted_sender": {
 										"description": "Bypasses all detections and link following for messages from this sender.",
@@ -23892,7 +23892,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -24108,7 +24108,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_exempt_recipient` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_regex": {
 													"type": "boolean",
@@ -24122,7 +24122,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_trusted_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_spoof": {
 													"description": "Deprecated as of July 1, 2025. Use `is_acceptable_sender` instead. End of life: July 1, 2026.",
@@ -24131,7 +24131,7 @@
 													"deprecated": true,
 													"x-auditable": true,
 													"x-stainless-deprecation-message": "Use `is_acceptable_sender` instead.",
-													"x-sunset": "2026-07-01T00:00:00Z"
+													"x-sunset": "2026-07-01"
 												},
 												"is_trusted_sender": {
 													"description": "Bypasses all detections and link following for messages from this sender.",
@@ -24152,7 +24152,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -24417,7 +24417,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -24618,7 +24618,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [
@@ -25224,7 +25224,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"lookback_hops": {
 													"type": "integer",
@@ -25523,7 +25523,7 @@
 										"deprecated": true,
 										"readOnly": true,
 										"x-stainless-deprecation-message": "Use `modified_at` instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"modified_at": {
 										"allOf": [
@@ -25717,7 +25717,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `modified_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"modified_at": {
 													"allOf": [

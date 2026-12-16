@@ -165,7 +165,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -220,278 +220,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"nullable": true,
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -843,7 +662,7 @@
 														"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 														"type": "string",
 														"format": "date-time",
-														"example": "2009-11-10T23:00:00Z",
+														"example": "2009-11-10T23:00:00.000000Z",
 														"readOnly": true
 													},
 													"id": {
@@ -899,322 +718,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"context": {
-																		"description": "Optional error-specific context.",
-																		"type": "object",
-																		"additionalProperties": true
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"context": {
-																		"description": "Optional error-specific context.",
-																		"type": "object",
-																		"additionalProperties": true
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"result": {
-															"anyOf": [
-																{
-																	"type": "object"
-																},
-																{
-																	"items": {
-																		"type": "object"
-																	},
-																	"type": "array"
-																},
-																{
-																	"type": "string"
-																}
-															]
-														},
-														"success": {
-															"description": "Whether the API call was successful",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages",
-														"result"
-													]
-												},
-												{
-													"properties": {
-														"result": {
-															"type": "array",
-															"items": {
-																"type": "object"
-															},
-															"nullable": true
-														},
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Total number of results for the requested service",
-																	"type": "number",
-																	"example": 1
-																},
-																"page": {
-																	"description": "Current page within paginated list of results",
-																	"type": "number",
-																	"example": 1
-																},
-																"per_page": {
-																	"description": "Number of results per page of results",
-																	"type": "number",
-																	"example": 20
-																},
-																"total_count": {
-																	"description": "Total results available without any search parameters",
-																	"type": "number",
-																	"example": 2000
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"properties": {
-															"capacity": {
-																"description": "IP capacity information for the subnet.",
-																"type": "object",
-																"properties": {
-																	"total": {
-																		"description": "Total number of assignable IPs in the subnet.",
-																		"type": "integer",
-																		"example": 254
-																	},
-																	"used": {
-																		"description": "Number of assigned IPs in the subnet.",
-																		"type": "integer",
-																		"example": 42
-																	}
-																}
-															},
-															"comment": {
-																"description": "An optional description of the subnet.",
-																"type": "string",
-																"example": "example comment",
-																"default": "",
-																"x-auditable": true,
-																"x-stainless-terraform-configurability": "computed_optional"
-															},
-															"created_at": {
-																"description": "Timestamp of when the resource was created.",
-																"type": "string",
-																"format": "date-time",
-																"example": "2021-01-25T18:22:34.317854Z",
-																"readOnly": true
-															},
-															"deleted_at": {
-																"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-																"type": "string",
-																"format": "date-time",
-																"example": "2009-11-10T23:00:00Z",
-																"readOnly": true
-															},
-															"id": {
-																"description": "The UUID of the subnet.",
-																"type": "string",
-																"format": "uuid",
-																"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-																"x-auditable": true
-															},
-															"is_default_network": {
-																"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-																"type": "boolean",
-																"default": false,
-																"x-auditable": true,
-																"x-stainless-terraform-configurability": "computed_optional"
-															},
-															"name": {
-																"description": "A user-friendly name for the subnet.",
-																"type": "string",
-																"example": "IPv4 Cloudflare Source IPs",
-																"x-auditable": true
-															},
-															"network": {
-																"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-																"type": "string",
-																"example": "100.64.0.0/12",
-																"x-auditable": true
-															},
-															"subnet_type": {
-																"description": "The type of subnet.",
-																"type": "string",
-																"example": "cloudflare_source",
-																"enum": [
-																	"cloudflare_source",
-																	"initial_resolved_ip",
-																	"warp"
-																],
-																"x-auditable": true
-															}
-														}
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1418,7 +1012,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -1473,277 +1067,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1947,7 +1361,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -2002,277 +1416,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2474,7 +1708,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -2529,277 +1763,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -3035,7 +2089,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -3090,277 +2144,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -3593,7 +2467,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -3648,277 +2522,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -4149,7 +2843,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -4204,277 +2898,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -4708,7 +3222,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"id": {
@@ -4763,277 +3277,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"capacity": {
-															"description": "IP capacity information for the subnet.",
-															"type": "object",
-															"properties": {
-																"total": {
-																	"description": "Total number of assignable IPs in the subnet.",
-																	"type": "integer",
-																	"example": 254
-																},
-																"used": {
-																	"description": "Number of assigned IPs in the subnet.",
-																	"type": "integer",
-																	"example": 42
-																}
-															}
-														},
-														"comment": {
-															"description": "An optional description of the subnet.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"id": {
-															"description": "The UUID of the subnet.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"is_default_network": {
-															"description": "If `true`, this is the default subnet for the account. There can only be one default subnet per account.",
-															"type": "boolean",
-															"default": false,
-															"x-auditable": true,
-															"x-stainless-terraform-configurability": "computed_optional"
-														},
-														"name": {
-															"description": "A user-friendly name for the subnet.",
-															"type": "string",
-															"example": "IPv4 Cloudflare Source IPs",
-															"x-auditable": true
-														},
-														"network": {
-															"description": "The private IPv4 or IPv6 range defining the subnet, in CIDR notation.",
-															"type": "string",
-															"example": "100.64.0.0/12",
-															"x-auditable": true
-														},
-														"subnet_type": {
-															"description": "The type of subnet.",
-															"type": "string",
-															"example": "cloudflare_source",
-															"enum": [
-																"cloudflare_source",
-																"initial_resolved_ip",
-																"warp"
-															],
-															"x-auditable": true
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

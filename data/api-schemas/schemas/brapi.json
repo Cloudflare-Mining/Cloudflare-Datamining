@@ -463,6 +463,129 @@
 											"items": {
 												"additionalProperties": false,
 												"properties": {
+													"accessibilityTree": {
+														"allOf": [
+															{
+																"description": "Accessibility tree node",
+																"type": "object",
+																"properties": {
+																	"autocomplete": {
+																		"type": "string"
+																	},
+																	"checked": {
+																		"oneOf": [
+																			{
+																				"type": "boolean"
+																			},
+																			{
+																				"enum": [
+																					"mixed"
+																				],
+																				"type": "string"
+																			}
+																		]
+																	},
+																	"children": {
+																		"type": "array",
+																		"items": "[Circular ~.GET /accounts/{account_id}/browser-rendering/crawl/{job_id}.responses.200.content.application/json.schema.properties.result.properties.records.items.properties.accessibilityTree.allOf.0]"
+																	},
+																	"description": {
+																		"type": "string"
+																	},
+																	"disabled": {
+																		"type": "boolean"
+																	},
+																	"expanded": {
+																		"type": "boolean"
+																	},
+																	"focused": {
+																		"type": "boolean"
+																	},
+																	"haspopup": {
+																		"type": "string"
+																	},
+																	"invalid": {
+																		"type": "string"
+																	},
+																	"keyshortcuts": {
+																		"type": "string"
+																	},
+																	"level": {
+																		"type": "number"
+																	},
+																	"modal": {
+																		"type": "boolean"
+																	},
+																	"multiline": {
+																		"type": "boolean"
+																	},
+																	"multiselectable": {
+																		"type": "boolean"
+																	},
+																	"name": {
+																		"type": "string"
+																	},
+																	"orientation": {
+																		"type": "string"
+																	},
+																	"pressed": {
+																		"oneOf": [
+																			{
+																				"type": "boolean"
+																			},
+																			{
+																				"enum": [
+																					"mixed"
+																				],
+																				"type": "string"
+																			}
+																		]
+																	},
+																	"readonly": {
+																		"type": "boolean"
+																	},
+																	"required": {
+																		"type": "boolean"
+																	},
+																	"role": {
+																		"type": "string"
+																	},
+																	"roledescription": {
+																		"type": "string"
+																	},
+																	"selected": {
+																		"type": "boolean"
+																	},
+																	"value": {
+																		"oneOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "number"
+																			}
+																		]
+																	},
+																	"valuemax": {
+																		"type": "number"
+																	},
+																	"valuemin": {
+																		"type": "number"
+																	},
+																	"valuetext": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"role"
+																]
+															},
+															{
+																"nullable": true,
+																"type": "object"
+															}
+														]
+													},
 													"html": {
 														"description": "HTML content of the crawled URL. Null if unreadable or too large to inline.",
 														"type": "string",
@@ -557,6 +680,14 @@
 															}
 														]
 													},
+													"links": {
+														"description": "Links found on the page that the crawler can follow. Null if unreadable or too large to inline.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"nullable": true
+													},
 													"markdown": {
 														"description": "Markdown of the content of the crawled URL. Null if unreadable or too large to inline.",
 														"type": "string",
@@ -625,6 +756,115 @@
 															"unclassified_error",
 															"page_error",
 															"too_large"
+														]
+													},
+													"pdf": {
+														"description": "PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable.",
+														"type": "object",
+														"additionalProperties": false,
+														"nullable": true,
+														"properties": {
+															"contentType": {
+																"description": "MIME type of the stored asset.",
+																"type": "string"
+															},
+															"size": {
+																"description": "Size of the stored asset in bytes.",
+																"type": "integer",
+																"minimum": 0
+															}
+														},
+														"required": [
+															"contentType",
+															"size"
+														]
+													},
+													"scrape": {
+														"description": "Elements matched by the requested selectors.",
+														"type": "array",
+														"items": {
+															"properties": {
+																"results": {
+																	"type": "array",
+																	"items": {
+																		"properties": {
+																			"attributes": {
+																				"type": "array",
+																				"items": {
+																					"properties": {
+																						"name": {
+																							"type": "string"
+																						},
+																						"value": {
+																							"type": "string"
+																						}
+																					},
+																					"required": [
+																						"name",
+																						"value"
+																					],
+																					"type": "object"
+																				}
+																			},
+																			"height": {
+																				"type": "number"
+																			},
+																			"html": {
+																				"type": "string"
+																			},
+																			"left": {
+																				"type": "number"
+																			},
+																			"text": {
+																				"type": "string"
+																			},
+																			"top": {
+																				"type": "number"
+																			},
+																			"width": {
+																				"type": "number"
+																			}
+																		},
+																		"required": [
+																			"attributes",
+																			"html",
+																			"left",
+																			"top"
+																		],
+																		"type": "object"
+																	}
+																},
+																"selector": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"selector",
+																"results"
+															],
+															"type": "object"
+														},
+														"nullable": true
+													},
+													"screenshot": {
+														"description": "Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable.",
+														"type": "object",
+														"additionalProperties": false,
+														"nullable": true,
+														"properties": {
+															"contentType": {
+																"description": "MIME type of the stored asset.",
+																"type": "string"
+															},
+															"size": {
+																"description": "Size of the stored asset in bytes.",
+																"type": "integer",
+																"minimum": 0
+															}
+														},
+														"required": [
+															"contentType",
+															"size"
 														]
 													},
 													"status": {
@@ -929,18 +1169,47 @@
 					"enum": [
 						"html",
 						"markdown",
-						"json"
+						"json",
+						"links",
+						"screenshot",
+						"pdf",
+						"scrape",
+						"accessibilityTree"
 					]
 				}
 			}
 		],
 		"responses": {
 			"200": {
-				"description": "Streams the stored asset as UTF-8 text.",
+				"description": "Streams the stored asset in its native content type.",
 				"content": {
 					"application/json": {
 						"schema": {
-							"description": "JSON content.",
+							"description": "JSON content or capture payload.",
+							"type": "string"
+						}
+					},
+					"application/pdf": {
+						"schema": {
+							"description": "PDF document binary.",
+							"type": "string"
+						}
+					},
+					"image/jpeg": {
+						"schema": {
+							"description": "JPEG screenshot binary.",
+							"type": "string"
+						}
+					},
+					"image/png": {
+						"schema": {
+							"description": "PNG screenshot binary.",
+							"type": "string"
+						}
+					},
+					"image/webp": {
+						"schema": {
+							"description": "WebP screenshot binary.",
 							"type": "string"
 						}
 					},
@@ -6107,33 +6376,43 @@
 										"maximum": 100000,
 										"minimum": 1
 									},
+									"elements": {
+										"description": "CSS selectors to extract when `formats` includes `scrape`.",
+										"type": "array",
+										"items": {
+											"properties": {
+												"selector": {
+													"type": "string",
+													"maxLength": 500,
+													"minLength": 1
+												}
+											},
+											"required": [
+												"selector"
+											],
+											"type": "object"
+										},
+										"maxItems": 100,
+										"minItems": 1
+									},
 									"emulateMediaType": {
 										"type": "string"
 									},
 									"formats": {
-										"description": "Formats to return. Default is `html`.",
+										"description": "Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.",
 										"type": "array",
 										"items": {
-											"anyOf": [
-												{
-													"enum": [
-														"html"
-													],
-													"type": "string"
-												},
-												{
-													"enum": [
-														"markdown"
-													],
-													"type": "string"
-												},
-												{
-													"enum": [
-														"json"
-													],
-													"type": "string"
-												}
-											]
+											"enum": [
+												"html",
+												"markdown",
+												"json",
+												"links",
+												"screenshot",
+												"pdf",
+												"scrape",
+												"accessibilityTree"
+											],
+											"type": "string"
 										},
 										"default": [
 											"html"
@@ -6217,6 +6496,9 @@
 												]
 											}
 										}
+									},
+									"interestingOnly": {
+										"type": "boolean"
 									},
 									"jsonOptions": {
 										"description": "Options for JSON extraction.",
@@ -6322,6 +6604,157 @@
 												"description": "Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.",
 												"type": "boolean",
 												"default": false
+											}
+										}
+									},
+									"pdfOptions": {
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"displayHeaderFooter": {
+												"description": "Whether to show the header and footer.",
+												"type": "boolean",
+												"default": false
+											},
+											"footerTemplate": {
+												"description": "HTML template for the print footer.",
+												"type": "string"
+											},
+											"format": {
+												"description": "Paper format. Takes priority over width and height if set.",
+												"type": "string",
+												"default": "letter",
+												"enum": [
+													"letter",
+													"legal",
+													"tabloid",
+													"ledger",
+													"a0",
+													"a1",
+													"a2",
+													"a3",
+													"a4",
+													"a5",
+													"a6"
+												]
+											},
+											"headerTemplate": {
+												"description": "HTML template for the print header.",
+												"type": "string"
+											},
+											"height": {
+												"description": "Sets the height of paper. Can be a number or string with unit.",
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "number"
+													}
+												]
+											},
+											"landscape": {
+												"description": "Whether to print in landscape orientation.",
+												"type": "boolean",
+												"default": false
+											},
+											"margin": {
+												"description": "Set the PDF margins. Useful when setting header and footer.",
+												"type": "object",
+												"properties": {
+													"bottom": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "number"
+															}
+														]
+													},
+													"left": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "number"
+															}
+														]
+													},
+													"right": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "number"
+															}
+														]
+													},
+													"top": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "number"
+															}
+														]
+													}
+												}
+											},
+											"omitBackground": {
+												"description": "Hides default white background and allows generating pdfs with transparency.",
+												"type": "boolean",
+												"default": false
+											},
+											"outline": {
+												"description": "Generate document outline.",
+												"type": "boolean",
+												"default": false
+											},
+											"pageRanges": {
+												"description": "Paper ranges to print, e.g. '1-5, 8, 11-13'.",
+												"type": "string"
+											},
+											"preferCSSPageSize": {
+												"description": "Give CSS @page size priority over other size declarations.",
+												"type": "boolean",
+												"default": false
+											},
+											"printBackground": {
+												"description": "Set to true to print background graphics.",
+												"type": "boolean",
+												"default": false
+											},
+											"scale": {
+												"description": "Scales the rendering of the web page. Amount must be between 0.1 and 2.",
+												"type": "number",
+												"default": 1,
+												"maximum": 2,
+												"minimum": 0.1
+											},
+											"tagged": {
+												"description": "Generate tagged (accessible) PDF.",
+												"type": "boolean",
+												"default": true
+											},
+											"timeout": {
+												"description": "Timeout in milliseconds.",
+												"type": "number",
+												"default": 30000
+											},
+											"width": {
+												"description": "Sets the width of paper. Can be a number or string with unit.",
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "number"
+													}
+												]
 											}
 										}
 									},
@@ -6455,6 +6888,88 @@
 										"enum": [
 											true
 										]
+									},
+									"root": {
+										"type": "string"
+									},
+									"screenshotOptions": {
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"captureBeyondViewport": {
+												"type": "boolean"
+											},
+											"clip": {
+												"type": "object",
+												"properties": {
+													"height": {
+														"type": "number"
+													},
+													"scale": {
+														"type": "number"
+													},
+													"width": {
+														"type": "number"
+													},
+													"x": {
+														"type": "number"
+													},
+													"y": {
+														"type": "number"
+													}
+												},
+												"required": [
+													"x",
+													"y",
+													"width",
+													"height"
+												]
+											},
+											"fromSurface": {
+												"type": "boolean"
+											},
+											"fullPage": {
+												"type": "boolean"
+											},
+											"omitBackground": {
+												"type": "boolean"
+											},
+											"optimizeForSpeed": {
+												"type": "boolean"
+											},
+											"quality": {
+												"type": "number"
+											},
+											"type": {
+												"default": "png",
+												"anyOf": [
+													{
+														"enum": [
+															"png"
+														],
+														"type": "string"
+													},
+													{
+														"enum": [
+															"jpeg"
+														],
+														"type": "string"
+													},
+													{
+														"enum": [
+															"webp"
+														],
+														"type": "string"
+													}
+												]
+											}
+										}
+									},
+									"scrollPage": {
+										"type": "boolean"
+									},
+									"selector": {
+										"type": "string"
 									},
 									"setExtraHTTPHeaders": {
 										"type": "object",
@@ -6628,29 +7143,16 @@
 										"minimum": 1
 									},
 									"formats": {
-										"description": "Formats to return. Default is `html`.",
+										"description": "Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow.",
 										"type": "array",
 										"items": {
-											"anyOf": [
-												{
-													"enum": [
-														"html"
-													],
-													"type": "string"
-												},
-												{
-													"enum": [
-														"markdown"
-													],
-													"type": "string"
-												},
-												{
-													"enum": [
-														"json"
-													],
-													"type": "string"
-												}
-											]
+											"enum": [
+												"html",
+												"markdown",
+												"json",
+												"links"
+											],
+											"type": "string"
 										},
 										"default": [
 											"html"
@@ -7169,6 +7671,22 @@
 									},
 									"allowedDomains": {
 										"description": "Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com.",
+										"type": "array",
+										"items": {
+											"type": "string"
+										},
+										"maxItems": 50
+									},
+									"deniedDomainSets": {
+										"description": "Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains.",
+										"type": "array",
+										"items": {
+											"type": "string"
+										},
+										"maxItems": 4
+									},
+									"deniedDomains": {
+										"description": "Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains.",
 										"type": "array",
 										"items": {
 											"type": "string"

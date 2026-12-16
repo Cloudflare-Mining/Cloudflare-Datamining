@@ -4060,6 +4060,16 @@
 				}
 			},
 			{
+				"name": "value",
+				"in": "query",
+				"schema": {
+					"description": "Exact indicator value filter, for example `evil.example` or a full URL. Unlike `search`, it matches the whole value only.",
+					"type": "string",
+					"maxLength": 2048,
+					"minLength": 1
+				}
+			},
+			{
 				"name": "search",
 				"in": "query",
 				"schema": {
@@ -4100,9 +4110,9 @@
 			{
 				"name": "cursor",
 				"in": "query",
-				"description": "Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`.",
+				"description": "Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`.",
 				"schema": {
-					"description": "Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`.",
+					"description": "Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`.",
 					"type": "string",
 					"minLength": 1
 				}
@@ -4150,6 +4160,23 @@
 														"type": "string",
 														"nullable": true
 													},
+													"event": {
+														"description": "Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded.",
+														"type": "object",
+														"nullable": true,
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"published_at": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"published_at"
+														]
+													},
 													"feed_display_name": {
 														"type": "string",
 														"nullable": true
@@ -4161,6 +4188,11 @@
 													"id": {
 														"type": "string",
 														"format": "uuid"
+													},
+													"observed_at": {
+														"description": "Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded.",
+														"type": "string",
+														"nullable": true
 													},
 													"type": {
 														"type": "string"
@@ -4177,7 +4209,9 @@
 													"feed_id",
 													"feed_display_name",
 													"article_title",
-													"dataset_id"
+													"dataset_id",
+													"event",
+													"observed_at"
 												],
 												"type": "object"
 											}

@@ -30,28 +30,28 @@
 				"description": "start date in YYYY-MM-DD format",
 				"examples": {
 					"default": {
-						"value": "2022-09-01T00:00:00Z"
+						"value": "2022-09-01"
 					}
 				},
 				"in": "query",
 				"name": "start_date",
 				"schema": {
 					"type": "string",
-					"example": "2022-09-01T00:00:00Z"
+					"example": "2022-09-01"
 				}
 			},
 			{
 				"description": "end date in YYYY-MM-DD format",
 				"examples": {
 					"default": {
-						"value": "2022-09-22T00:00:00Z"
+						"value": "2022-09-22"
 					}
 				},
 				"in": "query",
 				"name": "end_date",
 				"schema": {
 					"type": "string",
-					"example": "2022-09-22T00:00:00Z"
+					"example": "2022-09-22"
 				}
 			}
 		],

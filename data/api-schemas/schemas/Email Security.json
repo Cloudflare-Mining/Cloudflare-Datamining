@@ -455,7 +455,7 @@
 				},
 				"deprecated": true,
 				"x-stainless-deprecation-message": "Use cursor pagination instead.",
-				"x-sunset": "2026-11-01T00:00:00Z"
+				"x-sunset": "2026-11-01"
 			}
 		],
 		"responses": {
@@ -572,7 +572,7 @@
 																	"deprecated": true,
 																	"readOnly": true,
 																	"x-stainless-deprecation-message": "Use `completed_at` instead.",
-																	"x-sunset": "2026-11-01T00:00:00Z"
+																	"x-sunset": "2026-11-01"
 																},
 																"operation": {
 																	"description": "Type of action performed.",
@@ -613,7 +613,7 @@
 														},
 														"deprecated": true,
 														"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"alert_id": {
 														"type": "string",
@@ -775,7 +775,7 @@
 														"deprecated": true,
 														"nullable": true,
 														"x-stainless-deprecation-message": "Use the `findings` field from GET /investigate/{investigate_id}/detections instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"from": {
 														"type": "string",
@@ -942,7 +942,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `scanned_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"validation": {
 														"oneOf": [
@@ -1052,7 +1052,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"per_page": {
 													"description": "Number of items per page.",
@@ -1070,7 +1070,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												}
 											},
 											"required": [
@@ -1216,7 +1216,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"per_page": {
 													"description": "Number of items per page.",
@@ -1234,7 +1234,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												}
 											},
 											"required": [
@@ -1513,7 +1513,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `completed_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"operation": {
 																"description": "Type of action performed.",
@@ -1554,7 +1554,7 @@
 													},
 													"deprecated": true,
 													"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"alert_id": {
 													"type": "string",
@@ -1716,7 +1716,7 @@
 													"deprecated": true,
 													"nullable": true,
 													"x-stainless-deprecation-message": "Use the `findings` field from GET /investigate/{investigate_id}/detections instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"from": {
 													"type": "string",
@@ -1883,7 +1883,7 @@
 													"deprecated": true,
 													"readOnly": true,
 													"x-stainless-deprecation-message": "Use `scanned_at` instead.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"validation": {
 													"oneOf": [
@@ -3724,7 +3724,7 @@
 																		"deprecated": true,
 																		"readOnly": true,
 																		"x-stainless-deprecation-message": "Use `logged_at` instead.",
-																		"x-sunset": "2026-11-01T00:00:00Z"
+																		"x-sunset": "2026-11-01"
 																	}
 																}
 															},
@@ -3763,7 +3763,7 @@
 																		"deprecated": true,
 																		"readOnly": true,
 																		"x-stainless-deprecation-message": "Use `logged_at` instead.",
-																		"x-sunset": "2026-11-01T00:00:00Z"
+																		"x-sunset": "2026-11-01"
 																	}
 																}
 															},
@@ -4130,7 +4130,7 @@
 																		"deprecated": true,
 																		"nullable": true,
 																		"x-stainless-deprecation-message": "This field is nonfunctional.",
-																		"x-sunset": "2026-12-01T00:00:00Z"
+																		"x-sunset": "2026-12-01"
 																	},
 																	"type": {
 																		"type": "string",
@@ -4211,7 +4211,7 @@
 																"default": false,
 																"deprecated": true,
 																"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"alert_id": {
 																"description": "Alert ID of the detection to filter by.",
@@ -4401,7 +4401,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"per_page": {
 													"description": "Number of items per page.",
@@ -4419,7 +4419,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												}
 											},
 											"required": [
@@ -4727,7 +4727,7 @@
 																	"deprecated": true,
 																	"nullable": true,
 																	"x-stainless-deprecation-message": "This field is nonfunctional.",
-																	"x-sunset": "2026-12-01T00:00:00Z"
+																	"x-sunset": "2026-12-01"
 																},
 																"type": {
 																	"type": "string",
@@ -4808,7 +4808,7 @@
 															"default": false,
 															"deprecated": true,
 															"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"alert_id": {
 															"description": "Alert ID of the detection to filter by.",
@@ -5318,7 +5318,7 @@
 																		"deprecated": true,
 																		"nullable": true,
 																		"x-stainless-deprecation-message": "This field is nonfunctional.",
-																		"x-sunset": "2026-12-01T00:00:00Z"
+																		"x-sunset": "2026-12-01"
 																	},
 																	"type": {
 																		"type": "string",
@@ -5394,7 +5394,7 @@
 																			"deprecated": true,
 																			"readOnly": true,
 																			"x-stainless-deprecation-message": "Use `completed_at` instead.",
-																			"x-sunset": "2026-11-01T00:00:00Z"
+																			"x-sunset": "2026-11-01"
 																		},
 																		"operation": {
 																			"description": "Type of action performed.",
@@ -5435,7 +5435,7 @@
 																},
 																"deprecated": true,
 																"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"alert_id": {
 																"type": "string",
@@ -5597,7 +5597,7 @@
 																"deprecated": true,
 																"nullable": true,
 																"x-stainless-deprecation-message": "Use the `findings` field from GET /investigate/{investigate_id}/detections instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"from": {
 																"type": "string",
@@ -5764,7 +5764,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `scanned_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															},
 															"validation": {
 																"oneOf": [
@@ -5922,7 +5922,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												},
 												"per_page": {
 													"description": "Number of items per page.",
@@ -5940,7 +5940,7 @@
 													"deprecated": true,
 													"minimum": 0,
 													"x-stainless-deprecation-message": "This field always returns 0 and is deprecated.",
-													"x-sunset": "2026-11-01T00:00:00Z"
+													"x-sunset": "2026-11-01"
 												}
 											},
 											"required": [
@@ -6137,9 +6137,9 @@
 					"format": "date"
 				},
 				"deprecated": true,
-				"example": "2020-08-01T00:00:00Z",
+				"example": "2020-08-01",
 				"x-stainless-deprecation-message": "Use `start` instead.",
-				"x-sunset": "2026-11-01T00:00:00Z"
+				"x-sunset": "2026-11-01"
 			},
 			{
 				"name": "to_date",
@@ -6150,9 +6150,9 @@
 					"format": "date"
 				},
 				"deprecated": true,
-				"example": "2020-09-01T00:00:00Z",
+				"example": "2020-09-01",
 				"x-stainless-deprecation-message": "Use `end` instead.",
-				"x-sunset": "2026-11-01T00:00:00Z"
+				"x-sunset": "2026-11-01"
 			},
 			{
 				"description": "Current page within paginated list of results.",
@@ -6363,7 +6363,7 @@
 																"deprecated": true,
 																"readOnly": true,
 																"x-stainless-deprecation-message": "Use `occurred_at` instead.",
-																"x-sunset": "2026-11-01T00:00:00Z"
+																"x-sunset": "2026-11-01"
 															}
 														},
 														"required": [
@@ -6405,7 +6405,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `created_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"updated_at": {
 														"type": "string",
@@ -7007,7 +7007,7 @@
 														"deprecated": true,
 														"readOnly": true,
 														"x-stainless-deprecation-message": "Use `requested_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"status": {
 														"description": "Processing status of the submission.",
@@ -7235,7 +7235,7 @@
 								"deprecated": true,
 								"nullable": true,
 								"x-stainless-deprecation-message": "This field is nonfunctional.",
-								"x-sunset": "2026-12-01T00:00:00Z"
+								"x-sunset": "2026-12-01"
 							}
 						},
 						"required": [
@@ -7353,7 +7353,7 @@
 														"format": "date-time",
 														"deprecated": true,
 														"x-stainless-deprecation-message": "Use `completed_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"destination": {
 														"description": "Destination folder for the message.",
@@ -7365,7 +7365,7 @@
 														"type": "integer",
 														"deprecated": true,
 														"x-stainless-deprecation-message": "This field is deprecated.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"message_id": {
 														"description": "Message identifier.",
@@ -7902,7 +7902,7 @@
 								"deprecated": true,
 								"nullable": true,
 								"x-stainless-deprecation-message": "This field is nonfunctional.",
-								"x-sunset": "2026-12-01T00:00:00Z"
+								"x-sunset": "2026-12-01"
 							},
 							"search_params": {
 								"type": "object",
@@ -7913,7 +7913,7 @@
 										"default": false,
 										"deprecated": true,
 										"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-										"x-sunset": "2026-11-01T00:00:00Z"
+										"x-sunset": "2026-11-01"
 									},
 									"alert_id": {
 										"description": "Alert ID of the detection to filter by.",
@@ -8193,7 +8193,7 @@
 																	"deprecated": true,
 																	"nullable": true,
 																	"x-stainless-deprecation-message": "This field is nonfunctional.",
-																	"x-sunset": "2026-12-01T00:00:00Z"
+																	"x-sunset": "2026-12-01"
 																},
 																"type": {
 																	"type": "string",
@@ -8274,7 +8274,7 @@
 															"default": false,
 															"deprecated": true,
 															"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"alert_id": {
 															"description": "Alert ID of the detection to filter by.",
@@ -8740,7 +8740,7 @@
 																	"deprecated": true,
 																	"nullable": true,
 																	"x-stainless-deprecation-message": "This field is nonfunctional.",
-																	"x-sunset": "2026-12-01T00:00:00Z"
+																	"x-sunset": "2026-12-01"
 																},
 																"type": {
 																	"type": "string",
@@ -8821,7 +8821,7 @@
 															"default": false,
 															"deprecated": true,
 															"x-stainless-deprecation-message": "Use GET /investigate/{investigate_id}/action_log instead.",
-															"x-sunset": "2026-11-01T00:00:00Z"
+															"x-sunset": "2026-11-01"
 														},
 														"alert_id": {
 															"description": "Alert ID of the detection to filter by.",
@@ -9188,7 +9188,7 @@
 								"deprecated": true,
 								"nullable": true,
 								"x-stainless-deprecation-message": "This field is nonfunctional.",
-								"x-sunset": "2026-12-01T00:00:00Z"
+								"x-sunset": "2026-12-01"
 							},
 							"ids": {
 								"description": "List of message IDs to move.",
@@ -9213,7 +9213,7 @@
 								"deprecated": true,
 								"x-auditable": true,
 								"x-stainless-deprecation-message": "Use `ids` instead.",
-								"x-sunset": "2026-11-01T00:00:00Z"
+								"x-sunset": "2026-11-01"
 							}
 						},
 						"required": [
@@ -9332,7 +9332,7 @@
 														"format": "date-time",
 														"deprecated": true,
 														"x-stainless-deprecation-message": "Use `completed_at` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"destination": {
 														"description": "Destination folder for the message.",
@@ -9344,7 +9344,7 @@
 														"type": "integer",
 														"deprecated": true,
 														"x-stainless-deprecation-message": "This field is deprecated.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"message_id": {
 														"description": "Message identifier.",
@@ -9967,7 +9967,7 @@
 														],
 														"deprecated": true,
 														"x-stainless-deprecation-message": "Use `id` instead.",
-														"x-sunset": "2026-11-01T00:00:00Z"
+														"x-sunset": "2026-11-01"
 													},
 													"undelivered": {
 														"type": "array",

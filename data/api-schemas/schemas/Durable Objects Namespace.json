@@ -357,7 +357,7 @@
 	"GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export": {
 		"operationId": "durable-objects-namespace-export",
 		"summary": "Export a Durable Object's SQLite database",
-		"description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
+		"description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -411,16 +411,147 @@
 						"none"
 					]
 				}
+			},
+			{
+				"name": "bookmark",
+				"in": "query",
+				"description": "Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp.",
+				"schema": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{32}$"
+				}
+			},
+			{
+				"name": "timestamp",
+				"in": "query",
+				"description": "Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark.",
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
 			}
 		],
 		"responses": {
 			"200": {
-				"description": "A zip of the Durable Object's SQLite database and WAL.",
+				"description": "A zip of the Durable Object's SQLite database and WAL. A complete export also holds BOOKMARK.txt, the bookmark of the exported state.",
 				"content": {
 					"application/zip": {
 						"schema": {
 							"type": "string",
 							"format": "binary"
+						}
+					}
+				}
+			},
+			"409": {
+				"description": "The bookmark is not in durable storage yet, or it is the state before a recovery that has not completed; retry later.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
 						}
 					}
 				}

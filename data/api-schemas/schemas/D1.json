@@ -1418,12 +1418,12 @@
 														"from": {
 															"type": "string",
 															"format": "date-time",
-															"example": "2026-10-01T00:00:00Z"
+															"example": "2026-10-01T00:00:00.000Z"
 														},
 														"to": {
 															"type": "string",
 															"format": "date-time",
-															"example": "2026-10-02T00:00:00Z"
+															"example": "2026-10-02T00:00:00.000Z"
 														}
 													}
 												}
@@ -1781,12 +1781,12 @@
 														"from": {
 															"type": "string",
 															"format": "date-time",
-															"example": "2026-10-01T00:00:00Z"
+															"example": "2026-10-01T00:00:00.000Z"
 														},
 														"to": {
 															"type": "string",
 															"format": "date-time",
-															"example": "2026-10-02T00:00:00Z"
+															"example": "2026-10-02T00:00:00.000Z"
 														}
 													}
 												}
@@ -2081,7 +2081,7 @@
 																		"description": "When D1 generated the recommendation.",
 																		"type": "string",
 																		"format": "date-time",
-																		"example": "2026-11-20T10:32:00Z",
+																		"example": "2026-11-20T10:32:00.000Z",
 																		"x-auditable": true
 																	},
 																	"id": {
@@ -2161,14 +2161,14 @@
 																				"description": "Start of the window (inclusive).",
 																				"type": "string",
 																				"format": "date-time",
-																				"example": "2026-11-19T10:00:00Z",
+																				"example": "2026-11-19T10:00:00.000Z",
 																				"x-auditable": true
 																			},
 																			"to": {
 																				"description": "End of the window (exclusive).",
 																				"type": "string",
 																				"format": "date-time",
-																				"example": "2026-11-20T10:00:00Z",
+																				"example": "2026-11-20T10:00:00.000Z",
 																				"x-auditable": true
 																			}
 																		},

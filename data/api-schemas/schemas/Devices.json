@@ -5969,6 +5969,24 @@
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
 				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
 			}
 		],
 		"responses": {
@@ -6298,6 +6316,24 @@
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
 				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
 			}
 		],
 		"responses": {
@@ -6604,6 +6640,24 @@
 				"schema": {
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
+				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
 				}
 			}
 		],
@@ -6923,6 +6977,24 @@
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
 				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
 			}
 		],
 		"responses": {
@@ -7241,6 +7313,24 @@
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
 				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
 			}
 		],
 		"responses": {
@@ -7536,6 +7626,24 @@
 				"schema": {
 					"type": "string",
 					"example": "699d98642c564d2e855e9661899b7252"
+				}
+			},
+			{
+				"description": "Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			{
+				"description": "Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
 				}
 			}
 		],

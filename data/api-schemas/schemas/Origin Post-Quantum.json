@@ -325,7 +325,7 @@
 		"x-cfDeprecation": {
 			"description": "Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.",
 			"display": true,
-			"eol": "2026-07-19T00:00:00Z",
+			"eol": "2026-07-19",
 			"id": "origin_pqe_deprecation"
 		},
 		"x-cfPermissionsRequired": {
@@ -351,7 +351,7 @@
 			"zone-settings.read",
 			"zone-settings.write"
 		],
-		"x-sunset": "2026-07-19T00:00:00Z"
+		"x-sunset": "2026-07-19"
 	},
 	"PUT /zones/{zone_id}/cache/origin_post_quantum_encryption": {
 		"operationId": "zone-cache-settings-change-origin-post-quantum-encryption-setting",
@@ -703,7 +703,7 @@
 		"x-cfDeprecation": {
 			"description": "Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.",
 			"display": true,
-			"eol": "2026-07-19T00:00:00Z",
+			"eol": "2026-07-19",
 			"id": "origin_pqe_deprecation"
 		},
 		"x-cfPermissionsRequired": {
@@ -727,6 +727,6 @@
 			"zone.write",
 			"zone-settings.write"
 		],
-		"x-sunset": "2026-07-19T00:00:00Z"
+		"x-sunset": "2026-07-19"
 	}
 }

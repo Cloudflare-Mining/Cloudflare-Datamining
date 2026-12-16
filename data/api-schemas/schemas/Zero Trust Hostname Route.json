@@ -147,7 +147,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"hostname": {
@@ -217,275 +217,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"comment": {
-															"description": "An optional description of the hostname route.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"hostname": {
-															"description": "The hostname of the route.",
-															"type": "string",
-															"example": "office-1.local",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "The hostname route ID.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"tun_type": {
-															"allOf": [
-																{
-																	"description": "The type of tunnel.",
-																	"type": "string",
-																	"example": "cfd_tunnel",
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector",
-																		"warp",
-																		"magic",
-																		"ip_sec",
-																		"gre",
-																		"cni"
-																	],
-																	"x-auditable": true
-																},
-																{
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector"
-																	],
-																	"type": "string"
-																}
-															]
-														},
-														"tunnel_id": {
-															"description": "UUID of the tunnel.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"tunnel_name": {
-															"description": "A user-friendly name for a tunnel.",
-															"type": "string",
-															"example": "api-tunnel"
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -787,7 +609,7 @@
 														"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 														"type": "string",
 														"format": "date-time",
-														"example": "2009-11-10T23:00:00Z",
+														"example": "2009-11-10T23:00:00.000000Z",
 														"readOnly": true
 													},
 													"hostname": {
@@ -858,320 +680,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"context": {
-																		"description": "Optional error-specific context.",
-																		"type": "object",
-																		"additionalProperties": true
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"context": {
-																		"description": "Optional error-specific context.",
-																		"type": "object",
-																		"additionalProperties": true
-																	},
-																	"message": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"result": {
-															"anyOf": [
-																{
-																	"type": "object"
-																},
-																{
-																	"items": {
-																		"type": "object"
-																	},
-																	"type": "array"
-																},
-																{
-																	"type": "string"
-																}
-															]
-														},
-														"success": {
-															"description": "Whether the API call was successful",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages",
-														"result"
-													]
-												},
-												{
-													"properties": {
-														"result": {
-															"type": "array",
-															"items": {
-																"type": "object"
-															},
-															"nullable": true
-														},
-														"result_info": {
-															"type": "object",
-															"properties": {
-																"count": {
-																	"description": "Total number of results for the requested service",
-																	"type": "number",
-																	"example": 1
-																},
-																"page": {
-																	"description": "Current page within paginated list of results",
-																	"type": "number",
-																	"example": 1
-																},
-																"per_page": {
-																	"description": "Number of results per page of results",
-																	"type": "number",
-																	"example": 20
-																},
-																"total_count": {
-																	"description": "Total results available without any search parameters",
-																	"type": "number",
-																	"example": 2000
-																}
-															}
-														}
-													},
-													"type": "object"
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"properties": {
-															"comment": {
-																"description": "An optional description of the hostname route.",
-																"type": "string",
-																"example": "example comment",
-																"default": "",
-																"x-auditable": true
-															},
-															"created_at": {
-																"description": "Timestamp of when the resource was created.",
-																"type": "string",
-																"format": "date-time",
-																"example": "2021-01-25T18:22:34.317854Z",
-																"readOnly": true
-															},
-															"deleted_at": {
-																"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-																"type": "string",
-																"format": "date-time",
-																"example": "2009-11-10T23:00:00Z",
-																"readOnly": true
-															},
-															"hostname": {
-																"description": "The hostname of the route.",
-																"type": "string",
-																"example": "office-1.local",
-																"x-auditable": true
-															},
-															"id": {
-																"description": "The hostname route ID.",
-																"type": "string",
-																"format": "uuid",
-																"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-																"x-auditable": true
-															},
-															"tun_type": {
-																"allOf": [
-																	{
-																		"description": "The type of tunnel.",
-																		"type": "string",
-																		"example": "cfd_tunnel",
-																		"enum": [
-																			"cfd_tunnel",
-																			"warp_connector",
-																			"warp",
-																			"magic",
-																			"ip_sec",
-																			"gre",
-																			"cni"
-																		],
-																		"x-auditable": true
-																	},
-																	{
-																		"enum": [
-																			"cfd_tunnel",
-																			"warp_connector"
-																		],
-																		"type": "string"
-																	}
-																]
-															},
-															"tunnel_id": {
-																"description": "UUID of the tunnel.",
-																"type": "string",
-																"format": "uuid",
-																"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-																"maxLength": 36,
-																"x-auditable": true
-															},
-															"tunnel_name": {
-																"description": "A user-friendly name for a tunnel.",
-																"type": "string",
-																"example": "api-tunnel"
-															}
-														}
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1360,7 +959,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"hostname": {
@@ -1430,275 +1029,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"comment": {
-															"description": "An optional description of the hostname route.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"hostname": {
-															"description": "The hostname of the route.",
-															"type": "string",
-															"example": "office-1.local",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "The hostname route ID.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"tun_type": {
-															"allOf": [
-																{
-																	"description": "The type of tunnel.",
-																	"type": "string",
-																	"example": "cfd_tunnel",
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector",
-																		"warp",
-																		"magic",
-																		"ip_sec",
-																		"gre",
-																		"cni"
-																	],
-																	"x-auditable": true
-																},
-																{
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector"
-																	],
-																	"type": "string"
-																}
-															]
-														},
-														"tunnel_id": {
-															"description": "UUID of the tunnel.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"tunnel_name": {
-															"description": "A user-friendly name for a tunnel.",
-															"type": "string",
-															"example": "api-tunnel"
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1920,7 +1341,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"hostname": {
@@ -1990,275 +1411,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"comment": {
-															"description": "An optional description of the hostname route.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"hostname": {
-															"description": "The hostname of the route.",
-															"type": "string",
-															"example": "office-1.local",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "The hostname route ID.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"tun_type": {
-															"allOf": [
-																{
-																	"description": "The type of tunnel.",
-																	"type": "string",
-																	"example": "cfd_tunnel",
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector",
-																		"warp",
-																		"magic",
-																		"ip_sec",
-																		"gre",
-																		"cni"
-																	],
-																	"x-auditable": true
-																},
-																{
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector"
-																	],
-																	"type": "string"
-																}
-															]
-														},
-														"tunnel_id": {
-															"description": "UUID of the tunnel.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"tunnel_name": {
-															"description": "A user-friendly name for a tunnel.",
-															"type": "string",
-															"example": "api-tunnel"
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2464,7 +1707,7 @@
 													"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
 													"type": "string",
 													"format": "date-time",
-													"example": "2009-11-10T23:00:00Z",
+													"example": "2009-11-10T23:00:00.000000Z",
 													"readOnly": true
 												},
 												"hostname": {
@@ -2534,275 +1777,97 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"properties": {
-												"errors": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"example": []
-												},
-												"messages": {
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
+													"context": {
+														"description": "Optional error-specific context.",
 														"type": "object",
-														"uniqueItems": true
+														"additionalProperties": true
 													},
-													"example": []
-												},
-												"result": {
-													"anyOf": [
-														{
-															"type": "object"
-														},
-														{
-															"items": {
-																"type": "object"
-															},
-															"type": "array"
-														},
-														{
-															"type": "string"
-														}
-													]
-												},
-												"success": {
-													"description": "Whether the API call was successful",
-													"type": "boolean",
-													"example": true,
-													"enum": [
-														true
-													]
-												}
-											},
-											"required": [
-												"success",
-												"errors",
-												"messages",
-												"result"
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"comment": {
-															"description": "An optional description of the hostname route.",
-															"type": "string",
-															"example": "example comment",
-															"default": "",
-															"x-auditable": true
-														},
-														"created_at": {
-															"description": "Timestamp of when the resource was created.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2021-01-25T18:22:34.317854Z",
-															"readOnly": true
-														},
-														"deleted_at": {
-															"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
-															"type": "string",
-															"format": "date-time",
-															"example": "2009-11-10T23:00:00Z",
-															"readOnly": true
-														},
-														"hostname": {
-															"description": "The hostname of the route.",
-															"type": "string",
-															"example": "office-1.local",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "The hostname route ID.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"x-auditable": true
-														},
-														"tun_type": {
-															"allOf": [
-																{
-																	"description": "The type of tunnel.",
-																	"type": "string",
-																	"example": "cfd_tunnel",
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector",
-																		"warp",
-																		"magic",
-																		"ip_sec",
-																		"gre",
-																		"cni"
-																	],
-																	"x-auditable": true
-																},
-																{
-																	"enum": [
-																		"cfd_tunnel",
-																		"warp_connector"
-																	],
-																	"type": "string"
-																}
-															]
-														},
-														"tunnel_id": {
-															"description": "UUID of the tunnel.",
-															"type": "string",
-															"format": "uuid",
-															"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
-															"maxLength": 36,
-															"x-auditable": true
-														},
-														"tunnel_name": {
-															"description": "A user-friendly name for a tunnel.",
-															"type": "string",
-															"example": "api-tunnel"
-														}
+													"message": {
+														"type": "string"
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"context": {
-																"description": "Optional error-specific context.",
-																"type": "object",
-																"additionalProperties": true
-															},
-															"message": {
-																"type": "string"
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

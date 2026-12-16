@@ -283,7 +283,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"GET /accounts/{account_id}/vectorize/indexes": {
 		"operationId": "vectorize-(-deprecated)-list-vectorize-indexes",
@@ -619,7 +619,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"GET /accounts/{account_id}/vectorize/indexes/{index_name}": {
 		"operationId": "vectorize-(-deprecated)-get-vectorize-index",
@@ -985,7 +985,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes": {
 		"operationId": "vectorize-(-deprecated)-create-vectorize-index",
@@ -1425,7 +1425,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes/{index_name}/delete-by-ids": {
 		"operationId": "vectorize-(-deprecated)-delete-vectors-by-id",
@@ -1750,7 +1750,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes/{index_name}/get-by-ids": {
 		"operationId": "vectorize-(-deprecated)-get-vectors-by-id",
@@ -2090,7 +2090,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes/{index_name}/insert": {
 		"operationId": "vectorize-(-deprecated)-insert-vector",
@@ -2407,7 +2407,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes/{index_name}/query": {
 		"operationId": "vectorize-(-deprecated)-query-vector",
@@ -2784,7 +2784,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"POST /accounts/{account_id}/vectorize/indexes/{index_name}/upsert": {
 		"operationId": "vectorize-(-deprecated)-upsert-vector",
@@ -3096,7 +3096,7 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	},
 	"PUT /accounts/{account_id}/vectorize/indexes/{index_name}": {
 		"operationId": "vectorize-(-deprecated)-update-vectorize-index",
@@ -3481,6 +3481,6 @@
 		"x-forge-sunset": {
 			"date": "2030-01-01T00:00:00Z"
 		},
-		"x-sunset": "2030-01-01T00:00:00Z"
+		"x-sunset": "2030-01-01"
 	}
 }

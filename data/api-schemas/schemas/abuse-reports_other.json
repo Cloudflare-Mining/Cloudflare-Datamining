@@ -4953,6 +4953,38 @@
 					}
 				}
 			},
+			"400": {
+				"description": "The request was rejected before any appeal was created: the path parameters or body are malformed,\nno mitigation was selected, a mitigation appeal has a missing or unsupported\nreason (it must be `removed` or `misclassified`), the report does not support\nthis appeal, or the report-level appeal is invalid or incomplete.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										]
+									}
+								},
+								"success": {
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"success"
+							]
+						}
+					}
+				}
+			},
 			"401": {
 				"description": "The request is not authorized. Missing or invalid credentials may be\nrejected with the standard Cloudflare API authentication error. If\ncredentials are valid, the API token does not have the\n`Trust and Safety Write` permission for this account.",
 				"content": {

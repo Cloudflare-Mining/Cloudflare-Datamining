@@ -483,6 +483,736 @@
 			"cloudforce-one.write"
 		]
 	},
+	"POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart": {
+		"operationId": "post_DashboardAssetMultipartCreate",
+		"summary": "Start a chunked asset upload (Customer)",
+		"description": "Starts a multipart upload for a file too large for a single request. Returns the upload id, key and part plan: send `part_count` parts of `part_size` bytes (the last may be smaller) to the parts endpoint, then complete.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account ID.",
+				"required": true,
+				"schema": {
+					"description": "Account ID.",
+					"type": "string"
+				}
+			},
+			{
+				"name": "project_type",
+				"in": "path",
+				"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+				"required": true,
+				"schema": {
+					"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+					"type": "string",
+					"example": "threat-intelligence",
+					"enum": [
+						"threat-intelligence",
+						"incident-response",
+						"ir-emergency-response",
+						"table-top",
+						"pentest",
+						"irp",
+						"threat-hunting",
+						"cybersecurity-assessment",
+						"react-general",
+						"legal-response",
+						"soc-alerts",
+						"demo"
+					]
+				}
+			},
+			{
+				"name": "request_id",
+				"in": "path",
+				"description": "RFI UUID",
+				"required": true,
+				"schema": {
+					"description": "RFI UUID",
+					"type": "string"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"content_type": {
+								"description": "MIME type of the file.",
+								"type": "string",
+								"enum": [
+									"image/jpeg",
+									"image/png",
+									"image/gif",
+									"application/pdf",
+									"text/plain",
+									"application/msword",
+									"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+									"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+									"application/toml",
+									"text/x-toml",
+									"application/json",
+									"text/yaml",
+									"application/yaml",
+									"text/x-yaml",
+									"application/zip",
+									"application/x-zip-compressed",
+									"text/csv",
+									"application/octet-stream"
+								]
+							},
+							"file_name": {
+								"description": "Original file name, shown on the request.",
+								"type": "string",
+								"maxLength": 255,
+								"minLength": 1
+							},
+							"file_size": {
+								"description": "Exact size of the whole file, in bytes.",
+								"type": "integer",
+								"exclusiveMinimum": true,
+								"minimum": 0
+							}
+						},
+						"required": [
+							"file_name",
+							"content_type",
+							"file_size"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Upload started",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"description": "Upload id (same as upload_id).",
+											"type": "string"
+										},
+										"key": {
+											"description": "Opaque upload key; send it with every part, complete and abort.",
+											"type": "string"
+										},
+										"part_count": {
+											"description": "Number of parts to send.",
+											"type": "integer"
+										},
+										"part_size": {
+											"description": "Bytes in every part except the last.",
+											"type": "integer"
+										},
+										"upload_id": {
+											"description": "Upload id; send it with every part, complete and abort.",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"upload_id",
+										"key",
+										"part_size",
+										"part_count"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "RFI request not found for this account."
+			},
+			"413": {
+				"description": "Declared file size is over the configured maximum."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Dashboard Assets"
+		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		],
+		"x-stability": "beta"
+	},
+	"POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/abort": {
+		"operationId": "post_DashboardAssetMultipartAbort",
+		"summary": "Abort a chunked asset upload (Customer)",
+		"description": "Discards an unfinished multipart upload and any parts already sent.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account ID.",
+				"required": true,
+				"schema": {
+					"description": "Account ID.",
+					"type": "string"
+				}
+			},
+			{
+				"name": "project_type",
+				"in": "path",
+				"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+				"required": true,
+				"schema": {
+					"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+					"type": "string",
+					"example": "threat-intelligence",
+					"enum": [
+						"threat-intelligence",
+						"incident-response",
+						"ir-emergency-response",
+						"table-top",
+						"pentest",
+						"irp",
+						"threat-hunting",
+						"cybersecurity-assessment",
+						"react-general",
+						"legal-response",
+						"soc-alerts",
+						"demo"
+					]
+				}
+			},
+			{
+				"name": "request_id",
+				"in": "path",
+				"description": "RFI UUID",
+				"required": true,
+				"schema": {
+					"description": "RFI UUID",
+					"type": "string"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"key": {
+								"description": "Upload key returned when the upload was started.",
+								"type": "string",
+								"minLength": 1
+							},
+							"upload_id": {
+								"description": "Upload id returned when the upload was started.",
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"key",
+							"upload_id"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Upload aborted",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"aborted": {
+											"description": "The upload and its parts were discarded.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"aborted"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "The key does not belong to this request."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Dashboard Assets"
+		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		],
+		"x-stability": "beta"
+	},
+	"POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/complete": {
+		"operationId": "post_DashboardAssetMultipartComplete",
+		"summary": "Complete a chunked asset upload (Customer)",
+		"description": "Joins the uploaded parts and records the file as an asset on the request. Size, name and type are taken from what was stored. Safe to retry with the same body: a retry returns the same asset.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account ID.",
+				"required": true,
+				"schema": {
+					"description": "Account ID.",
+					"type": "string"
+				}
+			},
+			{
+				"name": "project_type",
+				"in": "path",
+				"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+				"required": true,
+				"schema": {
+					"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+					"type": "string",
+					"example": "threat-intelligence",
+					"enum": [
+						"threat-intelligence",
+						"incident-response",
+						"ir-emergency-response",
+						"table-top",
+						"pentest",
+						"irp",
+						"threat-hunting",
+						"cybersecurity-assessment",
+						"react-general",
+						"legal-response",
+						"soc-alerts",
+						"demo"
+					]
+				}
+			},
+			{
+				"name": "request_id",
+				"in": "path",
+				"description": "RFI UUID",
+				"required": true,
+				"schema": {
+					"description": "RFI UUID",
+					"type": "string"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"description": {
+								"description": "Optional description of the file.",
+								"type": "string",
+								"maxLength": 1000
+							},
+							"key": {
+								"description": "Upload key returned when the upload was started.",
+								"type": "string",
+								"minLength": 1
+							},
+							"metadata": {
+								"description": "Optional string key/value metadata.",
+								"type": "object",
+								"additionalProperties": {
+									"type": "string"
+								}
+							},
+							"parts": {
+								"description": "Every uploaded part, in part-number order.",
+								"type": "array",
+								"items": {
+									"properties": {
+										"etag": {
+											"description": "Etag returned when the part was uploaded.",
+											"type": "string",
+											"minLength": 1
+										},
+										"part_number": {
+											"description": "Part number.",
+											"type": "integer",
+											"maximum": 10000,
+											"minimum": 1
+										}
+									},
+									"required": [
+										"part_number",
+										"etag"
+									],
+									"type": "object"
+								},
+								"maxItems": 10000,
+								"minItems": 1
+							},
+							"upload_id": {
+								"description": "Upload id returned when the upload was started.",
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"key",
+							"upload_id",
+							"parts"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Asset recorded; same shape as the single-request upload. A retry returns the same asset.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"contentType": {
+											"description": "MIME type of the file.",
+											"type": "string"
+										},
+										"downloadable": {
+											"description": "Whether the agent may download this asset under the current policy.",
+											"type": "boolean"
+										},
+										"expiresAt": {
+											"description": "When access to the asset expires, if ever.",
+											"type": "string",
+											"nullable": true
+										},
+										"fileName": {
+											"description": "Original file name.",
+											"type": "string"
+										},
+										"fileSize": {
+											"description": "Stored size in bytes.",
+											"type": "number"
+										},
+										"id": {
+											"description": "Asset id.",
+											"type": "string"
+										},
+										"is_cloudflare_team": {
+											"description": "Whether the asset was shared by the Cloudflare team; consistent with origin.",
+											"type": "boolean"
+										},
+										"metadata": {
+											"description": "String key/value metadata supplied at upload.",
+											"type": "object",
+											"additionalProperties": {
+												"type": "string"
+											},
+											"nullable": true
+										},
+										"origin": {
+											"description": "Who shared the asset: self or cloudflare.",
+											"type": "string"
+										},
+										"state": {
+											"description": "Lifecycle state of the asset.",
+											"type": "string"
+										},
+										"tlp": {
+											"description": "Traffic Light Protocol level; dashboard uploads are clear.",
+											"type": "string",
+											"enum": [
+												"clear"
+											]
+										},
+										"uploadedAt": {
+											"description": "When the asset was recorded (ISO 8601).",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"fileName",
+										"fileSize",
+										"contentType",
+										"uploadedAt",
+										"tlp",
+										"state",
+										"origin",
+										"is_cloudflare_team",
+										"downloadable",
+										"expiresAt"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "The parts list does not cover every planned part exactly once."
+			},
+			"403": {
+				"description": "The key does not belong to this request."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Dashboard Assets"
+		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-fern-sdk-method-name": "complete",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-forge-method-name": "complete",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		],
+		"x-stability": "beta"
+	},
 	"POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/upload": {
 		"operationId": "post_DashboardAssetUpload",
 		"summary": "Upload asset to request (Customer)",
@@ -812,5 +1542,229 @@
 		"x-forge-oauth-scopes": [
 			"cloudforce-one.write"
 		]
+	},
+	"PUT /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}": {
+		"operationId": "put_DashboardAssetMultipartPart",
+		"summary": "Upload one part of a chunked asset upload (Customer)",
+		"description": "Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 104857600 bytes). The body is streamed to storage. Keep the returned etag for complete.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Account ID.",
+				"required": true,
+				"schema": {
+					"description": "Account ID.",
+					"type": "string"
+				}
+			},
+			{
+				"name": "project_type",
+				"in": "path",
+				"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+				"required": true,
+				"schema": {
+					"description": "RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo",
+					"type": "string",
+					"example": "threat-intelligence",
+					"enum": [
+						"threat-intelligence",
+						"incident-response",
+						"ir-emergency-response",
+						"table-top",
+						"pentest",
+						"irp",
+						"threat-hunting",
+						"cybersecurity-assessment",
+						"react-general",
+						"legal-response",
+						"soc-alerts",
+						"demo"
+					]
+				}
+			},
+			{
+				"name": "request_id",
+				"in": "path",
+				"description": "RFI UUID",
+				"required": true,
+				"schema": {
+					"description": "RFI UUID",
+					"type": "string"
+				}
+			},
+			{
+				"name": "part_number",
+				"in": "path",
+				"description": "Part number, 1 to 10000",
+				"required": true,
+				"schema": {
+					"description": "Part number, 1 to 10000",
+					"type": "integer",
+					"maximum": 10000,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "key",
+				"in": "query",
+				"description": "Upload key returned when the upload was started.",
+				"required": true,
+				"schema": {
+					"description": "Upload key returned when the upload was started.",
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			{
+				"name": "upload_id",
+				"in": "query",
+				"description": "Upload id returned when the upload was started.",
+				"required": true,
+				"schema": {
+					"description": "Upload id returned when the upload was started.",
+					"type": "string",
+					"minLength": 1
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/octet-stream": {
+					"schema": {
+						"type": "string",
+						"format": "binary"
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Part stored",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "number"
+											},
+											"expected": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string"
+											},
+											"path": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"etag": {
+											"description": "Etag of the stored part; list it in complete.",
+											"type": "string"
+										},
+										"part_number": {
+											"description": "Part number that was stored.",
+											"type": "integer"
+										}
+									},
+									"required": [
+										"part_number",
+										"etag"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Malformed part number or Content-Length, or a part shorter than planned."
+			},
+			"403": {
+				"description": "The key does not belong to this request."
+			},
+			"411": {
+				"description": "Content-Length is missing."
+			},
+			"413": {
+				"description": "Part is longer than planned."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Dashboard Assets"
+		],
+		"x-api-token-group": [
+			"Cloudforce One Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-fern-sdk-method-name": "upload",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "cloudforce-one.requests.assets.multipart",
+		"x-forge-method-name": "upload",
+		"x-forge-oauth-scopes": [
+			"cloudforce-one.write"
+		],
+		"x-stability": "beta"
 	}
 }
