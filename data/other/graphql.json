@@ -2892,14 +2892,8 @@
 		"devices": "Unique devices",
 		"users": "Unique users"
 	},
-	"AccountCf1GatewayDnsLogsGroups": {
-		"__description": "Beta. Gateway DNS activity logs. Select datetime and queryId to distinguish events. Rows with identical selected dimensions share a group.",
-		"dimensions": "List of dimensions to group by",
-		"sum": "",
-		"uniq": ""
-	},
-	"AccountCf1GatewayDnsLogsGroupsDimensions": {
-		"__description": "",
+	"AccountCf1GatewayDnsLogs": {
+		"__description": "Beta. Gateway DNS activity logs. Select datetime and queryId to distinguish events. Returns one row per event.",
 		"appliedMaxTtl": "Applied maximum DNS TTL in seconds, or zero when absent",
 		"appliedMaxTtlPresent": "Whether a maximum DNS TTL was applied (1 = yes)",
 		"authoritativeNameServerIps": "IP addresses of the authoritative name servers",
@@ -2907,7 +2901,6 @@
 		"cnameCategoryIds": "Categories looked up from intermediate CNAMEs",
 		"cnames": "Intermediate CNAMEs",
 		"coloName": "Cloudflare colo code",
-		"country": "Source country code derived from the numeric country field",
 		"customResolverAddress": "Address and port of the custom resolver",
 		"customResolverEgressColoName": "Custom resolver egress colo code, or an empty string when absent",
 		"customResolverEgressIpv4": "Custom resolver egress IPv4 address, or an empty string when absent",
@@ -2965,6 +2958,7 @@
 		"responseCode": "Numeric DNS response code",
 		"responseTimeMs": "Time taken to produce the response in milliseconds",
 		"sourceContinentCode": "Recorded source continent code",
+		"sourceCountry": "Source country code derived from the numeric country field",
 		"sourceCountryCode": "Recorded source country code (ISO 3166-1 alpha-2)",
 		"sourceInternalIp": "Source IP on the private network, or an empty string when unavailable. Returned as REDACTED without Gateway PII read permission.",
 		"sourceIp": "Source IP address. Returned as REDACTED without Gateway PII read permission.",
@@ -2974,22 +2968,11 @@
 		"upstreamRecordTtls": "Record TTLs from the upstream response in seconds",
 		"userId": "User ID. Returned as REDACTED without Gateway PII read permission."
 	},
-	"AccountCf1GatewayDnsLogsGroupsFilter_InputObject": {
+	"AccountCf1GatewayDnsLogsFilter_InputObject": {
 		"__description": ""
 	},
-	"AccountCf1GatewayDnsLogsGroupsOrderBy": {
+	"AccountCf1GatewayDnsLogsOrderBy": {
 		"__description": ""
-	},
-	"AccountCf1GatewayDnsLogsGroupsSum": {
-		"__description": "",
-		"queries": "Total DNS queries",
-		"queryBytes": "Total DNS query bytes",
-		"responseBytes": "Total DNS response bytes"
-	},
-	"AccountCf1GatewayDnsLogsGroupsUniq": {
-		"__description": "",
-		"devices": "Estimated number of distinct device IDs, including the all-zero device UUID",
-		"users": "Estimated number of distinct user emails, including the non-identity email marker"
 	},
 	"AccountCf1GatewayDnsRawGroups": {
 		"__description": "CF1 Gateway DNS analytics - raw data (max 3h query window). Use cf1GatewayDns1hGroups for longer ranges, or cf1GatewayDns1dGroups for 10d+",
@@ -3540,20 +3523,15 @@
 		"devices": "Unique devices",
 		"users": "Unique users"
 	},
-	"AccountCf1GatewayRequestLogsGroups": {
-		"__description": "Beta. Gateway HTTP activity logs. Select datetime, sessionId, and requestId to distinguish event identifiers. Rows with identical selected dimensions share a group.",
-		"dimensions": "List of dimensions to group by",
-		"sum": "",
-		"uniq": ""
-	},
-	"AccountCf1GatewayRequestLogsGroupsDimensions": {
-		"__description": "",
+	"AccountCf1GatewayRequestLogs": {
+		"__description": "Beta. Gateway HTTP activity logs. Select datetime, sessionId, and requestId to distinguish event identifiers. Returns one row per event.",
 		"accessAppAud": "Access application audience tag for private app traffic",
 		"action": "Gateway action taken, such as quarantine or redirect",
 		"addedHeaders": "Headers added to the request by a Gateway rule",
 		"appControlInfo": "Application control information as JSON text",
 		"applicationIds": "Application IDs matched by the request",
 		"applicationStatuses": "Application statuses matched by the request",
+		"applicationTenant": "Detected SaaS tenant as JSON text containing the application and tenant domain",
 		"applicationTypeIds": "Application type IDs matched by the request",
 		"avScanConditions": "Antivirus scan condition codes with one list per scan (0 = scan error, 1 = encrypted, 2 = malformed, 3 = archive bomb, 4 = extraction limit, 5 = unsupported content)",
 		"avScanDirections": "Antivirus scan directions in scan order (0 = unknown, 1 = upload, 2 = download)",
@@ -3604,6 +3582,7 @@
 		"httpStatusCode": "HTTP response status code (0 when unavailable)",
 		"httpVersion": "HTTP protocol version",
 		"isIsolated": "Whether the request was served through Browser Isolation (1 = yes)",
+		"isWebsocketUpgrade": "Whether the client requested a WebSocket upgrade, regardless of whether it succeeded (1 = requested)",
 		"lastAuthenticatedAt": "When the user last refreshed their session",
 		"offramp": "Offramp the traffic egressed Gateway through",
 		"onramp": "Onramp the traffic entered Gateway through",
@@ -3638,32 +3617,14 @@
 		"virtualNetworkId": "Virtual network ID",
 		"warnings": "Warnings generated during request processing"
 	},
-	"AccountCf1GatewayRequestLogsGroupsFilter_InputObject": {
+	"AccountCf1GatewayRequestLogsFilter_InputObject": {
 		"__description": ""
 	},
-	"AccountCf1GatewayRequestLogsGroupsOrderBy": {
+	"AccountCf1GatewayRequestLogsOrderBy": {
 		"__description": ""
 	},
-	"AccountCf1GatewayRequestLogsGroupsSum": {
-		"__description": "",
-		"bodyBytesRcvd": "Total body bytes received",
-		"bodyBytesSent": "Total body bytes sent",
-		"requests": "Total HTTP requests"
-	},
-	"AccountCf1GatewayRequestLogsGroupsUniq": {
-		"__description": "",
-		"devices": "Unique devices",
-		"sessions": "Unique Gateway sessions",
-		"users": "Unique users"
-	},
-	"AccountCf1GatewaySessionLogsGroups": {
-		"__description": "Beta. Gateway L4 firewall activity logs. Select datetime and sessionId to distinguish event identifiers. Rows with identical selected dimensions share a group.",
-		"dimensions": "List of dimensions to group by",
-		"sum": "",
-		"uniq": ""
-	},
-	"AccountCf1GatewaySessionLogsGroupsDimensions": {
-		"__description": "",
+	"AccountCf1GatewaySessionLogs": {
+		"__description": "Beta. Gateway L4 firewall activity logs. Select datetime and sessionId to distinguish event identifiers. Returns one row per event.",
 		"accessAppAuds": "Access infrastructure application audience tags followed by the private application audience when present",
 		"action": "Gateway firewall decision. allow means a rule matched with allow action or no rule matched.",
 		"applicationIds": "Application IDs detected on the session",
@@ -3701,21 +3662,11 @@
 		"userId": "User ID. Requires the #teams:pii (legacy) or com.cloudflare.team.gateway.pii.read (Bach) permission; otherwise returned as the literal \"REDACTED\"",
 		"virtualNetworkId": "Virtual network ID"
 	},
-	"AccountCf1GatewaySessionLogsGroupsFilter_InputObject": {
+	"AccountCf1GatewaySessionLogsFilter_InputObject": {
 		"__description": ""
 	},
-	"AccountCf1GatewaySessionLogsGroupsOrderBy": {
+	"AccountCf1GatewaySessionLogsOrderBy": {
 		"__description": ""
-	},
-	"AccountCf1GatewaySessionLogsGroupsSum": {
-		"__description": "",
-		"requests": "Total session firewall events"
-	},
-	"AccountCf1GatewaySessionLogsGroupsUniq": {
-		"__description": "",
-		"devices": "Unique devices",
-		"sessions": "Unique Gateway sessions (deduplicated across firewall-decision re-evaluations)",
-		"users": "Unique users"
 	},
 	"AccountCf1McpHost1dGroups": {
 		"__description": "CF1 MCP host analytics - 1 day rollup (up to 90d window, 365d back). Groups MCP URL activity by host and source country per day.",
@@ -5632,7 +5583,7 @@
 		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
 		"errorCause": "Error type (if any)",
 		"errorDetail": "Detailed error message (if any)",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"from": "The sender email address of the source email",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
@@ -5679,7 +5630,7 @@
 		"envelopeTos": "<small>DEPRECATED (Field is deprecated. Use envelopeTo instead.):</small> The envelope recipient email address",
 		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
 		"errorCause": "Error type (if any)",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
 		"isNdr": "Is this event related to a NDR (bounce) email?",
@@ -5699,6 +5650,84 @@
 		"__description": ""
 	},
 	"AccountEmailSendingAdaptiveOrderBy": {
+		"__description": ""
+	},
+	"AccountEmailWorkersDevAdaptive": {
+		"__description": "Beta. Raw logs of email sent and received by the account's workers.dev email addresses, with adaptive sampling",
+		"action": "Action routing rule apply into source email",
+		"arc": "ARC check status of the source email",
+		"datetime": "The date and time the source email was received",
+		"dkim": "DKIM check status of the source email",
+		"dmarc": "DMARC check status of the source email",
+		"envelopeTo": "The envelope recipient email address",
+		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
+		"errorCause": "Error type (if any)",
+		"errorDetail": "Detailed error message (if any)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
+		"from": "The sender email address of the source email",
+		"isLastEvent": "Is this the last event for this email?",
+		"isNdr": "Is this event related to a NDR (bounce) email?",
+		"isSpam": "Source email is spam",
+		"messageId": "The Message-ID header of the source email (if present)",
+		"ruleMatched": "The UUID of the routing rule matched by the source email (empty if no rule matched)",
+		"sampleInterval": "ABR sample interval",
+		"sendingDomain": "Domain from which the email was sent",
+		"sessionId": "Unique identifier for the email log entry (note: retries for the same email may result in multiple log entries)",
+		"spamScore": "Spam score value",
+		"spamThreshold": "Spam threshold value",
+		"spf": "SPF check status of the source email",
+		"status": "The resulting outcome (action) for the email",
+		"subject": "The subject of the source email",
+		"to": "The recipient email address of the source email"
+	},
+	"AccountEmailWorkersDevAdaptiveFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountEmailWorkersDevAdaptiveGroups": {
+		"__description": "Beta. Aggregated logs of email sent and received by the account's workers.dev email addresses, with adaptive sampling",
+		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"count": "Number of emails processed",
+		"dimensions": "List of dimensions to group by"
+	},
+	"AccountEmailWorkersDevAdaptiveGroupsConfidence": {
+		"__description": "",
+		"count": "Number of emails processed, with confidence intervals",
+		"level": "Confidence level that was requested"
+	},
+	"AccountEmailWorkersDevAdaptiveGroupsDimensions": {
+		"__description": "",
+		"action": "Action routing rule apply into source email",
+		"arc": "ARC check status of the source email",
+		"date": "The date the source email was received",
+		"datetime": "The date and time the source email was received",
+		"datetimeFifteenMinutes": "The date and time the source email was received truncated to fifteen minutes",
+		"datetimeFiveMinutes": "The date and time the source email was received truncated to five minutes",
+		"datetimeHour": "The date and time the source email was received truncated to the hour",
+		"datetimeMinute": "The date and time the source email was received truncated to the minute",
+		"dkim": "DKIM check status of the source email",
+		"dmarc": "DMARC check status of the source email",
+		"envelopeTo": "The envelope recipient email address",
+		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
+		"errorCause": "Error type (if any)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
+		"isLastEvent": "Is this the last event for this email?",
+		"isNdr": "Is this event related to a NDR (bounce) email?",
+		"isSpam": "Source email is spam",
+		"ruleMatched": "The UUID of the routing rule matched by the source email (empty if no rule matched)",
+		"sampleInterval": "ABR sample interval",
+		"sendingDomain": "Domain from which the email was sent",
+		"spamScore": "Spam score value",
+		"spamThreshold": "Spam threshold value",
+		"spf": "SPF check status of the source email",
+		"status": "The resulting outcome (action) for the email"
+	},
+	"AccountEmailWorkersDevAdaptiveGroupsFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountEmailWorkersDevAdaptiveGroupsOrderBy": {
+		"__description": ""
+	},
+	"AccountEmailWorkersDevAdaptiveOrderBy": {
 		"__description": ""
 	},
 	"AccountFbmAttackAnalyticsGroups": {
@@ -6065,7 +6094,7 @@
 		"__description": ""
 	},
 	"AccountFlowtrackdNetworkAnalyticsAdaptiveGroups": {
-		"__description": "Network analytics data for flowtrackd",
+		"__description": "Network analytics data for Advanced TCP Protection",
 		"avg": "The average of values for a metric per dimension",
 		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
 		"dimensions": "List of dimensions to group by",
@@ -6470,6 +6499,7 @@
 		"httpHost": "The destination host for the request",
 		"httpStatusCode": "HTTP status code gateway returned to the user. 0 if nothing was returned(e.g client disconnected)",
 		"isIsolated": "Indicates whether this request was made through an isolated link",
+		"isWebsocketUpgrade": "Whether the client requested a WebSocket upgrade, regardless of whether it succeeded (1 if requested, 0 otherwise)",
 		"offRamp": "The egress offramp type for the request",
 		"offramp": "<small>DEPRECATED (Field is deprecated. Use offRamp instead.):</small> The egress offramp type for the request",
 		"onRamp": "The ingress onramp type for the request",
@@ -6814,9 +6844,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -6921,9 +6951,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -7034,9 +7064,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -9771,11 +9801,11 @@
 		"datetimeFiveMinutes": "The date and time the event occurred at the edge truncated to a multiple of 5 minutes",
 		"datetimeHour": "The date and time the event occurred at the edge truncated to an hour",
 		"datetimeMinute": "The date and time the event occurred at the edge truncated to the minute",
-		"mconnConnectorID": "<small>DEPRECATED (Field is deprecated. Use mconnConnectorId instead.):</small> Customer connector identifier",
+		"mconnConnectorID": "Customer connector identifier",
 		"mconnConnectorId": "Customer connector identifier",
 		"mconnInterfaceName": "Name of connector interface",
 		"mconnInterfaceType": "Interface type LAN, WAN or IPSEC",
-		"mconnSiteID": "<small>DEPRECATED (Field is deprecated. Use siteId instead.):</small> Customer site identifier",
+		"mconnSiteID": "Customer site identifier",
 		"siteId": "Customer site identifier"
 	},
 	"AccountMagicWANConnectorMetricsAdaptiveGroupsFilter_InputObject": {
@@ -13428,7 +13458,7 @@
 		"cf1AccessLoginsRawGroups": "",
 		"cf1GatewayDns1dGroups": "",
 		"cf1GatewayDns1hGroups": "",
-		"cf1GatewayDnsLogsGroups": "",
+		"cf1GatewayDnsLogs": "",
 		"cf1GatewayDnsRawGroups": "",
 		"cf1GatewayHttp1dGroups": "",
 		"cf1GatewayHttp1hGroups": "",
@@ -13439,8 +13469,8 @@
 		"cf1GatewayNetworkSession1dGroups": "",
 		"cf1GatewayNetworkSession1hGroups": "",
 		"cf1GatewayNetworkSessionRawGroups": "",
-		"cf1GatewayRequestLogsGroups": "",
-		"cf1GatewaySessionLogsGroups": "",
+		"cf1GatewayRequestLogs": "",
+		"cf1GatewaySessionLogs": "",
 		"cf1McpHost1dGroups": "",
 		"cloudchamberMetricsAdaptiveGroups": "",
 		"cloudflareTunnelsAnalyticsAdaptiveGroups": "",
@@ -13469,6 +13499,8 @@
 		"emailComplaintsAdaptiveGroups": "",
 		"emailSendingAdaptive": "",
 		"emailSendingAdaptiveGroups": "",
+		"emailWorkersDevAdaptive": "",
+		"emailWorkersDevAdaptiveGroups": "",
 		"fbmAttackAnalyticsGroups": "",
 		"firewallEventsAdaptive": "",
 		"firewallEventsAdaptiveGroups": "",
@@ -13614,8 +13646,11 @@
 		"streamWHIPBroadcastMetricsAdaptive": "",
 		"streamWHIPBroadcastMetricsAdaptiveGroups": "",
 		"streamWhepPlaybackMetricsAdaptiveGroups": "",
+		"streamWhepPlaybackMetricsStagingAdaptiveGroups": "",
 		"streamWhipBroadcastMetricsAdaptive": "",
 		"streamWhipBroadcastMetricsAdaptiveGroups": "",
+		"streamWhipBroadcastMetricsStagingAdaptive": "",
+		"streamWhipBroadcastMetricsStagingAdaptiveGroups": "",
 		"toMarkdownConversionAdaptive": "",
 		"toMarkdownConversionAdaptiveGroups": "",
 		"turnstileAdaptiveGroups": "",
@@ -13625,9 +13660,6 @@
 		"vectorizeV2QueriesAdaptiveGroups": "",
 		"vectorizeV2StorageAdaptiveGroups": "",
 		"vectorizeV2WritesAdaptiveGroups": "",
-		"videoBufferEventsAdaptiveGroups": "",
-		"videoPlaybackEventsAdaptiveGroups": "",
-		"videoQualityEventsAdaptiveGroups": "",
 		"warpClientLogEventsGroups": "",
 		"warpDeviceAdaptiveGroups": "",
 		"webSearchRequestsAdaptiveGroups": "",
@@ -14429,6 +14461,81 @@
 		"videoPacketsExpected": "Confidence interval for the corresponding point estimate",
 		"videoPacketsLost": "Confidence interval for the corresponding point estimate"
 	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroups": {
+		"__description": "Aggregated WHEP playback metrics for Cloudflare Stream (staging)",
+		"avg": "Average value of each metric for the selected dimensions",
+		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"count": "Estimated number of observations",
+		"dimensions": "List of dimensions to group by",
+		"max": "The maximum value for a metric per dimension",
+		"sum": "Total value of each metric for the selected dimensions"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsAvg": {
+		"__description": "",
+		"audioJitterSeconds": "Average audio jitter in seconds",
+		"audioPacketLossRate": "Rate of expected audio packets that were lost",
+		"iceCurrentRttSeconds": "Average of the most recent ICE round trip time in seconds",
+		"iceRttSeconds": "Average ICE round trip time in seconds",
+		"rembBitsPerSecond": "Average receiver estimated maximum bitrate in bits per second",
+		"sampleInterval": "Average adaptive sampling interval",
+		"videoJitterSeconds": "Average video jitter in seconds",
+		"videoPacketLossRate": "Rate of expected video packets that were lost"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsConfidence": {
+		"__description": "",
+		"count": "Estimated number of observations, with confidence intervals",
+		"level": "Confidence level that was requested",
+		"sum": "Total value of each metric for the selected dimensions, with confidence intervals"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsDimensions": {
+		"__description": "",
+		"coloCode": "IATA airport code of the Cloudflare data center that served the playback. Empty for observations recorded before colo data was collected.",
+		"date": "Date when the metric was observed",
+		"datetime": "Date and time when the metric was collected",
+		"datetimeFifteenMinutes": "Date and time of the observation truncated to fifteen minutes",
+		"datetimeFiveMinutes": "Date and time of the observation truncated to five minutes",
+		"datetimeHour": "Date and time of the observation truncated to the hour",
+		"datetimeMinute": "Date and time of the observation truncated to the minute",
+		"dtlsState": "DTLS transport state",
+		"iceConnectionState": "ICE connection state",
+		"inputId": "Live input ID",
+		"peerConnectionState": "WebRTC peer connection state",
+		"sampleInterval": "ABR sample interval"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsMax": {
+		"__description": "",
+		"audioPacketsLost": "Most audio RTP packets lost in any single observation",
+		"iceCurrentRttSeconds": "Highest most recent ICE round trip time in seconds of any observation",
+		"videoPacketsLost": "Most video RTP packets lost in any single observation"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsOrderBy": {
+		"__description": ""
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsSum": {
+		"__description": "",
+		"audioPacketsExpected": "Estimated total audio RTP packets expected",
+		"audioPacketsLost": "Estimated total audio RTP packets lost",
+		"nackPackets": "Estimated total NACK packets sent",
+		"nackRequestedPackets": "Estimated total packets requested by NACKs",
+		"observationDurationSeconds": "Estimated total observation time in seconds",
+		"pliCount": "Estimated total picture loss indications sent",
+		"videoPacketsExpected": "Estimated total video RTP packets expected",
+		"videoPacketsLost": "Estimated total video RTP packets lost"
+	},
+	"AccountStreamWhepPlaybackMetricsStagingAdaptiveGroupsSumConfidence": {
+		"__description": "",
+		"audioPacketsExpected": "Confidence interval for the corresponding point estimate",
+		"audioPacketsLost": "Confidence interval for the corresponding point estimate",
+		"nackPackets": "Confidence interval for the corresponding point estimate",
+		"nackRequestedPackets": "Confidence interval for the corresponding point estimate",
+		"observationDurationSeconds": "Confidence interval for the corresponding point estimate",
+		"pliCount": "Confidence interval for the corresponding point estimate",
+		"videoPacketsExpected": "Confidence interval for the corresponding point estimate",
+		"videoPacketsLost": "Confidence interval for the corresponding point estimate"
+	},
 	"AccountStreamWhipBroadcastMetricsAdaptive": {
 		"__description": "WHIP broadcast metrics for Cloudflare Stream.",
 		"codecMimeType": "Media codec MIME type",
@@ -14512,6 +14619,91 @@
 		"receivedPackets": "Confidence interval for the corresponding point estimate"
 	},
 	"AccountStreamWhipBroadcastMetricsAdaptiveOrderBy": {
+		"__description": ""
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptive": {
+		"__description": "WHIP broadcast metrics for Cloudflare Stream (staging).",
+		"codecMimeType": "Media codec MIME type",
+		"codecName": "Media codec name",
+		"coloCode": "IATA airport code of the Cloudflare data center that ingested the broadcast. Empty for observations recorded before colo data was collected.",
+		"datetime": "Date and time when the metric was collected",
+		"droppedPackets": "RTP packets dropped from the ingest buffer during the observation period",
+		"iceConnectionState": "ICE connection state",
+		"inputId": "Live input ID",
+		"mediaKind": "Type of media, either audio or video",
+		"observationDurationSeconds": "Length of the observation period (time window) in seconds",
+		"peerConnectionId": "WebRTC peer connection ID",
+		"peerConnectionState": "WebRTC peer connection state",
+		"receivedBytes": "Bytes received during the observation period",
+		"receivedPackets": "RTP packets received during the observation period",
+		"sampleInterval": "ABR sample interval",
+		"trackId": "WebRTC media track ID",
+		"trackIngestState": "State of the track being ingested"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroups": {
+		"__description": "Aggregated WHIP broadcast metrics for Cloudflare Stream (staging)",
+		"avg": "Average value of each metric for the selected dimensions",
+		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"count": "Estimated number of observations",
+		"dimensions": "List of dimensions to group by",
+		"sum": "Total value of each metric for the selected dimensions"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsAvg": {
+		"__description": "",
+		"ingestBitrate": "Average ingest bitrate measured in bits per second",
+		"ingestPacketRate": "Average ingest packet rate measured in packets per second",
+		"sampleInterval": "Average adaptive sampling interval"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsConfidence": {
+		"__description": "",
+		"count": "Estimated number of observations, with confidence intervals",
+		"level": "Confidence level that was requested",
+		"sum": "Total value of each metric for the selected dimensions, with confidence intervals"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsDimensions": {
+		"__description": "",
+		"codecMimeType": "Media codec MIME type",
+		"codecName": "Media codec name",
+		"coloCode": "IATA airport code of the Cloudflare data center that ingested the broadcast. Empty for observations recorded before colo data was collected.",
+		"date": "Date when the metric was observed",
+		"datetime": "Date and time when the metric was collected",
+		"datetimeFifteenMinutes": "Date and time of the observation truncated to fifteen minutes",
+		"datetimeFiveMinutes": "Date and time of the observation truncated to five minutes",
+		"datetimeHour": "Date and time of the observation truncated to the hour",
+		"datetimeMinute": "Date and time of the observation truncated to the minute",
+		"iceConnectionState": "ICE connection state",
+		"inputId": "Live input ID",
+		"mediaKind": "Type of media, either audio or video",
+		"peerConnectionId": "WebRTC peer connection ID",
+		"peerConnectionState": "WebRTC peer connection state",
+		"sampleInterval": "ABR sample interval",
+		"trackId": "WebRTC media track ID",
+		"trackIngestState": "State of the track being ingested"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsOrderBy": {
+		"__description": ""
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsSum": {
+		"__description": "",
+		"droppedPackets": "Estimated number of RTP packets dropped from the ingest buffer",
+		"observationDurationSeconds": "Estimated total observation time in seconds",
+		"receivedBytes": "Estimated total bytes received",
+		"receivedPackets": "Estimated total RTP packets received"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveGroupsSumConfidence": {
+		"__description": "",
+		"droppedPackets": "Confidence interval for the corresponding point estimate",
+		"observationDurationSeconds": "Confidence interval for the corresponding point estimate",
+		"receivedBytes": "Confidence interval for the corresponding point estimate",
+		"receivedPackets": "Confidence interval for the corresponding point estimate"
+	},
+	"AccountStreamWhipBroadcastMetricsStagingAdaptiveOrderBy": {
 		"__description": ""
 	},
 	"AccountToMarkdownConversionAdaptive": {
@@ -14869,131 +15061,6 @@
 		"addedVectorCount": "Confidence interval for the corresponding point estimate",
 		"deletedVectorCount": "Confidence interval for the corresponding point estimate",
 		"requestDurationMs": "Confidence interval for the corresponding point estimate"
-	},
-	"AccountVideoBufferEventsAdaptiveGroups": {
-		"__description": "Beta. Aggregated video streaming buffer event metrics with adaptive sampling",
-		"avg": "",
-		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
-		"count": "Total number of buffer events",
-		"dimensions": "List of dimensions to group by"
-	},
-	"AccountVideoBufferEventsAdaptiveGroupsAvg": {
-		"__description": "",
-		"sampleInterval": "Average sample interval"
-	},
-	"AccountVideoBufferEventsAdaptiveGroupsConfidence": {
-		"__description": "",
-		"count": "Total number of buffer events, with confidence intervals",
-		"level": "Confidence level that was requested"
-	},
-	"AccountVideoBufferEventsAdaptiveGroupsDimensions": {
-		"__description": "",
-		"clientCountryName": "ISO 3166 alpha2 country code from the client",
-		"date": "Request date of the event",
-		"datetime": "Request datetime of the event",
-		"datetimeFifteenMinutes": "Request datetime of the event, truncated to multiple of 15 minutes",
-		"datetimeFiveMinutes": "Request datetime of the event, truncated to multiple of 5 minutes",
-		"datetimeHalfOfHour": "Request datetime of the event, truncated to multiple of 30 minutes",
-		"datetimeHour": "Request datetime of the event, truncated to the hour",
-		"datetimeMinute": "Request datetime of the event, truncated to the minute",
-		"deviceBrowser": "Browser of the device used in playback",
-		"deviceOs": "OS of the device used in playback",
-		"deviceType": "Device type used in playback",
-		"uid": "<small>DEPRECATED (Field is deprecated. Use videoId instead.):</small> unique id for a video",
-		"videoId": "unique id for a video"
-	},
-	"AccountVideoBufferEventsAdaptiveGroupsFilter_InputObject": {
-		"__description": ""
-	},
-	"AccountVideoBufferEventsAdaptiveGroupsOrderBy": {
-		"__description": ""
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroups": {
-		"__description": "Beta. Aggregated video streaming playback event metrics with adaptive sampling",
-		"avg": "",
-		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
-		"count": "Total number of playback starts",
-		"dimensions": "List of dimensions to group by",
-		"sum": ""
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsAvg": {
-		"__description": "",
-		"sampleInterval": "Average sample interval"
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsConfidence": {
-		"__description": "",
-		"count": "Total number of playback starts, with confidence intervals",
-		"level": "Confidence level that was requested",
-		"sum": ""
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsDimensions": {
-		"__description": "",
-		"clientCountryName": "ISO 3166 alpha2 country code from the client",
-		"date": "Request date of the event",
-		"datetime": "Request datetime of the event",
-		"datetimeFifteenMinutes": "Request datetime of the event, truncated to multiple of 15 minutes",
-		"datetimeFiveMinutes": "Request datetime of the event, truncated to multiple of 5 minutes",
-		"datetimeHalfOfHour": "Request datetime of the event, truncated to multiple of 30 minutes",
-		"datetimeHour": "Request datetime of the event, truncated to the hour",
-		"datetimeMinute": "Request datetime of the event, truncated to the minute",
-		"deviceBrowser": "Browser of the device used in playback",
-		"deviceOs": "OS of the device used in playback",
-		"deviceType": "Device type used in playback",
-		"uid": "<small>DEPRECATED (Field is deprecated. Use videoId instead.):</small> unique id for a video",
-		"videoId": "unique id for a video"
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsFilter_InputObject": {
-		"__description": ""
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsOrderBy": {
-		"__description": ""
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsSum": {
-		"__description": "",
-		"timeViewedMinutes": "Total time viewed in minutes"
-	},
-	"AccountVideoPlaybackEventsAdaptiveGroupsSumConfidence": {
-		"__description": "",
-		"timeViewedMinutes": "Confidence interval for the corresponding point estimate"
-	},
-	"AccountVideoQualityEventsAdaptiveGroups": {
-		"__description": "Beta. Aggregated video streaming quality change event metrics with adaptive sampling",
-		"avg": "",
-		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
-		"count": "Total number of quality change events",
-		"dimensions": "List of dimensions to group by"
-	},
-	"AccountVideoQualityEventsAdaptiveGroupsAvg": {
-		"__description": "",
-		"sampleInterval": "Average sample interval"
-	},
-	"AccountVideoQualityEventsAdaptiveGroupsConfidence": {
-		"__description": "",
-		"count": "Total number of quality change events, with confidence intervals",
-		"level": "Confidence level that was requested"
-	},
-	"AccountVideoQualityEventsAdaptiveGroupsDimensions": {
-		"__description": "",
-		"clientCountryName": "ISO 3166 alpha2 country code from the client",
-		"date": "Request date of the event",
-		"datetime": "Request datetime of the event",
-		"datetimeFifteenMinutes": "Request datetime of the event, truncated to multiple of 15 minutes",
-		"datetimeFiveMinutes": "Request datetime of the event, truncated to multiple of 5 minutes",
-		"datetimeHalfOfHour": "Request datetime of the event, truncated to multiple of 30 minutes",
-		"datetimeHour": "Request datetime of the event, truncated to the hour",
-		"datetimeMinute": "Request datetime of the event, truncated to the minute",
-		"deviceBrowser": "Browser of the device used in playback",
-		"deviceOs": "OS of the device used in playback",
-		"deviceType": "Device type used in playback",
-		"qualityResolution": "Video playback vertical resolution",
-		"uid": "<small>DEPRECATED (Field is deprecated. Use videoId instead.):</small> unique id for a video",
-		"videoId": "unique id for a video"
-	},
-	"AccountVideoQualityEventsAdaptiveGroupsFilter_InputObject": {
-		"__description": ""
-	},
-	"AccountVideoQualityEventsAdaptiveGroupsOrderBy": {
-		"__description": ""
 	},
 	"AccountWarpClientLogEventsGroups": {
 		"__description": "Cloudflare One Client log events.",
@@ -17388,7 +17455,7 @@
 		"dkim": "DKIM check status of the source email",
 		"dmarc": "DMARC check status of the source email",
 		"errorDetail": "Detailed error message (if any)",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"from": "The sender email address of the source email",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
@@ -17431,7 +17498,7 @@
 		"datetimeMinute": "The date and time the source email was received truncated to the minute",
 		"dkim": "DKIM check status of the source email",
 		"dmarc": "DMARC check status of the source email",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
 		"isNdr": "Is this event related to a NDR (bounce) email?",
@@ -17463,7 +17530,7 @@
 		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
 		"errorCause": "Error type (if any)",
 		"errorDetail": "Detailed error message (if any)",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"from": "The sender email address of the source email",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
@@ -17510,7 +17577,7 @@
 		"envelopeTos": "<small>DEPRECATED (Field is deprecated. Use envelopeTo instead.):</small> The envelope recipient email address",
 		"errorAttribution": "Whether customer behavior or data caused the rejection: customer, non_customer, or empty when there is no error",
 		"errorCause": "Error type (if any)",
-		"eventType": "Origin of email (incoming|forward|reply|newEmail)",
+		"eventType": "Origin of email (incoming|forward|reply|newEmail|newEmailSending)",
 		"isLastEvent": "Is this the last event for this email?",
 		"isNDR": "<small>DEPRECATED (Field is deprecated. Use isNdr instead.):</small> Is this event related to a NDR (bounce) email?",
 		"isNdr": "Is this event related to a NDR (bounce) email?",
@@ -18063,9 +18130,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -18170,9 +18237,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -18329,9 +18396,9 @@
 		"bytes": "Bytes returned to client",
 		"cachedBytes": "Bytes returned to client from cache",
 		"cachedRequests": "Requests served from cache",
-		"clientHTTPVersionMap": "",
+		"clientHTTPVersionMap": "<small>DEPRECATED (Field is deprecated. Use clientHttpVersionMap instead.):</small> ",
 		"clientHttpVersionMap": "",
-		"clientSSLMap": "",
+		"clientSSLMap": "<small>DEPRECATED (Field is deprecated. Use clientSslMap instead.):</small> ",
 		"clientSslMap": "",
 		"contentTypeMap": "",
 		"countryMap": "",
@@ -19491,6 +19558,41 @@
 		"htmlBytes": "Confidence interval for the corresponding point estimate",
 		"renderErrors": "Confidence interval for the corresponding point estimate"
 	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroups": {
+		"__description": "Aggregated Precursor interstitial lifecycle events with adaptive sampling",
+		"avg": "The average effective sample interval, including the 100x adjustment for issuance-withheld outcomes",
+		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"count": "The estimated number of Precursor outcomes, including the 100x adjustment for issuance-withheld outcomes",
+		"dimensions": "List of dimensions to group by"
+	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroupsAvg": {
+		"__description": "",
+		"sampleInterval": ""
+	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroupsConfidence": {
+		"__description": "",
+		"count": "The estimated number of Precursor outcomes, including the 100x adjustment for issuance-withheld outcomes, with confidence intervals",
+		"level": "Confidence level that was requested"
+	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroupsDimensions": {
+		"__description": "",
+		"action": "The Precursor interstitial lifecycle outcome",
+		"clientRequestPath": "The path of the visitor's request",
+		"date": "The date the event occurred at the edge",
+		"datetime": "The date and time the event occurred at the edge",
+		"datetimeFifteenMinutes": "The event time truncated to a multiple of 15 minutes",
+		"datetimeFiveMinutes": "The event time truncated to a multiple of 5 minutes",
+		"datetimeHour": "The event time truncated to hours",
+		"datetimeMinute": "The event time truncated to the minute",
+		"originatorRayName": "The RayId of the request that issued the challenge/jschallenge",
+		"rayName": "The RayId of the request"
+	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroupsFilter_InputObject": {
+		"__description": ""
+	},
+	"ZonePrecursorInterstitialOutcomesAdaptiveGroupsOrderBy": {
+		"__description": ""
+	},
 	"ZonePrecursorSessionsGroups": {
 		"__description": "Estimated Precursor sessions represented by Ready Aggregates events",
 		"avg": "Averages calculated from Ready Aggregates events",
@@ -19564,7 +19666,9 @@
 		"pageShieldReportsAdaptiveGroups": "",
 		"preRenderBotRequestsAdaptiveGroups": "",
 		"preRenderRenderAttemptsAdaptiveGroups": "",
+		"precursorInterstitialOutcomesAdaptiveGroups": "",
 		"precursorSessionsGroups": "",
+		"userActivityDistributions": "",
 		"userProfilesAdaptiveGroups": "",
 		"userProfilesPiiGroups": "",
 		"userProfilesRawEventsGroups": "",
@@ -19583,6 +19687,27 @@
 		"zarazFetchAdaptiveGroups": "",
 		"zarazTrackAdaptiveGroups": "",
 		"zarazTriggersAdaptiveGroups": ""
+	},
+	"ZoneUserActivityDistributions": {
+		"__description": "Distributions over active user IDs for one event source across 1 or 7 completed UTC days. Provide date_geq, date_lt, and eventSource at the top level of filter. Each metric has one row.",
+		"binUpperBounds": "Inclusive upper bound of each finite histogram bin, in ascending order.",
+		"binUserCounts": "User count per histogram bin in upper bound order, followed by the count above the highest bound.",
+		"date": "Inclusive UTC start date of the query window.",
+		"endDateExclusive": "Exclusive UTC end date of the query window.",
+		"eventSource": "Event ingestion source. Select either cdn or api.",
+		"max": "Highest observed value per user ID. Zero when userCount is zero.",
+		"metric": "Metric measured per user ID. One of loginEvents, signupEvents, distinctIps, or distinctEphemeralIds.",
+		"p50": "Median value per user ID. Zero when userCount is zero.",
+		"p90": "90th percentile per user ID. Zero when userCount is zero.",
+		"p95": "95th percentile per user ID. Zero when userCount is zero.",
+		"p99": "99th percentile per user ID. Zero when userCount is zero.",
+		"userCount": "Number of distinct user IDs with activity from the selected source in the query window."
+	},
+	"ZoneUserActivityDistributionsFilter_InputObject": {
+		"__description": ""
+	},
+	"ZoneUserActivityDistributionsOrderBy": {
+		"__description": ""
 	},
 	"ZoneUserProfilesAdaptiveGroups": {
 		"__description": "User ID profiles for login and sign up attempts",
@@ -20413,7 +20538,7 @@
 		"accessLoginRequestsAdaptiveGroups": "Access login requests",
 		"accountTag": "",
 		"advancedDnsProtectionNetworkAnalyticsAdaptiveGroups": "Network analytics data for Advanced DNS Protection",
-		"advancedTcpProtectionNetworkAnalyticsAdaptiveGroups": "<small>DEPRECATED (This node is an alias for <code>advancedTcpProtectionNetworkAnalyticsAdaptiveGroups</code>; prefer using the new name instead):</small> Network analytics data for Advanced TCP Protection",
+		"advancedTcpProtectionNetworkAnalyticsAdaptiveGroups": "Network analytics data for Advanced TCP Protection",
 		"aegisIpUtilizationAdaptiveGroups": "Beta. Aegis IP utilization metrics",
 		"agentMemoryOperationsAdaptiveGroups": "Agent Memory operations with adaptive sampling",
 		"agentModelInvocationsAdaptiveGroups": "Agent model invocation usage with adaptive sampling",
@@ -20463,7 +20588,7 @@
 		"cf1AccessLoginsRawGroups": "CF1 Access login analytics - raw data (max 3h window, up to 31d back). Supports unique user counts. Use cf1AccessLogins1hGroups for longer ranges.",
 		"cf1GatewayDns1dGroups": "CF1 Gateway DNS analytics - 1 day rollup",
 		"cf1GatewayDns1hGroups": "CF1 Gateway DNS analytics - 1 hour rollup",
-		"cf1GatewayDnsLogsGroups": "Beta. Gateway DNS activity logs. Select datetime and queryId to distinguish events. Rows with identical selected dimensions share a group.",
+		"cf1GatewayDnsLogs": "Beta. Gateway DNS activity logs. Select datetime and queryId to distinguish events. Returns one row per event.",
 		"cf1GatewayDnsRawGroups": "CF1 Gateway DNS analytics - raw data (max 3h query window). Use cf1GatewayDns1hGroups for longer ranges, or cf1GatewayDns1dGroups for 10d+",
 		"cf1GatewayHttp1dGroups": "<small>DEPRECATED (Deprecated. The cf1GatewayHttpRawGroups ABR ladder is filling in and will be data complete on 2027-01-05. Use cf1GatewayHttpRawGroups instead; this node will be removed on 2027-02-01.):</small> CF1 Gateway HTTP analytics - 1 day rollup (up to 90d window, 365d back)",
 		"cf1GatewayHttp1hGroups": "<small>DEPRECATED (Deprecated. The cf1GatewayHttpRawGroups ABR ladder is filling in and will be data complete on 2027-01-05. Use cf1GatewayHttpRawGroups instead; this node will be removed on 2027-02-01.):</small> CF1 Gateway HTTP analytics - 1 hour rollup (up to 31d window, 62d back)",
@@ -20474,8 +20599,8 @@
 		"cf1GatewayNetworkSession1dGroups": "CF1 Gateway Network Session Log analytics - 1 day rollup (up to 90d window, 365d back)",
 		"cf1GatewayNetworkSession1hGroups": "CF1 Gateway Network Session Log analytics - 1 hour rollup (up to 31d window, 62d back)",
 		"cf1GatewayNetworkSessionRawGroups": "CF1 Gateway Network Session Log (L4 sessions with bandwidth) - raw data (max 3h query window, 4d lookback). Use cf1GatewayNetworkSession1hGroups for longer ranges, or cf1GatewayNetworkSession1dGroups for 10d+",
-		"cf1GatewayRequestLogsGroups": "Beta. Gateway HTTP activity logs. Select datetime, sessionId, and requestId to distinguish event identifiers. Rows with identical selected dimensions share a group.",
-		"cf1GatewaySessionLogsGroups": "Beta. Gateway L4 firewall activity logs. Select datetime and sessionId to distinguish event identifiers. Rows with identical selected dimensions share a group.",
+		"cf1GatewayRequestLogs": "Beta. Gateway HTTP activity logs. Select datetime, sessionId, and requestId to distinguish event identifiers. Returns one row per event.",
+		"cf1GatewaySessionLogs": "Beta. Gateway L4 firewall activity logs. Select datetime and sessionId to distinguish event identifiers. Returns one row per event.",
 		"cf1McpHost1dGroups": "CF1 MCP host analytics - 1 day rollup (up to 90d window, 365d back). Groups MCP URL activity by host and source country per day.",
 		"cloudchamberMetricsAdaptiveGroups": "Metrics for Cloudchamber applications and deployments",
 		"cloudflareTunnelsAnalyticsAdaptiveGroups": "Cloudflare tunnel Device Analytics",
@@ -20504,12 +20629,14 @@
 		"emailComplaintsAdaptiveGroups": "Aggregated email complaints for all zones in an account, with adaptive sampling",
 		"emailSendingAdaptive": "Raw email sending logs for all zones in an account, with adaptive sampling",
 		"emailSendingAdaptiveGroups": "Aggregated email sending logs for all zones in an account, with adaptive sampling",
+		"emailWorkersDevAdaptive": "Beta. Raw logs of email sent and received by the account's workers.dev email addresses, with adaptive sampling",
+		"emailWorkersDevAdaptiveGroups": "Beta. Aggregated logs of email sent and received by the account's workers.dev email addresses, with adaptive sampling",
 		"fbmAttackAnalyticsGroups": "FBM analytics metadata for attacks detected by dosd",
 		"firewallEventsAdaptive": "Raw Firewall events with adaptive sampling",
 		"firewallEventsAdaptiveGroups": "Aggregated Firewall events with adaptive sampling",
 		"flagshipFlagEvaluationsAdaptive": "Flagship feature flag evaluations with adaptive sampling. Each row represents an individual flag evaluation.",
 		"flagshipFlagEvaluationsAdaptiveGroups": "Aggregated Flagship feature flag evaluations with adaptive sampling. Use this to build dashboards over evaluation volume, latency, and error rates.",
-		"flowtrackdNetworkAnalyticsAdaptiveGroups": "<small>DEPRECATED (This node is an alias for <code>advancedTcpProtectionNetworkAnalyticsAdaptiveGroups</code>; prefer using the new name instead):</small> Network analytics data for flowtrackd",
+		"flowtrackdNetworkAnalyticsAdaptiveGroups": "Network analytics data for Advanced TCP Protection",
 		"gatewayL4DownstreamSessionsAdaptiveGroups": "Aggregated metrics about downstream (client to edge) L4 Gateway Sessions. Metrics are reported on TCP or UDP session close",
 		"gatewayL4SessionsAdaptiveGroups": "BETA - Aggregate counts of Gateway L4 sessions with adaptive sampling",
 		"gatewayL4UpstreamSessionsAdaptiveGroups": "Aggregated metrics about upstream (edge to client) L4 Gateway Sessions. Metrics are reported on TCP, QUIC or UDP session close",
@@ -20650,8 +20777,11 @@
 		"streamWHIPBroadcastMetricsAdaptive": "WHIP broadcast metrics for Cloudflare Stream.",
 		"streamWHIPBroadcastMetricsAdaptiveGroups": "Aggregated WHIP broadcast metrics for Cloudflare Stream",
 		"streamWhepPlaybackMetricsAdaptiveGroups": "Aggregated WHEP playback metrics for Cloudflare Stream",
+		"streamWhepPlaybackMetricsStagingAdaptiveGroups": "Aggregated WHEP playback metrics for Cloudflare Stream (staging)",
 		"streamWhipBroadcastMetricsAdaptive": "WHIP broadcast metrics for Cloudflare Stream.",
 		"streamWhipBroadcastMetricsAdaptiveGroups": "Aggregated WHIP broadcast metrics for Cloudflare Stream",
+		"streamWhipBroadcastMetricsStagingAdaptive": "WHIP broadcast metrics for Cloudflare Stream (staging).",
+		"streamWhipBroadcastMetricsStagingAdaptiveGroups": "Aggregated WHIP broadcast metrics for Cloudflare Stream (staging)",
 		"toMarkdownConversionAdaptive": "Markdown Conversion Metrics",
 		"toMarkdownConversionAdaptiveGroups": "Markdown Conversion Metrics",
 		"turnstileAdaptiveGroups": "Beta. Cloudflare Turnstile aggregated events with adaptive sampling",
@@ -20661,9 +20791,6 @@
 		"vectorizeV2QueriesAdaptiveGroups": "Vectorize queries with adaptive sampling",
 		"vectorizeV2StorageAdaptiveGroups": "Vectorize storage with adaptive sampling",
 		"vectorizeV2WritesAdaptiveGroups": "Vectorize writes with adaptive sampling",
-		"videoBufferEventsAdaptiveGroups": "Beta. Aggregated video streaming buffer event metrics with adaptive sampling",
-		"videoPlaybackEventsAdaptiveGroups": "Beta. Aggregated video streaming playback event metrics with adaptive sampling",
-		"videoQualityEventsAdaptiveGroups": "Beta. Aggregated video streaming quality change event metrics with adaptive sampling",
 		"warpClientLogEventsGroups": "Cloudflare One Client log events.",
 		"warpDeviceAdaptiveGroups": "Beta. Warp device health events with adaptive sampling",
 		"webSearchRequestsAdaptiveGroups": "Web Search Requests Analytics",
@@ -20771,10 +20898,10 @@
 		"firewallEventsAdaptiveGroups": "Aggregated Firewall events with adaptive sampling",
 		"healthCheckEventsAdaptive": "Raw Health Check events with adaptive sampling",
 		"healthCheckEventsAdaptiveGroups": "Aggregated Health Check events with adaptive sampling",
-		"httpRequests1dByColoGroups": "<small>DEPRECATED (Node is replaced with more capable <code>httpRequestsAdaptiveGroups</code>):</small> Daily rollups of request data by colo",
+		"httpRequests1dByColoGroups": "<small>DEPRECATED (Node is replaced with more capable httpRequestsAdaptiveGroups):</small> Daily rollups of request data by colo",
 		"httpRequests1dGroups": "Daily rollups of request data",
 		"httpRequests1hGroups": "Hourly rollups of request data",
-		"httpRequests1mByColoGroups": "<small>DEPRECATED (Node is replaced with more capable <code>httpRequestsAdaptiveGroups</code>):</small> Minutely rollups of request data by colo",
+		"httpRequests1mByColoGroups": "<small>DEPRECATED (Node is replaced with more capable httpRequestsAdaptiveGroups):</small> Minutely rollups of request data by colo",
 		"httpRequests1mGroups": "Minutely rollups of request data",
 		"httpRequestsAdaptive": "Raw HTTP requests with adaptive sampling",
 		"httpRequestsAdaptiveGroups": "Aggregated HTTP requests data with adaptive sampling",
@@ -20790,8 +20917,10 @@
 		"pageShieldReportsAdaptiveGroups": "Page Shield CSP reports",
 		"preRenderBotRequestsAdaptiveGroups": "Aggregated pre-render bot requests with adaptive sampling",
 		"preRenderRenderAttemptsAdaptiveGroups": "Aggregated pre-render render attempts with adaptive sampling",
+		"precursorInterstitialOutcomesAdaptiveGroups": "Aggregated Precursor interstitial lifecycle events with adaptive sampling",
 		"precursorSessionsGroups": "Estimated Precursor sessions represented by Ready Aggregates events",
 		"settings": "",
+		"userActivityDistributions": "Distributions over active user IDs for one event source across 1 or 7 completed UTC days. Provide date_geq, date_lt, and eventSource at the top level of filter. Each metric has one row.",
 		"userProfilesAdaptiveGroups": "User ID profiles for login and sign up attempts",
 		"userProfilesPiiGroups": "Per-user PII attribute lookup for login and signup events. PII fields such as email require the com.cloudflare.api.account.zone.fraud-detection.pii.read permission; callers without it receive the literal REDACTED.",
 		"userProfilesRawEventsGroups": "Historical login and signup events per user.",
