@@ -1,4 +1,5 @@
 {
+	"AVScans": "array[object]; Antivirus scans of files in the request, one object per scan. direction is unknown | upload | download. scan_status is notPerformed | completed | partial | failed. verdict is unknown | clean | malicious | suspicious. findings lists category (unknown | malware | phishing | potentiallyUnwanted) and malware_type. scan_conditions lists scanError | encrypted | malformed | archiveBomb | extractionLimit | unsupportedContent. sha256 is the file's lowercase hex hash. A value newer than this schema is unknown. Empty ([]) if no scan ran.",
 	"AccountID": "string; Cloudflare account tag.",
 	"Action": "string; Action performed by gateway on the HTTP request.",
 	"AddedHeaders": "array[string]; Headers added to the HTTP request by a Gateway rule.",
@@ -34,6 +35,7 @@
 	"HTTPStatusCode": "int; HTTP status code gateway returned to the user. Zero if nothing was returned (for example, client disconnected).",
 	"HTTPVersion": "string; Version name for the HTTP request.",
 	"IsIsolated": "bool; Whether the HTTP request originated from an isolated browser.",
+	"IsWebSocketUpgrade": "bool; Whether the client requested a WebSocket upgrade, even if the upgrade failed.",
 	"Offramp": "string; Traffic destination type.",
 	"Onramp": "string; Traffic source type.",
 	"PackageInfo": "object; Information about the software package detected in the HTTP request, including its ecosystem, namespace, name, version, and package URL (PURL).",
