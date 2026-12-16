@@ -247,6 +247,9 @@
 	"aig-model-catalog-providers": {
 		"enabled": true
 	},
+	"aig-models-api": {
+		"enabled": true
+	},
 	"aig-new-dash-settings": {
 		"enabled": true
 	},
@@ -699,6 +702,9 @@
 	"cfone-link-support-portal-abuse-to-authed-form": {
 		"enabled": true
 	},
+	"cfone-magic-transit-thresholds-ui": {
+		"enabled": false
+	},
 	"cfone-pir-filters": {
 		"enabled": true
 	},
@@ -1091,6 +1097,9 @@
 		"enabled": true
 	},
 	"deseng-deep-link-consolidated-flow": {
+		"enabled": true
+	},
+	"deseng-default-account": {
 		"enabled": true
 	},
 	"deseng-delete-profile-kumo": {
@@ -2678,6 +2687,9 @@
 	"pt-org-policies-2fa-ui": {
 		"enabled": false
 	},
+	"pt-org-policies-default-deny-ui": {
+		"enabled": false
+	},
 	"pt-org-roles": {
 		"enabled": true
 	},
@@ -3270,7 +3282,8 @@
 			"biz5-ent5",
 			"biz5-ent10",
 			"biz10-ent15",
-			"biz15-ent20"
+			"biz15-ent20",
+			"biz2-ent4"
 		]
 	},
 	"tsf-deflection-help-on-expand": {
