@@ -311,6 +311,7 @@
 	"builds.forms.triggers.constraints.root_directory": "Root directory must be less than 256 characters long",
 	"builds.forms.triggers.help.project_url": "your project will be deployed to %{hostname}",
 	"builds.forms.triggers.help.root_directory": "Specify the path to your Worker. The root directory describes where the command(s) will run.",
+	"builds.forms.triggers.help.root_directory_description": "The directory your build and deploy commands run from.",
 	"builds.forms.triggers.help.build_command": "If you need to run a build prior to deployment, specify a command (e.g. npm run build).",
 	"builds.forms.triggers.help.deploy_command": "Specify a command to deploy your project for builds on the production branch (e.g. npx wrangler deploy).",
 	"builds.forms.triggers.help.preview_command": "Specify a command to deploy your project for builds on non-production branches (e.g. npx wrangler preview).",
