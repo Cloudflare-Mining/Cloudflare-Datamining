@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/redocly-plugin-forge",
 	"dist-tags": {
-		"latest": "0.2.0"
+		"latest": "0.3.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -94,8 +94,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIF9hyN9+jlIDOgSg6dJm8+PrLMRGaPjMg0BbbVjrXJdIAiA6yzJl7s7XPcrex8tQtooFaQXc3C/HvPCOLXAIsT/v6g=="
+						"sig": "MEQCIF9hyN9+jlIDOgSg6dJm8+PrLMRGaPjMg0BbbVjrXJdIAiA6yzJl7s7XPcrex8tQtooFaQXc3C/HvPCOLXAIsT/v6g==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -105,6 +105,49 @@
 					}
 				},
 				"unpackedSize": 150854
+			}
+		},
+		"0.3.0": {
+			"name": "@cloudflare/redocly-plugin-forge",
+			"version": "0.3.0",
+			"dependencies": {
+				"lodash-es": "4.18.1",
+				"ajv-formats": "3.0.1",
+				"@redocly/ajv": "8.18.3"
+			},
+			"devDependencies": {
+				"vitest": "5.1.0",
+				"publint": "0.3.16",
+				"typescript": "5.9.3",
+				"@types/node": "25.3.5",
+				"@types/lodash-es": "4.17.12",
+				"@redocly/openapi-core": "2.77.0"
+			},
+			"peerDependencies": {
+				"@redocly/openapi-core": "^2.0.0"
+			},
+			"dist": {
+				"shasum": "8d9f86b53f91e9e1051e28b463e72605d2441eac",
+				"tarball": "https://registry.npmjs.org/@cloudflare/redocly-plugin-forge/-/redocly-plugin-forge-0.3.0.tgz",
+				"fileCount": 65,
+				"integrity": "sha512-k/f8zzqnPhnxiaS7hqs2QrLJAGKkJz3B8OT7/iWTIvY+uAwZa+gmt6qW3885rl/iyCXGLGmEwlfDhq55Lljejw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCjBjoRnxDMTSCm2optsLDorAAusq64b6bueCww9kiQdQIhAIUW4dLHg3DERAyQLQetLEUdh2Y1ADPqrfY/e1ENYONl",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIQCy64soL0EICb/74mkYP7AaISgnitXDH2Nxfl2GFz8e3AIfPOuFK3O+c2eyYzaGMZw0yfxyiquUMjc91fVloDJ1Mg=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fredocly-plugin-forge@0.3.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 155390
 			}
 		}
 	}

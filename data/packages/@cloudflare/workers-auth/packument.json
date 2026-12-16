@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/workers-auth",
 	"dist-tags": {
-		"latest": "0.20.0"
+		"latest": "0.20.2"
 	},
 	"versions": {
 		"0.1.0": {
@@ -3416,8 +3416,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDf22Q4NdMVaZtYwCHUyg902/FNp4cfPTZjWMTpQ7mNbAIhAK8y5BOUfPm45Oe79oSBPKMhOQ/e+CTs5WuTHJpfqR+B"
+						"sig": "MEYCIQDf22Q4NdMVaZtYwCHUyg902/FNp4cfPTZjWMTpQ7mNbAIhAK8y5BOUfPm45Oe79oSBPKMhOQ/e+CTs5WuTHJpfqR+B",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3427,6 +3427,108 @@
 					}
 				},
 				"unpackedSize": 330253
+			},
+			"engines": {
+				"node": ">=22.19.0"
+			}
+		},
+		"0.20.1": {
+			"name": "@cloudflare/workers-auth",
+			"version": "0.20.1",
+			"dependencies": {
+				"undici": "8.13.1",
+				"@cloudflare/workers-utils": "0.65.0"
+			},
+			"devDependencies": {
+				"msw": "2.14.6",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"date-fns": "^4.1.0",
+				"smol-toml": "1.9.0",
+				"ts-dedent": "^2.2.0",
+				"@vitest/ui": "5.0.4",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"concurrently": "^8.2.2",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"peerDependencies": {
+				"msw": "2.14.6",
+				"vitest": "^4.1.0 || ^5.0.0"
+			},
+			"dist": {
+				"shasum": "c20a03875a6fdcc6fc7fcc0a7e1338843fce7079",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-auth/-/workers-auth-0.20.1.tgz",
+				"fileCount": 15,
+				"integrity": "sha512-sOO32uUElosYooHQdJChOS3Ks7DByKCJYT03nXtuyVxCZPNfZXUtbFfUx95J10eeETQPYSCgNoxobOnV6gBXkw==",
+				"signatures": [
+					{
+						"sig": "MEQCIBtxgW+3J1JUccWEs6c+GzuYrsMWji08e0mdwy9XFMJ4AiAAin0GwZVCKapsGrF6VCsQOmRcFyTvso4poMN2yYMAGw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIHGAoc5oZhntRiA4HiXGnwjmnh2+RvPxXZhf196xhX00AiEA+qOwBzrI15SD7e5EQxVDDJeyDp9/ZJ+TXunUA8738nQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-auth@0.20.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 330993
+			},
+			"engines": {
+				"node": ">=22.19.0"
+			}
+		},
+		"0.20.2": {
+			"name": "@cloudflare/workers-auth",
+			"version": "0.20.2",
+			"dependencies": {
+				"undici": "8.13.1",
+				"@cloudflare/workers-utils": "0.66.0"
+			},
+			"devDependencies": {
+				"msw": "2.14.6",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"date-fns": "^4.1.0",
+				"smol-toml": "1.9.0",
+				"ts-dedent": "^2.2.0",
+				"@vitest/ui": "5.0.4",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"concurrently": "^8.2.2",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"peerDependencies": {
+				"msw": "2.14.6",
+				"vitest": "^4.1.0 || ^5.0.0"
+			},
+			"dist": {
+				"shasum": "abbd8fa7b80ea3deb98adb0f665e117af4fd631e",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workers-auth/-/workers-auth-0.20.2.tgz",
+				"fileCount": 15,
+				"integrity": "sha512-NgmQTXnNY1SQ3ZyHLqHmrMSan/1NajVUj+DO90ZPoTC9wQ3Ens3P2Kjd75gL/elxo3sFBLF8Llm1OS2T3d2BJg==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDs36Oe1rr43Iy2ZlKwB6KAA4yLIHNK+pcMLrlmqzPn8gIgNVQnX/HmH9RaJYaplARYTjtspZ/4KfUpvLY8+vMfJVQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIBvY8zQKmzAwfDfsCpmqTZAjXwwPVl1a3AzX5utxnm2UAiEAuF9mmLgpYftPDPnXxLV6X+RIvbsr9eMEh5t7Z87gEK8="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkers-auth@0.20.2",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 330993
 			},
 			"engines": {
 				"node": ">=22.19.0"

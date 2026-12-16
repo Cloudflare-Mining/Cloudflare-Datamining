@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-shared",
 	"dist-tags": {
-		"latest": "0.13.229"
+		"latest": "0.13.231"
 	},
 	"versions": {
 		"0.0.1": {
@@ -11561,12 +11561,94 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIChAmmRSirawLb086qauCXuayhQVtCKlBCDysbkOe4VFAiEAuqJHxHvPv7+wPX+UHMBTCqK8yGT19GSLIxBreWNSiVg="
+						"sig": "MEUCIChAmmRSirawLb086qauCXuayhQVtCKlBCDysbkOe4VFAiEAuqJHxHvPv7+wPX+UHMBTCqK8yGT19GSLIxBreWNSiVg=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-shared@0.13.229",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 320262
+			}
+		},
+		"0.13.230": {
+			"name": "@cloudflare/pages-shared",
+			"version": "0.13.230",
+			"dependencies": {
+				"miniflare": "5.20261210.0"
+			},
+			"devDependencies": {
+				"vitest": "5.0.4",
+				"esbuild": "0.28.2",
+				"typescript": "6.0.3",
+				"concurrently": "^8.2.2",
+				"html-rewriter-wasm": "^0.4.1",
+				"@cloudflare/vitest-plugin": "1.4.3",
+				"@cloudflare/workers-types": "5.20261210.1",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "48ce09e9a454cb5532c8d8b92bfbcbe2582b67e8",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-shared/-/pages-shared-0.13.230.tgz",
+				"fileCount": 57,
+				"integrity": "sha512-Rz9/d3kEobpGfNycV+rgJO/m6gB9nA3sMJ2fP4t7ASEbcUdlxcdulZaGznHoSInRA1gWkuYH6L1fyGx/QOdNKg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDtA4o6tnjBdO8wPtWhC48tcef5hKXyPwzQXmildD1sxAIhAN9Jz+eOwXAuYXMkuOwPEkIsXIeiMioCzvj4/ej5C0LX",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIBtFa8c0E2uNsrxGGO7wXl1umQdetlme3TZUGtH6wKKGAiEAsoU80bk8lWs2sXbXDM0SEGZeEeqsswUCupF2LAdJbSA=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-shared@0.13.230",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 320262
+			}
+		},
+		"0.13.231": {
+			"name": "@cloudflare/pages-shared",
+			"version": "0.13.231",
+			"dependencies": {
+				"miniflare": "5.20261210.1"
+			},
+			"devDependencies": {
+				"vitest": "5.0.4",
+				"esbuild": "0.28.2",
+				"typescript": "6.0.3",
+				"concurrently": "^8.2.2",
+				"html-rewriter-wasm": "^0.4.1",
+				"@cloudflare/vitest-plugin": "1.4.3",
+				"@cloudflare/workers-types": "5.20261210.1",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "d6a654d960b2f46f76fdaca3475b11e665a83531",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-shared/-/pages-shared-0.13.231.tgz",
+				"fileCount": 57,
+				"integrity": "sha512-0JKLLRJfcMGq68QGU18g407+qWObzuBCAg8y/GbR+ezJl/11HHyaASfoio8kE9fiQlFEE3YW1GskUaTPERrADA==",
+				"signatures": [
+					{
+						"sig": "MEQCIFalVRAMpP7yAZ9sds47qMrXEwztfMk5+up2YEYcKh7oAiBEBIW9TIz/pEV6GnXXkN+9XISjzy3tZHr6TcuBVFy5XQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIGech8eb2M+abgfhP1QlHkGdiUNCpMcdMj81p+An7wpRAiEAh9LhlKsDQjkd3v+GztZ3/ZSoBatUf/0FnuoAeJjl8EA="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-shared@0.13.231",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}

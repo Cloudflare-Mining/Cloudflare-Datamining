@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/aig-opencode-plugin",
 	"dist-tags": {
-		"latest": "2026.12.19"
+		"latest": "2026.12.26"
 	},
 	"versions": {
 		"2026.9.18": {
@@ -464,11 +464,51 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIAnXIkUfAA6+G+Zgpck5VpDy8MSDduKzWnXXUrvBJZqYAiEAl/X/JefYe2RYNuqtEpea60hAmfUY2sroB4XCB3CQjHI="
+						"sig": "MEUCIAnXIkUfAA6+G+Zgpck5VpDy8MSDduKzWnXXUrvBJZqYAiEAl/X/JefYe2RYNuqtEpea60hAmfUY2sroB4XCB3CQjHI=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 69397
+			}
+		},
+		"2026.12.26": {
+			"name": "@cloudflare/aig-opencode-plugin",
+			"version": "2026.12.26",
+			"dependencies": {
+				"@opencode-ai/plugin": "1.18.4"
+			},
+			"devDependencies": {
+				"vitest": "4.1.11",
+				"solid-js": "1.9.12",
+				"@repo/tools": "0.0.0",
+				"@opentui/core": "0.5.11",
+				"@opentui/solid": "0.5.11",
+				"@opencode/theme": "2.0.10",
+				"@opencode/plugin": "2.0.10",
+				"@repo/eslint-config": "0.0.0",
+				"@repo/typescript-config": "0.0.0"
+			},
+			"peerDependencies": {
+				"solid-js": ">=1.9.0",
+				"@opentui/core": ">=0.4.5",
+				"@opentui/solid": ">=0.4.5"
+			},
+			"dist": {
+				"shasum": "3b98343aec8732d2b2c05d6bac0a891b40ee9965",
+				"tarball": "https://registry.npmjs.org/@cloudflare/aig-opencode-plugin/-/aig-opencode-plugin-2026.12.26.tgz",
+				"fileCount": 16,
+				"integrity": "sha512-Zsv3H/EBXENP/Rb2IdgYTmsNxhJovCg3y7lySklEgJB9CpI18ToRHOfdWv2L3z3ONMlc/uzsBtKKlgD7mPRwGw==",
+				"signatures": [
+					{
+						"sig": "MEUCIQD7AshChgAxkVBq52vjHZ9WW2s38ln94x23BcDrNQGgrwIgDvyCebTDd8c/FZJZ8YCg1fI6djyKybFuD2BOkhQm/ko=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDzNebVcl/xmSKUVRFpGd1j1Q84dRsbBeRSqx8b+CuaFwIhAPPCoqRTT1Hf94ln6tuntO/vuYxr5A5L5o7jjpPwaOW2"
+					}
+				],
+				"unpackedSize": 75655
 			}
 		}
 	}

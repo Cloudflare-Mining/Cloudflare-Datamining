@@ -32,7 +32,8 @@ The Worker is configured in `cloudflare.config.ts`, as for the Vite plugin.
 ### Options
 
 The options are those of the Vite plugin's `cloudflare()` (e.g. `config`,
-`auxiliaryWorkers`, `persistState`, `inspectorPort`, `remoteBindings`), apart
+`auxiliaryWorkers`, `persistState`, `inspectorPort`, `remoteBindings`,
+`containers`), apart
 from `tunnel`, and with `rsbuildEnvironment` in place of `viteEnvironment`
 (see [Worker environments](#worker-environments)), plus:
 
@@ -191,8 +192,10 @@ that depends on how Vite works internally isn't available:
 - Prerendering isn't supported, as Rsbuild has no equivalent of `buildApp`. The
   prerender Worker is still built and written to the Build Output.
 - Containers aren't supported yet: in dev and preview, a warning is logged and
-  Container-backed Durable Objects fail; in a build, a warning is logged and no
-  Container images or Container output are written.
+  Container-backed Durable Objects fail (with `containers: false`, as in the
+  Vite plugin, no Containers are run and `ctx.container` is `undefined`, so no
+  warning is logged); in a build, a warning is logged and no Container images or
+  Container output are written.
 - `tunnel` and the Vite CLI shortcuts aren't supported.
 - The Local Explorer hint that the Vite plugin prints for AI agents isn't
   printed.
@@ -204,6 +207,10 @@ Other differences:
   extension, apart from Rsbuild's HMR path and paths starting with `/__` or
   `/rsbuild-`) and sends them to the Workers. These requests reach the Workers
   before Rsbuild's `server.proxy`.
+- In dev, the asset Worker's HTML pages are Rsbuild's HTML entries and the
+  `.html` files in the public directories, matched with the request path's
+  case, as deployed assets are. The Vite plugin also serves other `.html` files
+  under the project root, as Vite's dev server does.
 - In dev, Rsbuild also serves the Worker environments' output (e.g.
   `/index.js` and `/index.js.map`), as it serves the assets of every
   `web-worker` environment.
