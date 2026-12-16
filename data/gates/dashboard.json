@@ -849,6 +849,9 @@
 	"dashboard-canary": {
 		"enabled": true
 	},
+	"dashboard-terms-update-banner": {
+		"enabled": false
+	},
 	"dashboards-rollout": {
 		"enabled": true
 	},
@@ -1005,6 +1008,9 @@
 	},
 	"ddp-gray-cloud-custom-hostnames": {
 		"enabled": false
+	},
+	"delta-ui": {
+		"enabled": true
 	},
 	"deploy-hooks": {
 		"enabled": true
@@ -1214,7 +1220,7 @@
 		"enabled": false
 	},
 	"deseng-security-tab": {
-		"enabled": false
+		"enabled": true
 	},
 	"deseng-skeleton-loading": {
 		"enabled": true
@@ -2119,7 +2125,7 @@
 		"enabled": true
 	},
 	"managed-ruleset-wizard": {
-		"enabled": false
+		"enabled": true
 	},
 	"mapbox-removal": {
 		"enabled": true
@@ -2847,6 +2853,9 @@
 	"registrar-verified-email-selector": {
 		"enabled": false
 	},
+	"registrar-web-tld-priority-access": {
+		"enabled": false
+	},
 	"reset-quick-action-basic-feature-activation": {
 		"enabled": false
 	},
@@ -2894,6 +2903,9 @@
 	},
 	"search-for-agents": {
 		"enabled": true
+	},
+	"search-for-agents-page": {
+		"enabled": false
 	},
 	"search-list-items": {
 		"enabled": true
@@ -3276,7 +3288,7 @@
 		"enabled": true
 	},
 	"tsf-chat-wait-estimate": {
-		"enabled": false,
+		"enabled": true,
 		"branches": [
 			"baseline",
 			"biz5-ent5",
@@ -3325,6 +3337,9 @@
 	},
 	"tsf-remove-support-dropdown": {
 		"enabled": true
+	},
+	"tsf-reschedule-support": {
+		"enabled": false
 	},
 	"tsf-schedule-support": {
 		"enabled": true
