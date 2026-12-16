@@ -7,14 +7,14 @@
 <h3 id="SeniorSoftwareEngineerCockroachDB-AbouttheDepartment"><strong>About the Department</strong></h3>
 <p>Cloudflare’s Developer Platform gives developers everything they need to build full-stack applications on our global network: compute with Workers, and storage with Durable Objects, R2, Workers KV and more. Our storage products are among the fastest-growing parts of the platform. They all rest on shared infrastructure that has to be correct, durable and fast at a scale few organizations ever reach. Cloudflare’s edge and network make it possible to solve problems at massive scale and efficiency which would be impossible for almost any other organization.</p>
 <h3 id="SeniorSoftwareEngineerCockroachDB-Whatyou'lldo"><strong>What you'll do</strong></h3>
-<p>The CockroachDB team runs one of the largest CockroachDB deployments in the world. It is the database underneath the most significant storage products on Cloudflare's Developer Platform:</p>
+<p>Within Cloudflare, the CockroachDB team runs one of the largest CockroachDB deployments in the world. It is the database underneath the most significant storage products on Cloudflare's Developer Platform:</p>
 <ul>
 	<li>Every Durable Object depends on it to know where it lives and when its alarms fire.</li>
 	<li>The metadata for every object stored in R2 lives in it.</li>
 	<li>Workers KV uses CockroachDB for its top storage tier.</li>
 </ul>
 <p>Our fleet spans well over a thousand nodes in more than 80 data centers across multiple continents. Single tables hold tens of billions of rows, and every cluster is held to high availability targets. When this database is slow, applications across the Developer Platform are slow. When it is unavailable, so are they.</p>
-<p>We maintain our own fork of CockroachDB, so we fix, tune and extend the database ourselves instead of waiting on upstream. You will work with a top-notch engineering team to keep the fleet reliable, push its performance further and build the features our storage products need next. You will own your code from inception to release, at every layer from the storage engine to the tooling that operates the fleet.</p>
+<p>We maintain our own fork of CockroachDB, so we fix, tune and extend the database ourselves. You will work with a top-notch engineering team to keep the fleet reliable, push its performance further and build the features our storage products need next. You will own your code from inception to release, at every layer from the storage engine to the tooling that operates the fleet.</p>
 <p>On any given day, you might:</p>
 <ul>
 	<li>Write a design document for bringing a new region online.</li>
