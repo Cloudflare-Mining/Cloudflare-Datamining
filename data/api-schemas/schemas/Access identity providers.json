@@ -3275,6 +3275,12 @@
 																						"type": "boolean",
 																						"x-auditable": true
 																					},
+																					"public_client": {
+																						"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																						"type": "boolean",
+																						"default": false,
+																						"x-auditable": true
+																					},
 																					"scopes": {
 																						"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																						"type": "array",
@@ -3290,7 +3296,7 @@
 																						"x-stainless-terraform-configurability": "computed_optional"
 																					},
 																					"token_url": {
-																						"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																						"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																						"type": "string",
 																						"example": "https://accounts.google.com/o/oauth2/token",
 																						"x-auditable": true
@@ -8068,6 +8074,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -8083,7 +8095,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true
@@ -12899,6 +12911,12 @@
 																						"type": "boolean",
 																						"x-auditable": true
 																					},
+																					"public_client": {
+																						"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																						"type": "boolean",
+																						"default": false,
+																						"x-auditable": true
+																					},
 																					"scopes": {
 																						"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																						"type": "array",
@@ -12914,7 +12932,7 @@
 																						"x-stainless-terraform-configurability": "computed_optional"
 																					},
 																					"token_url": {
-																						"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																						"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																						"type": "string",
 																						"example": "https://accounts.google.com/o/oauth2/token",
 																						"x-auditable": true
@@ -17691,6 +17709,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -17706,7 +17730,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true
@@ -24056,6 +24080,12 @@
 																"type": "boolean",
 																"x-auditable": true
 															},
+															"public_client": {
+																"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																"type": "boolean",
+																"default": false,
+																"x-auditable": true
+															},
 															"scopes": {
 																"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																"type": "array",
@@ -24071,7 +24101,7 @@
 																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"token_url": {
-																"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																"type": "string",
 																"example": "https://accounts.google.com/o/oauth2/token",
 																"x-auditable": true
@@ -28665,6 +28695,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -28680,7 +28716,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true
@@ -33338,6 +33374,12 @@
 																"type": "boolean",
 																"x-auditable": true
 															},
+															"public_client": {
+																"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																"type": "boolean",
+																"default": false,
+																"x-auditable": true
+															},
 															"scopes": {
 																"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																"type": "array",
@@ -33353,7 +33395,7 @@
 																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"token_url": {
-																"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																"type": "string",
 																"example": "https://accounts.google.com/o/oauth2/token",
 																"x-auditable": true
@@ -37947,6 +37989,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -37962,7 +38010,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true
@@ -43413,6 +43461,12 @@
 																"type": "boolean",
 																"x-auditable": true
 															},
+															"public_client": {
+																"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																"type": "boolean",
+																"default": false,
+																"x-auditable": true
+															},
 															"scopes": {
 																"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																"type": "array",
@@ -43428,7 +43482,7 @@
 																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"token_url": {
-																"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																"type": "string",
 																"example": "https://accounts.google.com/o/oauth2/token",
 																"x-auditable": true
@@ -48022,6 +48076,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -48037,7 +48097,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true
@@ -52707,6 +52767,12 @@
 																"type": "boolean",
 																"x-auditable": true
 															},
+															"public_client": {
+																"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																"type": "boolean",
+																"default": false,
+																"x-auditable": true
+															},
 															"scopes": {
 																"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																"type": "array",
@@ -52722,7 +52788,7 @@
 																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"token_url": {
-																"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																"type": "string",
 																"example": "https://accounts.google.com/o/oauth2/token",
 																"x-auditable": true
@@ -57316,6 +57382,12 @@
 																					"type": "boolean",
 																					"x-auditable": true
 																				},
+																				"public_client": {
+																					"description": "Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.",
+																					"type": "boolean",
+																					"default": false,
+																					"x-auditable": true
+																				},
 																				"scopes": {
 																					"description": "OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.",
 																					"type": "array",
@@ -57331,7 +57403,7 @@
 																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"token_url": {
-																					"description": "The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
+																					"description": "The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.",
 																					"type": "string",
 																					"example": "https://accounts.google.com/o/oauth2/token",
 																					"x-auditable": true

@@ -132,16 +132,10 @@
 											"type": "boolean",
 											"readOnly": true
 										},
-										"default_price_usd_microcents": {
-											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
-											"type": "integer",
-											"maximum": 999999900000,
-											"minimum": 100000,
-											"multipleOf": 100,
-											"nullable": true
-										},
 										"enabled": {
-											"type": "boolean"
+											"description": "Whether Cloudflare has enabled the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
 										},
 										"id": {
 											"description": "Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.",
@@ -156,7 +150,6 @@
 										"id",
 										"name",
 										"enabled",
-										"default_price_usd_microcents",
 										"cf_verified",
 										"billing_method"
 									]
@@ -362,8 +355,8 @@
 			"teams-pii.read",
 			"account-security-center-insights.read",
 			"scim-provisioning.write",
-			"load-balancing-monitors-and-pools.read",
 			"trust-and-safety.read",
+			"load-balancing-monitors-and-pools.read",
 			"workers-tail.read",
 			"workers-kv-storage.write",
 			"ddos-protection.write",
@@ -388,7 +381,7 @@
 	"GET /accounts/{account_id}/pay-per-use/publisher/configuration": {
 		"operationId": "pay-per-crawl.getPPUPublisherConfiguration",
 		"summary": "Get pay-per-use publisher configuration",
-		"description": "Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.",
+		"description": "Returns the publisher's own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -415,9 +408,23 @@
 										{
 											"type": "object",
 											"properties": {
+												"description": {
+													"description": "Plain-text description shown in the buyer catalog, or null when it is not set.",
+													"type": "string",
+													"maxLength": 5000,
+													"nullable": true
+												},
 												"display_name": {
 													"description": "The publisher's display name.",
 													"type": "string"
+												},
+												"domains": {
+													"description": "The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher.",
+													"type": "array",
+													"items": {
+														"type": "string"
+													},
+													"maxItems": 100
 												},
 												"enabled": {
 													"description": "Whether Pay Per Use is enabled for the publisher.",
@@ -427,12 +434,70 @@
 													"description": "Stable pay-per-use publisher identifier, which deals and usage reports name.",
 													"type": "string",
 													"pattern": "^[0-9a-f]{32}$"
+												},
+												"labels": {
+													"description": "Sorted labels that classify the publisher, such as its category and topics.",
+													"type": "array",
+													"items": {
+														"description": "Identifier of a label known to Cloudflare.",
+														"type": "string",
+														"maxLength": 64,
+														"pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+													},
+													"maxItems": 50
+												},
+												"suggested_prices": {
+													"description": "Ordered non-binding prices shown to buyers.",
+													"type": "array",
+													"items": {
+														"description": "A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.",
+														"type": "object",
+														"properties": {
+															"content_type": {
+																"description": "Lowercase content-type label slug or publisher-defined content type.",
+																"type": "string",
+																"maxLength": 64,
+																"minLength": 1
+															},
+															"description": {
+																"description": "Optional explanation of publisher-defined dimensions.",
+																"type": "string",
+																"maxLength": 255,
+																"minLength": 1
+															},
+															"price_usd_microcents": {
+																"description": "Suggested USD price for one unit. 1 USD = 100,000,000 microcents.",
+																"type": "integer",
+																"format": "int64",
+																"maximum": 999999900000,
+																"minimum": 100000,
+																"multipleOf": 100
+															},
+															"unit": {
+																"description": "Lowercase pricing-unit label slug or publisher-defined unit.",
+																"type": "string",
+																"maxLength": 64,
+																"minLength": 1
+															}
+														},
+														"additionalProperties": false,
+														"required": [
+															"content_type",
+															"unit",
+															"price_usd_microcents"
+														]
+													},
+													"maxItems": 100
 												}
 											},
 											"required": [
 												"id",
 												"display_name",
-												"enabled"
+												"enabled",
+												"domains",
+												"description",
+												"suggested_prices",
+												"labels"
 											]
 										}
 									]
@@ -668,8 +733,8 @@
 			"teams-pii.read",
 			"account-security-center-insights.read",
 			"scim-provisioning.write",
-			"load-balancing-monitors-and-pools.read",
 			"trust-and-safety.read",
+			"load-balancing-monitors-and-pools.read",
 			"workers-tail.read",
 			"workers-kv-storage.write",
 			"ddos-protection.write",
@@ -691,555 +756,10 @@
 		],
 		"x-stability": "beta"
 	},
-	"GET /zones/{zone_id}/pay-per-use/can_be_enabled": {
-		"operationId": "pay-per-crawl.getPPUZoneCanBeEnabled",
-		"summary": "Get pay-per-use zone eligibility",
-		"description": "Gets whether pay-per-use can be enabled for a zone and the current zone-level grace period.",
-		"parameters": [
-			{
-				"description": "zone id",
-				"in": "path",
-				"name": "zone_id",
-				"required": true,
-				"schema": {
-					"type": "string"
-				},
-				"x-auditable": true
-			}
-		],
-		"responses": {
-			"200": {
-				"description": "OK",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.GET /zones/{zone_id}/pay-per-use/can_be_enabled.responses.200.content.application/json.schema.properties.errors.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.GET /zones/{zone_id}/pay-per-use/can_be_enabled.responses.200.content.application/json.schema.properties.messages.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"properties": {
-										"can_be_enabled": {
-											"type": "boolean"
-										},
-										"disabled_at": {
-											"description": "The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true
-										},
-										"enabled": {
-											"type": "boolean"
-										},
-										"expires_at": {
-											"description": "The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true
-										},
-										"id": {
-											"type": "string"
-										},
-										"non_billable_since": {
-											"description": "When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true,
-											"readOnly": true
-										}
-									},
-									"required": [
-										"id",
-										"can_be_enabled",
-										"disabled_at",
-										"expires_at",
-										"enabled",
-										"non_billable_since"
-									]
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"count": {
-											"type": "integer"
-										},
-										"page": {
-											"type": "integer"
-										},
-										"per_page": {
-											"type": "integer"
-										},
-										"total_count": {
-											"type": "integer"
-										},
-										"total_pages": {
-											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
-											"type": "integer"
-										}
-									}
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"403": {
-				"description": "Forbidden",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"security": [
-			{
-				"api_token": []
-			},
-			{
-				"api_email": [],
-				"api_key": []
-			}
-		],
-		"tags": [
-			"ppu_configuration"
-		],
-		"x-api-token-group": [
-			"Workers Metadata Read-Only",
-			"Workers Editor",
-			"Workers Content Read-Only",
-			"Workers Admin",
-			"Zone Settings Write",
-			"Zone Settings Read",
-			"Workers Routes Write",
-			"Workers Routes Read"
-		],
-		"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
-		"x-fern-sdk-method-name": "get",
-		"x-forge-group-name": "pay-per-use.zones.eligibility",
-		"x-forge-method-name": "get",
-		"x-forge-oauth-scopes": [
-			"workers-routes.read",
-			"zone-settings.read",
-			"workers-scripts.content_read",
-			"workers-scripts.metadata_read",
-			"workers-routes.write",
-			"workers-scripts.edit",
-			"workers-scripts.admin",
-			"zone-settings.write"
-		],
-		"x-stability": "beta"
-	},
-	"GET /zones/{zone_id}/pay-per-use/configuration": {
-		"operationId": "pay-per-crawl.getPPUZoneConfiguration",
-		"summary": "Get pay-per-use zone configuration",
-		"description": "Gets the pay-per-use configuration, zone-level grace period, and read-only non-billable classification timestamp for a zone.",
-		"parameters": [
-			{
-				"description": "zone id",
-				"in": "path",
-				"name": "zone_id",
-				"required": true,
-				"schema": {
-					"type": "string"
-				},
-				"x-auditable": true
-			}
-		],
-		"responses": {
-			"200": {
-				"description": "OK",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.GET /zones/{zone_id}/pay-per-use/configuration.responses.200.content.application/json.schema.properties.errors.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.GET /zones/{zone_id}/pay-per-use/configuration.responses.200.content.application/json.schema.properties.messages.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"allOf": [
-										{
-											"type": "object",
-											"properties": {
-												"can_be_enabled": {
-													"type": "boolean"
-												},
-												"disabled_at": {
-													"description": "The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it.",
-													"type": "string",
-													"format": "date-time",
-													"nullable": true
-												},
-												"enabled": {
-													"type": "boolean"
-												},
-												"expires_at": {
-													"description": "The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period.",
-													"type": "string",
-													"format": "date-time",
-													"nullable": true
-												}
-											},
-											"required": [
-												"can_be_enabled",
-												"disabled_at",
-												"expires_at",
-												"enabled"
-											]
-										},
-										{
-											"properties": {
-												"non_billable_since": {
-													"description": "When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable.",
-													"type": "string",
-													"format": "date-time",
-													"nullable": true,
-													"readOnly": true
-												}
-											},
-											"required": [
-												"non_billable_since"
-											],
-											"type": "object"
-										}
-									]
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"count": {
-											"type": "integer"
-										},
-										"page": {
-											"type": "integer"
-										},
-										"per_page": {
-											"type": "integer"
-										},
-										"total_count": {
-											"type": "integer"
-										},
-										"total_pages": {
-											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
-											"type": "integer"
-										}
-									}
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"403": {
-				"description": "Forbidden",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"security": [
-			{
-				"api_token": []
-			},
-			{
-				"api_email": [],
-				"api_key": []
-			}
-		],
-		"tags": [
-			"ppu_configuration"
-		],
-		"x-api-token-group": [
-			"Workers Metadata Read-Only",
-			"Workers Editor",
-			"Workers Content Read-Only",
-			"Workers Admin",
-			"Zone Settings Write",
-			"Zone Settings Read",
-			"Workers Routes Write",
-			"Workers Routes Read"
-		],
-		"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
-		"x-fern-sdk-method-name": "get",
-		"x-forge-group-name": "pay-per-use.zones.configuration",
-		"x-forge-method-name": "get",
-		"x-forge-oauth-scopes": [
-			"workers-routes.read",
-			"zone-settings.read",
-			"workers-scripts.content_read",
-			"workers-scripts.metadata_read",
-			"workers-routes.write",
-			"workers-scripts.edit",
-			"workers-scripts.admin",
-			"zone-settings.write"
-		],
-		"x-stability": "beta"
-	},
 	"PATCH /accounts/{account_id}/pay-per-use/buyer/configuration": {
 		"operationId": "pay-per-crawl.patchPPUBuyerConfiguration",
 		"summary": "Update pay-per-use operator configuration",
-		"description": "Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
+		"description": "Updates the display name of an existing pay-per-use buyer configuration while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -1258,21 +778,13 @@
 					"schema": {
 						"type": "object",
 						"properties": {
-							"default_price_usd_microcents": {
-								"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.",
-								"type": "integer",
-								"maximum": 999999900000,
-								"minimum": 100000,
-								"multipleOf": 100
-							},
-							"enabled": {
-								"type": "boolean"
-							},
 							"name": {
 								"type": "string"
 							}
 						},
-						"minProperties": 1
+						"required": [
+							"name"
+						]
 					}
 				}
 			},
@@ -1381,7 +893,7 @@
 									}
 								},
 								"result": {
-									"description": "The operator configuration as write responses return it. Requests cannot set cf_verified.",
+									"description": "The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.",
 									"type": "object",
 									"properties": {
 										"cf_verified": {
@@ -1389,16 +901,10 @@
 											"type": "boolean",
 											"readOnly": true
 										},
-										"default_price_usd_microcents": {
-											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
-											"type": "integer",
-											"maximum": 999999900000,
-											"minimum": 100000,
-											"multipleOf": 100,
-											"nullable": true
-										},
 										"enabled": {
-											"type": "boolean"
+											"description": "Whether Cloudflare has enabled the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
 										},
 										"name": {
 											"type": "string"
@@ -1407,7 +913,6 @@
 									"required": [
 										"name",
 										"enabled",
-										"default_price_usd_microcents",
 										"cf_verified"
 									]
 								},
@@ -1641,698 +1146,10 @@
 		],
 		"x-stability": "beta"
 	},
-	"PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled": {
-		"operationId": "pay-per-crawl.setPPUZonesCanBeEnabled",
-		"summary": "Set pay-per-use zone eligibility",
-		"description": "Sets pay-per-use eligibility for a list of account zones. An omitted can_be_enabled value leaves that zone unchanged. Revoking eligibility disables the zone immediately while existing accepted licenses remain active until the start of the next UTC month.",
-		"parameters": [
-			{
-				"description": "account id",
-				"in": "path",
-				"name": "account_id",
-				"required": true,
-				"schema": {
-					"type": "string"
-				},
-				"x-auditable": true
-			}
-		],
-		"requestBody": {
-			"content": {
-				"application/json": {
-					"schema": {
-						"type": "object",
-						"properties": {
-							"zones": {
-								"type": "array",
-								"items": {
-									"type": "object",
-									"properties": {
-										"can_be_enabled": {
-											"type": "boolean"
-										},
-										"id": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"id"
-									]
-								},
-								"maxItems": 100,
-								"minItems": 1
-							}
-						},
-						"required": [
-							"zones"
-						]
-					}
-				}
-			},
-			"description": "Pay-per-use zone eligibility updates",
-			"required": true,
-			"x-auditable": true
-		},
-		"responses": {
-			"200": {
-				"description": "OK",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled.responses.200.content.application/json.schema.properties.errors.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled.responses.200.content.application/json.schema.properties.messages.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"count": {
-											"type": "integer"
-										},
-										"page": {
-											"type": "integer"
-										},
-										"per_page": {
-											"type": "integer"
-										},
-										"total_count": {
-											"type": "integer"
-										},
-										"total_pages": {
-											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
-											"type": "integer"
-										}
-									}
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"400": {
-				"description": "Bad Request",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"403": {
-				"description": "Forbidden",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"security": [
-			{
-				"api_token": []
-			},
-			{
-				"api_email": [],
-				"api_key": []
-			}
-		],
-		"tags": [
-			"ppu_configuration"
-		],
-		"x-api-token-group": [
-			"Account Settings Write"
-		],
-		"x-fern-sdk-group-name": "pay-per-use.zones.eligibility",
-		"x-fern-sdk-method-name": "bulk-edit",
-		"x-forge-group-name": "pay-per-use.zones.eligibility",
-		"x-forge-method-name": "bulk-edit",
-		"x-forge-oauth-scopes": [
-			"account-settings.write"
-		],
-		"x-stability": "beta"
-	},
-	"PATCH /zones/{zone_id}/pay-per-use/configuration": {
-		"operationId": "pay-per-crawl.patchPPUZoneConfiguration",
-		"summary": "Update pay-per-use zone configuration",
-		"description": "Enables or disables an existing pay-per-use zone configuration. Omitting enabled leaves the zone unchanged. Enabling a disabled billable zone requires completed publisher Stripe onboarding, while non-billable zones do not; an already-enabled zone is not affected by later Stripe status changes. Disabling starts a disabled period immediately while existing accepted licenses remain active until the start of the next UTC month; re-enabling before expiry clears the schedule and restores those licenses.",
-		"parameters": [
-			{
-				"description": "zone id",
-				"in": "path",
-				"name": "zone_id",
-				"required": true,
-				"schema": {
-					"type": "string"
-				},
-				"x-auditable": true
-			}
-		],
-		"requestBody": {
-			"content": {
-				"application/json": {
-					"schema": {
-						"type": "object",
-						"properties": {
-							"enabled": {
-								"type": "boolean"
-							}
-						}
-					}
-				}
-			},
-			"description": "Pay-per-use zone configuration update",
-			"required": true,
-			"x-auditable": true
-		},
-		"responses": {
-			"200": {
-				"description": "OK",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.PATCH /zones/{zone_id}/pay-per-use/configuration.responses.200.content.application/json.schema.properties.errors.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error_chain": {
-												"type": "array",
-												"items": "[Circular ~.PATCH /zones/{zone_id}/pay-per-use/configuration.responses.200.content.application/json.schema.properties.messages.items]"
-											},
-											"message": {
-												"type": "string"
-											},
-											"meta": {
-												"description": "Meta object containing non-standard meta-information about the error.\nThis field must be an object or null!",
-												"type": "object",
-												"nullable": true
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"parameter": {
-														"description": "Parameter is a string indicating which URI query parameter caused the error.",
-														"type": "string"
-													},
-													"parameter_value_index": {
-														"description": "ParameterPosition indicates position of parameter value which caused the error,\nfor cases when there are multiple values for the same parameter.",
-														"type": "integer"
-													},
-													"pointer": {
-														"description": "Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document\ne.g. \"/data\" for a primary data object, or \"/data/attributes/title\" for a specific attribute.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"properties": {
-										"can_be_enabled": {
-											"type": "boolean"
-										},
-										"disabled_at": {
-											"description": "The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true
-										},
-										"enabled": {
-											"type": "boolean"
-										},
-										"expires_at": {
-											"description": "The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period.",
-											"type": "string",
-											"format": "date-time",
-											"nullable": true
-										}
-									},
-									"required": [
-										"can_be_enabled",
-										"disabled_at",
-										"expires_at",
-										"enabled"
-									]
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"count": {
-											"type": "integer"
-										},
-										"page": {
-											"type": "integer"
-										},
-										"per_page": {
-											"type": "integer"
-										},
-										"total_count": {
-											"type": "integer"
-										},
-										"total_pages": {
-											"description": "TotalPages is a pointer so that if TotalPages == 0 we return that there\nare indeed 0 pages. omitempty would have removed the field otherwise.\nThis is important as a customer may be relying on always reading this\nproperty and it should not be absent just because it is 0, only absent\nif a value is never provided.",
-											"type": "integer"
-										}
-									}
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"400": {
-				"description": "Bad Request",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"403": {
-				"description": "Forbidden",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"404": {
-				"description": "Not Found",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			},
-			"409": {
-				"description": "Conflict",
-				"content": {
-					"application/json": {
-						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"documentation_url": {
-												"type": "string"
-											},
-											"error": {
-												"type": "string"
-											},
-											"source": {
-												"type": "object",
-												"properties": {
-													"pointer": {
-														"type": "string"
-													}
-												}
-											}
-										}
-									}
-								},
-								"result": {
-									"type": "object",
-									"nullable": true
-								},
-								"success": {
-									"type": "boolean"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"security": [
-			{
-				"api_token": []
-			},
-			{
-				"api_email": [],
-				"api_key": []
-			}
-		],
-		"tags": [
-			"ppu_configuration"
-		],
-		"x-api-token-group": [
-			"Zone Settings Write",
-			"Workers Routes Write"
-		],
-		"x-fern-sdk-group-name": "pay-per-use.zones.configuration",
-		"x-fern-sdk-method-name": "edit",
-		"x-forge-group-name": "pay-per-use.zones.configuration",
-		"x-forge-method-name": "edit",
-		"x-forge-oauth-scopes": [
-			"workers-routes.write",
-			"zone-settings.write"
-		],
-		"x-stability": "beta"
-	},
 	"PUT /accounts/{account_id}/pay-per-use/buyer/configuration": {
 		"operationId": "pay-per-crawl.putPPUBuyerConfiguration",
 		"summary": "Set pay-per-use operator configuration",
-		"description": "Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.",
+		"description": "Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer.",
 		"parameters": [
 			{
 				"description": "account id",
@@ -2351,19 +1168,6 @@
 					"schema": {
 						"type": "object",
 						"properties": {
-							"default_price_usd_microcents": {
-								"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.",
-								"type": "integer",
-								"maximum": 999999900000,
-								"minimum": 100000,
-								"multipleOf": 100,
-								"nullable": true
-							},
-							"enabled": {
-								"description": "Optional: when omitted or null the operator is disabled.",
-								"type": "boolean",
-								"nullable": true
-							},
 							"name": {
 								"type": "string"
 							}
@@ -2479,7 +1283,7 @@
 									}
 								},
 								"result": {
-									"description": "The operator configuration as write responses return it. Requests cannot set cf_verified.",
+									"description": "The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.",
 									"type": "object",
 									"properties": {
 										"cf_verified": {
@@ -2487,16 +1291,10 @@
 											"type": "boolean",
 											"readOnly": true
 										},
-										"default_price_usd_microcents": {
-											"description": "Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.",
-											"type": "integer",
-											"maximum": 999999900000,
-											"minimum": 100000,
-											"multipleOf": 100,
-											"nullable": true
-										},
 										"enabled": {
-											"type": "boolean"
+											"description": "Whether Cloudflare has enabled the operator. Set by Cloudflare only.",
+											"type": "boolean",
+											"readOnly": true
 										},
 										"name": {
 											"type": "string"
@@ -2505,7 +1303,6 @@
 									"required": [
 										"name",
 										"enabled",
-										"default_price_usd_microcents",
 										"cf_verified"
 									]
 								},

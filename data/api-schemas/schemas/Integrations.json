@@ -186,6 +186,7 @@
 												"display_name": "Google Domain-Wide Delegation Service Account",
 												"id": "google_domain_wide_delegation_service_account"
 											},
+											"can_remediate": true,
 											"config": {},
 											"created": "2025-01-15T10:00:00Z",
 											"id": "019d2e6a-d995-7185-afbd-4feead9e42ec",
@@ -261,6 +262,11 @@
 													"id",
 													"display_name"
 												]
+											},
+											"can_remediate": {
+												"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+												"type": "boolean",
+												"readOnly": true
 											},
 											"config": {
 												"description": "Vendor-specific integration configuration.",
@@ -399,6 +405,7 @@
 										"required": [
 											"application",
 											"auth_method",
+											"can_remediate",
 											"config",
 											"created",
 											"id",
@@ -549,6 +556,7 @@
 											},
 											"link": "https://example.cloudflare.com/authorize"
 										},
+										"can_remediate": true,
 										"config": {},
 										"created": "2025-01-01T00:00:00Z",
 										"credentials_expiry": "2026-01-01T00:00:00Z",
@@ -674,6 +682,11 @@
 														"link",
 														"components"
 													]
+												},
+												"can_remediate": {
+													"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+													"type": "boolean",
+													"readOnly": true
 												},
 												"config": {
 													"description": "Vendor-specific integration configuration.",
@@ -844,6 +857,7 @@
 												"application",
 												"auth_method",
 												"authorization_link",
+												"can_remediate",
 												"config",
 												"created",
 												"credentials_expiry",
@@ -901,6 +915,1257 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.casb.integrations",
 		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}": {
+		"operationId": "get_oauth_app_v2",
+		"summary": "Get OAuth app",
+		"description": "Returns one third-party OAuth app authorized in the integration, with its permissions.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account identifier.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			},
+			{
+				"name": "app_id",
+				"in": "path",
+				"description": "Vendor app ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "Integration ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "OAuth app details.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"SampleSuccessfulReturn": {
+								"summary": "Example OAuth app detail response",
+								"value": {
+									"errors": [],
+									"messages": [],
+									"result": {
+										"applies_to_all_users": true,
+										"client_id": "c7a3f1d9-2b68-4e0a-8d15-4f9e6b2c7a10",
+										"created_at": "2025-03-11T09:14:22Z",
+										"enabled": true,
+										"id": "5b1c9d2e-3f40-4a8b-9c6d-7e2f1a0b3c45",
+										"name": "Contoso Mail Sync",
+										"permission_count": 2,
+										"permissions": [
+											{
+												"applies_to_all_users": false,
+												"description": "Read user mail",
+												"id": "Mail.Read",
+												"name": "Mail.Read",
+												"resource": {
+													"id": "9f2e4c10-6a3b-4d7e-8b15-2c0a9e7d3f66",
+													"name": "Microsoft Graph"
+												},
+												"type": "delegated",
+												"user_count": 12
+											},
+											{
+												"applies_to_all_users": true,
+												"description": "Sign in and read user profile",
+												"id": "User.Read",
+												"name": "User.Read",
+												"resource": {
+													"id": "9f2e4c10-6a3b-4d7e-8b15-2c0a9e7d3f66",
+													"name": "Microsoft Graph"
+												},
+												"type": "delegated",
+												"user_count": null
+											}
+										],
+										"publisher": "Contoso Ltd",
+										"user_count": 12
+									},
+									"success": true
+								}
+							}
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "List of errors.",
+									"type": "array",
+									"items": {
+										"additionalProperties": true,
+										"type": "object"
+									},
+									"default": []
+								},
+								"messages": {
+									"description": "List of messages.",
+									"type": "array",
+									"items": {
+										"type": "string"
+									},
+									"default": []
+								},
+								"result": {
+									"description": "The requested item.",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"applies_to_all_users": {
+													"description": "Whether any permission was granted to all users by an admin.",
+													"type": "boolean"
+												},
+												"client_id": {
+													"description": "OAuth client ID, when the vendor provides it.",
+													"type": "string",
+													"nullable": true
+												},
+												"created_at": {
+													"description": "When the app was created, when available.",
+													"type": "string",
+													"format": "date-time",
+													"nullable": true
+												},
+												"enabled": {
+													"description": "Whether the app is enabled, when available.",
+													"type": "boolean",
+													"nullable": true
+												},
+												"id": {
+													"description": "Vendor identifier of the app.",
+													"type": "string"
+												},
+												"name": {
+													"description": "App display name.",
+													"type": "string"
+												},
+												"permission_count": {
+													"description": "Number of distinct permissions granted to the app.",
+													"type": "integer"
+												},
+												"permissions": {
+													"description": "Permissions granted to the app.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"applies_to_all_users": {
+																"description": "Whether an admin granted the permission to all users.",
+																"type": "boolean"
+															},
+															"description": {
+																"description": "Readable description of the permission.",
+																"type": "string",
+																"nullable": true
+															},
+															"id": {
+																"description": "Original vendor scope or permission identifier.",
+																"type": "string"
+															},
+															"name": {
+																"description": "Short permission name.",
+																"type": "string"
+															},
+															"resource": {
+																"description": "API the permission applies to. Null when the vendor has no resource concept.",
+																"type": "object",
+																"nullable": true,
+																"properties": {
+																	"id": {
+																		"description": "Vendor identifier of the API the permission applies to.",
+																		"type": "string"
+																	},
+																	"name": {
+																		"description": "Name of the API, such as Microsoft Graph.",
+																		"type": "string",
+																		"nullable": true
+																	}
+																},
+																"readOnly": true
+															},
+															"type": {
+																"description": "Permission type. Currently always delegated.",
+																"type": "string"
+															},
+															"user_count": {
+																"description": "Number of users holding the permission. Null when it is granted to all users.",
+																"type": "integer",
+																"nullable": true,
+																"readOnly": true
+															}
+														},
+														"required": [
+															"applies_to_all_users",
+															"description",
+															"id",
+															"name",
+															"resource",
+															"type",
+															"user_count"
+														]
+													}
+												},
+												"publisher": {
+													"description": "Verified publisher name, when available.",
+													"type": "string",
+													"nullable": true
+												},
+												"user_count": {
+													"description": "Number of users who authorized the app themselves.",
+													"type": "integer"
+												}
+											},
+											"required": [
+												"applies_to_all_users",
+												"client_id",
+												"created_at",
+												"enabled",
+												"id",
+												"name",
+												"permission_count",
+												"permissions",
+												"publisher",
+												"user_count"
+											]
+										}
+									]
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Integration or OAuth app not found."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Integrations"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.integrations.oauth-apps",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.integrations.oauth-apps",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/global-grants": {
+		"operationId": "list_oauth_app_global_grants_v2",
+		"summary": "List OAuth app global grants",
+		"description": "Returns the app's grants to all users, one per vendor grant.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account identifier.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			},
+			{
+				"name": "app_id",
+				"in": "path",
+				"description": "Vendor app ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "Integration ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "List of global grants.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"SampleSuccessfulReturn": {
+								"summary": "Example OAuth app global grants response",
+								"value": {
+									"errors": [],
+									"messages": [],
+									"result": [
+										{
+											"asset_id": "0194f3a2-ab12-7c43-d5e7-8a1b2c3d4e5f",
+											"asset_type": "MicrosoftOAuth2PermissionGrant",
+											"id": "cMmjItSKIEGBJzAIN_h_LJWd3Ji2SVpAs8CDTpaacIs33-jCp8aITYmx_rTx_afF",
+											"permissions": [
+												{
+													"id": "User.Read",
+													"name": "User.Read",
+													"resource": {
+														"id": "9f2e4c10-6a3b-4d7e-8b15-2c0a9e7d3f66",
+														"name": "Microsoft Graph"
+													}
+												}
+											]
+										}
+									],
+									"result_info": {
+										"count": 0,
+										"next": null,
+										"page": 0,
+										"per_page": 0,
+										"previous": null,
+										"total_count": 0
+									},
+									"success": true
+								}
+							}
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "List of errors.",
+									"type": "array",
+									"items": {
+										"type": "object"
+									},
+									"default": []
+								},
+								"messages": {
+									"description": "List of messages.",
+									"type": "array",
+									"items": {
+										"type": "string"
+									},
+									"default": []
+								},
+								"result": {
+									"description": "List of items.",
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"asset_id": {
+												"description": "Asset identifier of the grant, if known.",
+												"type": "string",
+												"format": "uuid",
+												"nullable": true
+											},
+											"asset_type": {
+												"description": "Asset type of the grant, such as GoogleWorkspaceThirdPartyApp. Null when asset_id is null.",
+												"type": "string",
+												"nullable": true
+											},
+											"id": {
+												"description": "Vendor identifier of the grant. Null when the vendor has no grant object, as with Google Workspace.",
+												"type": "string",
+												"nullable": true
+											},
+											"permissions": {
+												"description": "Permissions the grant gives the app.",
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"description": "Original vendor scope or permission identifier.",
+															"type": "string"
+														},
+														"name": {
+															"description": "Short permission name.",
+															"type": "string"
+														},
+														"resource": {
+															"description": "API the permission applies to. Null when the vendor has no resource concept.",
+															"type": "object",
+															"nullable": true,
+															"properties": {
+																"id": {
+																	"description": "Vendor identifier of the API the permission applies to.",
+																	"type": "string"
+																},
+																"name": {
+																	"description": "Name of the API, such as Microsoft Graph.",
+																	"type": "string",
+																	"nullable": true
+																}
+															},
+															"readOnly": true
+														}
+													},
+													"required": [
+														"id",
+														"name",
+														"resource"
+													]
+												}
+											}
+										},
+										"required": [
+											"asset_id",
+											"asset_type",
+											"id",
+											"permissions"
+										]
+									}
+								},
+								"result_info": {
+									"description": "Pagination metadata.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of items in current page.",
+											"type": "integer"
+										},
+										"next": {
+											"description": "URL for next page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"page": {
+											"description": "Current page number.",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "Number of items per page.",
+											"type": "integer"
+										},
+										"previous": {
+											"description": "URL for previous page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"total_count": {
+											"description": "Total number of items.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Integration or OAuth app not found."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Integrations"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.integrations.oauth-apps.global-grants",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.integrations.oauth-apps.global-grants",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/users": {
+		"operationId": "list_oauth_app_users_v2",
+		"summary": "List OAuth app users",
+		"description": "Returns a paginated list of users who authorized the OAuth app.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account identifier.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			},
+			{
+				"name": "app_id",
+				"in": "path",
+				"description": "Vendor app ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "id",
+				"in": "path",
+				"description": "Integration ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"description": "Page number.",
+				"schema": {
+					"type": "integer"
+				}
+			},
+			{
+				"name": "page_size",
+				"in": "query",
+				"description": "Number of results per page (max 100).",
+				"schema": {
+					"type": "integer"
+				}
+			},
+			{
+				"name": "permission",
+				"in": "query",
+				"description": "Only return users holding this permission, on any resource unless resource is set.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "resource",
+				"in": "query",
+				"description": "Only return users holding a permission on this resource, given as a resource ID.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"description": "Case-insensitive prefix search on the user email.",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "List of users.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"SampleSuccessfulReturn": {
+								"summary": "Example OAuth app users response",
+								"value": {
+									"errors": [],
+									"messages": [],
+									"result": [
+										{
+											"consent_type": "user",
+											"granted_at": null,
+											"grants": [
+												{
+													"asset_id": "0194f3a2-8d4f-7a21-b3c5-6e9f0a1b2c3d",
+													"asset_type": "GoogleWorkspaceThirdPartyApp",
+													"id": null,
+													"permissions": [
+														{
+															"id": "https://www.googleapis.com/auth/drive.readonly",
+															"name": "drive.readonly",
+															"resource": null
+														},
+														{
+															"id": "openid",
+															"name": "openid",
+															"resource": null
+														}
+													]
+												}
+											],
+											"last_used_at": null,
+											"use_count": null,
+											"user": {
+												"asset_id": "0194f3a2-7c1e-7d40-9b2a-3f6e8c1d5a90",
+												"asset_type": "GoogleWorkspaceUser",
+												"email": "alex@acme.com",
+												"id": "101801618477698336072",
+												"name": "Alex Rivera"
+											}
+										}
+									],
+									"result_info": {
+										"count": 1,
+										"next": null,
+										"page": 1,
+										"per_page": 10,
+										"previous": null,
+										"total_count": 1
+									},
+									"success": true
+								}
+							}
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "List of errors.",
+									"type": "array",
+									"items": {
+										"type": "object"
+									},
+									"default": []
+								},
+								"messages": {
+									"description": "List of messages.",
+									"type": "array",
+									"items": {
+										"type": "string"
+									},
+									"default": []
+								},
+								"result": {
+									"description": "List of items.",
+									"type": "array",
+									"items": {
+										"description": "Expects ``asset_types`` in the context: the asset types of the integration's vendor.",
+										"type": "object",
+										"properties": {
+											"consent_type": {
+												"description": "How the user's grant was given. Currently always user.",
+												"type": "string"
+											},
+											"granted_at": {
+												"description": "When the user first granted access.",
+												"type": "string",
+												"format": "date-time",
+												"nullable": true
+											},
+											"grants": {
+												"description": "The user's grants of the app. A Microsoft user has one grant per resource.",
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"asset_id": {
+															"description": "Asset identifier of the grant, if known.",
+															"type": "string",
+															"format": "uuid",
+															"nullable": true
+														},
+														"asset_type": {
+															"description": "Asset type of the grant, such as GoogleWorkspaceThirdPartyApp. Null when asset_id is null.",
+															"type": "string",
+															"nullable": true
+														},
+														"id": {
+															"description": "Vendor identifier of the grant. Null when the vendor has no grant object, as with Google Workspace.",
+															"type": "string",
+															"nullable": true
+														},
+														"permissions": {
+															"description": "Permissions the grant gives the app.",
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"description": "Original vendor scope or permission identifier.",
+																		"type": "string"
+																	},
+																	"name": {
+																		"description": "Short permission name.",
+																		"type": "string"
+																	},
+																	"resource": {
+																		"description": "API the permission applies to. Null when the vendor has no resource concept.",
+																		"type": "object",
+																		"nullable": true,
+																		"properties": {
+																			"id": {
+																				"description": "Vendor identifier of the API the permission applies to.",
+																				"type": "string"
+																			},
+																			"name": {
+																				"description": "Name of the API, such as Microsoft Graph.",
+																				"type": "string",
+																				"nullable": true
+																			}
+																		},
+																		"readOnly": true
+																	}
+																},
+																"required": [
+																	"id",
+																	"name",
+																	"resource"
+																]
+															}
+														}
+													},
+													"required": [
+														"asset_id",
+														"asset_type",
+														"id",
+														"permissions"
+													]
+												},
+												"readOnly": true
+											},
+											"last_used_at": {
+												"description": "When the user's grant was last used.",
+												"type": "string",
+												"format": "date-time",
+												"nullable": true
+											},
+											"use_count": {
+												"description": "Number of times the user's grant was used.",
+												"type": "integer",
+												"nullable": true
+											},
+											"user": {
+												"description": "The user who authorized the app.",
+												"allOf": [
+													{
+														"type": "object",
+														"properties": {
+															"asset_id": {
+																"description": "Asset identifier of the user, if known.",
+																"type": "string",
+																"format": "uuid",
+																"nullable": true
+															},
+															"asset_type": {
+																"description": "Asset type of the user, such as GoogleWorkspaceUser. Null when asset_id is null.",
+																"type": "string",
+																"nullable": true,
+																"readOnly": true
+															},
+															"email": {
+																"description": "User email address.",
+																"type": "string",
+																"nullable": true
+															},
+															"id": {
+																"description": "Vendor identifier of the user.",
+																"type": "string"
+															},
+															"name": {
+																"description": "User display name.",
+																"type": "string",
+																"nullable": true
+															}
+														},
+														"required": [
+															"asset_id",
+															"asset_type",
+															"email",
+															"id",
+															"name"
+														]
+													}
+												]
+											}
+										},
+										"required": [
+											"consent_type",
+											"granted_at",
+											"grants",
+											"last_used_at",
+											"use_count",
+											"user"
+										]
+									}
+								},
+								"result_info": {
+									"description": "Pagination metadata.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of items in current page.",
+											"type": "integer"
+										},
+										"next": {
+											"description": "URL for next page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"page": {
+											"description": "Current page number.",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "Number of items per page.",
+											"type": "integer"
+										},
+										"previous": {
+											"description": "URL for previous page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"total_count": {
+											"description": "Total number of items.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Invalid request."
+			},
+			"404": {
+				"description": "Integration, OAuth app, permission or resource not found."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Integrations"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.integrations.oauth-apps.users",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.integrations.oauth-apps.users",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/one/oauth-apps": {
+		"operationId": "list_oauth_apps_v2",
+		"summary": "List OAuth apps",
+		"description": "Returns a paginated list of third-party OAuth apps authorized in the account's integrations.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Cloudflare account identifier.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353"
+				}
+			},
+			{
+				"name": "integration",
+				"in": "query",
+				"description": "Only return apps of this integration.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"description": "Page number.",
+				"schema": {
+					"type": "integer"
+				}
+			},
+			{
+				"name": "page_size",
+				"in": "query",
+				"description": "Number of results per page (max 100).",
+				"schema": {
+					"type": "integer"
+				}
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"description": "Case-insensitive prefix search on the app name or the integration name.",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "List of OAuth apps.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"SampleSuccessfulReturn": {
+								"summary": "Example OAuth app list response",
+								"value": {
+									"errors": [],
+									"messages": [],
+									"result": [
+										{
+											"applies_to_all_users": true,
+											"client_id": "c7a3f1d9-2b68-4e0a-8d15-4f9e6b2c7a10",
+											"created_at": "2025-03-11T09:14:22Z",
+											"enabled": true,
+											"id": "5b1c9d2e-3f40-4a8b-9c6d-7e2f1a0b3c45",
+											"integration": {
+												"application": "MICROSOFT_INTERNAL",
+												"can_remediate": true,
+												"id": "0192f3a1-7c2e-7b10-9a4d-5e8c1f2a3b44",
+												"name": "Contoso Microsoft 365"
+											},
+											"name": "Contoso Mail Sync",
+											"permission_count": 2,
+											"permission_types": [
+												{
+													"id": "Mail.Read",
+													"name": "Mail.Read"
+												},
+												{
+													"id": "User.Read",
+													"name": "User.Read"
+												}
+											],
+											"publisher": "Contoso Ltd",
+											"user_count": 12
+										}
+									],
+									"result_info": {
+										"count": 1,
+										"next": null,
+										"page": 1,
+										"per_page": 10,
+										"previous": null,
+										"total_count": 1
+									},
+									"success": true
+								}
+							}
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "List of errors.",
+									"type": "array",
+									"items": {
+										"type": "object"
+									},
+									"default": []
+								},
+								"messages": {
+									"description": "List of messages.",
+									"type": "array",
+									"items": {
+										"type": "string"
+									},
+									"default": []
+								},
+								"result": {
+									"description": "List of items.",
+									"type": "array",
+									"items": {
+										"description": "Expects ``integrations`` in the context: the app integrations by ID.",
+										"type": "object",
+										"properties": {
+											"applies_to_all_users": {
+												"description": "Whether any permission was granted to all users by an admin.",
+												"type": "boolean"
+											},
+											"client_id": {
+												"description": "OAuth client ID, when the vendor provides it.",
+												"type": "string",
+												"nullable": true
+											},
+											"created_at": {
+												"description": "When the app was created, when available.",
+												"type": "string",
+												"format": "date-time",
+												"nullable": true
+											},
+											"enabled": {
+												"description": "Whether the app is enabled, when available.",
+												"type": "boolean",
+												"nullable": true
+											},
+											"id": {
+												"description": "Vendor identifier of the app.",
+												"type": "string"
+											},
+											"integration": {
+												"description": "Integration the app is authorized in.",
+												"allOf": [
+													{
+														"type": "object",
+														"properties": {
+															"application": {
+																"description": "Application of the integration.",
+																"type": "string",
+																"readOnly": true
+															},
+															"can_remediate": {
+																"description": "Whether the integration has auto remediation enabled, so a user can remediate the app manually.",
+																"type": "boolean",
+																"readOnly": true
+															},
+															"id": {
+																"description": "Integration ID.",
+																"type": "string",
+																"format": "uuid"
+															},
+															"name": {
+																"description": "Name of the integration.",
+																"type": "string"
+															}
+														},
+														"required": [
+															"application",
+															"can_remediate",
+															"id",
+															"name"
+														]
+													}
+												],
+												"readOnly": true
+											},
+											"name": {
+												"description": "App display name.",
+												"type": "string"
+											},
+											"permission_count": {
+												"description": "Number of distinct permissions granted to the app.",
+												"type": "integer"
+											},
+											"permission_types": {
+												"description": "Distinct permissions granted to the app, sorted by name.",
+												"type": "array",
+												"items": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"description": "Original vendor scope or permission identifier.",
+															"type": "string"
+														},
+														"name": {
+															"description": "Short permission name.",
+															"type": "string"
+														}
+													},
+													"required": [
+														"id",
+														"name"
+													]
+												},
+												"readOnly": true
+											},
+											"publisher": {
+												"description": "Verified publisher name, when available.",
+												"type": "string",
+												"nullable": true
+											},
+											"user_count": {
+												"description": "Number of users who authorized the app themselves.",
+												"type": "integer"
+											}
+										},
+										"required": [
+											"applies_to_all_users",
+											"client_id",
+											"created_at",
+											"enabled",
+											"id",
+											"integration",
+											"name",
+											"permission_count",
+											"permission_types",
+											"publisher",
+											"user_count"
+										]
+									}
+								},
+								"result_info": {
+									"description": "Pagination metadata.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of items in current page.",
+											"type": "integer"
+										},
+										"next": {
+											"description": "URL for next page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"page": {
+											"description": "Current page number.",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "Number of items per page.",
+											"type": "integer"
+										},
+										"previous": {
+											"description": "URL for previous page.",
+											"type": "string",
+											"format": "uri",
+											"nullable": true
+										},
+										"total_count": {
+											"description": "Total number of items.",
+											"type": "integer"
+										}
+									}
+								},
+								"success": {
+									"description": "Whether the request succeeded.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Invalid request."
+			},
+			"404": {
+				"description": "Integration not found."
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Integrations"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.oauth-apps",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.oauth-apps",
+		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
 			"casb.read",
 			"casb.write",
@@ -1196,6 +2461,7 @@
 											},
 											"link": "https://example.cloudflare.com/authorize"
 										},
+										"can_remediate": true,
 										"config": {},
 										"created": "2025-01-01T00:00:00Z",
 										"credentials_expiry": "2026-01-01T00:00:00Z",
@@ -1321,6 +2587,11 @@
 														"link",
 														"components"
 													]
+												},
+												"can_remediate": {
+													"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+													"type": "boolean",
+													"readOnly": true
 												},
 												"config": {
 													"description": "Vendor-specific integration configuration.",
@@ -1491,6 +2762,7 @@
 												"application",
 												"auth_method",
 												"authorization_link",
+												"can_remediate",
 												"config",
 												"created",
 												"credentials_expiry",
@@ -1790,6 +3062,7 @@
 											},
 											"link": "https://example.cloudflare.com/authorize"
 										},
+										"can_remediate": true,
 										"config": {},
 										"created": "2025-01-01T00:00:00Z",
 										"credentials_expiry": "2026-01-01T00:00:00Z",
@@ -1915,6 +3188,11 @@
 														"link",
 														"components"
 													]
+												},
+												"can_remediate": {
+													"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+													"type": "boolean",
+													"readOnly": true
 												},
 												"config": {
 													"description": "Vendor-specific integration configuration.",
@@ -2085,6 +3363,7 @@
 												"application",
 												"auth_method",
 												"authorization_link",
+												"can_remediate",
 												"config",
 												"created",
 												"credentials_expiry",
@@ -2199,6 +3478,7 @@
 											},
 											"link": "https://example.cloudflare.com/authorize"
 										},
+										"can_remediate": true,
 										"config": {},
 										"created": "2025-01-01T00:00:00Z",
 										"credentials_expiry": "2026-01-01T00:00:00Z",
@@ -2325,6 +3605,11 @@
 														"components"
 													]
 												},
+												"can_remediate": {
+													"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+													"type": "boolean",
+													"readOnly": true
+												},
 												"config": {
 													"description": "Vendor-specific integration configuration.",
 													"allOf": [
@@ -2494,6 +3779,7 @@
 												"application",
 												"auth_method",
 												"authorization_link",
+												"can_remediate",
 												"config",
 												"created",
 												"credentials_expiry",
@@ -2608,6 +3894,7 @@
 											},
 											"link": "https://example.cloudflare.com/authorize"
 										},
+										"can_remediate": true,
 										"config": {},
 										"created": "2025-01-01T00:00:00Z",
 										"credentials_expiry": "2026-01-01T00:00:00Z",
@@ -2734,6 +4021,11 @@
 														"components"
 													]
 												},
+												"can_remediate": {
+													"description": "Whether the integration has auto remediation enabled, so a user can remediate findings.",
+													"type": "boolean",
+													"readOnly": true
+												},
 												"config": {
 													"description": "Vendor-specific integration configuration.",
 													"allOf": [
@@ -2903,6 +4195,7 @@
 												"application",
 												"auth_method",
 												"authorization_link",
+												"can_remediate",
 												"config",
 												"created",
 												"credentials_expiry",

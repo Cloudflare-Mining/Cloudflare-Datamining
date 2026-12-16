@@ -516,316 +516,109 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
 														"type": "object",
 														"properties": {
-															"asn": {
-																"description": "Autonomous System Number (ASN) the prefix will be advertised under.",
-																"type": "integer",
-																"example": 13335,
-																"nullable": true,
-																"x-auditable": true
-															},
-															"asn_prepend_count": {
-																"description": "Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute",
-																"type": "integer",
-																"example": 2,
-																"default": 0,
-																"maximum": 3,
-																"minimum": 0,
-																"x-auditable": true
-															},
-															"auto_advertise_withdraw": {
-																"description": "Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route.",
-																"type": "boolean",
-																"example": true,
-																"default": false,
-																"x-auditable": true
-															},
-															"bgp_signal_opts": {
-																"type": "object",
-																"properties": {
-																	"enabled": {
-																		"description": "Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal",
-																		"type": "boolean",
-																		"example": false,
-																		"x-auditable": true
-																	},
-																	"modified_at": {
-																		"description": "Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled.",
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"nullable": true,
-																		"x-auditable": true
-																	}
-																}
-															},
-															"cidr": {
-																"description": "IP Prefix in Classless Inter-Domain Routing format.",
-																"type": "string",
-																"example": "192.0.2.0/24",
-																"x-auditable": true
-															},
-															"created_at": {
-																"type": "string",
-																"format": "date-time",
-																"example": "2014-01-01T05:20:00.12345Z",
-																"x-auditable": true
-															},
-															"id": {
-																"description": "Identifier of BGP Prefix.",
-																"type": "string",
-																"example": "7009ba364c7a5760798ceb430e603b74",
-																"maxLength": 32,
-																"x-auditable": true
-															},
-															"modified_at": {
-																"type": "string",
-																"format": "date-time",
-																"example": "2014-01-01T05:20:00.12345Z",
-																"x-auditable": true
-															},
-															"on_demand": {
-																"type": "object",
-																"properties": {
-																	"advertised": {
-																		"description": "Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.",
-																		"type": "boolean",
-																		"example": true,
-																		"nullable": true,
-																		"x-auditable": true
-																	},
-																	"advertised_modified_at": {
-																		"description": "Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.",
-																		"type": "string",
-																		"format": "date-time",
-																		"example": "2014-01-01T05:20:00.12345Z",
-																		"nullable": true,
-																		"x-auditable": true
-																	},
-																	"on_demand_enabled": {
-																		"description": "Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.",
-																		"type": "boolean",
-																		"example": true,
-																		"x-auditable": true
-																	},
-																	"on_demand_locked": {
-																		"description": "Whether the advertisement status of the prefix is locked, meaning it cannot be changed.",
-																		"type": "boolean",
-																		"example": false,
-																		"x-auditable": true
-																	}
-																}
+															"pointer": {
+																"type": "string"
 															}
 														}
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1122,313 +915,109 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"asn": {
-															"description": "Autonomous System Number (ASN) the prefix will be advertised under.",
-															"type": "integer",
-															"example": 13335,
-															"nullable": true,
-															"x-auditable": true
-														},
-														"asn_prepend_count": {
-															"description": "Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute",
-															"type": "integer",
-															"example": 2,
-															"default": 0,
-															"maximum": 3,
-															"minimum": 0,
-															"x-auditable": true
-														},
-														"auto_advertise_withdraw": {
-															"description": "Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route.",
-															"type": "boolean",
-															"example": true,
-															"default": false,
-															"x-auditable": true
-														},
-														"bgp_signal_opts": {
-															"type": "object",
-															"properties": {
-																"enabled": {
-																	"description": "Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																},
-																"modified_at": {
-																	"description": "Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																}
-															}
-														},
-														"cidr": {
-															"description": "IP Prefix in Classless Inter-Domain Routing format.",
-															"type": "string",
-															"example": "192.0.2.0/24",
-															"x-auditable": true
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "Identifier of BGP Prefix.",
-															"type": "string",
-															"example": "7009ba364c7a5760798ceb430e603b74",
-															"maxLength": 32,
-															"x-auditable": true
-														},
-														"modified_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"on_demand": {
-															"type": "object",
-															"properties": {
-																"advertised": {
-																	"description": "Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"advertised_modified_at": {
-																	"description": "Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"on_demand_enabled": {
-																	"description": "Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"on_demand_locked": {
-																	"description": "Whether the advertisement status of the prefix is locked, meaning it cannot be changed.",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																}
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
 															}
 														}
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -1761,313 +1350,109 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"asn": {
-															"description": "Autonomous System Number (ASN) the prefix will be advertised under.",
-															"type": "integer",
-															"example": 13335,
-															"nullable": true,
-															"x-auditable": true
-														},
-														"asn_prepend_count": {
-															"description": "Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute",
-															"type": "integer",
-															"example": 2,
-															"default": 0,
-															"maximum": 3,
-															"minimum": 0,
-															"x-auditable": true
-														},
-														"auto_advertise_withdraw": {
-															"description": "Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route.",
-															"type": "boolean",
-															"example": true,
-															"default": false,
-															"x-auditable": true
-														},
-														"bgp_signal_opts": {
-															"type": "object",
-															"properties": {
-																"enabled": {
-																	"description": "Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																},
-																"modified_at": {
-																	"description": "Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																}
-															}
-														},
-														"cidr": {
-															"description": "IP Prefix in Classless Inter-Domain Routing format.",
-															"type": "string",
-															"example": "192.0.2.0/24",
-															"x-auditable": true
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "Identifier of BGP Prefix.",
-															"type": "string",
-															"example": "7009ba364c7a5760798ceb430e603b74",
-															"maxLength": 32,
-															"x-auditable": true
-														},
-														"modified_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"on_demand": {
-															"type": "object",
-															"properties": {
-																"advertised": {
-																	"description": "Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"advertised_modified_at": {
-																	"description": "Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"on_demand_enabled": {
-																	"description": "Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"on_demand_locked": {
-																	"description": "Whether the advertisement status of the prefix is locked, meaning it cannot be changed.",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																}
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
 															}
 														}
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}
@@ -2367,313 +1752,109 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"allOf": [
-								{
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
 									"allOf": [
 										{
-											"type": "object",
-											"allOf": [
-												{
-													"type": "object",
-													"properties": {
-														"errors": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"messages": {
-															"type": "array",
-															"items": {
-																"properties": {
-																	"code": {
-																		"type": "integer",
-																		"minimum": 1000
-																	},
-																	"documentation_url": {
-																		"type": "string"
-																	},
-																	"message": {
-																		"type": "string"
-																	},
-																	"source": {
-																		"type": "object",
-																		"properties": {
-																			"pointer": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"required": [
-																	"code",
-																	"message"
-																],
-																"type": "object",
-																"uniqueItems": true
-															},
-															"example": []
-														},
-														"success": {
-															"description": "Whether the API call was successful.",
-															"type": "boolean",
-															"example": true,
-															"enum": [
-																true
-															]
-														}
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
 													},
-													"required": [
-														"success",
-														"errors",
-														"messages"
-													]
-												}
-											]
-										},
-										{
-											"properties": {
-												"result": {
-													"type": "object",
-													"properties": {
-														"asn": {
-															"description": "Autonomous System Number (ASN) the prefix will be advertised under.",
-															"type": "integer",
-															"example": 13335,
-															"nullable": true,
-															"x-auditable": true
-														},
-														"asn_prepend_count": {
-															"description": "Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute",
-															"type": "integer",
-															"example": 2,
-															"default": 0,
-															"maximum": 3,
-															"minimum": 0,
-															"x-auditable": true
-														},
-														"auto_advertise_withdraw": {
-															"description": "Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route.",
-															"type": "boolean",
-															"example": true,
-															"default": false,
-															"x-auditable": true
-														},
-														"bgp_signal_opts": {
-															"type": "object",
-															"properties": {
-																"enabled": {
-																	"description": "Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																},
-																"modified_at": {
-																	"description": "Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																}
-															}
-														},
-														"cidr": {
-															"description": "IP Prefix in Classless Inter-Domain Routing format.",
-															"type": "string",
-															"example": "192.0.2.0/24",
-															"x-auditable": true
-														},
-														"created_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"id": {
-															"description": "Identifier of BGP Prefix.",
-															"type": "string",
-															"example": "7009ba364c7a5760798ceb430e603b74",
-															"maxLength": 32,
-															"x-auditable": true
-														},
-														"modified_at": {
-															"type": "string",
-															"format": "date-time",
-															"example": "2014-01-01T05:20:00.12345Z",
-															"x-auditable": true
-														},
-														"on_demand": {
-															"type": "object",
-															"properties": {
-																"advertised": {
-																	"description": "Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"advertised_modified_at": {
-																	"description": "Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.",
-																	"type": "string",
-																	"format": "date-time",
-																	"example": "2014-01-01T05:20:00.12345Z",
-																	"nullable": true,
-																	"x-auditable": true
-																},
-																"on_demand_enabled": {
-																	"description": "Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.",
-																	"type": "boolean",
-																	"example": true,
-																	"x-auditable": true
-																},
-																"on_demand_locked": {
-																	"description": "Whether the advertisement status of the prefix is locked, meaning it cannot be changed.",
-																	"type": "boolean",
-																	"example": false,
-																	"x-auditable": true
-																}
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
 															}
 														}
 													}
-												}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"type": "object"
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
 										}
 									]
 								},
-								{
+								"result": {
 									"type": "object",
-									"properties": {
-										"errors": {
-											"example": [
-												{
-													"code": 7003,
-													"message": "No route for the URI"
-												}
-											],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											],
-											"minLength": 1
-										},
-										"messages": {
-											"example": [],
-											"allOf": [
-												{
-													"type": "array",
-													"items": {
-														"properties": {
-															"code": {
-																"type": "integer",
-																"minimum": 1000
-															},
-															"documentation_url": {
-																"type": "string"
-															},
-															"message": {
-																"type": "string"
-															},
-															"source": {
-																"type": "object",
-																"properties": {
-																	"pointer": {
-																		"type": "string"
-																	}
-																}
-															}
-														},
-														"required": [
-															"code",
-															"message"
-														],
-														"type": "object",
-														"uniqueItems": true
-													},
-													"example": []
-												}
-											]
-										},
-										"result": {
-											"type": "object",
-											"enum": [
-												null
-											],
-											"nullable": true
-										},
-										"success": {
-											"description": "Whether the API call was successful.",
-											"type": "boolean",
-											"example": false,
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
 									]
 								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
 							]
 						}
 					}

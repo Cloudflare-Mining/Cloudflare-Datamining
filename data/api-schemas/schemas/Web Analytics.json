@@ -911,18 +911,20 @@
 				"name": "per_page",
 				"in": "query",
 				"schema": {
-					"description": "Number of items to return per page of results.",
+					"description": "Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10.",
 					"type": "number",
-					"example": 10
+					"example": 10,
+					"default": 10
 				}
 			},
 			{
 				"name": "page",
 				"in": "query",
 				"schema": {
-					"description": "Current page within the paginated list of results.",
+					"description": "Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1.",
 					"type": "number",
-					"example": 1
+					"example": 1,
+					"default": 1
 				}
 			},
 			{

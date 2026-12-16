@@ -317,6 +317,43 @@
 														"readOnly": true,
 														"x-auditable": true
 													},
+													"headers": {
+														"description": "Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.",
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"name": {
+																	"description": "HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.\n\nThese names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.",
+																	"type": "string",
+																	"example": "X-MCP-Subscription-Id",
+																	"maxLength": 128,
+																	"minLength": 1,
+																	"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																	"x-auditable": true
+																},
+																"secret": {
+																	"description": "Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.",
+																	"type": "boolean",
+																	"example": false,
+																	"default": false,
+																	"x-auditable": true
+																},
+																"value": {
+																	"description": "Header value. Omitted for secret headers.",
+																	"type": "string",
+																	"example": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10",
+																	"x-auditable": false,
+																	"x-forge-sensitive": true,
+																	"x-sensitive": true
+																}
+															},
+															"required": [
+																"name",
+																"secret"
+															]
+														}
+													},
 													"id": {
 														"description": "The unique identifier of a webhook",
 														"type": "string",
@@ -630,6 +667,43 @@
 													"readOnly": true,
 													"x-auditable": true
 												},
+												"headers": {
+													"description": "Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"name": {
+																"description": "HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.\n\nThese names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.",
+																"type": "string",
+																"example": "X-MCP-Subscription-Id",
+																"maxLength": 128,
+																"minLength": 1,
+																"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																"x-auditable": true
+															},
+															"secret": {
+																"description": "Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.",
+																"type": "boolean",
+																"example": false,
+																"default": false,
+																"x-auditable": true
+															},
+															"value": {
+																"description": "Header value. Omitted for secret headers.",
+																"type": "string",
+																"example": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10",
+																"x-auditable": false,
+																"x-forge-sensitive": true,
+																"x-sensitive": true
+															}
+														},
+														"required": [
+															"name",
+															"secret"
+														]
+													}
+												},
 												"id": {
 													"description": "The unique identifier of a webhook",
 													"type": "string",
@@ -854,6 +928,51 @@
 					"schema": {
 						"type": "object",
 						"properties": {
+							"headers": {
+								"allOf": [
+									{
+										"description": "Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.",
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"name": {
+													"description": "HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.\n\nThese names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.",
+													"type": "string",
+													"example": "X-MCP-Subscription-Id",
+													"maxLength": 128,
+													"minLength": 1,
+													"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+													"x-auditable": true
+												},
+												"secret": {
+													"description": "Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.",
+													"type": "boolean",
+													"example": false,
+													"default": false,
+													"x-auditable": true
+												},
+												"value": {
+													"description": "Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace.",
+													"type": "string",
+													"example": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10",
+													"maxLength": 4096,
+													"minLength": 1,
+													"x-auditable": false,
+													"x-forge-sensitive": true,
+													"x-sensitive": true
+												}
+											},
+											"required": [
+												"name",
+												"value"
+											]
+										},
+										"maxItems": 10
+									}
+								],
+								"x-stainless-terraform-configurability": "optional"
+							},
 							"name": {
 								"description": "The name of the webhook destination. This will be included in the request body when you receive a webhook notification.",
 								"type": "string",
@@ -1099,7 +1218,7 @@
 	"PUT /accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}": {
 		"operationId": "notification-webhooks-update-a-webhook",
 		"summary": "Update a webhook",
-		"description": "Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.",
+		"description": "Update a webhook destination. Only `name` and `headers` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.",
 		"parameters": [
 			{
 				"name": "webhook_id",
@@ -1134,6 +1253,56 @@
 					"schema": {
 						"type": "object",
 						"properties": {
+							"headers": {
+								"description": "Custom HTTP headers for a `generic` webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without `value` keeps its stored value.",
+								"allOf": [
+									{
+										"description": "Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.",
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"name": {
+													"description": "HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.\n\nThese names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.",
+													"type": "string",
+													"example": "X-MCP-Subscription-Id",
+													"maxLength": 128,
+													"minLength": 1,
+													"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+													"x-auditable": true
+												},
+												"secret": {
+													"description": "Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.",
+													"type": "boolean",
+													"example": false,
+													"default": false,
+													"x-auditable": true
+												},
+												"value": {
+													"description": "Header value. Required unless the header is secret, where omitting it keeps the stored value for the header with the same name.",
+													"allOf": [
+														{
+															"description": "Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace.",
+															"type": "string",
+															"example": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10",
+															"maxLength": 4096,
+															"minLength": 1,
+															"x-auditable": false,
+															"x-forge-sensitive": true,
+															"x-sensitive": true
+														}
+													]
+												}
+											},
+											"required": [
+												"name"
+											]
+										},
+										"maxItems": 10
+									}
+								],
+								"x-stainless-terraform-configurability": "optional"
+							},
 							"name": {
 								"description": "The name of the webhook destination. This will be included in the request body when you receive a webhook notification.",
 								"type": "string",

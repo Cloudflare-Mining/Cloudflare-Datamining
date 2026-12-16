@@ -1,0 +1,1959 @@
+{
+	"GET /accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}/action_types": {
+		"operationId": "ListAssetSchemaActionTypes",
+		"summary": "List action types for an asset class",
+		"description": "Lists the actions that can be run on assets of the given asset class, ordered by display name.\nActions behind a feature gate the account does not hold are not returned.\nResults are paginated with a cursor; pass `result_info.cursor` from a response as `cursor` to get the next page.",
+		"parameters": [
+			{
+				"description": "Cloudflare account ID for the user making the request.",
+				"example": "46148281d8a93d002ef242d8b0d5f9f6",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "asset_class",
+				"in": "path",
+				"description": "Asset class identifier (PascalCase), e.g. GoogleWorkspaceThirdPartyApp.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"GoogleWorkspaceThirdPartyApp",
+						"MicrosoftOAuth2PermissionGrant"
+					]
+				},
+				"example": "GoogleWorkspaceThirdPartyApp"
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "A cursor for pagination. Obtained from the `result_info.cursor` field of a previous response.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"description": "Number of results to return per page.",
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"type": "integer",
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "OK: Successful HTTP request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"description": "Common response structure for all API endpoints.",
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error or message code.",
+														"type": "integer",
+														"example": 1000,
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"description": "Link to relevant documentation.",
+														"type": "string",
+														"format": "uri",
+														"example": "https://developers.cloudflare.com/api/operations/list-findings"
+													},
+													"message": {
+														"description": "Human-readable message.",
+														"type": "string",
+														"example": "Request processed successfully"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"description": "JSON pointer to the source of the error.",
+																"type": "string",
+																"example": "/data/attributes/name"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"example": [],
+											"uniqueItems": true
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error or message code.",
+														"type": "integer",
+														"example": 1000,
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"description": "Link to relevant documentation.",
+														"type": "string",
+														"format": "uri",
+														"example": "https://developers.cloudflare.com/api/operations/list-findings"
+													},
+													"message": {
+														"description": "Human-readable message.",
+														"type": "string",
+														"example": "Request processed successfully"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"description": "JSON pointer to the source of the error.",
+																"type": "string",
+																"example": "/data/attributes/name"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"example": [],
+											"uniqueItems": true
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Action types available for the asset class.",
+											"type": "array",
+											"items": {
+												"description": "An action that can be run on assets of one asset class.",
+												"type": "object",
+												"properties": {
+													"action_type": {
+														"description": "The machine name of the action type.",
+														"type": "string",
+														"example": "Google Workspace: Revoke Third-Party App Access"
+													},
+													"asset_class": {
+														"description": "The asset class (PascalCase) the action runs on.",
+														"type": "string",
+														"example": "GoogleWorkspaceThirdPartyApp"
+													},
+													"description": {
+														"description": "What the action does.",
+														"type": "string",
+														"example": "Disconnects a single third-party OAuth application from a single user."
+													},
+													"display_name": {
+														"description": "The name shown to users.",
+														"type": "string",
+														"example": "Revoke Third-Party App Access"
+													},
+													"id": {
+														"description": "The action type identifier.",
+														"type": "string",
+														"format": "uuid",
+														"example": "7d736ac5-ed3b-46d5-9375-7025175ba1d9"
+													}
+												},
+												"required": [
+													"id",
+													"asset_class",
+													"action_type",
+													"display_name",
+													"description"
+												]
+											}
+										},
+										"result_info": {
+											"description": "Pagination and result information.",
+											"type": "object",
+											"properties": {
+												"cursor": {
+													"description": "Cursor for the next page. Null when there are no more results.",
+													"type": "string",
+													"example": "next_cursor_value",
+													"nullable": true
+												}
+											}
+										}
+									},
+									"required": [
+										"result",
+										"result_info"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request: Unsupported asset class or invalid cursor or per_page",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized: Authentication required",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden: Insufficient permissions or feature gate disabled",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"429": {
+				"description": "Too Many Requests: the request was rate limited. Retry after the number of\nseconds in the `Retry-After` header (always present; 1 when no more specific\ndelay is known).\nErrors contain code 11024 (`posture.api.rate_limited`).",
+				"headers": {
+					"Retry-After": {
+						"description": "Number of seconds to wait before retrying the request.",
+						"schema": {
+							"type": "integer",
+							"minimum": 1
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Common response structure for all API endpoints.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"actions"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"CASB Read",
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.asset-schemas.action-types",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.asset-schemas.action-types",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"casb.read",
+			"casb.write",
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"POST /accounts/{account_id}/data-security/posture/actions/jobs": {
+		"operationId": "CreateAssetRemediationJobs",
+		"summary": "Create asset remediation jobs",
+		"description": "Create one or more asset-based remediation jobs per asset.",
+		"parameters": [
+			{
+				"description": "Cloudflare account ID for the user making the request.",
+				"example": "46148281d8a93d002ef242d8b0d5f9f6",
+				"in": "path",
+				"name": "account_id",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"description": "Request body for creating asset remediation jobs.",
+						"type": "object",
+						"properties": {
+							"action_id": {
+								"description": "The action to run against the provided asset(s).",
+								"type": "string",
+								"format": "uuid",
+								"example": "7d736ac5-ed3b-46d5-9375-7025175ba1d9"
+							},
+							"asset_ids": {
+								"description": "The assets to act on. At most 500 per request. Duplicates are ignored.",
+								"type": "array",
+								"items": {
+									"format": "uuid",
+									"type": "string"
+								},
+								"example": [
+									"0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f"
+								],
+								"maxItems": 500
+							},
+							"integration_id": {
+								"description": "The integration that owns every asset in `asset_ids`.",
+								"type": "string",
+								"format": "uuid",
+								"example": "46f9b4f6-d274-4cf9-8c90-a5691ab9d163"
+							},
+							"parameters": {
+								"description": "Parameters passed to the remediation action. Defaults to an empty object.",
+								"additionalProperties": true,
+								"example": {},
+								"type": "object"
+							}
+						},
+						"required": [
+							"action_id",
+							"integration_id",
+							"asset_ids"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "OK: Successful HTTP request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"allOf": [
+								{
+									"description": "Common response structure for all API endpoints.",
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error or message code.",
+														"type": "integer",
+														"example": 1000,
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"description": "Link to relevant documentation.",
+														"type": "string",
+														"format": "uri",
+														"example": "https://developers.cloudflare.com/api/operations/list-findings"
+													},
+													"message": {
+														"description": "Human-readable message.",
+														"type": "string",
+														"example": "Request processed successfully"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"description": "JSON pointer to the source of the error.",
+																"type": "string",
+																"example": "/data/attributes/name"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"example": [],
+											"uniqueItems": true
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"description": "Error or message code.",
+														"type": "integer",
+														"example": 1000,
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"description": "Link to relevant documentation.",
+														"type": "string",
+														"format": "uri",
+														"example": "https://developers.cloudflare.com/api/operations/list-findings"
+													},
+													"message": {
+														"description": "Human-readable message.",
+														"type": "string",
+														"example": "Request processed successfully"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"description": "JSON pointer to the source of the error.",
+																"type": "string",
+																"example": "/data/attributes/name"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object"
+											},
+											"example": [],
+											"uniqueItems": true
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Created, existing, and failed asset remediation jobs for the request.",
+											"type": "object",
+											"properties": {
+												"created": {
+													"description": "Jobs created by this request and handed to the remediation queue.",
+													"type": "array",
+													"items": {
+														"description": "A remediation job that acts directly on an asset.",
+														"type": "object",
+														"properties": {
+															"action_completed_at": {
+																"description": "When the vendor-side action succeeded. Absent until the action completes.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"asset": {
+																"description": "Asset information for a remediation job.",
+																"type": "object",
+																"properties": {
+																	"category": {
+																		"description": "Category information for a remediation job asset.",
+																		"type": "object",
+																		"properties": {
+																			"service": {
+																				"description": "Specific service within the vendor.",
+																				"type": "string",
+																				"example": "OneDrive"
+																			},
+																			"type": {
+																				"description": "Asset type.",
+																				"type": "string",
+																				"example": "SaaS"
+																			},
+																			"vendor": {
+																				"description": "Display names for vendor types.",
+																				"type": "string",
+																				"example": "Google Workspace",
+																				"enum": [
+																					"AWS",
+																					"Anthropic",
+																					"Bitbucket",
+																					"Box",
+																					"Confluence",
+																					"Dropbox",
+																					"GitHub",
+																					"Google Cloud Platform",
+																					"Google Workspace",
+																					"Jira",
+																					"Microsoft",
+																					"Microsoft Internal",
+																					"OpenAI",
+																					"Slack",
+																					"Salesforce",
+																					"ServiceNow",
+																					"Zoom"
+																				]
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"vendor",
+																			"service"
+																		]
+																	},
+																	"external_id": {
+																		"description": "External identifier from the source system.",
+																		"type": "string",
+																		"example": "c416bc38-75db-425f-ae25-c37b5df5c37f"
+																	},
+																	"fields": {
+																		"description": "Additional fields associated with the asset.",
+																		"type": "array",
+																		"items": {
+																			"description": "Additional field information for a remediation job asset.",
+																			"type": "object",
+																			"properties": {
+																				"link": {
+																					"description": "Optional link associated with the field.",
+																					"type": "string",
+																					"format": "uri",
+																					"example": "https://dashboard.microsoft.com/files/details",
+																					"nullable": true
+																				},
+																				"name": {
+																					"description": "Field name.",
+																					"type": "string",
+																					"example": "File Name"
+																				},
+																				"value": {
+																					"description": "Field value (can be string, number, or boolean).",
+																					"type": "string",
+																					"example": "sensitive-document.xlsx",
+																					"oneOf": [
+																						{
+																							"type": "string"
+																						},
+																						{
+																							"type": "number"
+																						},
+																						{
+																							"type": "boolean"
+																						}
+																					]
+																				}
+																			},
+																			"required": [
+																				"name",
+																				"value"
+																			]
+																		}
+																	},
+																	"id": {
+																		"description": "Unique identifier for the asset.",
+																		"type": "string",
+																		"format": "uuid",
+																		"example": "a1b2c3d4-5678-9abc-def0-123456789abc"
+																	},
+																	"link": {
+																		"description": "Direct link to the asset.",
+																		"type": "string",
+																		"format": "uri",
+																		"example": "https://dashboard.microsoft.com/files/details",
+																		"nullable": true
+																	},
+																	"name": {
+																		"description": "Human-readable name of the asset.",
+																		"type": "string",
+																		"example": "Microsoft File Publicly Accessible"
+																	}
+																},
+																"required": [
+																	"id",
+																	"external_id",
+																	"name",
+																	"fields",
+																	"category"
+																]
+															},
+															"asset_class": {
+																"description": "The asset class (PascalCase) of the asset.",
+																"type": "string",
+																"example": "GoogleWorkspaceThirdPartyApp"
+															},
+															"asset_id": {
+																"description": "The identifier of the asset the job acts on.",
+																"type": "string",
+																"format": "uuid",
+																"example": "0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f"
+															},
+															"created_at": {
+																"description": "When the job was created.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"failure_reason": {
+																"description": "Why the job failed. Only present on failed jobs.",
+																"type": "string",
+																"example": "Permission Denied"
+															},
+															"id": {
+																"description": "The job identifier. Also the workflow instance identifier suffix.",
+																"type": "string",
+																"format": "uuid",
+																"example": "0192f1c4-9b3f-7e4c-8a7b-3c8d5f2e9b6a"
+															},
+															"integration_id": {
+																"description": "The integration that owns the asset.",
+																"type": "string",
+																"format": "uuid",
+																"example": "46f9b4f6-d274-4cf9-8c90-a5691ab9d163"
+															},
+															"integration_name": {
+																"description": "The name of the integration that owns the asset.",
+																"type": "string",
+																"example": "Acme Google Workspace"
+															},
+															"last_updated_at": {
+																"description": "When the job last changed.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"parameters": {
+																"description": "Parameters supplied when the job was created.",
+																"additionalProperties": true,
+																"example": {},
+																"type": "object"
+															},
+															"remediation_type": {
+																"description": "The machine name of the asset remediation type.",
+																"type": "string",
+																"example": "Google Workspace: Revoke Third-Party App Access"
+															},
+															"remediation_type_id": {
+																"description": "The asset remediation type the job runs.",
+																"type": "string",
+																"format": "uuid",
+																"example": "7d736ac5-ed3b-46d5-9375-7025175ba1d9"
+															},
+															"status": {
+																"description": "Status of a remediation job.",
+																"type": "string",
+																"example": "pending",
+																"enum": [
+																	"pending",
+																	"processing",
+																	"completed",
+																	"failed",
+																	"validating"
+																]
+															},
+															"triggered_by_actor": {
+																"description": "The kind of principal that created the job.",
+																"type": "string",
+																"example": "user",
+																"enum": [
+																	"user",
+																	"account_token"
+																]
+															},
+															"triggered_by_id": {
+																"description": "The user tag or account tag of the principal that created the job.",
+																"type": "string",
+																"example": "411ce92c0211a4bbefad792618f76bc8"
+															}
+														},
+														"required": [
+															"id",
+															"asset_id",
+															"asset_class",
+															"integration_id",
+															"integration_name",
+															"remediation_type_id",
+															"remediation_type",
+															"parameters",
+															"status",
+															"asset",
+															"triggered_by_actor",
+															"triggered_by_id",
+															"created_at",
+															"last_updated_at"
+														]
+													}
+												},
+												"existing": {
+													"description": "Jobs already active for an asset in the request. At most one job per asset is active at a time, so no new job was created for these assets.",
+													"type": "array",
+													"items": {
+														"description": "A remediation job that acts directly on an asset.",
+														"type": "object",
+														"properties": {
+															"action_completed_at": {
+																"description": "When the vendor-side action succeeded. Absent until the action completes.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"asset": {
+																"description": "Asset information for a remediation job.",
+																"type": "object",
+																"properties": {
+																	"category": {
+																		"description": "Category information for a remediation job asset.",
+																		"type": "object",
+																		"properties": {
+																			"service": {
+																				"description": "Specific service within the vendor.",
+																				"type": "string",
+																				"example": "OneDrive"
+																			},
+																			"type": {
+																				"description": "Asset type.",
+																				"type": "string",
+																				"example": "SaaS"
+																			},
+																			"vendor": {
+																				"description": "Display names for vendor types.",
+																				"type": "string",
+																				"example": "Google Workspace",
+																				"enum": [
+																					"AWS",
+																					"Anthropic",
+																					"Bitbucket",
+																					"Box",
+																					"Confluence",
+																					"Dropbox",
+																					"GitHub",
+																					"Google Cloud Platform",
+																					"Google Workspace",
+																					"Jira",
+																					"Microsoft",
+																					"Microsoft Internal",
+																					"OpenAI",
+																					"Slack",
+																					"Salesforce",
+																					"ServiceNow",
+																					"Zoom"
+																				]
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"vendor",
+																			"service"
+																		]
+																	},
+																	"external_id": {
+																		"description": "External identifier from the source system.",
+																		"type": "string",
+																		"example": "c416bc38-75db-425f-ae25-c37b5df5c37f"
+																	},
+																	"fields": {
+																		"description": "Additional fields associated with the asset.",
+																		"type": "array",
+																		"items": {
+																			"description": "Additional field information for a remediation job asset.",
+																			"type": "object",
+																			"properties": {
+																				"link": {
+																					"description": "Optional link associated with the field.",
+																					"type": "string",
+																					"format": "uri",
+																					"example": "https://dashboard.microsoft.com/files/details",
+																					"nullable": true
+																				},
+																				"name": {
+																					"description": "Field name.",
+																					"type": "string",
+																					"example": "File Name"
+																				},
+																				"value": {
+																					"description": "Field value (can be string, number, or boolean).",
+																					"type": "string",
+																					"example": "sensitive-document.xlsx",
+																					"oneOf": [
+																						{
+																							"type": "string"
+																						},
+																						{
+																							"type": "number"
+																						},
+																						{
+																							"type": "boolean"
+																						}
+																					]
+																				}
+																			},
+																			"required": [
+																				"name",
+																				"value"
+																			]
+																		}
+																	},
+																	"id": {
+																		"description": "Unique identifier for the asset.",
+																		"type": "string",
+																		"format": "uuid",
+																		"example": "a1b2c3d4-5678-9abc-def0-123456789abc"
+																	},
+																	"link": {
+																		"description": "Direct link to the asset.",
+																		"type": "string",
+																		"format": "uri",
+																		"example": "https://dashboard.microsoft.com/files/details",
+																		"nullable": true
+																	},
+																	"name": {
+																		"description": "Human-readable name of the asset.",
+																		"type": "string",
+																		"example": "Microsoft File Publicly Accessible"
+																	}
+																},
+																"required": [
+																	"id",
+																	"external_id",
+																	"name",
+																	"fields",
+																	"category"
+																]
+															},
+															"asset_class": {
+																"description": "The asset class (PascalCase) of the asset.",
+																"type": "string",
+																"example": "GoogleWorkspaceThirdPartyApp"
+															},
+															"asset_id": {
+																"description": "The identifier of the asset the job acts on.",
+																"type": "string",
+																"format": "uuid",
+																"example": "0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f"
+															},
+															"created_at": {
+																"description": "When the job was created.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"failure_reason": {
+																"description": "Why the job failed. Only present on failed jobs.",
+																"type": "string",
+																"example": "Permission Denied"
+															},
+															"id": {
+																"description": "The job identifier. Also the workflow instance identifier suffix.",
+																"type": "string",
+																"format": "uuid",
+																"example": "0192f1c4-9b3f-7e4c-8a7b-3c8d5f2e9b6a"
+															},
+															"integration_id": {
+																"description": "The integration that owns the asset.",
+																"type": "string",
+																"format": "uuid",
+																"example": "46f9b4f6-d274-4cf9-8c90-a5691ab9d163"
+															},
+															"integration_name": {
+																"description": "The name of the integration that owns the asset.",
+																"type": "string",
+																"example": "Acme Google Workspace"
+															},
+															"last_updated_at": {
+																"description": "When the job last changed.",
+																"type": "string",
+																"format": "date-time"
+															},
+															"parameters": {
+																"description": "Parameters supplied when the job was created.",
+																"additionalProperties": true,
+																"example": {},
+																"type": "object"
+															},
+															"remediation_type": {
+																"description": "The machine name of the asset remediation type.",
+																"type": "string",
+																"example": "Google Workspace: Revoke Third-Party App Access"
+															},
+															"remediation_type_id": {
+																"description": "The asset remediation type the job runs.",
+																"type": "string",
+																"format": "uuid",
+																"example": "7d736ac5-ed3b-46d5-9375-7025175ba1d9"
+															},
+															"status": {
+																"description": "Status of a remediation job.",
+																"type": "string",
+																"example": "pending",
+																"enum": [
+																	"pending",
+																	"processing",
+																	"completed",
+																	"failed",
+																	"validating"
+																]
+															},
+															"triggered_by_actor": {
+																"description": "The kind of principal that created the job.",
+																"type": "string",
+																"example": "user",
+																"enum": [
+																	"user",
+																	"account_token"
+																]
+															},
+															"triggered_by_id": {
+																"description": "The user tag or account tag of the principal that created the job.",
+																"type": "string",
+																"example": "411ce92c0211a4bbefad792618f76bc8"
+															}
+														},
+														"required": [
+															"id",
+															"asset_id",
+															"asset_class",
+															"integration_id",
+															"integration_name",
+															"remediation_type_id",
+															"remediation_type",
+															"parameters",
+															"status",
+															"asset",
+															"triggered_by_actor",
+															"triggered_by_id",
+															"created_at",
+															"last_updated_at"
+														]
+													}
+												},
+												"failed": {
+													"description": "Assets no job could be created or enqueued for.",
+													"type": "array",
+													"items": {
+														"description": "An asset no job could be created or enqueued for.",
+														"type": "object",
+														"properties": {
+															"asset_id": {
+																"description": "The asset the failure refers to.",
+																"type": "string",
+																"format": "uuid",
+																"example": "0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f"
+															},
+															"error": {
+																"description": "Why no job was created for the asset.",
+																"type": "string",
+																"example": "asset not found"
+															}
+														},
+														"required": [
+															"asset_id",
+															"error"
+														]
+													}
+												}
+											},
+											"required": [
+												"created",
+												"existing",
+												"failed"
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request: Invalid request body, remediation type not supported yet for this account, or unhealthy integration",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized: Authentication required",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden: Insufficient permissions, integration missing required scopes (code 11040), or feature gate disabled",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not Found: Asset remediation type or integration not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Standard error response structure.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Indicates the request failed.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"429": {
+				"description": "Too Many Requests: the request was rate limited. Retry after the number of\nseconds in the `Retry-After` header (always present; 1 when no more specific\ndelay is known).\nErrors contain code 11024 (`posture.api.rate_limited`).",
+				"headers": {
+					"Retry-After": {
+						"description": "Number of seconds to wait before retrying the request.",
+						"schema": {
+							"type": "integer",
+							"minimum": 1
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Common response structure for all API endpoints.",
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"description": "Error or message code.",
+												"type": "integer",
+												"example": 1000,
+												"minimum": 1000
+											},
+											"documentation_url": {
+												"description": "Link to relevant documentation.",
+												"type": "string",
+												"format": "uri",
+												"example": "https://developers.cloudflare.com/api/operations/list-findings"
+											},
+											"message": {
+												"description": "Human-readable message.",
+												"type": "string",
+												"example": "Request processed successfully"
+											},
+											"source": {
+												"type": "object",
+												"properties": {
+													"pointer": {
+														"description": "JSON pointer to the source of the error.",
+														"type": "string",
+														"example": "/data/attributes/name"
+													}
+												}
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object"
+									},
+									"example": [],
+									"uniqueItems": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"actions"
+		],
+		"x-api-token-group": [
+			"CASB Write",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.casb.actions.jobs",
+		"x-fern-sdk-method-name": "create",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.casb.actions.jobs",
+		"x-forge-method-name": "create",
+		"x-forge-oauth-scopes": [
+			"casb.write",
+			"teams.write"
+		]
+	}
+}

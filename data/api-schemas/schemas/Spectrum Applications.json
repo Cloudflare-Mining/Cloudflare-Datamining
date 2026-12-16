@@ -620,7 +620,8 @@
 																							"all",
 																							"ipv4",
 																							"ipv6"
-																						]
+																						],
+																						"x-stainless-terraform-configurability": "computed_optional"
 																					},
 																					"type": {
 																						"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -628,7 +629,8 @@
 																						"example": "dynamic",
 																						"enum": [
 																							"dynamic"
-																						]
+																						],
+																						"x-stainless-terraform-configurability": "computed_optional"
 																					}
 																				},
 																				"type": "object"
@@ -653,7 +655,8 @@
 																						"example": "static",
 																						"enum": [
 																							"static"
-																						]
+																						],
+																						"x-stainless-terraform-configurability": "computed_optional"
 																					}
 																				},
 																				"type": "object"
@@ -1333,7 +1336,8 @@
 																						"all",
 																						"ipv4",
 																						"ipv6"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"type": {
 																					"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -1341,7 +1345,8 @@
 																					"example": "dynamic",
 																					"enum": [
 																						"dynamic"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"
@@ -1366,7 +1371,8 @@
 																					"example": "static",
 																					"enum": [
 																						"static"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"
@@ -2275,7 +2281,8 @@
 																	"all",
 																	"ipv4",
 																	"ipv6"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"type": {
 																"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -2283,7 +2290,8 @@
 																"example": "dynamic",
 																"enum": [
 																	"dynamic"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															}
 														},
 														"type": "object"
@@ -2308,7 +2316,8 @@
 																"example": "static",
 																"enum": [
 																	"static"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															}
 														},
 														"type": "object"
@@ -2792,7 +2801,8 @@
 																						"all",
 																						"ipv4",
 																						"ipv6"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"type": {
 																					"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -2800,7 +2810,8 @@
 																					"example": "dynamic",
 																					"enum": [
 																						"dynamic"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"
@@ -2825,7 +2836,8 @@
 																					"example": "static",
 																					"enum": [
 																						"static"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"
@@ -3405,7 +3417,8 @@
 																	"all",
 																	"ipv4",
 																	"ipv6"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"type": {
 																"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -3413,7 +3426,8 @@
 																"example": "dynamic",
 																"enum": [
 																	"dynamic"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															}
 														},
 														"type": "object"
@@ -3438,7 +3452,8 @@
 																"example": "static",
 																"enum": [
 																	"static"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															}
 														},
 														"type": "object"
@@ -3922,7 +3937,8 @@
 																						"all",
 																						"ipv4",
 																						"ipv6"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				},
 																				"type": {
 																					"description": "The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.",
@@ -3930,7 +3946,8 @@
 																					"example": "dynamic",
 																					"enum": [
 																						"dynamic"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"
@@ -3955,7 +3972,8 @@
 																					"example": "static",
 																					"enum": [
 																						"static"
-																					]
+																					],
+																					"x-stainless-terraform-configurability": "computed_optional"
 																				}
 																			},
 																			"type": "object"

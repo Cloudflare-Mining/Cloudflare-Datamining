@@ -1717,7 +1717,7 @@
 			"content": {
 				"application/json": {
 					"schema": {
-						"description": "Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime.",
+						"description": "Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials' permissions and lifetime.",
 						"type": "object",
 						"properties": {
 							"expiration_minutes": {
@@ -1737,6 +1737,12 @@
 										"list"
 									]
 								}
+							},
+							"service": {
+								"description": "A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it.",
+								"type": "string",
+								"maxLength": 63,
+								"pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
 							}
 						}
 					}

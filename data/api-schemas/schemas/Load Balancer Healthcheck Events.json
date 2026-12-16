@@ -5,6 +5,27 @@
 		"description": "List origin health changes.",
 		"parameters": [
 			{
+				"name": "page",
+				"in": "query",
+				"description": "Page number of health events, starting at 1.",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "Number of health events per page.",
+				"schema": {
+					"type": "integer",
+					"default": 50,
+					"maximum": 100,
+					"minimum": 1
+				}
+			},
+			{
 				"name": "until",
 				"in": "query",
 				"schema": {

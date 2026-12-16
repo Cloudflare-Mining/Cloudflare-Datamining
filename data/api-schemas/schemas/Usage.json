@@ -37,6 +37,19 @@
 					"maxLength": 64,
 					"minLength": 1
 				}
+			},
+			{
+				"name": "includeZoneNames",
+				"in": "query",
+				"description": "Group Cloudflare Traces by zone and return available zone names.",
+				"schema": {
+					"description": "Group Cloudflare Traces by zone and return available zone names.",
+					"type": "string",
+					"enum": [
+						"true",
+						"false"
+					]
+				}
 			}
 		],
 		"responses": {
@@ -102,8 +115,14 @@
 														"description": "ABR-adjusted total event size in bytes for this bucket.",
 														"type": "number"
 													},
+													"resourceType": {
+														"type": "string",
+														"enum": [
+															"zone"
+														]
+													},
 													"service": {
-														"description": "Worker or service name that produced the events.",
+														"description": "Worker, service or zone name. Empty when the name is unavailable.",
 														"type": "string"
 													}
 												},
@@ -502,8 +521,6 @@
 		"x-fern-sdk-method-name": "usage",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y",
-				"x-fern-sdk-method-name": "usage",
 				"x-forge-group-name": "o11y",
 				"x-forge-method-name": "usage"
 			}

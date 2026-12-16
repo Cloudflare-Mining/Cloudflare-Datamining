@@ -670,6 +670,7 @@
 																				"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																				"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																				"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																				"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																				"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																				"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																				"images": "#/components/schemas/workers_binding_kind_images",
@@ -680,6 +681,7 @@
 																				"media": "#/components/schemas/workers_binding_kind_media",
 																				"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																				"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																				"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																				"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																				"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																				"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -2095,6 +2097,514 @@
 																					"name",
 																					"type"
 																				]
+																			},
+																			{
+																				"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																				"type": "object",
+																				"properties": {
+																					"alg": {
+																						"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																						"type": "string",
+																						"enum": [
+																							"ES256",
+																							"RS256"
+																						],
+																						"x-auditable": true
+																					},
+																					"audience": {
+																						"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																						"type": "string",
+																						"example": "https://api.example.com",
+																						"maxLength": 2048,
+																						"minLength": 1,
+																						"x-auditable": true
+																					},
+																					"name": {
+																						"description": "A JavaScript variable name for the binding.",
+																						"type": "string",
+																						"example": "myBinding",
+																						"x-auditable": true
+																					},
+																					"typ": {
+																						"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																						"type": "string",
+																						"enum": [
+																							"JWT",
+																							"oauth-wag+jwt"
+																						],
+																						"x-auditable": true
+																					},
+																					"type": {
+																						"description": "The kind of resource that the binding provides.",
+																						"type": "string",
+																						"enum": [
+																							"oidc_token"
+																						],
+																						"x-auditable": true
+																					}
+																				},
+																				"required": [
+																					"name",
+																					"type",
+																					"audience"
+																				]
+																			},
+																			{
+																				"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																				"oneOf": [
+																					{
+																						"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																						"type": "object",
+																						"properties": {
+																							"audience": {
+																								"example": "sts.amazonaws.com",
+																								"allOf": [
+																									{
+																										"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																										"type": "string",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									}
+																								],
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"provider": {
+																								"description": "The provider the binding exchanges credentials with.",
+																								"type": "string",
+																								"enum": [
+																									"aws"
+																								],
+																								"x-auditable": true
+																							},
+																							"region": {
+																								"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																								"type": "string",
+																								"example": "eu-west-1",
+																								"x-auditable": true
+																							},
+																							"role_arn": {
+																								"description": "The IAM role to assume, in the `aws` partition.",
+																								"type": "string",
+																								"example": "arn:aws:iam::123456789012:role/orders-worker",
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"federated_credential"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"provider",
+																							"role_arn",
+																							"region"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																						"oneOf": [
+																							{
+																								"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"gcp"
+																										],
+																										"x-auditable": true
+																									},
+																									"scopes": {
+																										"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																										"type": "array",
+																										"items": {
+																											"type": "string"
+																										},
+																										"example": [
+																											"https://www.googleapis.com/auth/cloud-platform"
+																										],
+																										"maxItems": 20,
+																										"minItems": 1,
+																										"x-auditable": true,
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"service_account": {
+																										"description": "The email address of a service account to impersonate.",
+																										"type": "string",
+																										"example": "orders@my-project.iam.gserviceaccount.com",
+																										"x-auditable": true
+																									},
+																									"subject": {
+																										"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																										"type": "string",
+																										"example": "reports@example.com",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									},
+																									"workload_identity_provider": {
+																										"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																										"type": "string",
+																										"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																										"x-auditable": true
+																									}
+																								},
+																								"anyOf": [
+																									{
+																										"not": {
+																											"required": [
+																												"subject"
+																											],
+																											"type": "object"
+																										},
+																										"type": "object"
+																									},
+																									{
+																										"required": [
+																											"service_account",
+																											"scopes"
+																										],
+																										"type": "object"
+																									}
+																								],
+																								"not": {
+																									"required": [
+																										"target_url"
+																									],
+																									"type": "object"
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"workload_identity_provider"
+																								]
+																							},
+																							{
+																								"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"gcp"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account": {
+																										"description": "The email address of the service account whose ID token the service receives.",
+																										"type": "string",
+																										"example": "orders@my-project.iam.gserviceaccount.com",
+																										"x-auditable": true
+																									},
+																									"target_url": {
+																										"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																										"type": "string",
+																										"example": "https://orders-123456789012.us-central1.run.app",
+																										"maxLength": 261,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									},
+																									"workload_identity_provider": {
+																										"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																										"type": "string",
+																										"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																										"x-auditable": true
+																									}
+																								},
+																								"not": {
+																									"anyOf": [
+																										{
+																											"required": [
+																												"scopes"
+																											],
+																											"type": "object"
+																										},
+																										{
+																											"required": [
+																												"subject"
+																											],
+																											"type": "object"
+																										}
+																									],
+																									"type": "object"
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"workload_identity_provider",
+																									"service_account",
+																									"target_url"
+																								]
+																							}
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																						"type": "object",
+																						"properties": {
+																							"audience": {
+																								"example": "https://api.anthropic.com",
+																								"allOf": [
+																									{
+																										"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																										"type": "string",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									}
+																								],
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
+																							"federation_rule_id": {
+																								"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																								"type": "string",
+																								"example": "fdrl_01AbCdEfGh",
+																								"maxLength": 128,
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"organization_id": {
+																								"description": "The Anthropic organization's UUID, in lowercase.",
+																								"type": "string",
+																								"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																								"x-auditable": true
+																							},
+																							"provider": {
+																								"description": "The provider the binding exchanges credentials with.",
+																								"type": "string",
+																								"enum": [
+																									"anthropic"
+																								],
+																								"x-auditable": true
+																							},
+																							"service_account_id": {
+																								"description": "The service account the rule targets, starting with `svac_`.",
+																								"type": "string",
+																								"example": "svac_01AbCdEfGh",
+																								"maxLength": 128,
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"federated_credential"
+																								],
+																								"x-auditable": true
+																							},
+																							"workspace_id": {
+																								"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																								"type": "string",
+																								"example": "wrkspc_01AbCdEfGh",
+																								"maxLength": 128,
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"provider",
+																							"organization_id",
+																							"federation_rule_id"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																						"type": "object",
+																						"properties": {
+																							"audience": {
+																								"example": "https://api.openai.com/v1",
+																								"allOf": [
+																									{
+																										"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																										"type": "string",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									}
+																								],
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
+																							"identity_provider_id": {
+																								"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																								"type": "string",
+																								"example": "idp_abc123",
+																								"maxLength": 128,
+																								"minLength": 1,
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"provider": {
+																								"description": "The provider the binding exchanges credentials with.",
+																								"type": "string",
+																								"enum": [
+																									"openai"
+																								],
+																								"x-auditable": true
+																							},
+																							"service_account_id": {
+																								"description": "The OpenAI service account to get credentials for.",
+																								"type": "string",
+																								"example": "svcacct_abc123",
+																								"maxLength": 128,
+																								"minLength": 1,
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"federated_credential"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"provider",
+																							"identity_provider_id",
+																							"service_account_id"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																						"type": "object",
+																						"properties": {
+																							"audience": {
+																								"example": "api://AzureADTokenExchange",
+																								"allOf": [
+																									{
+																										"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																										"type": "string",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									}
+																								],
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
+																							"client_id": {
+																								"description": "The application (client) ID of the app registration, a GUID.",
+																								"type": "string",
+																								"example": "11111111-1111-1111-1111-111111111111",
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"provider": {
+																								"description": "The provider the binding exchanges credentials with.",
+																								"type": "string",
+																								"enum": [
+																									"azure"
+																								],
+																								"x-auditable": true
+																							},
+																							"tenant_id": {
+																								"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																								"type": "string",
+																								"example": "00000000-0000-0000-0000-000000000000",
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"federated_credential"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"provider",
+																							"tenant_id",
+																							"client_id"
+																						]
+																					}
+																				]
 																			}
 																		]
 																	},
@@ -2118,6 +2628,7 @@
 																						"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																						"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																						"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																						"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																						"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																						"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																						"images": "#/components/schemas/workers_binding_kind_images",
@@ -2128,6 +2639,7 @@
 																						"media": "#/components/schemas/workers_binding_kind_media",
 																						"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																						"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																						"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																						"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																						"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																						"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -3542,6 +4054,514 @@
 																						"required": [
 																							"name",
 																							"type"
+																						]
+																					},
+																					{
+																						"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																						"type": "object",
+																						"properties": {
+																							"alg": {
+																								"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																								"type": "string",
+																								"enum": [
+																									"ES256",
+																									"RS256"
+																								],
+																								"x-auditable": true
+																							},
+																							"audience": {
+																								"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																								"type": "string",
+																								"example": "https://api.example.com",
+																								"maxLength": 2048,
+																								"minLength": 1,
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"typ": {
+																								"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																								"type": "string",
+																								"enum": [
+																									"JWT",
+																									"oauth-wag+jwt"
+																								],
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"oidc_token"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"audience"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																						"oneOf": [
+																							{
+																								"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "sts.amazonaws.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"aws"
+																										],
+																										"x-auditable": true
+																									},
+																									"region": {
+																										"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																										"type": "string",
+																										"example": "eu-west-1",
+																										"x-auditable": true
+																									},
+																									"role_arn": {
+																										"description": "The IAM role to assume, in the `aws` partition.",
+																										"type": "string",
+																										"example": "arn:aws:iam::123456789012:role/orders-worker",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"role_arn",
+																									"region"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																								"oneOf": [
+																									{
+																										"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"scopes": {
+																												"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																												"type": "array",
+																												"items": {
+																													"type": "string"
+																												},
+																												"example": [
+																													"https://www.googleapis.com/auth/cloud-platform"
+																												],
+																												"maxItems": 20,
+																												"minItems": 1,
+																												"x-auditable": true,
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"service_account": {
+																												"description": "The email address of a service account to impersonate.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"subject": {
+																												"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																												"type": "string",
+																												"example": "reports@example.com",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"anyOf": [
+																											{
+																												"not": {
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												},
+																												"type": "object"
+																											},
+																											{
+																												"required": [
+																													"service_account",
+																													"scopes"
+																												],
+																												"type": "object"
+																											}
+																										],
+																										"not": {
+																											"required": [
+																												"target_url"
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider"
+																										]
+																									},
+																									{
+																										"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account": {
+																												"description": "The email address of the service account whose ID token the service receives.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"target_url": {
+																												"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																												"type": "string",
+																												"example": "https://orders-123456789012.us-central1.run.app",
+																												"maxLength": 261,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"not": {
+																											"anyOf": [
+																												{
+																													"required": [
+																														"scopes"
+																													],
+																													"type": "object"
+																												},
+																												{
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												}
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider",
+																											"service_account",
+																											"target_url"
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.anthropic.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"federation_rule_id": {
+																										"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																										"type": "string",
+																										"example": "fdrl_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"organization_id": {
+																										"description": "The Anthropic organization's UUID, in lowercase.",
+																										"type": "string",
+																										"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"anthropic"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The service account the rule targets, starting with `svac_`.",
+																										"type": "string",
+																										"example": "svac_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									},
+																									"workspace_id": {
+																										"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																										"type": "string",
+																										"example": "wrkspc_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"organization_id",
+																									"federation_rule_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.openai.com/v1",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"identity_provider_id": {
+																										"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																										"type": "string",
+																										"example": "idp_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"openai"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The OpenAI service account to get credentials for.",
+																										"type": "string",
+																										"example": "svcacct_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"identity_provider_id",
+																									"service_account_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "api://AzureADTokenExchange",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"client_id": {
+																										"description": "The application (client) ID of the app registration, a GUID.",
+																										"type": "string",
+																										"example": "11111111-1111-1111-1111-111111111111",
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"azure"
+																										],
+																										"x-auditable": true
+																									},
+																									"tenant_id": {
+																										"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																										"type": "string",
+																										"example": "00000000-0000-0000-0000-000000000000",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"tenant_id",
+																									"client_id"
+																								]
+																							}
 																						]
 																					}
 																				]
@@ -3571,6 +4591,7 @@
 																						"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																						"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																						"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																						"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																						"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																						"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																						"images": "#/components/schemas/workers_binding_kind_images",
@@ -3581,6 +4602,7 @@
 																						"media": "#/components/schemas/workers_binding_kind_media",
 																						"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																						"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																						"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																						"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																						"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																						"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -4995,6 +6017,514 @@
 																						"required": [
 																							"name",
 																							"type"
+																						]
+																					},
+																					{
+																						"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																						"type": "object",
+																						"properties": {
+																							"alg": {
+																								"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																								"type": "string",
+																								"enum": [
+																									"ES256",
+																									"RS256"
+																								],
+																								"x-auditable": true
+																							},
+																							"audience": {
+																								"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																								"type": "string",
+																								"example": "https://api.example.com",
+																								"maxLength": 2048,
+																								"minLength": 1,
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"typ": {
+																								"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																								"type": "string",
+																								"enum": [
+																									"JWT",
+																									"oauth-wag+jwt"
+																								],
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"oidc_token"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"audience"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																						"oneOf": [
+																							{
+																								"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "sts.amazonaws.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"aws"
+																										],
+																										"x-auditable": true
+																									},
+																									"region": {
+																										"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																										"type": "string",
+																										"example": "eu-west-1",
+																										"x-auditable": true
+																									},
+																									"role_arn": {
+																										"description": "The IAM role to assume, in the `aws` partition.",
+																										"type": "string",
+																										"example": "arn:aws:iam::123456789012:role/orders-worker",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"role_arn",
+																									"region"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																								"oneOf": [
+																									{
+																										"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"scopes": {
+																												"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																												"type": "array",
+																												"items": {
+																													"type": "string"
+																												},
+																												"example": [
+																													"https://www.googleapis.com/auth/cloud-platform"
+																												],
+																												"maxItems": 20,
+																												"minItems": 1,
+																												"x-auditable": true,
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"service_account": {
+																												"description": "The email address of a service account to impersonate.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"subject": {
+																												"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																												"type": "string",
+																												"example": "reports@example.com",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"anyOf": [
+																											{
+																												"not": {
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												},
+																												"type": "object"
+																											},
+																											{
+																												"required": [
+																													"service_account",
+																													"scopes"
+																												],
+																												"type": "object"
+																											}
+																										],
+																										"not": {
+																											"required": [
+																												"target_url"
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider"
+																										]
+																									},
+																									{
+																										"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account": {
+																												"description": "The email address of the service account whose ID token the service receives.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"target_url": {
+																												"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																												"type": "string",
+																												"example": "https://orders-123456789012.us-central1.run.app",
+																												"maxLength": 261,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"not": {
+																											"anyOf": [
+																												{
+																													"required": [
+																														"scopes"
+																													],
+																													"type": "object"
+																												},
+																												{
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												}
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider",
+																											"service_account",
+																											"target_url"
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.anthropic.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"federation_rule_id": {
+																										"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																										"type": "string",
+																										"example": "fdrl_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"organization_id": {
+																										"description": "The Anthropic organization's UUID, in lowercase.",
+																										"type": "string",
+																										"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"anthropic"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The service account the rule targets, starting with `svac_`.",
+																										"type": "string",
+																										"example": "svac_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									},
+																									"workspace_id": {
+																										"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																										"type": "string",
+																										"example": "wrkspc_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"organization_id",
+																									"federation_rule_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.openai.com/v1",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"identity_provider_id": {
+																										"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																										"type": "string",
+																										"example": "idp_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"openai"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The OpenAI service account to get credentials for.",
+																										"type": "string",
+																										"example": "svcacct_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"identity_provider_id",
+																									"service_account_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "api://AzureADTokenExchange",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"client_id": {
+																										"description": "The application (client) ID of the app registration, a GUID.",
+																										"type": "string",
+																										"example": "11111111-1111-1111-1111-111111111111",
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"azure"
+																										],
+																										"x-auditable": true
+																									},
+																									"tenant_id": {
+																										"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																										"type": "string",
+																										"example": "00000000-0000-0000-0000-000000000000",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"tenant_id",
+																									"client_id"
+																								]
+																							}
 																						]
 																					}
 																				]
@@ -5758,6 +7288,7 @@
 													"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 													"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 													"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+													"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 													"flagship": "#/components/schemas/workers_binding_kind_flagship",
 													"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 													"images": "#/components/schemas/workers_binding_kind_images",
@@ -5768,6 +7299,7 @@
 													"media": "#/components/schemas/workers_binding_kind_media",
 													"messaging": "#/components/schemas/workers_binding_kind_messaging",
 													"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+													"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 													"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 													"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 													"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -7183,6 +8715,514 @@
 														"name",
 														"type"
 													]
+												},
+												{
+													"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+													"type": "object",
+													"properties": {
+														"alg": {
+															"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+															"type": "string",
+															"enum": [
+																"ES256",
+																"RS256"
+															],
+															"x-auditable": true
+														},
+														"audience": {
+															"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+															"type": "string",
+															"example": "https://api.example.com",
+															"maxLength": 2048,
+															"minLength": 1,
+															"x-auditable": true
+														},
+														"name": {
+															"description": "A JavaScript variable name for the binding.",
+															"type": "string",
+															"example": "myBinding",
+															"x-auditable": true
+														},
+														"typ": {
+															"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+															"type": "string",
+															"enum": [
+																"JWT",
+																"oauth-wag+jwt"
+															],
+															"x-auditable": true
+														},
+														"type": {
+															"description": "The kind of resource that the binding provides.",
+															"type": "string",
+															"enum": [
+																"oidc_token"
+															],
+															"x-auditable": true
+														}
+													},
+													"required": [
+														"name",
+														"type",
+														"audience"
+													]
+												},
+												{
+													"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+													"oneOf": [
+														{
+															"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+															"type": "object",
+															"properties": {
+																"audience": {
+																	"example": "sts.amazonaws.com",
+																	"allOf": [
+																		{
+																			"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																			"type": "string",
+																			"maxLength": 2048,
+																			"minLength": 1,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"name": {
+																	"description": "A JavaScript variable name for the binding.",
+																	"type": "string",
+																	"example": "myBinding",
+																	"x-auditable": true
+																},
+																"provider": {
+																	"description": "The provider the binding exchanges credentials with.",
+																	"type": "string",
+																	"enum": [
+																		"aws"
+																	],
+																	"x-auditable": true
+																},
+																"region": {
+																	"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																	"type": "string",
+																	"example": "eu-west-1",
+																	"x-auditable": true
+																},
+																"role_arn": {
+																	"description": "The IAM role to assume, in the `aws` partition.",
+																	"type": "string",
+																	"example": "arn:aws:iam::123456789012:role/orders-worker",
+																	"x-auditable": true
+																},
+																"type": {
+																	"description": "The kind of resource that the binding provides.",
+																	"type": "string",
+																	"enum": [
+																		"federated_credential"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"name",
+																"type",
+																"provider",
+																"role_arn",
+																"region"
+															]
+														},
+														{
+															"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+															"oneOf": [
+																{
+																	"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																	"type": "object",
+																	"properties": {
+																		"audience": {
+																			"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																			"allOf": [
+																				{
+																					"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																					"type": "string",
+																					"maxLength": 2048,
+																					"minLength": 1,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"name": {
+																			"description": "A JavaScript variable name for the binding.",
+																			"type": "string",
+																			"example": "myBinding",
+																			"x-auditable": true
+																		},
+																		"provider": {
+																			"description": "The provider the binding exchanges credentials with.",
+																			"type": "string",
+																			"enum": [
+																				"gcp"
+																			],
+																			"x-auditable": true
+																		},
+																		"scopes": {
+																			"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			},
+																			"example": [
+																				"https://www.googleapis.com/auth/cloud-platform"
+																			],
+																			"maxItems": 20,
+																			"minItems": 1,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"service_account": {
+																			"description": "The email address of a service account to impersonate.",
+																			"type": "string",
+																			"example": "orders@my-project.iam.gserviceaccount.com",
+																			"x-auditable": true
+																		},
+																		"subject": {
+																			"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																			"type": "string",
+																			"example": "reports@example.com",
+																			"x-auditable": true
+																		},
+																		"type": {
+																			"description": "The kind of resource that the binding provides.",
+																			"type": "string",
+																			"enum": [
+																				"federated_credential"
+																			],
+																			"x-auditable": true
+																		},
+																		"workload_identity_provider": {
+																			"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																			"type": "string",
+																			"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																			"x-auditable": true
+																		}
+																	},
+																	"anyOf": [
+																		{
+																			"not": {
+																				"required": [
+																					"subject"
+																				],
+																				"type": "object"
+																			},
+																			"type": "object"
+																		},
+																		{
+																			"required": [
+																				"service_account",
+																				"scopes"
+																			],
+																			"type": "object"
+																		}
+																	],
+																	"not": {
+																		"required": [
+																			"target_url"
+																		],
+																		"type": "object"
+																	},
+																	"required": [
+																		"name",
+																		"type",
+																		"provider",
+																		"workload_identity_provider"
+																	]
+																},
+																{
+																	"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																	"type": "object",
+																	"properties": {
+																		"audience": {
+																			"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																			"allOf": [
+																				{
+																					"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																					"type": "string",
+																					"maxLength": 2048,
+																					"minLength": 1,
+																					"x-auditable": true
+																				}
+																			],
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
+																		"name": {
+																			"description": "A JavaScript variable name for the binding.",
+																			"type": "string",
+																			"example": "myBinding",
+																			"x-auditable": true
+																		},
+																		"provider": {
+																			"description": "The provider the binding exchanges credentials with.",
+																			"type": "string",
+																			"enum": [
+																				"gcp"
+																			],
+																			"x-auditable": true
+																		},
+																		"service_account": {
+																			"description": "The email address of the service account whose ID token the service receives.",
+																			"type": "string",
+																			"example": "orders@my-project.iam.gserviceaccount.com",
+																			"x-auditable": true
+																		},
+																		"target_url": {
+																			"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																			"type": "string",
+																			"example": "https://orders-123456789012.us-central1.run.app",
+																			"maxLength": 261,
+																			"x-auditable": true
+																		},
+																		"type": {
+																			"description": "The kind of resource that the binding provides.",
+																			"type": "string",
+																			"enum": [
+																				"federated_credential"
+																			],
+																			"x-auditable": true
+																		},
+																		"workload_identity_provider": {
+																			"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																			"type": "string",
+																			"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																			"x-auditable": true
+																		}
+																	},
+																	"not": {
+																		"anyOf": [
+																			{
+																				"required": [
+																					"scopes"
+																				],
+																				"type": "object"
+																			},
+																			{
+																				"required": [
+																					"subject"
+																				],
+																				"type": "object"
+																			}
+																		],
+																		"type": "object"
+																	},
+																	"required": [
+																		"name",
+																		"type",
+																		"provider",
+																		"workload_identity_provider",
+																		"service_account",
+																		"target_url"
+																	]
+																}
+															]
+														},
+														{
+															"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+															"type": "object",
+															"properties": {
+																"audience": {
+																	"example": "https://api.anthropic.com",
+																	"allOf": [
+																		{
+																			"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																			"type": "string",
+																			"maxLength": 2048,
+																			"minLength": 1,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"federation_rule_id": {
+																	"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																	"type": "string",
+																	"example": "fdrl_01AbCdEfGh",
+																	"maxLength": 128,
+																	"x-auditable": true
+																},
+																"name": {
+																	"description": "A JavaScript variable name for the binding.",
+																	"type": "string",
+																	"example": "myBinding",
+																	"x-auditable": true
+																},
+																"organization_id": {
+																	"description": "The Anthropic organization's UUID, in lowercase.",
+																	"type": "string",
+																	"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																	"x-auditable": true
+																},
+																"provider": {
+																	"description": "The provider the binding exchanges credentials with.",
+																	"type": "string",
+																	"enum": [
+																		"anthropic"
+																	],
+																	"x-auditable": true
+																},
+																"service_account_id": {
+																	"description": "The service account the rule targets, starting with `svac_`.",
+																	"type": "string",
+																	"example": "svac_01AbCdEfGh",
+																	"maxLength": 128,
+																	"x-auditable": true
+																},
+																"type": {
+																	"description": "The kind of resource that the binding provides.",
+																	"type": "string",
+																	"enum": [
+																		"federated_credential"
+																	],
+																	"x-auditable": true
+																},
+																"workspace_id": {
+																	"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																	"type": "string",
+																	"example": "wrkspc_01AbCdEfGh",
+																	"maxLength": 128,
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"name",
+																"type",
+																"provider",
+																"organization_id",
+																"federation_rule_id"
+															]
+														},
+														{
+															"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+															"type": "object",
+															"properties": {
+																"audience": {
+																	"example": "https://api.openai.com/v1",
+																	"allOf": [
+																		{
+																			"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																			"type": "string",
+																			"maxLength": 2048,
+																			"minLength": 1,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"identity_provider_id": {
+																	"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																	"type": "string",
+																	"example": "idp_abc123",
+																	"maxLength": 128,
+																	"minLength": 1,
+																	"x-auditable": true
+																},
+																"name": {
+																	"description": "A JavaScript variable name for the binding.",
+																	"type": "string",
+																	"example": "myBinding",
+																	"x-auditable": true
+																},
+																"provider": {
+																	"description": "The provider the binding exchanges credentials with.",
+																	"type": "string",
+																	"enum": [
+																		"openai"
+																	],
+																	"x-auditable": true
+																},
+																"service_account_id": {
+																	"description": "The OpenAI service account to get credentials for.",
+																	"type": "string",
+																	"example": "svcacct_abc123",
+																	"maxLength": 128,
+																	"minLength": 1,
+																	"x-auditable": true
+																},
+																"type": {
+																	"description": "The kind of resource that the binding provides.",
+																	"type": "string",
+																	"enum": [
+																		"federated_credential"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"name",
+																"type",
+																"provider",
+																"identity_provider_id",
+																"service_account_id"
+															]
+														},
+														{
+															"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+															"type": "object",
+															"properties": {
+																"audience": {
+																	"example": "api://AzureADTokenExchange",
+																	"allOf": [
+																		{
+																			"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																			"type": "string",
+																			"maxLength": 2048,
+																			"minLength": 1,
+																			"x-auditable": true
+																		}
+																	],
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"client_id": {
+																	"description": "The application (client) ID of the app registration, a GUID.",
+																	"type": "string",
+																	"example": "11111111-1111-1111-1111-111111111111",
+																	"x-auditable": true
+																},
+																"name": {
+																	"description": "A JavaScript variable name for the binding.",
+																	"type": "string",
+																	"example": "myBinding",
+																	"x-auditable": true
+																},
+																"provider": {
+																	"description": "The provider the binding exchanges credentials with.",
+																	"type": "string",
+																	"enum": [
+																		"azure"
+																	],
+																	"x-auditable": true
+																},
+																"tenant_id": {
+																	"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																	"type": "string",
+																	"example": "00000000-0000-0000-0000-000000000000",
+																	"x-auditable": true
+																},
+																"type": {
+																	"description": "The kind of resource that the binding provides.",
+																	"type": "string",
+																	"enum": [
+																		"federated_credential"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"name",
+																"type",
+																"provider",
+																"tenant_id",
+																"client_id"
+															]
+														}
+													]
 												}
 											]
 										},
@@ -7805,6 +9845,7 @@
 																						"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																						"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																						"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																						"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																						"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																						"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																						"images": "#/components/schemas/workers_binding_kind_images",
@@ -7815,6 +9856,7 @@
 																						"media": "#/components/schemas/workers_binding_kind_media",
 																						"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																						"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																						"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																						"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																						"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																						"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -9230,6 +11272,514 @@
 																							"name",
 																							"type"
 																						]
+																					},
+																					{
+																						"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																						"type": "object",
+																						"properties": {
+																							"alg": {
+																								"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																								"type": "string",
+																								"enum": [
+																									"ES256",
+																									"RS256"
+																								],
+																								"x-auditable": true
+																							},
+																							"audience": {
+																								"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																								"type": "string",
+																								"example": "https://api.example.com",
+																								"maxLength": 2048,
+																								"minLength": 1,
+																								"x-auditable": true
+																							},
+																							"name": {
+																								"description": "A JavaScript variable name for the binding.",
+																								"type": "string",
+																								"example": "myBinding",
+																								"x-auditable": true
+																							},
+																							"typ": {
+																								"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																								"type": "string",
+																								"enum": [
+																									"JWT",
+																									"oauth-wag+jwt"
+																								],
+																								"x-auditable": true
+																							},
+																							"type": {
+																								"description": "The kind of resource that the binding provides.",
+																								"type": "string",
+																								"enum": [
+																									"oidc_token"
+																								],
+																								"x-auditable": true
+																							}
+																						},
+																						"required": [
+																							"name",
+																							"type",
+																							"audience"
+																						]
+																					},
+																					{
+																						"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																						"oneOf": [
+																							{
+																								"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "sts.amazonaws.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"aws"
+																										],
+																										"x-auditable": true
+																									},
+																									"region": {
+																										"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																										"type": "string",
+																										"example": "eu-west-1",
+																										"x-auditable": true
+																									},
+																									"role_arn": {
+																										"description": "The IAM role to assume, in the `aws` partition.",
+																										"type": "string",
+																										"example": "arn:aws:iam::123456789012:role/orders-worker",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"role_arn",
+																									"region"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																								"oneOf": [
+																									{
+																										"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"scopes": {
+																												"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																												"type": "array",
+																												"items": {
+																													"type": "string"
+																												},
+																												"example": [
+																													"https://www.googleapis.com/auth/cloud-platform"
+																												],
+																												"maxItems": 20,
+																												"minItems": 1,
+																												"x-auditable": true,
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"service_account": {
+																												"description": "The email address of a service account to impersonate.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"subject": {
+																												"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																												"type": "string",
+																												"example": "reports@example.com",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"anyOf": [
+																											{
+																												"not": {
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												},
+																												"type": "object"
+																											},
+																											{
+																												"required": [
+																													"service_account",
+																													"scopes"
+																												],
+																												"type": "object"
+																											}
+																										],
+																										"not": {
+																											"required": [
+																												"target_url"
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider"
+																										]
+																									},
+																									{
+																										"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"gcp"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account": {
+																												"description": "The email address of the service account whose ID token the service receives.",
+																												"type": "string",
+																												"example": "orders@my-project.iam.gserviceaccount.com",
+																												"x-auditable": true
+																											},
+																											"target_url": {
+																												"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																												"type": "string",
+																												"example": "https://orders-123456789012.us-central1.run.app",
+																												"maxLength": 261,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workload_identity_provider": {
+																												"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																												"type": "string",
+																												"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																												"x-auditable": true
+																											}
+																										},
+																										"not": {
+																											"anyOf": [
+																												{
+																													"required": [
+																														"scopes"
+																													],
+																													"type": "object"
+																												},
+																												{
+																													"required": [
+																														"subject"
+																													],
+																													"type": "object"
+																												}
+																											],
+																											"type": "object"
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"workload_identity_provider",
+																											"service_account",
+																											"target_url"
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.anthropic.com",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"federation_rule_id": {
+																										"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																										"type": "string",
+																										"example": "fdrl_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"organization_id": {
+																										"description": "The Anthropic organization's UUID, in lowercase.",
+																										"type": "string",
+																										"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"anthropic"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The service account the rule targets, starting with `svac_`.",
+																										"type": "string",
+																										"example": "svac_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									},
+																									"workspace_id": {
+																										"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																										"type": "string",
+																										"example": "wrkspc_01AbCdEfGh",
+																										"maxLength": 128,
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"organization_id",
+																									"federation_rule_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "https://api.openai.com/v1",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"identity_provider_id": {
+																										"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																										"type": "string",
+																										"example": "idp_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"openai"
+																										],
+																										"x-auditable": true
+																									},
+																									"service_account_id": {
+																										"description": "The OpenAI service account to get credentials for.",
+																										"type": "string",
+																										"example": "svcacct_abc123",
+																										"maxLength": 128,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"identity_provider_id",
+																									"service_account_id"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																								"type": "object",
+																								"properties": {
+																									"audience": {
+																										"example": "api://AzureADTokenExchange",
+																										"allOf": [
+																											{
+																												"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																												"type": "string",
+																												"maxLength": 2048,
+																												"minLength": 1,
+																												"x-auditable": true
+																											}
+																										],
+																										"x-stainless-terraform-configurability": "computed_optional"
+																									},
+																									"client_id": {
+																										"description": "The application (client) ID of the app registration, a GUID.",
+																										"type": "string",
+																										"example": "11111111-1111-1111-1111-111111111111",
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"provider": {
+																										"description": "The provider the binding exchanges credentials with.",
+																										"type": "string",
+																										"enum": [
+																											"azure"
+																										],
+																										"x-auditable": true
+																									},
+																									"tenant_id": {
+																										"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																										"type": "string",
+																										"example": "00000000-0000-0000-0000-000000000000",
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"federated_credential"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"provider",
+																									"tenant_id",
+																									"client_id"
+																								]
+																							}
+																						]
 																					}
 																				]
 																			},
@@ -9253,6 +11803,7 @@
 																								"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																								"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																								"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																								"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																								"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																								"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																								"images": "#/components/schemas/workers_binding_kind_images",
@@ -9263,6 +11814,7 @@
 																								"media": "#/components/schemas/workers_binding_kind_media",
 																								"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																								"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																								"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																								"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																								"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																								"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -10677,6 +13229,514 @@
 																								"required": [
 																									"name",
 																									"type"
+																								]
+																							},
+																							{
+																								"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																								"type": "object",
+																								"properties": {
+																									"alg": {
+																										"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																										"type": "string",
+																										"enum": [
+																											"ES256",
+																											"RS256"
+																										],
+																										"x-auditable": true
+																									},
+																									"audience": {
+																										"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																										"type": "string",
+																										"example": "https://api.example.com",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"typ": {
+																										"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																										"type": "string",
+																										"enum": [
+																											"JWT",
+																											"oauth-wag+jwt"
+																										],
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"oidc_token"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"audience"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																								"oneOf": [
+																									{
+																										"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "sts.amazonaws.com",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"aws"
+																												],
+																												"x-auditable": true
+																											},
+																											"region": {
+																												"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																												"type": "string",
+																												"example": "eu-west-1",
+																												"x-auditable": true
+																											},
+																											"role_arn": {
+																												"description": "The IAM role to assume, in the `aws` partition.",
+																												"type": "string",
+																												"example": "arn:aws:iam::123456789012:role/orders-worker",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"role_arn",
+																											"region"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																										"oneOf": [
+																											{
+																												"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																												"type": "object",
+																												"properties": {
+																													"audience": {
+																														"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"allOf": [
+																															{
+																																"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																																"type": "string",
+																																"maxLength": 2048,
+																																"minLength": 1,
+																																"x-auditable": true
+																															}
+																														],
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"name": {
+																														"description": "A JavaScript variable name for the binding.",
+																														"type": "string",
+																														"example": "myBinding",
+																														"x-auditable": true
+																													},
+																													"provider": {
+																														"description": "The provider the binding exchanges credentials with.",
+																														"type": "string",
+																														"enum": [
+																															"gcp"
+																														],
+																														"x-auditable": true
+																													},
+																													"scopes": {
+																														"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																														"type": "array",
+																														"items": {
+																															"type": "string"
+																														},
+																														"example": [
+																															"https://www.googleapis.com/auth/cloud-platform"
+																														],
+																														"maxItems": 20,
+																														"minItems": 1,
+																														"x-auditable": true,
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"service_account": {
+																														"description": "The email address of a service account to impersonate.",
+																														"type": "string",
+																														"example": "orders@my-project.iam.gserviceaccount.com",
+																														"x-auditable": true
+																													},
+																													"subject": {
+																														"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																														"type": "string",
+																														"example": "reports@example.com",
+																														"x-auditable": true
+																													},
+																													"type": {
+																														"description": "The kind of resource that the binding provides.",
+																														"type": "string",
+																														"enum": [
+																															"federated_credential"
+																														],
+																														"x-auditable": true
+																													},
+																													"workload_identity_provider": {
+																														"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																														"type": "string",
+																														"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"x-auditable": true
+																													}
+																												},
+																												"anyOf": [
+																													{
+																														"not": {
+																															"required": [
+																																"subject"
+																															],
+																															"type": "object"
+																														},
+																														"type": "object"
+																													},
+																													{
+																														"required": [
+																															"service_account",
+																															"scopes"
+																														],
+																														"type": "object"
+																													}
+																												],
+																												"not": {
+																													"required": [
+																														"target_url"
+																													],
+																													"type": "object"
+																												},
+																												"required": [
+																													"name",
+																													"type",
+																													"provider",
+																													"workload_identity_provider"
+																												]
+																											},
+																											{
+																												"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																												"type": "object",
+																												"properties": {
+																													"audience": {
+																														"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"allOf": [
+																															{
+																																"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																																"type": "string",
+																																"maxLength": 2048,
+																																"minLength": 1,
+																																"x-auditable": true
+																															}
+																														],
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"name": {
+																														"description": "A JavaScript variable name for the binding.",
+																														"type": "string",
+																														"example": "myBinding",
+																														"x-auditable": true
+																													},
+																													"provider": {
+																														"description": "The provider the binding exchanges credentials with.",
+																														"type": "string",
+																														"enum": [
+																															"gcp"
+																														],
+																														"x-auditable": true
+																													},
+																													"service_account": {
+																														"description": "The email address of the service account whose ID token the service receives.",
+																														"type": "string",
+																														"example": "orders@my-project.iam.gserviceaccount.com",
+																														"x-auditable": true
+																													},
+																													"target_url": {
+																														"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																														"type": "string",
+																														"example": "https://orders-123456789012.us-central1.run.app",
+																														"maxLength": 261,
+																														"x-auditable": true
+																													},
+																													"type": {
+																														"description": "The kind of resource that the binding provides.",
+																														"type": "string",
+																														"enum": [
+																															"federated_credential"
+																														],
+																														"x-auditable": true
+																													},
+																													"workload_identity_provider": {
+																														"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																														"type": "string",
+																														"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"x-auditable": true
+																													}
+																												},
+																												"not": {
+																													"anyOf": [
+																														{
+																															"required": [
+																																"scopes"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"subject"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"type": "object"
+																												},
+																												"required": [
+																													"name",
+																													"type",
+																													"provider",
+																													"workload_identity_provider",
+																													"service_account",
+																													"target_url"
+																												]
+																											}
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://api.anthropic.com",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"federation_rule_id": {
+																												"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																												"type": "string",
+																												"example": "fdrl_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"organization_id": {
+																												"description": "The Anthropic organization's UUID, in lowercase.",
+																												"type": "string",
+																												"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"anthropic"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account_id": {
+																												"description": "The service account the rule targets, starting with `svac_`.",
+																												"type": "string",
+																												"example": "svac_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workspace_id": {
+																												"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																												"type": "string",
+																												"example": "wrkspc_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"organization_id",
+																											"federation_rule_id"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://api.openai.com/v1",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"identity_provider_id": {
+																												"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																												"type": "string",
+																												"example": "idp_abc123",
+																												"maxLength": 128,
+																												"minLength": 1,
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"openai"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account_id": {
+																												"description": "The OpenAI service account to get credentials for.",
+																												"type": "string",
+																												"example": "svcacct_abc123",
+																												"maxLength": 128,
+																												"minLength": 1,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"identity_provider_id",
+																											"service_account_id"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "api://AzureADTokenExchange",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"client_id": {
+																												"description": "The application (client) ID of the app registration, a GUID.",
+																												"type": "string",
+																												"example": "11111111-1111-1111-1111-111111111111",
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"azure"
+																												],
+																												"x-auditable": true
+																											},
+																											"tenant_id": {
+																												"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																												"type": "string",
+																												"example": "00000000-0000-0000-0000-000000000000",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"tenant_id",
+																											"client_id"
+																										]
+																									}
 																								]
 																							}
 																						]
@@ -10706,6 +13766,7 @@
 																								"data_blob": "#/components/schemas/workers_binding_kind_data_blob",
 																								"dispatch_namespace": "#/components/schemas/workers_binding_kind_dispatch_namespace",
 																								"durable_object_namespace": "#/components/schemas/workers_binding_kind_durable_object_namespace",
+																								"federated_credential": "#/components/schemas/workers_binding_kind_federated_credential",
 																								"flagship": "#/components/schemas/workers_binding_kind_flagship",
 																								"hyperdrive": "#/components/schemas/workers_binding_kind_hyperdrive",
 																								"images": "#/components/schemas/workers_binding_kind_images",
@@ -10716,6 +13777,7 @@
 																								"media": "#/components/schemas/workers_binding_kind_media",
 																								"messaging": "#/components/schemas/workers_binding_kind_messaging",
 																								"mtls_certificate": "#/components/schemas/workers_binding_kind_mtls_certificate",
+																								"oidc_token": "#/components/schemas/workers_binding_kind_oidc_token",
 																								"pipelines": "#/components/schemas/workers_binding_kind_pipelines",
 																								"plain_text": "#/components/schemas/workers_binding_kind_plain_text",
 																								"queue": "#/components/schemas/workers_binding_kind_queue",
@@ -12130,6 +15192,514 @@
 																								"required": [
 																									"name",
 																									"type"
+																								]
+																							},
+																							{
+																								"description": "Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.\n",
+																								"type": "object",
+																								"properties": {
+																									"alg": {
+																										"description": "The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.\n",
+																										"type": "string",
+																										"enum": [
+																											"ES256",
+																											"RS256"
+																										],
+																										"x-auditable": true
+																									},
+																									"audience": {
+																										"description": "The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.\n",
+																										"type": "string",
+																										"example": "https://api.example.com",
+																										"maxLength": 2048,
+																										"minLength": 1,
+																										"x-auditable": true
+																									},
+																									"name": {
+																										"description": "A JavaScript variable name for the binding.",
+																										"type": "string",
+																										"example": "myBinding",
+																										"x-auditable": true
+																									},
+																									"typ": {
+																										"description": "The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.\n",
+																										"type": "string",
+																										"enum": [
+																											"JWT",
+																											"oauth-wag+jwt"
+																										],
+																										"x-auditable": true
+																									},
+																									"type": {
+																										"description": "The kind of resource that the binding provides.",
+																										"type": "string",
+																										"enum": [
+																											"oidc_token"
+																										],
+																										"x-auditable": true
+																									}
+																								},
+																								"required": [
+																									"name",
+																									"type",
+																									"audience"
+																								]
+																							},
+																							{
+																								"description": "Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.\n",
+																								"oneOf": [
+																									{
+																										"description": "Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "sts.amazonaws.com",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"aws"
+																												],
+																												"x-auditable": true
+																											},
+																											"region": {
+																												"description": "The AWS region of the STS endpoint that the binding exchanges tokens with.",
+																												"type": "string",
+																												"example": "eu-west-1",
+																												"x-auditable": true
+																											},
+																											"role_arn": {
+																												"description": "The IAM role to assume, in the `aws` partition.",
+																												"type": "string",
+																												"example": "arn:aws:iam::123456789012:role/orders-worker",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"role_arn",
+																											"region"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.\n",
+																										"oneOf": [
+																											{
+																												"description": "Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.\n",
+																												"type": "object",
+																												"properties": {
+																													"audience": {
+																														"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"allOf": [
+																															{
+																																"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																																"type": "string",
+																																"maxLength": 2048,
+																																"minLength": 1,
+																																"x-auditable": true
+																															}
+																														],
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"name": {
+																														"description": "A JavaScript variable name for the binding.",
+																														"type": "string",
+																														"example": "myBinding",
+																														"x-auditable": true
+																													},
+																													"provider": {
+																														"description": "The provider the binding exchanges credentials with.",
+																														"type": "string",
+																														"enum": [
+																															"gcp"
+																														],
+																														"x-auditable": true
+																													},
+																													"scopes": {
+																														"description": "1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.\n",
+																														"type": "array",
+																														"items": {
+																															"type": "string"
+																														},
+																														"example": [
+																															"https://www.googleapis.com/auth/cloud-platform"
+																														],
+																														"maxItems": 20,
+																														"minItems": 1,
+																														"x-auditable": true,
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"service_account": {
+																														"description": "The email address of a service account to impersonate.",
+																														"type": "string",
+																														"example": "orders@my-project.iam.gserviceaccount.com",
+																														"x-auditable": true
+																													},
+																													"subject": {
+																														"description": "The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.\n",
+																														"type": "string",
+																														"example": "reports@example.com",
+																														"x-auditable": true
+																													},
+																													"type": {
+																														"description": "The kind of resource that the binding provides.",
+																														"type": "string",
+																														"enum": [
+																															"federated_credential"
+																														],
+																														"x-auditable": true
+																													},
+																													"workload_identity_provider": {
+																														"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																														"type": "string",
+																														"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"x-auditable": true
+																													}
+																												},
+																												"anyOf": [
+																													{
+																														"not": {
+																															"required": [
+																																"subject"
+																															],
+																															"type": "object"
+																														},
+																														"type": "object"
+																													},
+																													{
+																														"required": [
+																															"service_account",
+																															"scopes"
+																														],
+																														"type": "object"
+																													}
+																												],
+																												"not": {
+																													"required": [
+																														"target_url"
+																													],
+																													"type": "object"
+																												},
+																												"required": [
+																													"name",
+																													"type",
+																													"provider",
+																													"workload_identity_provider"
+																												]
+																											},
+																											{
+																												"description": "Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.\n",
+																												"type": "object",
+																												"properties": {
+																													"audience": {
+																														"example": "https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"allOf": [
+																															{
+																																"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																																"type": "string",
+																																"maxLength": 2048,
+																																"minLength": 1,
+																																"x-auditable": true
+																															}
+																														],
+																														"x-stainless-terraform-configurability": "computed_optional"
+																													},
+																													"name": {
+																														"description": "A JavaScript variable name for the binding.",
+																														"type": "string",
+																														"example": "myBinding",
+																														"x-auditable": true
+																													},
+																													"provider": {
+																														"description": "The provider the binding exchanges credentials with.",
+																														"type": "string",
+																														"enum": [
+																															"gcp"
+																														],
+																														"x-auditable": true
+																													},
+																													"service_account": {
+																														"description": "The email address of the service account whose ID token the service receives.",
+																														"type": "string",
+																														"example": "orders@my-project.iam.gserviceaccount.com",
+																														"x-auditable": true
+																													},
+																													"target_url": {
+																														"description": "The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.\n",
+																														"type": "string",
+																														"example": "https://orders-123456789012.us-central1.run.app",
+																														"maxLength": 261,
+																														"x-auditable": true
+																													},
+																													"type": {
+																														"description": "The kind of resource that the binding provides.",
+																														"type": "string",
+																														"enum": [
+																															"federated_credential"
+																														],
+																														"x-auditable": true
+																													},
+																													"workload_identity_provider": {
+																														"description": "The resource name of the workload identity pool provider that trusts the Worker's issuer.\n",
+																														"type": "string",
+																														"example": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+																														"x-auditable": true
+																													}
+																												},
+																												"not": {
+																													"anyOf": [
+																														{
+																															"required": [
+																																"scopes"
+																															],
+																															"type": "object"
+																														},
+																														{
+																															"required": [
+																																"subject"
+																															],
+																															"type": "object"
+																														}
+																													],
+																													"type": "object"
+																												},
+																												"required": [
+																													"name",
+																													"type",
+																													"provider",
+																													"workload_identity_provider",
+																													"service_account",
+																													"target_url"
+																												]
+																											}
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://api.anthropic.com",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"federation_rule_id": {
+																												"description": "The federation rule to exchange tokens under, starting with `fdrl_`.",
+																												"type": "string",
+																												"example": "fdrl_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"organization_id": {
+																												"description": "The Anthropic organization's UUID, in lowercase.",
+																												"type": "string",
+																												"example": "6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"anthropic"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account_id": {
+																												"description": "The service account the rule targets, starting with `svac_`.",
+																												"type": "string",
+																												"example": "svac_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											},
+																											"workspace_id": {
+																												"description": "The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.\n",
+																												"type": "string",
+																												"example": "wrkspc_01AbCdEfGh",
+																												"maxLength": 128,
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"organization_id",
+																											"federation_rule_id"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "https://api.openai.com/v1",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"identity_provider_id": {
+																												"description": "The OpenAI workload identity provider that trusts the Worker's issuer.",
+																												"type": "string",
+																												"example": "idp_abc123",
+																												"maxLength": 128,
+																												"minLength": 1,
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"openai"
+																												],
+																												"x-auditable": true
+																											},
+																											"service_account_id": {
+																												"description": "The OpenAI service account to get credentials for.",
+																												"type": "string",
+																												"example": "svcacct_abc123",
+																												"maxLength": 128,
+																												"minLength": 1,
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"identity_provider_id",
+																											"service_account_id"
+																										]
+																									},
+																									{
+																										"description": "Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.\n",
+																										"type": "object",
+																										"properties": {
+																											"audience": {
+																												"example": "api://AzureADTokenExchange",
+																												"allOf": [
+																													{
+																														"description": "The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.\n",
+																														"type": "string",
+																														"maxLength": 2048,
+																														"minLength": 1,
+																														"x-auditable": true
+																													}
+																												],
+																												"x-stainless-terraform-configurability": "computed_optional"
+																											},
+																											"client_id": {
+																												"description": "The application (client) ID of the app registration, a GUID.",
+																												"type": "string",
+																												"example": "11111111-1111-1111-1111-111111111111",
+																												"x-auditable": true
+																											},
+																											"name": {
+																												"description": "A JavaScript variable name for the binding.",
+																												"type": "string",
+																												"example": "myBinding",
+																												"x-auditable": true
+																											},
+																											"provider": {
+																												"description": "The provider the binding exchanges credentials with.",
+																												"type": "string",
+																												"enum": [
+																													"azure"
+																												],
+																												"x-auditable": true
+																											},
+																											"tenant_id": {
+																												"description": "The directory (tenant) ID of the Microsoft Entra tenant, a GUID.",
+																												"type": "string",
+																												"example": "00000000-0000-0000-0000-000000000000",
+																												"x-auditable": true
+																											},
+																											"type": {
+																												"description": "The kind of resource that the binding provides.",
+																												"type": "string",
+																												"enum": [
+																													"federated_credential"
+																												],
+																												"x-auditable": true
+																											}
+																										},
+																										"required": [
+																											"name",
+																											"type",
+																											"provider",
+																											"tenant_id",
+																											"client_id"
+																										]
+																									}
 																								]
 																							}
 																						]

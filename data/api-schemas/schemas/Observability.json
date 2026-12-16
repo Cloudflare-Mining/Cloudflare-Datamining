@@ -1,4 +1,464 @@
 {
+	"DELETE /accounts/{account_id}/observability/config/datasets/{dataset}": {
+		"operationId": "observability.config.datasets.delete",
+		"summary": "Delete dataset observability config",
+		"description": "Remove one dataset's observability config, which turns it off for every resource.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "dataset",
+				"in": "path",
+				"description": "The dataset name, as listed by the datasets endpoint.",
+				"required": true,
+				"schema": {
+					"description": "The dataset name, as listed by the datasets endpoint.",
+					"type": "string",
+					"maxLength": 64,
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Bad Request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Not found"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Service unavailable",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Service unavailable"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Workers Observability Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.config.datasets",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.config.datasets",
+				"x-forge-method-name": "delete"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.config.datasets",
+		"x-forge-method-name": "delete",
+		"x-forge-oauth-scopes": [
+			"workers-observability.write",
+			"observability.write"
+		],
+		"x-forge-require-confirmation": "This operation turns the dataset off for every resource.",
+		"x-stability": "beta"
+	},
 	"DELETE /zones/{zone_id}/observability/tracing/rules": {
 		"operationId": "zone.observability.tracing.rules.delete",
 		"summary": "Delete zone trace rules",
@@ -371,8 +831,6 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.rules",
-				"x-fern-sdk-method-name": "delete",
 				"x-forge-group-name": "o11y.tracing.rules",
 				"x-forge-method-name": "delete"
 			}
@@ -748,8 +1206,6 @@
 		"x-fern-sdk-method-name": "delete",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.settings",
-				"x-fern-sdk-method-name": "delete",
 				"x-forge-group-name": "o11y.tracing.settings",
 				"x-forge-method-name": "delete"
 			}
@@ -761,6 +1217,2065 @@
 			"zone-observability.write",
 			"observability.write"
 		]
+	},
+	"GET /accounts/{account_id}/observability/config": {
+		"operationId": "observability.config.get",
+		"summary": "Get observability config",
+		"description": "Get every dataset's observability config.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"datasets": {
+											"description": "Every configured dataset. Datasets left out are off.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"config": {
+														"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"invocation_logs": {
+																"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+																"type": "boolean"
+															},
+															"redact_query_string": {
+																"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+																"type": "boolean"
+															}
+														},
+														"x-fern-property-name": "dataset_config",
+														"x-forge-property-name": "dataset_config"
+													},
+													"dataset": {
+														"description": "The dataset name, as listed by the datasets endpoint.",
+														"type": "string",
+														"maxLength": 64,
+														"minLength": 1
+													},
+													"enabled": {
+														"description": "Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.",
+														"type": "boolean"
+													},
+													"head_sampling_rate": {
+														"description": "Ratio of events kept, from 0 to 1. Defaults to 1.",
+														"type": "number",
+														"maximum": 1,
+														"minimum": 0
+													},
+													"overrides": {
+														"description": "Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.",
+														"type": "array",
+														"items": {
+															"description": "Per-resource changes on top of the dataset settings. Unset fields inherit.",
+															"properties": {
+																"config": {
+																	"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+																	"type": "object",
+																	"additionalProperties": false,
+																	"properties": {
+																		"invocation_logs": {
+																			"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+																			"type": "boolean"
+																		},
+																		"redact_query_string": {
+																			"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+																			"type": "boolean"
+																		}
+																	},
+																	"x-fern-property-name": "dataset_config",
+																	"x-forge-property-name": "dataset_config"
+																},
+																"enabled": {
+																	"description": "Whether these resources' data is collected, instead of the dataset's setting.",
+																	"type": "boolean"
+																},
+																"head_sampling_rate": {
+																	"description": "Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.",
+																	"type": "number",
+																	"maximum": 1,
+																	"minimum": 0
+																},
+																"match": {
+																	"description": "Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.",
+																	"type": "object",
+																	"additionalProperties": false,
+																	"properties": {
+																		"resources": {
+																			"description": "Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.",
+																			"type": "array",
+																			"items": {
+																				"description": "A resource name, such as a Worker or bucket name, matched exactly. Wildcards aren't supported: where the dataset supports tags, match by tags to cover a group of resources.",
+																				"maxLength": 256,
+																				"minLength": 1,
+																				"type": "string"
+																			},
+																			"maxItems": 50,
+																			"minItems": 1
+																		},
+																		"tags": {
+																			"description": "Resource tags the resource must all have, with the same value, such as {\"env\": \"staging\"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.",
+																			"type": "object",
+																			"additionalProperties": {
+																				"maxLength": 1024,
+																				"type": "string"
+																			}
+																		}
+																	}
+																},
+																"send_to": {
+																	"description": "Where these resources' data goes instead of the dataset's list.",
+																	"type": "array",
+																	"items": {
+																		"oneOf": [
+																			{
+																				"additionalProperties": false,
+																				"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+																				"properties": {
+																					"type": {
+																						"description": "Send the data to Cloudflare.",
+																						"type": "string",
+																						"enum": [
+																							"cloudflare"
+																						]
+																					}
+																				},
+																				"required": [
+																					"type"
+																				],
+																				"type": "object"
+																			},
+																			{
+																				"additionalProperties": false,
+																				"description": "A copy goes to one of your destinations.",
+																				"properties": {
+																					"name": {
+																						"description": "The destination's slug. It must use the dataset's destination dataset.",
+																						"type": "string",
+																						"maxLength": 256,
+																						"minLength": 1
+																					},
+																					"type": {
+																						"description": "Send a copy to a destination.",
+																						"type": "string",
+																						"enum": [
+																							"destination"
+																						]
+																					}
+																				},
+																				"required": [
+																					"type",
+																					"name"
+																				],
+																				"type": "object"
+																			}
+																		]
+																	},
+																	"maxItems": 20,
+																	"minItems": 1
+																}
+															},
+															"required": [
+																"match"
+															],
+															"type": "object"
+														},
+														"maxItems": 50,
+														"minItems": 1
+													},
+													"send_to": {
+														"description": "Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.",
+														"type": "array",
+														"items": {
+															"oneOf": [
+																{
+																	"additionalProperties": false,
+																	"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+																	"properties": {
+																		"type": {
+																			"description": "Send the data to Cloudflare.",
+																			"type": "string",
+																			"enum": [
+																				"cloudflare"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type"
+																	],
+																	"type": "object"
+																},
+																{
+																	"additionalProperties": false,
+																	"description": "A copy goes to one of your destinations.",
+																	"properties": {
+																		"name": {
+																			"description": "The destination's slug. It must use the dataset's destination dataset.",
+																			"type": "string",
+																			"maxLength": 256,
+																			"minLength": 1
+																		},
+																		"type": {
+																			"description": "Send a copy to a destination.",
+																			"type": "string",
+																			"enum": [
+																				"destination"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type",
+																		"name"
+																	],
+																	"type": "object"
+																}
+															]
+														},
+														"maxItems": 20
+													}
+												},
+												"required": [
+													"enabled",
+													"send_to",
+													"dataset"
+												],
+												"type": "object"
+											},
+											"maxItems": 64
+										}
+									},
+									"required": [
+										"datasets"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.config",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.config",
+				"x-forge-method-name": "get"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.config",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/observability/config/datasets/{dataset}": {
+		"operationId": "observability.config.datasets.get",
+		"summary": "Get dataset observability config",
+		"description": "Get one dataset's observability config.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "dataset",
+				"in": "path",
+				"description": "The dataset name, as listed by the datasets endpoint.",
+				"required": true,
+				"schema": {
+					"description": "The dataset name, as listed by the datasets endpoint.",
+					"type": "string",
+					"maxLength": 64,
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"config": {
+											"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"invocation_logs": {
+													"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+													"type": "boolean"
+												},
+												"redact_query_string": {
+													"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+													"type": "boolean"
+												}
+											},
+											"x-fern-property-name": "dataset_config",
+											"x-forge-property-name": "dataset_config"
+										},
+										"dataset": {
+											"description": "The dataset name, as listed by the datasets endpoint.",
+											"type": "string",
+											"maxLength": 64,
+											"minLength": 1
+										},
+										"enabled": {
+											"description": "Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.",
+											"type": "boolean"
+										},
+										"head_sampling_rate": {
+											"description": "Ratio of events kept, from 0 to 1. Defaults to 1.",
+											"type": "number",
+											"maximum": 1,
+											"minimum": 0
+										},
+										"overrides": {
+											"description": "Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.",
+											"type": "array",
+											"items": {
+												"description": "Per-resource changes on top of the dataset settings. Unset fields inherit.",
+												"properties": {
+													"config": {
+														"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"invocation_logs": {
+																"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+																"type": "boolean"
+															},
+															"redact_query_string": {
+																"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+																"type": "boolean"
+															}
+														},
+														"x-fern-property-name": "dataset_config",
+														"x-forge-property-name": "dataset_config"
+													},
+													"enabled": {
+														"description": "Whether these resources' data is collected, instead of the dataset's setting.",
+														"type": "boolean"
+													},
+													"head_sampling_rate": {
+														"description": "Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.",
+														"type": "number",
+														"maximum": 1,
+														"minimum": 0
+													},
+													"match": {
+														"description": "Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"resources": {
+																"description": "Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.",
+																"type": "array",
+																"items": {
+																	"description": "A resource name, such as a Worker or bucket name, matched exactly. Wildcards aren't supported: where the dataset supports tags, match by tags to cover a group of resources.",
+																	"maxLength": 256,
+																	"minLength": 1,
+																	"type": "string"
+																},
+																"maxItems": 50,
+																"minItems": 1
+															},
+															"tags": {
+																"description": "Resource tags the resource must all have, with the same value, such as {\"env\": \"staging\"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.",
+																"type": "object",
+																"additionalProperties": {
+																	"maxLength": 1024,
+																	"type": "string"
+																}
+															}
+														}
+													},
+													"send_to": {
+														"description": "Where these resources' data goes instead of the dataset's list.",
+														"type": "array",
+														"items": {
+															"oneOf": [
+																{
+																	"additionalProperties": false,
+																	"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+																	"properties": {
+																		"type": {
+																			"description": "Send the data to Cloudflare.",
+																			"type": "string",
+																			"enum": [
+																				"cloudflare"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type"
+																	],
+																	"type": "object"
+																},
+																{
+																	"additionalProperties": false,
+																	"description": "A copy goes to one of your destinations.",
+																	"properties": {
+																		"name": {
+																			"description": "The destination's slug. It must use the dataset's destination dataset.",
+																			"type": "string",
+																			"maxLength": 256,
+																			"minLength": 1
+																		},
+																		"type": {
+																			"description": "Send a copy to a destination.",
+																			"type": "string",
+																			"enum": [
+																				"destination"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type",
+																		"name"
+																	],
+																	"type": "object"
+																}
+															]
+														},
+														"maxItems": 20,
+														"minItems": 1
+													}
+												},
+												"required": [
+													"match"
+												],
+												"type": "object"
+											},
+											"maxItems": 50,
+											"minItems": 1
+										},
+										"send_to": {
+											"description": "Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.",
+											"type": "array",
+											"items": {
+												"oneOf": [
+													{
+														"additionalProperties": false,
+														"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+														"properties": {
+															"type": {
+																"description": "Send the data to Cloudflare.",
+																"type": "string",
+																"enum": [
+																	"cloudflare"
+																]
+															}
+														},
+														"required": [
+															"type"
+														],
+														"type": "object"
+													},
+													{
+														"additionalProperties": false,
+														"description": "A copy goes to one of your destinations.",
+														"properties": {
+															"name": {
+																"description": "The destination's slug. It must use the dataset's destination dataset.",
+																"type": "string",
+																"maxLength": 256,
+																"minLength": 1
+															},
+															"type": {
+																"description": "Send a copy to a destination.",
+																"type": "string",
+																"enum": [
+																	"destination"
+																]
+															}
+														},
+														"required": [
+															"type",
+															"name"
+														],
+														"type": "object"
+													}
+												]
+											},
+											"maxItems": 20
+										}
+									},
+									"required": [
+										"enabled",
+										"send_to",
+										"dataset"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Bad Request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Not found"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.config.datasets",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.config.datasets",
+				"x-forge-method-name": "get"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.config.datasets",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/observability/config/effective": {
+		"operationId": "observability.config.effective.get",
+		"summary": "Get effective observability config",
+		"description": "Resolve the config that applies to one resource, with where each value came from.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "dataset",
+				"in": "query",
+				"description": "The dataset name, as listed by the datasets endpoint.",
+				"required": true,
+				"schema": {
+					"description": "The dataset name, as listed by the datasets endpoint.",
+					"type": "string",
+					"maxLength": 64,
+					"minLength": 1
+				}
+			},
+			{
+				"name": "resource",
+				"in": "query",
+				"description": "The resource name, such as a bucket, gateway or Worker name.",
+				"required": true,
+				"schema": {
+					"description": "The resource name, such as a bucket, gateway or Worker name.",
+					"type": "string",
+					"maxLength": 256,
+					"minLength": 1
+				}
+			},
+			{
+				"name": "tag",
+				"in": "query",
+				"description": "The resource's tags as \"key:value\", repeated for each tag, up to 10. Without them, tag overrides don't match.",
+				"schema": {
+					"description": "The resource's tags as \"key:value\", repeated for each tag, up to 10. Without them, tag overrides don't match.",
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"items": {
+								"type": "string"
+							},
+							"maxItems": 10,
+							"type": "array"
+						}
+					]
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"config": {
+											"description": "Dataset-specific config that applies to this resource.",
+											"type": "object",
+											"properties": {
+												"source": {
+													"description": "\"default\", \"dataset\", \"override:<resource>\" naming the override resource that matched, or \"tags:<key>=<value>,...\" naming the tag override that matched.",
+													"type": "string"
+												},
+												"value": {
+													"description": "The value that applies to this resource.",
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"invocation_logs": {
+															"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+															"type": "boolean"
+														},
+														"redact_query_string": {
+															"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+															"type": "boolean"
+														}
+													}
+												}
+											},
+											"required": [
+												"value",
+												"source"
+											],
+											"x-fern-property-name": "dataset_config",
+											"x-forge-property-name": "dataset_config"
+										},
+										"dataset": {
+											"description": "The dataset this config is for.",
+											"type": "string"
+										},
+										"enabled": {
+											"description": "Whether this resource's data is collected.",
+											"type": "object",
+											"properties": {
+												"source": {
+													"description": "\"default\", \"dataset\", \"override:<resource>\" naming the override resource that matched, or \"tags:<key>=<value>,...\" naming the tag override that matched.",
+													"type": "string"
+												},
+												"value": {
+													"description": "The value that applies to this resource.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"value",
+												"source"
+											]
+										},
+										"head_sampling_rate": {
+											"description": "Ratio of this resource's events kept, from 0 to 1.",
+											"type": "object",
+											"properties": {
+												"source": {
+													"description": "\"default\", \"dataset\", \"override:<resource>\" naming the override resource that matched, or \"tags:<key>=<value>,...\" naming the tag override that matched.",
+													"type": "string"
+												},
+												"value": {
+													"description": "The value that applies to this resource.",
+													"type": "number"
+												}
+											},
+											"required": [
+												"value",
+												"source"
+											]
+										},
+										"resource": {
+											"description": "The resource the config was resolved for.",
+											"type": "string"
+										},
+										"send_to": {
+											"description": "Where this resource's data goes while it's collected.",
+											"type": "object",
+											"properties": {
+												"source": {
+													"description": "\"default\", \"dataset\", \"override:<resource>\" naming the override resource that matched, or \"tags:<key>=<value>,...\" naming the tag override that matched.",
+													"type": "string"
+												},
+												"value": {
+													"description": "The value that applies to this resource.",
+													"type": "array",
+													"items": {
+														"oneOf": [
+															{
+																"additionalProperties": false,
+																"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+																"properties": {
+																	"type": {
+																		"description": "Send the data to Cloudflare.",
+																		"type": "string",
+																		"enum": [
+																			"cloudflare"
+																		]
+																	}
+																},
+																"required": [
+																	"type"
+																],
+																"type": "object"
+															},
+															{
+																"additionalProperties": false,
+																"description": "A copy goes to one of your destinations.",
+																"properties": {
+																	"name": {
+																		"description": "The destination's slug. It must use the dataset's destination dataset.",
+																		"type": "string",
+																		"maxLength": 256,
+																		"minLength": 1
+																	},
+																	"type": {
+																		"description": "Send a copy to a destination.",
+																		"type": "string",
+																		"enum": [
+																			"destination"
+																		]
+																	}
+																},
+																"required": [
+																	"type",
+																	"name"
+																],
+																"type": "object"
+															}
+														]
+													},
+													"maxItems": 20
+												}
+											},
+											"required": [
+												"value",
+												"source"
+											]
+										}
+									},
+									"required": [
+										"dataset",
+										"resource",
+										"enabled",
+										"head_sampling_rate",
+										"send_to",
+										"config"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Bad Request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Not found"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.config.effective",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.config.effective",
+				"x-forge-method-name": "get"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.config.effective",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/observability/datasets": {
+		"operationId": "observability.datasets.list",
+		"summary": "List configurable datasets",
+		"description": "List the datasets an account can configure, with each dataset's config defaults.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"datasets": {
+											"description": "Every dataset the account can configure.",
+											"type": "array",
+											"items": {
+												"properties": {
+													"config_defaults": {
+														"description": "Config producers use when nothing is set.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"invocation_logs": {
+																"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+																"type": "boolean"
+															},
+															"redact_query_string": {
+																"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+																"type": "boolean"
+															}
+														}
+													},
+													"description": {
+														"description": "What data the dataset holds.",
+														"type": "string"
+													},
+													"destination_dataset": {
+														"description": "Destinations must use this dataset to receive a copy. Null means the dataset can't be exported.",
+														"type": "string",
+														"enum": [
+															"opentelemetry-logs",
+															"opentelemetry-traces",
+															null
+														],
+														"nullable": true
+													},
+													"name": {
+														"description": "The dataset name to use in config routes.",
+														"type": "string"
+													},
+													"tags": {
+														"description": "Set when overrides can match the dataset's resources by their tags.",
+														"type": "object",
+														"properties": {
+															"resource_type": {
+																"description": "The Resource Tagging resource type the dataset's resources are tagged as.",
+																"type": "string",
+																"enum": [
+																	"r2_bucket"
+																]
+															}
+														},
+														"required": [
+															"resource_type"
+														]
+													}
+												},
+												"required": [
+													"name",
+													"description",
+													"destination_dataset",
+													"config_defaults"
+												],
+												"type": "object"
+											}
+										}
+									},
+									"required": [
+										"datasets"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.datasets",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.datasets",
+				"x-forge-method-name": "list"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.datasets",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		],
+		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/observability/usage/limit": {
 		"operationId": "observability.usage_limit.get",
@@ -1528,8 +4043,6 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.rules",
-				"x-fern-sdk-method-name": "get",
 				"x-forge-group-name": "o11y.tracing.rules",
 				"x-forge-method-name": "get"
 			}
@@ -1908,8 +4421,6 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.settings",
-				"x-fern-sdk-method-name": "get",
 				"x-forge-group-name": "o11y.tracing.settings",
 				"x-forge-method-name": "get"
 			}
@@ -2339,8 +4850,6 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.settings",
-				"x-fern-sdk-method-name": "update",
 				"x-forge-group-name": "o11y.tracing.settings",
 				"x-forge-method-name": "update"
 			}
@@ -2352,6 +4861,887 @@
 			"zone-observability.write",
 			"observability.write"
 		]
+	},
+	"PUT /accounts/{account_id}/observability/config/datasets/{dataset}": {
+		"operationId": "observability.config.datasets.update",
+		"summary": "Replace dataset observability config",
+		"description": "Create or replace one dataset's observability config.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "dataset",
+				"in": "path",
+				"description": "The dataset name, as listed by the datasets endpoint.",
+				"required": true,
+				"schema": {
+					"description": "The dataset name, as listed by the datasets endpoint.",
+					"type": "string",
+					"maxLength": 64,
+					"minLength": 1
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"config": {
+								"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"invocation_logs": {
+										"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+										"type": "boolean"
+									},
+									"redact_query_string": {
+										"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+										"type": "boolean"
+									}
+								},
+								"x-fern-property-name": "dataset_config",
+								"x-forge-property-name": "dataset_config"
+							},
+							"enabled": {
+								"description": "Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.",
+								"type": "boolean"
+							},
+							"head_sampling_rate": {
+								"description": "Ratio of events kept, from 0 to 1. Defaults to 1.",
+								"type": "number",
+								"maximum": 1,
+								"minimum": 0
+							},
+							"overrides": {
+								"description": "Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.",
+								"type": "array",
+								"items": {
+									"description": "Per-resource changes on top of the dataset settings. Unset fields inherit.",
+									"properties": {
+										"config": {
+											"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"invocation_logs": {
+													"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+													"type": "boolean"
+												},
+												"redact_query_string": {
+													"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+													"type": "boolean"
+												}
+											},
+											"x-fern-property-name": "dataset_config",
+											"x-forge-property-name": "dataset_config"
+										},
+										"enabled": {
+											"description": "Whether these resources' data is collected, instead of the dataset's setting.",
+											"type": "boolean"
+										},
+										"head_sampling_rate": {
+											"description": "Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.",
+											"type": "number",
+											"maximum": 1,
+											"minimum": 0
+										},
+										"match": {
+											"description": "Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"resources": {
+													"description": "Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.",
+													"type": "array",
+													"items": {
+														"description": "A resource name, such as a Worker or bucket name, matched exactly. Wildcards aren't supported: where the dataset supports tags, match by tags to cover a group of resources.",
+														"maxLength": 256,
+														"minLength": 1,
+														"type": "string"
+													},
+													"maxItems": 50,
+													"minItems": 1
+												},
+												"tags": {
+													"description": "Resource tags the resource must all have, with the same value, such as {\"env\": \"staging\"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.",
+													"type": "object",
+													"additionalProperties": {
+														"maxLength": 1024,
+														"type": "string"
+													}
+												}
+											}
+										},
+										"send_to": {
+											"description": "Where these resources' data goes instead of the dataset's list.",
+											"type": "array",
+											"items": {
+												"oneOf": [
+													{
+														"additionalProperties": false,
+														"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+														"properties": {
+															"type": {
+																"description": "Send the data to Cloudflare.",
+																"type": "string",
+																"enum": [
+																	"cloudflare"
+																]
+															}
+														},
+														"required": [
+															"type"
+														],
+														"type": "object"
+													},
+													{
+														"additionalProperties": false,
+														"description": "A copy goes to one of your destinations.",
+														"properties": {
+															"name": {
+																"description": "The destination's slug. It must use the dataset's destination dataset.",
+																"type": "string",
+																"maxLength": 256,
+																"minLength": 1
+															},
+															"type": {
+																"description": "Send a copy to a destination.",
+																"type": "string",
+																"enum": [
+																	"destination"
+																]
+															}
+														},
+														"required": [
+															"type",
+															"name"
+														],
+														"type": "object"
+													}
+												]
+											},
+											"maxItems": 20,
+											"minItems": 1
+										}
+									},
+									"required": [
+										"match"
+									],
+									"type": "object"
+								},
+								"maxItems": 50,
+								"minItems": 1
+							},
+							"send_to": {
+								"description": "Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.",
+								"type": "array",
+								"items": {
+									"oneOf": [
+										{
+											"additionalProperties": false,
+											"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+											"properties": {
+												"type": {
+													"description": "Send the data to Cloudflare.",
+													"type": "string",
+													"enum": [
+														"cloudflare"
+													]
+												}
+											},
+											"required": [
+												"type"
+											],
+											"type": "object"
+										},
+										{
+											"additionalProperties": false,
+											"description": "A copy goes to one of your destinations.",
+											"properties": {
+												"name": {
+													"description": "The destination's slug. It must use the dataset's destination dataset.",
+													"type": "string",
+													"maxLength": 256,
+													"minLength": 1
+												},
+												"type": {
+													"description": "Send a copy to a destination.",
+													"type": "string",
+													"enum": [
+														"destination"
+													]
+												}
+											},
+											"required": [
+												"type",
+												"name"
+											],
+											"type": "object"
+										}
+									]
+								},
+								"maxItems": 20
+							}
+						},
+						"required": [
+							"enabled",
+							"send_to"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "object",
+									"properties": {
+										"config": {
+											"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"invocation_logs": {
+													"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+													"type": "boolean"
+												},
+												"redact_query_string": {
+													"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+													"type": "boolean"
+												}
+											},
+											"x-fern-property-name": "dataset_config",
+											"x-forge-property-name": "dataset_config"
+										},
+										"dataset": {
+											"description": "The dataset name, as listed by the datasets endpoint.",
+											"type": "string",
+											"maxLength": 64,
+											"minLength": 1
+										},
+										"enabled": {
+											"description": "Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.",
+											"type": "boolean"
+										},
+										"head_sampling_rate": {
+											"description": "Ratio of events kept, from 0 to 1. Defaults to 1.",
+											"type": "number",
+											"maximum": 1,
+											"minimum": 0
+										},
+										"overrides": {
+											"description": "Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.",
+											"type": "array",
+											"items": {
+												"description": "Per-resource changes on top of the dataset settings. Unset fields inherit.",
+												"properties": {
+													"config": {
+														"description": "Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"invocation_logs": {
+																"description": "workers-logs: whether each invocation gets a log with its request and response details.",
+																"type": "boolean"
+															},
+															"redact_query_string": {
+																"description": "workers-logs, workers-traces: whether URL query strings are removed before they're stored.",
+																"type": "boolean"
+															}
+														},
+														"x-fern-property-name": "dataset_config",
+														"x-forge-property-name": "dataset_config"
+													},
+													"enabled": {
+														"description": "Whether these resources' data is collected, instead of the dataset's setting.",
+														"type": "boolean"
+													},
+													"head_sampling_rate": {
+														"description": "Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.",
+														"type": "number",
+														"maximum": 1,
+														"minimum": 0
+													},
+													"match": {
+														"description": "Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.",
+														"type": "object",
+														"additionalProperties": false,
+														"properties": {
+															"resources": {
+																"description": "Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.",
+																"type": "array",
+																"items": {
+																	"description": "A resource name, such as a Worker or bucket name, matched exactly. Wildcards aren't supported: where the dataset supports tags, match by tags to cover a group of resources.",
+																	"maxLength": 256,
+																	"minLength": 1,
+																	"type": "string"
+																},
+																"maxItems": 50,
+																"minItems": 1
+															},
+															"tags": {
+																"description": "Resource tags the resource must all have, with the same value, such as {\"env\": \"staging\"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.",
+																"type": "object",
+																"additionalProperties": {
+																	"maxLength": 1024,
+																	"type": "string"
+																}
+															}
+														}
+													},
+													"send_to": {
+														"description": "Where these resources' data goes instead of the dataset's list.",
+														"type": "array",
+														"items": {
+															"oneOf": [
+																{
+																	"additionalProperties": false,
+																	"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+																	"properties": {
+																		"type": {
+																			"description": "Send the data to Cloudflare.",
+																			"type": "string",
+																			"enum": [
+																				"cloudflare"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type"
+																	],
+																	"type": "object"
+																},
+																{
+																	"additionalProperties": false,
+																	"description": "A copy goes to one of your destinations.",
+																	"properties": {
+																		"name": {
+																			"description": "The destination's slug. It must use the dataset's destination dataset.",
+																			"type": "string",
+																			"maxLength": 256,
+																			"minLength": 1
+																		},
+																		"type": {
+																			"description": "Send a copy to a destination.",
+																			"type": "string",
+																			"enum": [
+																				"destination"
+																			]
+																		}
+																	},
+																	"required": [
+																		"type",
+																		"name"
+																	],
+																	"type": "object"
+																}
+															]
+														},
+														"maxItems": 20,
+														"minItems": 1
+													}
+												},
+												"required": [
+													"match"
+												],
+												"type": "object"
+											},
+											"maxItems": 50,
+											"minItems": 1
+										},
+										"send_to": {
+											"description": "Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.",
+											"type": "array",
+											"items": {
+												"oneOf": [
+													{
+														"additionalProperties": false,
+														"description": "Cloudflare stores the data so you can search, filter and alert on it in the dashboard.",
+														"properties": {
+															"type": {
+																"description": "Send the data to Cloudflare.",
+																"type": "string",
+																"enum": [
+																	"cloudflare"
+																]
+															}
+														},
+														"required": [
+															"type"
+														],
+														"type": "object"
+													},
+													{
+														"additionalProperties": false,
+														"description": "A copy goes to one of your destinations.",
+														"properties": {
+															"name": {
+																"description": "The destination's slug. It must use the dataset's destination dataset.",
+																"type": "string",
+																"maxLength": 256,
+																"minLength": 1
+															},
+															"type": {
+																"description": "Send a copy to a destination.",
+																"type": "string",
+																"enum": [
+																	"destination"
+																]
+															}
+														},
+														"required": [
+															"type",
+															"name"
+														],
+														"type": "object"
+													}
+												]
+											},
+											"maxItems": 20
+										}
+									},
+									"required": [
+										"enabled",
+										"send_to",
+										"dataset"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Bad Request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"404": {
+				"description": "Not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Not found"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"503": {
+				"description": "Service unavailable",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Service unavailable"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Observability"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Workers Observability Write"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.config.datasets",
+		"x-fern-sdk-method-name": "update",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.config.datasets",
+				"x-forge-method-name": "update"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.config.datasets",
+		"x-forge-method-name": "update",
+		"x-forge-oauth-scopes": [
+			"workers-observability.write",
+			"observability.write"
+		],
+		"x-stability": "beta"
 	},
 	"PUT /zones/{zone_id}/observability/tracing/rules": {
 		"operationId": "zone.observability.tracing.rules.update",
@@ -2793,8 +6183,6 @@
 		"x-fern-sdk-method-name": "update",
 		"x-forge-aliases": [
 			{
-				"x-fern-sdk-group-name": "o11y.tracing.rules",
-				"x-fern-sdk-method-name": "update",
 				"x-forge-group-name": "o11y.tracing.rules",
 				"x-forge-method-name": "update"
 			}

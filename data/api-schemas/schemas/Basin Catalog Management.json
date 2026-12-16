@@ -177,9 +177,13 @@
 																"x-auditable": true
 															},
 															"jurisdiction": {
-																"description": "Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.",
+																"description": "Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.",
 																"type": "string",
 																"example": "default",
+																"enum": [
+																	"default",
+																	"fedramp"
+																],
 																"x-auditable": true
 															},
 															"maintenance_config": {
@@ -659,9 +663,13 @@
 													"x-auditable": true
 												},
 												"jurisdiction": {
-													"description": "Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.",
+													"description": "Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.",
 													"type": "string",
 													"example": "default",
+													"enum": [
+														"default",
+														"fedramp"
+													],
 													"x-auditable": true
 												},
 												"maintenance_config": {
@@ -1468,7 +1476,7 @@
 						}
 					},
 					"schema": {
-						"description": "Contains the optional request to enable a catalog. Send an empty body\nto keep the defaults. If you include `credential`, the service checks\nthat the token can access the bucket, then stores it as the catalog's\nmaintenance credential, like the store credentials operation.\n",
+						"description": "Contains the optional request to enable a catalog. Send an empty body\nto keep the defaults. Omitting `jurisdiction` means `default`. A\n`fedramp` catalog requires an account enabled for FedRAMP and, on\nfirst enable, a `credential`. If you include `credential`, the service\nchecks that the token can access the bucket, then stores it as the\ncatalog's maintenance credential, like the store credentials operation.\n",
 						"type": "object",
 						"properties": {
 							"credential": {
@@ -1487,6 +1495,16 @@
 								"required": [
 									"token"
 								]
+							},
+							"jurisdiction": {
+								"description": "Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.",
+								"type": "string",
+								"example": "default",
+								"enum": [
+									"default",
+									"fedramp"
+								],
+								"x-auditable": true
 							}
 						}
 					}
@@ -1686,7 +1704,7 @@
 				}
 			},
 			"403": {
-				"description": "Forbidden.",
+				"description": "Forbidden, for example because the account is not enabled for the requested jurisdiction.",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -1764,7 +1782,7 @@
 				}
 			},
 			"409": {
-				"description": "Catalog already enabled.",
+				"description": "Conflict, for example because a catalog for this bucket already exists in a different jurisdiction.",
 				"content": {
 					"application/json": {
 						"schema": {

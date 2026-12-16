@@ -795,14 +795,14 @@
 																	"type": "string",
 																	"example": "USD",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"externally_managed": {
 																	"description": "Whether this rate plan is managed externally from Cloudflare.",
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"id": {
 																	"description": "The ID of the rate plan.",
@@ -815,14 +815,14 @@
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"public_name": {
 																	"description": "The full name of the rate plan.",
 																	"type": "string",
 																	"example": "Business Plan",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"scope": {
 																	"description": "The scope that this rate plan applies to.",
@@ -839,7 +839,7 @@
 																		"x-auditable": true
 																	},
 																	"example": [],
-																	"x-stainless-terraform-configurability": "optional"
+																	"x-stainless-terraform-configurability": "computed"
 																}
 															}
 														},
@@ -1205,14 +1205,14 @@
 										"type": "string",
 										"example": "USD",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"externally_managed": {
 										"description": "Whether this rate plan is managed externally from Cloudflare.",
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"id": {
 										"description": "The ID of the rate plan.",
@@ -1225,14 +1225,14 @@
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"public_name": {
 										"description": "The full name of the rate plan.",
 										"type": "string",
 										"example": "Business Plan",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"scope": {
 										"description": "The scope that this rate plan applies to.",
@@ -1249,7 +1249,7 @@
 											"x-auditable": true
 										},
 										"example": [],
-										"x-stainless-terraform-configurability": "optional"
+										"x-stainless-terraform-configurability": "computed"
 									}
 								}
 							},
@@ -1538,14 +1538,14 @@
 																	"type": "string",
 																	"example": "USD",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"externally_managed": {
 																	"description": "Whether this rate plan is managed externally from Cloudflare.",
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"id": {
 																	"description": "The ID of the rate plan.",
@@ -1558,14 +1558,14 @@
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"public_name": {
 																	"description": "The full name of the rate plan.",
 																	"type": "string",
 																	"example": "Business Plan",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"scope": {
 																	"description": "The scope that this rate plan applies to.",
@@ -1582,7 +1582,7 @@
 																		"x-auditable": true
 																	},
 																	"example": [],
-																	"x-stainless-terraform-configurability": "optional"
+																	"x-stainless-terraform-configurability": "computed"
 																}
 															}
 														},
@@ -1948,14 +1948,14 @@
 										"type": "string",
 										"example": "USD",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"externally_managed": {
 										"description": "Whether this rate plan is managed externally from Cloudflare.",
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"id": {
 										"description": "The ID of the rate plan.",
@@ -1968,14 +1968,14 @@
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"public_name": {
 										"description": "The full name of the rate plan.",
 										"type": "string",
 										"example": "Business Plan",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"scope": {
 										"description": "The scope that this rate plan applies to.",
@@ -1992,7 +1992,7 @@
 											"x-auditable": true
 										},
 										"example": [],
-										"x-stainless-terraform-configurability": "optional"
+										"x-stainless-terraform-configurability": "computed"
 									}
 								}
 							},
@@ -2281,14 +2281,14 @@
 																	"type": "string",
 																	"example": "USD",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"externally_managed": {
 																	"description": "Whether this rate plan is managed externally from Cloudflare.",
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"id": {
 																	"description": "The ID of the rate plan.",
@@ -2301,14 +2301,14 @@
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"public_name": {
 																	"description": "The full name of the rate plan.",
 																	"type": "string",
 																	"example": "Business Plan",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"scope": {
 																	"description": "The scope that this rate plan applies to.",
@@ -2325,7 +2325,7 @@
 																		"x-auditable": true
 																	},
 																	"example": [],
-																	"x-stainless-terraform-configurability": "optional"
+																	"x-stainless-terraform-configurability": "computed"
 																}
 															}
 														},
@@ -2687,14 +2687,14 @@
 										"type": "string",
 										"example": "USD",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"externally_managed": {
 										"description": "Whether this rate plan is managed externally from Cloudflare.",
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"id": {
 										"description": "The ID of the rate plan.",
@@ -2707,14 +2707,14 @@
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"public_name": {
 										"description": "The full name of the rate plan.",
 										"type": "string",
 										"example": "Business Plan",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"scope": {
 										"description": "The scope that this rate plan applies to.",
@@ -2731,7 +2731,7 @@
 											"x-auditable": true
 										},
 										"example": [],
-										"x-stainless-terraform-configurability": "optional"
+										"x-stainless-terraform-configurability": "computed"
 									}
 								}
 							},
@@ -3020,14 +3020,14 @@
 																	"type": "string",
 																	"example": "USD",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"externally_managed": {
 																	"description": "Whether this rate plan is managed externally from Cloudflare.",
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"id": {
 																	"description": "The ID of the rate plan.",
@@ -3040,14 +3040,14 @@
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"public_name": {
 																	"description": "The full name of the rate plan.",
 																	"type": "string",
 																	"example": "Business Plan",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"scope": {
 																	"description": "The scope that this rate plan applies to.",
@@ -3064,7 +3064,7 @@
 																		"x-auditable": true
 																	},
 																	"example": [],
-																	"x-stainless-terraform-configurability": "optional"
+																	"x-stainless-terraform-configurability": "computed"
 																}
 															}
 														},
@@ -3430,14 +3430,14 @@
 										"type": "string",
 										"example": "USD",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"externally_managed": {
 										"description": "Whether this rate plan is managed externally from Cloudflare.",
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"id": {
 										"description": "The ID of the rate plan.",
@@ -3450,14 +3450,14 @@
 										"type": "boolean",
 										"example": false,
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"public_name": {
 										"description": "The full name of the rate plan.",
 										"type": "string",
 										"example": "Business Plan",
 										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
+										"x-stainless-terraform-configurability": "computed"
 									},
 									"scope": {
 										"description": "The scope that this rate plan applies to.",
@@ -3474,7 +3474,7 @@
 											"x-auditable": true
 										},
 										"example": [],
-										"x-stainless-terraform-configurability": "optional"
+										"x-stainless-terraform-configurability": "computed"
 									}
 								}
 							},
@@ -3763,14 +3763,14 @@
 																	"type": "string",
 																	"example": "USD",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"externally_managed": {
 																	"description": "Whether this rate plan is managed externally from Cloudflare.",
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"id": {
 																	"description": "The ID of the rate plan.",
@@ -3783,14 +3783,14 @@
 																	"type": "boolean",
 																	"example": false,
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"public_name": {
 																	"description": "The full name of the rate plan.",
 																	"type": "string",
 																	"example": "Business Plan",
 																	"x-auditable": true,
-																	"x-stainless-terraform-configurability": "computed_optional"
+																	"x-stainless-terraform-configurability": "computed"
 																},
 																"scope": {
 																	"description": "The scope that this rate plan applies to.",
@@ -3807,7 +3807,7 @@
 																		"x-auditable": true
 																	},
 																	"example": [],
-																	"x-stainless-terraform-configurability": "optional"
+																	"x-stainless-terraform-configurability": "computed"
 																}
 															}
 														},

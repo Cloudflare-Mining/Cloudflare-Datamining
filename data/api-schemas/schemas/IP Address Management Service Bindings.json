@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}": {
 		"operationId": "ip-address-management-service-bindings-delete-service-binding",
 		"summary": "Delete Service Binding",
-		"description": "Delete a Service Binding",
+		"description": "Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted through\nthis endpoint. Contact Cloudflare Support to request manual deletion.\n",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -132,7 +132,7 @@
 				}
 			},
 			"4XX": {
-				"description": "Delete Service Binding response failure",
+				"description": "If a CDN or Spectrum binding requires manual deletion, this endpoint returns HTTP 400 with error\ncode 1003 and message\n`binding_requires_manual_deletion`.\n",
 				"content": {
 					"application/json": {
 						"schema": {

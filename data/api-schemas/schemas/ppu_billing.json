@@ -184,7 +184,7 @@
 																"pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
 															},
 															"net_usd_microcents": {
-																"description": "Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.",
+																"description": "Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross.",
 																"type": "integer",
 																"format": "int64",
 																"minimum": 0
@@ -467,8 +467,8 @@
 			"teams-pii.read",
 			"account-security-center-insights.read",
 			"scim-provisioning.write",
-			"load-balancing-monitors-and-pools.read",
 			"trust-and-safety.read",
+			"load-balancing-monitors-and-pools.read",
 			"workers-tail.read",
 			"workers-kv-storage.write",
 			"ddos-protection.write",

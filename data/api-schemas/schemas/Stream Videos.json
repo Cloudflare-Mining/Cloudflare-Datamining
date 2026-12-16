@@ -4277,11 +4277,10 @@
 								"x-auditable": true
 							},
 							"expiry": {
-								"description": "The date and time after upload when videos will not be accepted.",
+								"description": "The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.",
 								"type": "string",
 								"format": "date-time",
 								"example": "2021-01-02T02:20:00Z",
-								"default": "Now + 30 minutes",
 								"x-auditable": true
 							},
 							"maxDurationSeconds": {

@@ -1,4 +1,491 @@
 {
+	"DELETE /zones/{zone_id}/session_identifier": {
+		"operationId": "api-shield-session-identifier-delete",
+		"summary": "Delete the session identifier",
+		"description": "Removes the zone's session identifier. Send `If-Match` with the ETag you read to remove it\nonly if the fields are still the ones you read. This resets the zone's rate limiting\nrecommendations.\n",
+		"parameters": [
+			{
+				"description": "Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if\nthe zone has fields. Otherwise the request fails with `412`.\n",
+				"in": "header",
+				"name": "If-Match",
+				"schema": {
+					"type": "string",
+					"example": "\"0bb653b8c6d96e6d\""
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "The zone's session identifier.",
+				"headers": {
+					"ETag": {
+						"description": "Identifies the zone's current fields. Send it back in `If-Match`.",
+						"schema": {
+							"type": "string",
+							"example": "\"0bb653b8c6d96e6d\""
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "The fields whose values together identify a session, in order.",
+											"type": "object",
+											"properties": {
+												"fields": {
+													"description": "The fields, in order. Empty when the zone has no session identifier.",
+													"type": "array",
+													"items": {
+														"discriminator": {
+															"mapping": {
+																"cookie": "#/components/schemas/api-shield_session_identifier_named_field",
+																"header": "#/components/schemas/api-shield_session_identifier_named_field",
+																"jwt_claim": "#/components/schemas/api-shield_session_identifier_claim_field"
+															},
+															"propertyName": "type"
+														},
+														"oneOf": [
+															{
+																"description": "A header or cookie whose value identifies the session.",
+																"type": "object",
+																"properties": {
+																	"name": {
+																		"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																		"type": "string",
+																		"example": "sid",
+																		"maxLength": 128,
+																		"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																		"x-auditable": true
+																	},
+																	"type": {
+																		"description": "Whether the value comes from a header or a cookie.",
+																		"type": "string",
+																		"example": "cookie",
+																		"enum": [
+																			"header",
+																			"cookie"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"name"
+																]
+															},
+															{
+																"description": "A claim in a JWT whose value identifies the session. Cloudflare reads the token from each\nsource in order, removing a prefix such as `Bearer `, and uses the claim from the first\ntoken that has it.\n",
+																"type": "object",
+																"properties": {
+																	"claim": {
+																		"description": "The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,\nusing only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`\nand `$.nbf` aren't allowed, since they change with every token. The path is returned\nin dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.\n",
+																		"type": "string",
+																		"example": "$.sub",
+																		"maxLength": 128,
+																		"x-auditable": true
+																	},
+																	"sources": {
+																		"description": "The headers and cookies the token can come in, in the order they're tried. You can\nsend up to 4. A claim set up with Token Configurations shows all of their sources,\nwhich can be more than 4.\n",
+																		"type": "array",
+																		"items": {
+																			"description": "A header or cookie that a JWT can come in.",
+																			"type": "object",
+																			"properties": {
+																				"name": {
+																					"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																					"type": "string",
+																					"example": "authorization",
+																					"maxLength": 128,
+																					"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																					"x-auditable": true
+																				},
+																				"type": {
+																					"description": "Whether the token comes in a header or a cookie.",
+																					"type": "string",
+																					"example": "header",
+																					"enum": [
+																						"header",
+																						"cookie"
+																					],
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"name"
+																			]
+																		},
+																		"minItems": 1
+																	},
+																	"type": {
+																		"description": "The value comes from a claim of a JWT.",
+																		"type": "string",
+																		"example": "jwt_claim",
+																		"enum": [
+																			"jwt_claim"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"claim",
+																	"sources"
+																]
+															}
+														]
+													},
+													"maxItems": 10
+												}
+											},
+											"required": [
+												"fields"
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"412": {
+				"description": "The zone's fields don't match `If-Match` or `If-None-Match`.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "The request failed.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"API Shield Settings"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "api-security.session-identifier",
+		"x-fern-sdk-method-name": "delete",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "api-security.session-identifier",
+		"x-forge-method-name": "delete",
+		"x-forge-require-confirmation": "This removes the zone's session identifier and resets its rate limiting recommendations.\n"
+	},
 	"GET /zones/{zone_id}/api_gateway/configuration": {
 		"operationId": "api-shield-settings-retrieve-information-about-specific-configuration-properties",
 		"summary": "Get session identifier settings",
@@ -319,6 +806,368 @@
 			"account-api-gateway.read",
 			"account-api-gateway.write"
 		]
+	},
+	"GET /zones/{zone_id}/session_identifier": {
+		"operationId": "api-shield-session-identifier-get",
+		"summary": "Get the session identifier",
+		"description": "Returns the fields a zone uses to identify sessions, and the ETag to update them.",
+		"responses": {
+			"200": {
+				"description": "The zone's session identifier.",
+				"headers": {
+					"ETag": {
+						"description": "Identifies the zone's current fields. Send it back in `If-Match`.",
+						"schema": {
+							"type": "string",
+							"example": "\"0bb653b8c6d96e6d\""
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "The fields whose values together identify a session, in order.",
+											"type": "object",
+											"properties": {
+												"fields": {
+													"description": "The fields, in order. Empty when the zone has no session identifier.",
+													"type": "array",
+													"items": {
+														"discriminator": {
+															"mapping": {
+																"cookie": "#/components/schemas/api-shield_session_identifier_named_field",
+																"header": "#/components/schemas/api-shield_session_identifier_named_field",
+																"jwt_claim": "#/components/schemas/api-shield_session_identifier_claim_field"
+															},
+															"propertyName": "type"
+														},
+														"oneOf": [
+															{
+																"description": "A header or cookie whose value identifies the session.",
+																"type": "object",
+																"properties": {
+																	"name": {
+																		"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																		"type": "string",
+																		"example": "sid",
+																		"maxLength": 128,
+																		"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																		"x-auditable": true
+																	},
+																	"type": {
+																		"description": "Whether the value comes from a header or a cookie.",
+																		"type": "string",
+																		"example": "cookie",
+																		"enum": [
+																			"header",
+																			"cookie"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"name"
+																]
+															},
+															{
+																"description": "A claim in a JWT whose value identifies the session. Cloudflare reads the token from each\nsource in order, removing a prefix such as `Bearer `, and uses the claim from the first\ntoken that has it.\n",
+																"type": "object",
+																"properties": {
+																	"claim": {
+																		"description": "The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,\nusing only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`\nand `$.nbf` aren't allowed, since they change with every token. The path is returned\nin dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.\n",
+																		"type": "string",
+																		"example": "$.sub",
+																		"maxLength": 128,
+																		"x-auditable": true
+																	},
+																	"sources": {
+																		"description": "The headers and cookies the token can come in, in the order they're tried. You can\nsend up to 4. A claim set up with Token Configurations shows all of their sources,\nwhich can be more than 4.\n",
+																		"type": "array",
+																		"items": {
+																			"description": "A header or cookie that a JWT can come in.",
+																			"type": "object",
+																			"properties": {
+																				"name": {
+																					"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																					"type": "string",
+																					"example": "authorization",
+																					"maxLength": 128,
+																					"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																					"x-auditable": true
+																				},
+																				"type": {
+																					"description": "Whether the token comes in a header or a cookie.",
+																					"type": "string",
+																					"example": "header",
+																					"enum": [
+																						"header",
+																						"cookie"
+																					],
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"name"
+																			]
+																		},
+																		"minItems": 1
+																	},
+																	"type": {
+																		"description": "The value comes from a claim of a JWT.",
+																		"type": "string",
+																		"example": "jwt_claim",
+																		"enum": [
+																			"jwt_claim"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"claim",
+																	"sources"
+																]
+															}
+														]
+													},
+													"maxItems": 10
+												}
+											},
+											"required": [
+												"fields"
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "The request failed.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"API Shield Settings"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "api-security.session-identifier",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "api-security.session-identifier",
+		"x-forge-method-name": "get"
 	},
 	"PUT /zones/{zone_id}/api_gateway/configuration": {
 		"operationId": "api-shield-settings-set-configuration-properties",
@@ -713,5 +1562,734 @@
 			"api-gateway.write",
 			"account-api-gateway.write"
 		]
+	},
+	"PUT /zones/{zone_id}/session_identifier": {
+		"operationId": "api-shield-session-identifier-update",
+		"summary": "Update the session identifier",
+		"description": "Replaces the fields a zone uses to identify sessions. The fields are replaced as one list,\nsince their order matters. Send `If-Match` with the ETag you read to update only if the\nfields are still the ones you read, or `If-None-Match: *` to only set fields on a zone\nthat has none. Each update resets the zone's rate limiting recommendations, and new ones\ncan take 24 hours or more to appear.\n",
+		"parameters": [
+			{
+				"description": "Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if\nthe zone has fields. Otherwise the request fails with `412`.\n",
+				"in": "header",
+				"name": "If-Match",
+				"schema": {
+					"type": "string",
+					"example": "\"0bb653b8c6d96e6d\""
+				}
+			},
+			{
+				"description": "With `*`, writes only if the zone has no fields. With an ETag, writes only if the zone's\nfields are no longer the ones this ETag came with. Otherwise the request fails with `412`.\n",
+				"in": "header",
+				"name": "If-None-Match",
+				"schema": {
+					"type": "string",
+					"example": "*"
+				}
+			}
+		],
+		"requestBody": {
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"fields": {
+								"description": "The fields to use, in order. Each header, cookie or claim can appear only once.",
+								"type": "array",
+								"items": {
+									"discriminator": {
+										"mapping": {
+											"cookie": "#/components/schemas/api-shield_session_identifier_named_field",
+											"header": "#/components/schemas/api-shield_session_identifier_named_field",
+											"jwt_claim": "#/components/schemas/api-shield_session_identifier_claim_field"
+										},
+										"propertyName": "type"
+									},
+									"oneOf": [
+										{
+											"description": "A header or cookie whose value identifies the session.",
+											"type": "object",
+											"properties": {
+												"name": {
+													"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+													"type": "string",
+													"example": "sid",
+													"maxLength": 128,
+													"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+													"x-auditable": true
+												},
+												"type": {
+													"description": "Whether the value comes from a header or a cookie.",
+													"type": "string",
+													"example": "cookie",
+													"enum": [
+														"header",
+														"cookie"
+													],
+													"x-auditable": true
+												}
+											},
+											"required": [
+												"type",
+												"name"
+											]
+										},
+										{
+											"description": "A claim in a JWT whose value identifies the session. Cloudflare reads the token from each\nsource in order, removing a prefix such as `Bearer `, and uses the claim from the first\ntoken that has it.\n",
+											"type": "object",
+											"properties": {
+												"claim": {
+													"description": "The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,\nusing only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`\nand `$.nbf` aren't allowed, since they change with every token. The path is returned\nin dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.\n",
+													"type": "string",
+													"example": "$.sub",
+													"maxLength": 128,
+													"x-auditable": true
+												},
+												"sources": {
+													"description": "The headers and cookies the token can come in, in the order they're tried. You can\nsend up to 4. A claim set up with Token Configurations shows all of their sources,\nwhich can be more than 4.\n",
+													"type": "array",
+													"items": {
+														"description": "A header or cookie that a JWT can come in.",
+														"type": "object",
+														"properties": {
+															"name": {
+																"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																"type": "string",
+																"example": "authorization",
+																"maxLength": 128,
+																"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																"x-auditable": true
+															},
+															"type": {
+																"description": "Whether the token comes in a header or a cookie.",
+																"type": "string",
+																"example": "header",
+																"enum": [
+																	"header",
+																	"cookie"
+																],
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"type",
+															"name"
+														]
+													},
+													"minItems": 1
+												},
+												"type": {
+													"description": "The value comes from a claim of a JWT.",
+													"type": "string",
+													"example": "jwt_claim",
+													"enum": [
+														"jwt_claim"
+													],
+													"x-auditable": true
+												}
+											},
+											"required": [
+												"type",
+												"claim",
+												"sources"
+											]
+										}
+									]
+								},
+								"maxItems": 10,
+								"minItems": 1
+							}
+						},
+						"required": [
+							"fields"
+						]
+					}
+				}
+			},
+			"required": true
+		},
+		"responses": {
+			"200": {
+				"description": "The zone's session identifier.",
+				"headers": {
+					"ETag": {
+						"description": "Identifies the zone's current fields. Send it back in `If-Match`.",
+						"schema": {
+							"type": "string",
+							"example": "\"0bb653b8c6d96e6d\""
+						}
+					}
+				},
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "The fields whose values together identify a session, in order.",
+											"type": "object",
+											"properties": {
+												"fields": {
+													"description": "The fields, in order. Empty when the zone has no session identifier.",
+													"type": "array",
+													"items": {
+														"discriminator": {
+															"mapping": {
+																"cookie": "#/components/schemas/api-shield_session_identifier_named_field",
+																"header": "#/components/schemas/api-shield_session_identifier_named_field",
+																"jwt_claim": "#/components/schemas/api-shield_session_identifier_claim_field"
+															},
+															"propertyName": "type"
+														},
+														"oneOf": [
+															{
+																"description": "A header or cookie whose value identifies the session.",
+																"type": "object",
+																"properties": {
+																	"name": {
+																		"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																		"type": "string",
+																		"example": "sid",
+																		"maxLength": 128,
+																		"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																		"x-auditable": true
+																	},
+																	"type": {
+																		"description": "Whether the value comes from a header or a cookie.",
+																		"type": "string",
+																		"example": "cookie",
+																		"enum": [
+																			"header",
+																			"cookie"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"name"
+																]
+															},
+															{
+																"description": "A claim in a JWT whose value identifies the session. Cloudflare reads the token from each\nsource in order, removing a prefix such as `Bearer `, and uses the claim from the first\ntoken that has it.\n",
+																"type": "object",
+																"properties": {
+																	"claim": {
+																		"description": "The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,\nusing only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`\nand `$.nbf` aren't allowed, since they change with every token. The path is returned\nin dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.\n",
+																		"type": "string",
+																		"example": "$.sub",
+																		"maxLength": 128,
+																		"x-auditable": true
+																	},
+																	"sources": {
+																		"description": "The headers and cookies the token can come in, in the order they're tried. You can\nsend up to 4. A claim set up with Token Configurations shows all of their sources,\nwhich can be more than 4.\n",
+																		"type": "array",
+																		"items": {
+																			"description": "A header or cookie that a JWT can come in.",
+																			"type": "object",
+																			"properties": {
+																				"name": {
+																					"description": "The header or cookie name, up to 128 bytes. Header names are case-insensitive and\nare returned in lowercase. Cookie names must follow RFC 6265.\n",
+																					"type": "string",
+																					"example": "authorization",
+																					"maxLength": 128,
+																					"pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+																					"x-auditable": true
+																				},
+																				"type": {
+																					"description": "Whether the token comes in a header or a cookie.",
+																					"type": "string",
+																					"example": "header",
+																					"enum": [
+																						"header",
+																						"cookie"
+																					],
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"name"
+																			]
+																		},
+																		"minItems": 1
+																	},
+																	"type": {
+																		"description": "The value comes from a claim of a JWT.",
+																		"type": "string",
+																		"example": "jwt_claim",
+																		"enum": [
+																			"jwt_claim"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type",
+																	"claim",
+																	"sources"
+																]
+															}
+														]
+													},
+													"maxItems": 10
+												}
+											},
+											"required": [
+												"fields"
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "The fields aren't valid, for example a field appears twice.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"412": {
+				"description": "The zone's fields don't match `If-Match` or `If-None-Match`.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "The request failed.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"API Shield Settings"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "api-security.session-identifier",
+		"x-fern-sdk-method-name": "replace",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "api-security.session-identifier",
+		"x-forge-method-name": "replace"
 	}
 }
