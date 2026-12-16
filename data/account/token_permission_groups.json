@@ -1730,6 +1730,26 @@
 		"is_selectable": true
 	},
 	{
+		"id": "ae071cd14c224ab5a5d739570dffdf7f",
+		"name": "Delta Read",
+		"description": "Grants read access to Delta",
+		"scopes": [
+			"com.cloudflare.api.account"
+		],
+		"category": "developer_platform",
+		"is_selectable": true
+	},
+	{
+		"id": "b55420a4a5e04c249c7672b3e7dbcc7b",
+		"name": "Delta Write",
+		"description": "Grants write access to Delta",
+		"scopes": [
+			"com.cloudflare.api.account"
+		],
+		"category": "developer_platform",
+		"is_selectable": true
+	},
+	{
 		"id": "29eefa0805f94fdfae2b058b5b52f319",
 		"name": "Disable ESC Read",
 		"description": "Grants read access to Cloudflare Disable ESC",
@@ -1772,7 +1792,7 @@
 	{
 		"id": "04e557c45f60434c88a23b9f7c8169af",
 		"name": "DLS: Read",
-		"description": "Grants read access to Data Localization Suite regions, BYOIP prefix bindings, and regional hostnames",
+		"description": "Grants read access to Data Localization Suite regions, configuration checks, BYOIP prefix bindings, and regional hostnames",
 		"scopes": [
 			"com.cloudflare.api.account"
 		],
@@ -1782,7 +1802,7 @@
 	{
 		"id": "7e252e992042421c8f2cdef3ada208c9",
 		"name": "DLS: Write",
-		"description": "Grants write access to BYOIP prefix bindings and regional hostnames, and read access to Data Localization Suite regions",
+		"description": "Grants write access to BYOIP prefix bindings and regional hostnames, and read access to Data Localization Suite regions and configuration checks",
 		"scopes": [
 			"com.cloudflare.api.account"
 		],
