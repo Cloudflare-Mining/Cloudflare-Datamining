@@ -857,7 +857,7 @@
 		{
 			"display_name": "Alert Policy",
 			"type": "workers_observability_alert",
-			"description": "Configure how you want to be notified when your Workers Observability alerts fire",
+			"description": "Receive an event when a Workers Observability alert fires or resolves",
 			"filter_options": [
 				{
 					"Key": "status",
@@ -877,9 +877,21 @@
 			]
 		},
 		{
+			"display_name": "Issue Detected",
+			"type": "workers_observability_issue_detected",
+			"description": "Receive an event when a new issue is detected on your service",
+			"filter_options": []
+		},
+		{
+			"display_name": "Issue Status Changed",
+			"type": "workers_observability_issue_status_changed",
+			"description": "Receive an event when an issue on your service is resolved, ignored or becomes active again",
+			"filter_options": []
+		},
+		{
 			"display_name": "Real-Time Issue",
 			"type": "workers_observability_real_time_issue",
-			"description": "Receive a notification when an issue is detected on your service",
+			"description": "Receive an event when an issue automation fires on your service",
 			"filter_options": []
 		}
 	]
