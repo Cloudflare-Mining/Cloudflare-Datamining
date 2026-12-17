@@ -2450,6 +2450,36 @@
 		"is_selectable": true
 	},
 	{
+		"id": "d958e06591ec488ea0c53c99c22e1946",
+		"name": "Individual AI Gateway Read",
+		"description": "Grants read access to the selected AI Gateways, including log request and response bodies and provider keys. Does not grant access to run inference through them.",
+		"scopes": [
+			"com.cloudflare.api.account.aig.gateway"
+		],
+		"category": "ai_and_machine_learning",
+		"is_selectable": true
+	},
+	{
+		"id": "23a2a0372ea7403c9e214ea3ab54b65a",
+		"name": "Individual AI Gateway Run",
+		"description": "Grants access to run inference through the selected AI Gateways, without access to their settings or logs.",
+		"scopes": [
+			"com.cloudflare.api.account.aig.gateway"
+		],
+		"category": "ai_and_machine_learning",
+		"is_selectable": true
+	},
+	{
+		"id": "38dd31a5fe9341f98b32e042ceec0438",
+		"name": "Individual AI Gateway Write",
+		"description": "Grants access to read, edit and delete the selected AI Gateways, including log request and response bodies and provider keys. Does not grant access to run inference through them or to store provider keys in Secrets Store.",
+		"scopes": [
+			"com.cloudflare.api.account.aig.gateway"
+		],
+		"category": "ai_and_machine_learning",
+		"is_selectable": true
+	},
+	{
 		"id": "1ef41180fdf74cf7b67415d2708167ac",
 		"name": "Individual Workers Admin",
 		"description": "Full access to a single Worker, including content, versions, deployments, previews, and delete.",
