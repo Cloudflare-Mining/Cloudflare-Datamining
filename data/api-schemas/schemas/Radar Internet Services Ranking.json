@@ -48,7 +48,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -141,17 +141,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Internet Services Ranking"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -166,8 +167,7 @@
 		"x-forge-group-name": "radar.ranking.internet-services",
 		"x-forge-method-name": "categories",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/ranking/internet_services/timeseries_groups": {
@@ -265,7 +265,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -572,17 +572,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Internet Services Ranking"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -597,8 +598,7 @@
 		"x-forge-group-name": "radar.ranking.internet-services",
 		"x-forge-method-name": "timeseries-groups",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/ranking/internet_services/top": {
@@ -664,7 +664,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -958,17 +958,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Internet Services Ranking"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -983,8 +984,7 @@
 		"x-forge-group-name": "radar.ranking.internet-services",
 		"x-forge-method-name": "top",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

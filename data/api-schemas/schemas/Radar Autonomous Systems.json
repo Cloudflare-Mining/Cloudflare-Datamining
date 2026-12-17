@@ -71,7 +71,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -213,17 +213,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -238,8 +239,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/entities/asns/{asn}": {
@@ -275,7 +275,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -478,17 +478,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -503,8 +504,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/entities/asns/{asn}/as_set": {
@@ -530,7 +530,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -674,17 +674,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -699,8 +700,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "as-set",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/entities/asns/{asn}/rel": {
@@ -735,7 +735,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -871,17 +871,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -896,8 +897,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "rel",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/entities/asns/botnet_threat_feed": {
@@ -997,7 +997,7 @@
 				"schema": {
 					"description": "Sort order.",
 					"type": "string",
-					"example": "desc",
+					"example": "DESC",
 					"enum": [
 						"ASC",
 						"DESC"
@@ -1011,7 +1011,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1145,17 +1145,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1170,8 +1171,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "botnet-threat-feed",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/entities/asns/ip": {
@@ -1206,7 +1206,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1402,17 +1402,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Autonomous Systems"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1427,8 +1428,7 @@
 		"x-forge-group-name": "radar.entities.asns",
 		"x-forge-method-name": "ip",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

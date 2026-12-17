@@ -107,7 +107,7 @@
 				"schema": {
 					"description": "Defines which metric to return (bandwidth, latency, or DNS response time).",
 					"type": "string",
-					"example": "latency",
+					"example": "LATENCY",
 					"enum": [
 						"BANDWIDTH",
 						"DNS",
@@ -122,7 +122,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -406,17 +406,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -431,8 +432,7 @@
 		"x-forge-group-name": "radar.quality.iqi",
 		"x-forge-method-name": "summary",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/quality/iqi/timeseries_groups": {
@@ -568,7 +568,7 @@
 				"schema": {
 					"description": "Defines which metric to return (bandwidth, latency, or DNS response time).",
 					"type": "string",
-					"example": "latency",
+					"example": "LATENCY",
 					"enum": [
 						"BANDWIDTH",
 						"DNS",
@@ -583,7 +583,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -890,17 +890,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -915,8 +916,7 @@
 		"x-forge-group-name": "radar.quality.iqi",
 		"x-forge-method-name": "timeseries-groups",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/quality/speed/histogram": {
@@ -1022,7 +1022,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1327,17 +1327,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1352,8 +1353,7 @@
 		"x-forge-group-name": "radar.quality.speed",
 		"x-forge-method-name": "histogram",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/quality/speed/summary": {
@@ -1434,7 +1434,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1746,17 +1746,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1771,8 +1772,7 @@
 		"x-forge-group-name": "radar.quality.speed",
 		"x-forge-method-name": "summary",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/quality/speed/top/ases": {
@@ -1893,7 +1893,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2203,17 +2203,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2228,8 +2229,7 @@
 		"x-forge-group-name": "radar.quality.speed.top",
 		"x-forge-method-name": "ases",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/quality/speed/top/locations": {
@@ -2350,7 +2350,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2660,17 +2660,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Quality"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2685,8 +2686,7 @@
 		"x-forge-group-name": "radar.quality.speed.top",
 		"x-forge-method-name": "locations",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

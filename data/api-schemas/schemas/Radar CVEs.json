@@ -171,7 +171,7 @@
 				"schema": {
 					"description": "Sort order.",
 					"type": "string",
-					"example": "desc",
+					"example": "DESC",
 					"enum": [
 						"ASC",
 						"DESC"
@@ -207,7 +207,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -390,17 +390,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -415,8 +416,7 @@
 		"x-forge-group-name": "radar.cves",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/{cve_id}": {
@@ -433,7 +433,7 @@
 					"description": "CVE ID, in any case.",
 					"type": "string",
 					"example": "CVE-2021-44228",
-					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+					"pattern": "^[Cc][Vv][Ee]-\\d{4}-\\d{4,}$"
 				}
 			},
 			{
@@ -443,7 +443,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1428,17 +1428,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1453,8 +1454,7 @@
 		"x-forge-group-name": "radar.cves",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/{cve_id}/epss": {
@@ -1471,7 +1471,7 @@
 					"description": "CVE ID, in any case.",
 					"type": "string",
 					"example": "CVE-2021-44228",
-					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+					"pattern": "^[Cc][Vv][Ee]-\\d{4}-\\d{4,}$"
 				}
 			},
 			{
@@ -1514,7 +1514,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1678,17 +1678,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1703,8 +1704,7 @@
 		"x-forge-group-name": "radar.cves.epss",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/capecs/{capec_id}": {
@@ -1721,7 +1721,7 @@
 					"description": "CAPEC ID, with or without its `CAPEC-` prefix.",
 					"type": "string",
 					"example": "CAPEC-586",
-					"pattern": "^(CAPEC-)?\\d+$/i"
+					"pattern": "^([Cc][Aa][Pp][Ee][Cc]-)?\\d+$"
 				}
 			},
 			{
@@ -1731,7 +1731,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2144,17 +2144,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2169,8 +2170,7 @@
 		"x-forge-group-name": "radar.cves.capecs",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/cwes/{cwe_id}": {
@@ -2187,7 +2187,7 @@
 					"description": "CWE ID, with or without its `CWE-` prefix.",
 					"type": "string",
 					"example": "CWE-502",
-					"pattern": "^(CWE-)?\\d+$/i"
+					"pattern": "^([Cc][Ww][Ee]-)?\\d+$"
 				}
 			},
 			{
@@ -2197,7 +2197,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2785,17 +2785,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2810,8 +2811,7 @@
 		"x-forge-group-name": "radar.cves.cwes",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/summary/{dimension}": {
@@ -3003,7 +3003,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -3296,17 +3296,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -3321,8 +3322,7 @@
 		"x-forge-group-name": "radar.cves",
 		"x-forge-method-name": "summary",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/timeseries": {
@@ -3486,7 +3486,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -3788,17 +3788,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -3813,8 +3814,7 @@
 		"x-forge-group-name": "radar.cves",
 		"x-forge-method-name": "timeseries",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/cves/timeseries_groups/{dimension}": {
@@ -4022,7 +4022,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -4337,17 +4337,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar CVEs"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -4362,8 +4363,7 @@
 		"x-forge-group-name": "radar.cves",
 		"x-forge-method-name": "timeseries-groups",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

@@ -8263,12 +8263,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -8310,6 +8304,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -8317,7 +8319,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -17766,12 +17768,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -17813,6 +17809,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -17820,7 +17824,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -27640,12 +27644,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -27687,6 +27685,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -27694,7 +27700,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -37213,12 +37219,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -37260,6 +37260,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -37267,7 +37275,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -46192,12 +46200,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -46239,6 +46241,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -46246,7 +46256,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -55171,12 +55181,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -55218,6 +55222,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -55225,7 +55237,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -64796,12 +64808,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -64843,6 +64849,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -64850,7 +64864,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -74379,12 +74393,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -74426,6 +74434,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -74433,7 +74449,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -84004,12 +84020,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -84051,6 +84061,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -84058,7 +84076,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -93008,12 +93026,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -93055,6 +93067,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -93062,7 +93082,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -102012,12 +102032,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -102059,6 +102073,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -102066,7 +102088,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -111689,12 +111711,6 @@
 																										"example": true,
 																										"title": "Rocket Loader"
 																									},
-																									"search_for_agents": {
-																										"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																										"type": "boolean",
-																										"example": true,
-																										"title": "Search for Agents"
-																									},
 																									"security_level": {
 																										"description": "The Security Level to configure.",
 																										"type": "string",
@@ -111736,6 +111752,14 @@
 																										"title": "Signed Exchanges",
 																										"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																									},
+																									"webmcp_default_packs": {
+																										"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																										"type": "boolean",
+																										"enum": [
+																											true
+																										],
+																										"title": "WebMCP Default Tool Packs"
+																									},
 																									"webmcp_enabled": {
 																										"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																										"type": "boolean",
@@ -111743,7 +111767,7 @@
 																										"title": "WebMCP"
 																									},
 																									"webmcp_packs": {
-																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																										"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																										"type": "array",
 																										"items": {
 																											"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -120396,12 +120420,6 @@
 																"example": true,
 																"title": "Rocket Loader"
 															},
-															"search_for_agents": {
-																"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																"type": "boolean",
-																"example": true,
-																"title": "Search for Agents"
-															},
 															"security_level": {
 																"description": "The Security Level to configure.",
 																"type": "string",
@@ -120443,6 +120461,14 @@
 																"title": "Signed Exchanges",
 																"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 															},
+															"webmcp_default_packs": {
+																"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																"type": "boolean",
+																"enum": [
+																	true
+																],
+																"title": "WebMCP Default Tool Packs"
+															},
 															"webmcp_enabled": {
 																"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																"type": "boolean",
@@ -120450,7 +120476,7 @@
 																"title": "WebMCP"
 															},
 															"webmcp_packs": {
-																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																"type": "array",
 																"items": {
 																	"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -129133,12 +129159,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -129180,6 +129200,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -129187,7 +129215,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -137795,12 +137823,6 @@
 																"example": true,
 																"title": "Rocket Loader"
 															},
-															"search_for_agents": {
-																"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																"type": "boolean",
-																"example": true,
-																"title": "Search for Agents"
-															},
 															"security_level": {
 																"description": "The Security Level to configure.",
 																"type": "string",
@@ -137842,6 +137864,14 @@
 																"title": "Signed Exchanges",
 																"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 															},
+															"webmcp_default_packs": {
+																"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																"type": "boolean",
+																"enum": [
+																	true
+																],
+																"title": "WebMCP Default Tool Packs"
+															},
 															"webmcp_enabled": {
 																"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																"type": "boolean",
@@ -137849,7 +137879,7 @@
 																"title": "WebMCP"
 															},
 															"webmcp_packs": {
-																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																"type": "array",
 																"items": {
 																	"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -146532,12 +146562,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -146579,6 +146603,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -146586,7 +146618,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -155319,12 +155351,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -155366,6 +155392,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -155373,7 +155407,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -163992,12 +164026,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -164039,6 +164067,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -164046,7 +164082,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -172656,12 +172692,6 @@
 																"example": true,
 																"title": "Rocket Loader"
 															},
-															"search_for_agents": {
-																"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																"type": "boolean",
-																"example": true,
-																"title": "Search for Agents"
-															},
 															"security_level": {
 																"description": "The Security Level to configure.",
 																"type": "string",
@@ -172703,6 +172733,14 @@
 																"title": "Signed Exchanges",
 																"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 															},
+															"webmcp_default_packs": {
+																"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																"type": "boolean",
+																"enum": [
+																	true
+																],
+																"title": "WebMCP Default Tool Packs"
+															},
 															"webmcp_enabled": {
 																"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																"type": "boolean",
@@ -172710,7 +172748,7 @@
 																"title": "WebMCP"
 															},
 															"webmcp_packs": {
-																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																"type": "array",
 																"items": {
 																	"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -181393,12 +181431,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -181440,6 +181472,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -181447,7 +181487,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -190145,12 +190185,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -190192,6 +190226,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -190199,7 +190241,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -198818,12 +198860,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -198865,6 +198901,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -198872,7 +198916,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -207489,12 +207533,6 @@
 																"example": true,
 																"title": "Rocket Loader"
 															},
-															"search_for_agents": {
-																"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																"type": "boolean",
-																"example": true,
-																"title": "Search for Agents"
-															},
 															"security_level": {
 																"description": "The Security Level to configure.",
 																"type": "string",
@@ -207536,6 +207574,14 @@
 																"title": "Signed Exchanges",
 																"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 															},
+															"webmcp_default_packs": {
+																"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																"type": "boolean",
+																"enum": [
+																	true
+																],
+																"title": "WebMCP Default Tool Packs"
+															},
 															"webmcp_enabled": {
 																"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																"type": "boolean",
@@ -207543,7 +207589,7 @@
 																"title": "WebMCP"
 															},
 															"webmcp_packs": {
-																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																"type": "array",
 																"items": {
 																	"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -216226,12 +216272,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -216273,6 +216313,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -216280,7 +216328,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -225025,12 +225073,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -225072,6 +225114,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -225079,7 +225129,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -233693,12 +233743,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -233740,6 +233784,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -233747,7 +233799,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -242454,12 +242506,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -242501,6 +242547,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -242508,7 +242562,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -251122,12 +251176,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -251169,6 +251217,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -251176,7 +251232,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -259886,12 +259942,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -259933,6 +259983,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -259940,7 +259998,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -268554,12 +268612,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -268601,6 +268653,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -268608,7 +268668,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -277322,12 +277382,6 @@
 																			"example": true,
 																			"title": "Rocket Loader"
 																		},
-																		"search_for_agents": {
-																			"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																			"type": "boolean",
-																			"example": true,
-																			"title": "Search for Agents"
-																		},
 																		"security_level": {
 																			"description": "The Security Level to configure.",
 																			"type": "string",
@@ -277369,6 +277423,14 @@
 																			"title": "Signed Exchanges",
 																			"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																		},
+																		"webmcp_default_packs": {
+																			"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																			"type": "boolean",
+																			"enum": [
+																				true
+																			],
+																			"title": "WebMCP Default Tool Packs"
+																		},
 																		"webmcp_enabled": {
 																			"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																			"type": "boolean",
@@ -277376,7 +277438,7 @@
 																			"title": "WebMCP"
 																		},
 																		"webmcp_packs": {
-																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																			"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																			"type": "array",
 																			"items": {
 																				"description": "A tool-pack identifier understood by the WebMCP interceptor.",
@@ -285990,12 +286052,6 @@
 																												"example": true,
 																												"title": "Rocket Loader"
 																											},
-																											"search_for_agents": {
-																												"description": "Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.",
-																												"type": "boolean",
-																												"example": true,
-																												"title": "Search for Agents"
-																											},
 																											"security_level": {
 																												"description": "The Security Level to configure.",
 																												"type": "string",
@@ -286037,6 +286093,14 @@
 																												"title": "Signed Exchanges",
 																												"x-stainless-deprecation-message": "Signed Exchanges (SXG) is deprecated."
 																											},
+																											"webmcp_default_packs": {
+																												"description": "Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.",
+																												"type": "boolean",
+																												"enum": [
+																													true
+																												],
+																												"title": "WebMCP Default Tool Packs"
+																											},
 																											"webmcp_enabled": {
 																												"description": "Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.",
 																												"type": "boolean",
@@ -286044,7 +286108,7 @@
 																												"title": "WebMCP"
 																											},
 																											"webmcp_packs": {
-																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
+																												"description": "Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.",
 																												"type": "array",
 																												"items": {
 																													"description": "A tool-pack identifier understood by the WebMCP interceptor.",

@@ -72,7 +72,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -178,17 +178,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Top-Level Domains"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -203,8 +204,7 @@
 		"x-forge-group-name": "radar.tlds",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/tlds/{tld}": {
@@ -233,7 +233,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -317,17 +317,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Top-Level Domains"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -342,8 +343,7 @@
 		"x-forge-group-name": "radar.tlds",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/tlds/performance/summary/{dimension}": {
@@ -495,7 +495,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -764,17 +764,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Top-Level Domains"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -789,8 +790,7 @@
 		"x-forge-group-name": "radar.tlds.performance",
 		"x-forge-method-name": "summary",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/tlds/performance/timeseries_groups/{dimension}": {
@@ -958,7 +958,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1265,17 +1265,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Top-Level Domains"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1290,8 +1291,7 @@
 		"x-forge-group-name": "radar.tlds.performance",
 		"x-forge-method-name": "timeseries-groups",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

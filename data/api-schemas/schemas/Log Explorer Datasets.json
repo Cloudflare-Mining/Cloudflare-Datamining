@@ -4668,7 +4668,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -5168,7 +5168,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -5673,7 +5673,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -6208,7 +6208,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -6667,7 +6667,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -7131,7 +7131,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
 								"type": "array",
 								"items": {
 									"type": "object",

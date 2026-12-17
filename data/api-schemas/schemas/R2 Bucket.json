@@ -6036,7 +6036,8 @@
 													"properties": {
 														"accessKeyId": {
 															"description": "ID of the Cloudflare API token used when writing objects to this\nbucket.\n",
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														"account": {
 															"type": "string",
@@ -10590,7 +10591,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "ID of a Cloudflare API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"provider": {
 												"type": "string",
@@ -10614,7 +10616,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "Access Key ID of an IAM credential (ideally scoped to a single S3 bucket).",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"bucket": {
 												"description": "Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.",
@@ -10652,7 +10655,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "ID of a Cloudflare API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"provider": {
 												"type": "string",
@@ -10680,7 +10684,8 @@
 											},
 											"clientEmail": {
 												"description": "Client email of an IAM credential (ideally scoped to a single GCS bucket).",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"privateKey": {
 												"description": "Private Key of an IAM credential (ideally scoped to a single GCS bucket).",
@@ -10707,7 +10712,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "ID of a Cloudflare API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"provider": {
 												"type": "string",
@@ -10731,7 +10737,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "Access Key ID of an IAM credential (ideally scoped to a single S3 bucket).",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"bucketUrl": {
 												"description": "URL to the S3-compatible API of the bucket.\nMust be an `https://` URL. It must not contain credentials, a\nquery string or a fragment, and its hostname must not be an R2\nor Cloudflare-internal host, `localhost`, a\n`.local`/`.localdomain`/`.internal`/`.arpa` name, a\nsingle-label name, or a\nprivate, loopback, link-local or reserved IP address literal.\nA URL containing `cloudflarestorage.com` anywhere is also\nrejected. Hostnames are not resolved during validation.\nRedirects from the source are only followed to URLs that meet\nthe same rules.\n",
@@ -10764,7 +10771,8 @@
 										"properties": {
 											"accessKeyId": {
 												"description": "ID of a Cloudflare API token.\nThis is the value labelled \"Access Key ID\" when creating an API.\ntoken from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens).\n\nSippy will use this token when writing objects to R2, so it is\nbest to scope this token to the bucket you're enabling Sippy for.\n",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"provider": {
 												"type": "string",
@@ -10891,7 +10899,8 @@
 													"properties": {
 														"accessKeyId": {
 															"description": "ID of the Cloudflare API token used when writing objects to this\nbucket.\n",
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														"account": {
 															"type": "string",

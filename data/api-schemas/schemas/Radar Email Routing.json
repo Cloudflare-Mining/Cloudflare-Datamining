@@ -201,7 +201,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -467,17 +467,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -492,13 +493,12 @@
 		"x-forge-group-name": "radar.email.routing",
 		"x-forge-method-name": "summary",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/email/routing/summary/arc": {
 		"operationId": "radar-get-email-routing-summary-by-arc",
-		"summary": "Get email ARC validation summary",
+		"summary": "Get email routing ARC validation summary",
 		"description": "Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation.",
 		"parameters": [
 			{
@@ -652,7 +652,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -937,17 +937,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -963,15 +964,14 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "arc",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
 	},
 	"GET /radar/email/routing/summary/dkim": {
 		"operationId": "radar-get-email-routing-summary-by-dkim",
-		"summary": "Get email DKIM validation summary",
+		"summary": "Get email routing DKIM validation summary",
 		"description": "Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation.",
 		"parameters": [
 			{
@@ -1125,7 +1125,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1410,17 +1410,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1436,15 +1437,14 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "dkim",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
 	},
 	"GET /radar/email/routing/summary/dmarc": {
 		"operationId": "radar-get-email-routing-summary-by-dmarc",
-		"summary": "Get email DMARC validation summary",
+		"summary": "Get email routing DMARC validation summary",
 		"description": "Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation.",
 		"parameters": [
 			{
@@ -1598,7 +1598,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -1883,17 +1883,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -1909,8 +1910,7 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "dmarc",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
@@ -2072,7 +2072,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2350,17 +2350,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2376,8 +2377,7 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "encrypted",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
@@ -2539,7 +2539,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -2817,17 +2817,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -2843,15 +2844,14 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "ip-version",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
 	},
 	"GET /radar/email/routing/summary/spf": {
 		"operationId": "radar-get-email-routing-summary-by-spf",
-		"summary": "Get email SPF validation summary",
+		"summary": "Get email routing SPF validation summary",
 		"description": "Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.",
 		"parameters": [
 			{
@@ -3005,7 +3005,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -3290,17 +3290,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -3316,8 +3317,7 @@
 		"x-forge-group-name": "radar.email.routing.summary",
 		"x-forge-method-name": "spf",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Summary By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/summary_v2/) instead."
@@ -3540,7 +3540,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -3840,17 +3840,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -3865,13 +3866,12 @@
 		"x-forge-group-name": "radar.email.routing",
 		"x-forge-method-name": "timeseries-groups",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/email/routing/timeseries_groups/arc": {
 		"operationId": "radar-get-email-routing-timeseries-group-by-arc",
-		"summary": "Get email ARC validation time series",
+		"summary": "Get email routing ARC validation time series",
 		"description": "Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time.",
 		"parameters": [
 			{
@@ -4041,7 +4041,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -4347,17 +4347,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -4373,15 +4374,14 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "arc",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."
 	},
 	"GET /radar/email/routing/timeseries_groups/dkim": {
 		"operationId": "radar-get-email-routing-timeseries-group-by-dkim",
-		"summary": "Get email DKIM validation time series",
+		"summary": "Get email routing DKIM validation time series",
 		"description": "Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time.",
 		"parameters": [
 			{
@@ -4551,7 +4551,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -4857,17 +4857,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -4883,15 +4884,14 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "dkim",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."
 	},
 	"GET /radar/email/routing/timeseries_groups/dmarc": {
 		"operationId": "radar-get-email-routing-timeseries-group-by-dmarc",
-		"summary": "Get email DMARC validation time series",
+		"summary": "Get email routing DMARC validation time series",
 		"description": "Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time.",
 		"parameters": [
 			{
@@ -5061,7 +5061,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -5367,17 +5367,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -5393,8 +5394,7 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "dmarc",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."
@@ -5572,7 +5572,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -5868,17 +5868,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -5894,8 +5895,7 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "encrypted",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."
@@ -6073,7 +6073,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -6369,17 +6369,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -6395,15 +6396,14 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "ip-version",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."
 	},
 	"GET /radar/email/routing/timeseries_groups/spf": {
 		"operationId": "radar-get-email-routing-timeseries-group-by-spf",
-		"summary": "Get email SPF validation time series",
+		"summary": "Get email routing SPF validation time series",
 		"description": "Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time.",
 		"parameters": [
 			{
@@ -6573,7 +6573,7 @@
 				"schema": {
 					"description": "Format in which results will be returned.",
 					"type": "string",
-					"example": "json",
+					"example": "JSON",
 					"enum": [
 						"JSON",
 						"CSV"
@@ -6879,17 +6879,18 @@
 		"deprecated": true,
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Email Routing"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -6905,8 +6906,7 @@
 		"x-forge-group-name": "radar.email.routing.timeseries-groups",
 		"x-forge-method-name": "spf",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		],
 		"x-forge-skip": true,
 		"x-stainless-deprecation-message": "Use [Radar Email Routing Timeseries Groups By Dimension](https://developers.cloudflare.com/api/resources/radar/subresources/email/subresources/routing/methods/timeseries_groups_v2/) instead."

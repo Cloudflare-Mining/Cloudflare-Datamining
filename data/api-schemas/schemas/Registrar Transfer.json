@@ -279,36 +279,31 @@
 													"format": "date-time"
 												},
 												"error": {
+													"description": "Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.",
 													"type": "object",
-													"allOf": [
-														{
-															"description": "Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.",
-															"type": "object",
-															"properties": {
-																"code": {
-																	"description": "Machine-readable error code identifying the failure reason.",
-																	"type": "string",
-																	"example": "registry_rejected"
-																},
-																"message": {
-																	"description": "Human-readable explanation of the failure. May include registry-specific details.",
-																	"type": "string",
-																	"example": "Registry rejected the request."
-																}
-															},
-															"required": [
-																"code",
-																"message"
-															]
+													"properties": {
+														"code": {
+															"description": "Machine-readable error code identifying the failure reason.",
+															"type": "string",
+															"example": "registry_rejected"
+														},
+														"message": {
+															"description": "Human-readable explanation of the failure. May include registry-specific details.",
+															"type": "string",
+															"example": "Registry rejected the request."
 														}
-													],
-													"nullable": true
+													},
+													"nullable": true,
+													"required": [
+														"code",
+														"message"
+													]
 												},
 												"links": {
 													"type": "object",
 													"properties": {
 														"resource": {
-															"description": "URL to the domain resource.",
+															"description": "URL to the resource affected by the workflow.",
 															"type": "string",
 															"example": "/accounts/{account_id}/registrar/registrations/example.com"
 														},
@@ -323,7 +318,7 @@
 													]
 												},
 												"state": {
-													"description": "Describes the workflow lifecycle state.\n- `pending`: The workflow awaits processing.\n- `in_progress`: Processing started. Continue polling `links.self`.\n  An internal deadline limits the duration of this state.\n- `action_required`: The workflow pauses for user action. See\n  `context.action` for details. Stop automated polling until the user\n  completes the required action.\n- `blocked`: A third party, such as the domain extension's registry or\n  a losing registrar, prevents progress. Continue polling because the\n  block may resolve when the third party responds.\n- `succeeded`: Terminal state. The operation completed successfully.\n  `completed` equals `true`. For registrations,\n  `context.registration` contains the resulting registration resource.\n- `failed`: Terminal state. The operation failed. `completed` equals\n  `true`. See `error.code` and `error.message` for the reason. Require\n  user review before retrying.\n",
+													"description": "Describes the workflow lifecycle state.\n- `pending`: The workflow awaits processing.\n- `in_progress`: Processing started. Continue polling `links.self`.\n  An internal deadline limits the duration of this state.\n- `action_required`: The workflow pauses for user action. See\n  `context` for details. Stop automated polling until the user\n  completes the required action.\n- `blocked`: A third party, such as the domain extension's registry or\n  a losing registrar, prevents progress. Continue polling because the\n  block may resolve when the third party responds.\n- `succeeded`: Terminal state. The operation completed successfully.\n  `completed` equals `true`. For registrations,\n  `context.registration` contains the resulting registration resource.\n- `failed`: Terminal state. The operation failed. `completed` equals\n  `true`. See `error.code` and `error.message` for the reason. Require\n  user review before retrying.\n",
 													"type": "string",
 													"example": "in_progress",
 													"enum": [
@@ -634,7 +629,7 @@
 														"type": "object",
 														"properties": {
 															"email": {
-																"description": "Email address for the registrant. Used for domain-related\ncommunications from the registry, including ownership verification\nand renewal notices.\n",
+																"description": "Email address for the contact. Used for domain-related communications,\nsuch as ownership verification and renewal notices for the registrant.\n",
 																"type": "string",
 																"format": "email",
 																"example": "ada@example.com"
@@ -654,7 +649,7 @@
 																"type": "object",
 																"properties": {
 																	"address": {
-																		"description": "Physical mailing address for the registrant contact.",
+																		"description": "Physical mailing address for the contact.",
 																		"type": "object",
 																		"properties": {
 																			"city": {
@@ -724,7 +719,7 @@
 														"type": "object",
 														"properties": {
 															"email": {
-																"description": "Email address for the registrant. Used for domain-related\ncommunications from the registry, including ownership verification\nand renewal notices.\n",
+																"description": "Email address for the contact. Used for domain-related communications,\nsuch as ownership verification and renewal notices for the registrant.\n",
 																"type": "string",
 																"format": "email",
 																"example": "ada@example.com"
@@ -744,7 +739,7 @@
 																"type": "object",
 																"properties": {
 																	"address": {
-																		"description": "Physical mailing address for the registrant contact.",
+																		"description": "Physical mailing address for the contact.",
 																		"type": "object",
 																		"properties": {
 																			"city": {
@@ -814,7 +809,7 @@
 														"type": "object",
 														"properties": {
 															"email": {
-																"description": "Email address for the registrant. Used for domain-related\ncommunications from the registry, including ownership verification\nand renewal notices.\n",
+																"description": "Email address for the contact. Used for domain-related communications,\nsuch as ownership verification and renewal notices for the registrant.\n",
 																"type": "string",
 																"format": "email",
 																"example": "ada@example.com"
@@ -834,7 +829,7 @@
 																"type": "object",
 																"properties": {
 																	"address": {
-																		"description": "Physical mailing address for the registrant contact.",
+																		"description": "Physical mailing address for the contact.",
 																		"type": "object",
 																		"properties": {
 																			"city": {
@@ -904,7 +899,7 @@
 														"type": "object",
 														"properties": {
 															"email": {
-																"description": "Email address for the registrant. Used for domain-related\ncommunications from the registry, including ownership verification\nand renewal notices.\n",
+																"description": "Email address for the contact. Used for domain-related communications,\nsuch as ownership verification and renewal notices for the registrant.\n",
 																"type": "string",
 																"format": "email",
 																"example": "ada@example.com"
@@ -924,7 +919,7 @@
 																"type": "object",
 																"properties": {
 																	"address": {
-																		"description": "Physical mailing address for the registrant contact.",
+																		"description": "Physical mailing address for the contact.",
 																		"type": "object",
 																		"properties": {
 																			"city": {
@@ -1172,36 +1167,31 @@
 													"format": "date-time"
 												},
 												"error": {
+													"description": "Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.",
 													"type": "object",
-													"allOf": [
-														{
-															"description": "Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.",
-															"type": "object",
-															"properties": {
-																"code": {
-																	"description": "Machine-readable error code identifying the failure reason.",
-																	"type": "string",
-																	"example": "registry_rejected"
-																},
-																"message": {
-																	"description": "Human-readable explanation of the failure. May include registry-specific details.",
-																	"type": "string",
-																	"example": "Registry rejected the request."
-																}
-															},
-															"required": [
-																"code",
-																"message"
-															]
+													"properties": {
+														"code": {
+															"description": "Machine-readable error code identifying the failure reason.",
+															"type": "string",
+															"example": "registry_rejected"
+														},
+														"message": {
+															"description": "Human-readable explanation of the failure. May include registry-specific details.",
+															"type": "string",
+															"example": "Registry rejected the request."
 														}
-													],
-													"nullable": true
+													},
+													"nullable": true,
+													"required": [
+														"code",
+														"message"
+													]
 												},
 												"links": {
 													"type": "object",
 													"properties": {
 														"resource": {
-															"description": "URL to the domain resource.",
+															"description": "URL to the resource affected by the workflow.",
 															"type": "string",
 															"example": "/accounts/{account_id}/registrar/registrations/example.com"
 														},
@@ -1216,7 +1206,7 @@
 													]
 												},
 												"state": {
-													"description": "Describes the workflow lifecycle state.\n- `pending`: The workflow awaits processing.\n- `in_progress`: Processing started. Continue polling `links.self`.\n  An internal deadline limits the duration of this state.\n- `action_required`: The workflow pauses for user action. See\n  `context.action` for details. Stop automated polling until the user\n  completes the required action.\n- `blocked`: A third party, such as the domain extension's registry or\n  a losing registrar, prevents progress. Continue polling because the\n  block may resolve when the third party responds.\n- `succeeded`: Terminal state. The operation completed successfully.\n  `completed` equals `true`. For registrations,\n  `context.registration` contains the resulting registration resource.\n- `failed`: Terminal state. The operation failed. `completed` equals\n  `true`. See `error.code` and `error.message` for the reason. Require\n  user review before retrying.\n",
+													"description": "Describes the workflow lifecycle state.\n- `pending`: The workflow awaits processing.\n- `in_progress`: Processing started. Continue polling `links.self`.\n  An internal deadline limits the duration of this state.\n- `action_required`: The workflow pauses for user action. See\n  `context` for details. Stop automated polling until the user\n  completes the required action.\n- `blocked`: A third party, such as the domain extension's registry or\n  a losing registrar, prevents progress. Continue polling because the\n  block may resolve when the third party responds.\n- `succeeded`: Terminal state. The operation completed successfully.\n  `completed` equals `true`. For registrations,\n  `context.registration` contains the resulting registration resource.\n- `failed`: Terminal state. The operation failed. `completed` equals\n  `true`. See `error.code` and `error.message` for the reason. Require\n  user review before retrying.\n",
 													"type": "string",
 													"example": "in_progress",
 													"enum": [

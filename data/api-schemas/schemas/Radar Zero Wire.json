@@ -39,7 +39,7 @@
 					"description": "Filters briefings covering this CVE.",
 					"type": "string",
 					"example": "CVE-2026-1234",
-					"pattern": "^CVE-\\d{4}-\\d{4,}$/i"
+					"pattern": "^[Cc][Vv][Ee]-\\d{4}-\\d{4,}$"
 				}
 			},
 			{
@@ -257,17 +257,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Zero Wire"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -282,8 +283,7 @@
 		"x-forge-group-name": "radar.zero-wire.briefings",
 		"x-forge-method-name": "list",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	},
 	"GET /radar/zero_wire/briefings/{slug}": {
@@ -749,17 +749,18 @@
 		},
 		"security": [
 			{
-				"api_email": [],
-				"api_key": [],
 				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
 			}
 		],
 		"tags": [
 			"Radar Zero Wire"
 		],
 		"x-api-token-group": [
-			"User Details Write",
-			"User Details Read"
+			"Radar Read"
 		],
 		"x-cfPlanAvailability": {
 			"business": true,
@@ -774,8 +775,7 @@
 		"x-forge-group-name": "radar.zero-wire.briefings",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
-			"user-details.read",
-			"user-details.write"
+			"radar.read"
 		]
 	}
 }

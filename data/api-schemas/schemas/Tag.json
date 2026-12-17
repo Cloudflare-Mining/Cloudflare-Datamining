@@ -1413,7 +1413,7 @@
 		],
 		"responses": {
 			"200": {
-				"description": "Returns the owning account's complete tag projection.",
+				"description": "Returns the owning account's complete tag projection, or the public projection of a shared-catalog actor.",
 				"content": {
 					"application/json": {
 						"schema": {

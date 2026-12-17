@@ -828,7 +828,8 @@
 												"content": {
 													"description": "Base64-encoded content of the attachment.",
 													"example": "iVBORw0KGgoAAAANSUhEUgAA...",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												"content_id": {
 													"description": "Content ID used to reference this attachment in HTML via cid: URI (e.g., <img src=\"cid:logo\">).",
@@ -874,7 +875,8 @@
 												"content": {
 													"description": "Base64-encoded content of the attachment.",
 													"example": "JVBERi0xLjQK...",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												"disposition": {
 													"description": "Use 'attachment' for a standard file attachment.",
@@ -1117,7 +1119,8 @@
 							"html": {
 								"description": "HTML body of the email. Provide at least one of text or html (non-empty).",
 								"type": "string",
-								"example": "<h1>Hello</h1><p>Please find your report attached.</p>"
+								"example": "<h1>Hello</h1><p>Please find your report attached.</p>",
+								"x-auditable": false
 							},
 							"reply_to": {
 								"description": "Reply-to address. Either a plain string or an object with address and name.",
@@ -1163,7 +1166,8 @@
 							"text": {
 								"description": "Plain text body of the email. Provide at least one of text or html (non-empty).",
 								"type": "string",
-								"example": "Hello\n\nPlease find your report attached."
+								"example": "Hello\n\nPlease find your report attached.",
+								"x-auditable": false
 							},
 							"to": {
 								"description": "Recipient(s). Optional if cc or bcc is provided. A single email string, a named address object, or an array of either.",
@@ -1881,7 +1885,8 @@
 							"mime_message": {
 								"description": "The full MIME-encoded email message. Should include standard RFC 5322 headers such as From, To, Subject, and Content-Type. The from and recipients fields in the request body control SMTP envelope routing; the From and To headers in the MIME message control what the recipient's email client displays.",
 								"type": "string",
-								"example": "From: sender@example.com\r\nTo: recipient@example.com\r\nSubject: Hello\r\nContent-Type: text/plain\r\n\r\nHello, World!"
+								"example": "From: sender@example.com\r\nTo: recipient@example.com\r\nSubject: Hello\r\nContent-Type: text/plain\r\n\r\nHello, World!",
+								"x-auditable": false
 							},
 							"recipients": {
 								"description": "List of recipient email addresses.",

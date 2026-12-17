@@ -268,7 +268,8 @@
 													"description": "When true, indicates that Client-Side Security is enabled.",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"updated_at": {
 													"description": "The timestamp of when Client-Side Security was last updated.",
@@ -280,13 +281,15 @@
 													"description": "When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"use_connection_url_path": {
 													"description": "When true, the paths associated with connections URLs will also be analyzed.",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												}
 											},
 											"required": [
@@ -4288,19 +4291,22 @@
 								"description": "When true, indicates that Client-Side Security is enabled.",
 								"type": "boolean",
 								"example": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"use_cloudflare_reporting_endpoint": {
 								"description": "When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report",
 								"type": "boolean",
 								"example": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"use_connection_url_path": {
 								"description": "When true, the paths associated with connections URLs will also be analyzed.",
 								"type": "boolean",
 								"example": true,
-								"x-auditable": true
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "computed_optional"
 							}
 						}
 					}
@@ -4406,7 +4412,8 @@
 													"description": "When true, indicates that Client-Side Security is enabled.",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"updated_at": {
 													"description": "The timestamp of when Client-Side Security was last updated.",
@@ -4418,13 +4425,15 @@
 													"description": "When true, CSP reports will be sent to https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"use_connection_url_path": {
 													"description": "When true, the paths associated with connections URLs will also be analyzed.",
 													"type": "boolean",
 													"example": true,
-													"x-auditable": true
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												}
 											},
 											"required": [
