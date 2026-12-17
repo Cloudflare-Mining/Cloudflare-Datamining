@@ -245282,14 +245282,15 @@
 														"x-auditable": true
 													},
 													"secret_name_format": {
-														"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+														"description": "The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.",
 														"type": "string",
 														"enum": [
 															"id",
 															"internal_id"
 														],
+														"readOnly": true,
 														"x-auditable": true,
-														"x-stainless-terraform-configurability": "computed_optional"
+														"x-stainless-terraform-configurability": "computed"
 													},
 													"secret_name_prefix": {
 														"description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -246114,16 +246115,6 @@
 										"nullable": true,
 										"x-auditable": true
 									},
-									"secret_name_format": {
-										"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
-										"type": "string",
-										"enum": [
-											"id",
-											"internal_id"
-										],
-										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
-									},
 									"spend_limits": {
 										"type": "object",
 										"nullable": true,
@@ -246863,14 +246854,15 @@
 													"x-auditable": true
 												},
 												"secret_name_format": {
-													"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+													"description": "The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.",
 													"type": "string",
 													"enum": [
 														"id",
 														"internal_id"
 													],
+													"readOnly": true,
 													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
+													"x-stainless-terraform-configurability": "computed"
 												},
 												"secret_name_prefix": {
 													"description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -267365,14 +267357,15 @@
 													"x-auditable": true
 												},
 												"secret_name_format": {
-													"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+													"description": "The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.",
 													"type": "string",
 													"enum": [
 														"id",
 														"internal_id"
 													],
+													"readOnly": true,
 													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
+													"x-stainless-terraform-configurability": "computed"
 												},
 												"secret_name_prefix": {
 													"description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -268291,14 +268284,15 @@
 													"x-auditable": true
 												},
 												"secret_name_format": {
-													"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+													"description": "The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.",
 													"type": "string",
 													"enum": [
 														"id",
 														"internal_id"
 													],
+													"readOnly": true,
 													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
+													"x-stainless-terraform-configurability": "computed"
 												},
 												"secret_name_prefix": {
 													"description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
@@ -269167,16 +269161,6 @@
 										"nullable": true,
 										"x-auditable": true
 									},
-									"secret_name_format": {
-										"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
-										"type": "string",
-										"enum": [
-											"id",
-											"internal_id"
-										],
-										"x-auditable": true,
-										"x-stainless-terraform-configurability": "computed_optional"
-									},
 									"spend_limits": {
 										"type": "object",
 										"nullable": true,
@@ -269914,14 +269898,15 @@
 													"x-auditable": true
 												},
 												"secret_name_format": {
-													"description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.",
+													"description": "The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.",
 													"type": "string",
 													"enum": [
 														"id",
 														"internal_id"
 													],
+													"readOnly": true,
 													"x-auditable": true,
-													"x-stainless-terraform-configurability": "computed_optional"
+													"x-stainless-terraform-configurability": "computed"
 												},
 												"secret_name_prefix": {
 													"description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
