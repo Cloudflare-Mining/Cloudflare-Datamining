@@ -9,9 +9,20 @@ export type ElementType<T> =
   // is type T an array of elements of type U? If so, return U. Otherwise, return the "never" type (the input is not an array).
   T extends Array<infer U> ? U : never;
 
+export const AccountEnforceTwoFactorManagedBy = eg.object({
+  policy_id: eg.string,
+  organization_id: eg.union([eg.string, eg.null])
+});
+
+export type AccountEnforceTwoFactorManagedBy = TypeFromCodec<
+  typeof AccountEnforceTwoFactorManagedBy
+>;
+
 export const AccountSettings = eg.object({
   access_approval_expiry: eg.union([eg.string, eg.null]),
   enforce_twofactor: eg.boolean,
+  enforce_twofactor_read_only: eg.boolean.optional,
+  enforce_twofactor_managed_by: eg.union([AccountEnforceTwoFactorManagedBy, eg.null]).optional,
   api_access_enabled: eg.union([eg.boolean, eg.null]),
   oauth_app_access_enabled: eg.union([eg.boolean, eg.null]),
   abuse_contact_email: eg.union([eg.string, eg.null])

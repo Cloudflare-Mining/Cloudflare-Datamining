@@ -252,6 +252,7 @@ export const DomainEligibility = eg.object({
 
 export type DomainEligibility = TypeFromCodec<typeof DomainEligibility>;
 
+/** @deprecated Dash uses the shared Registrar supported-TLDs query. Kept for package compatibility. */
 export const SupportedTLDs = eg.object({
   tlds: eg.array(eg.string)
 });

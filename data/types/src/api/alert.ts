@@ -35,12 +35,21 @@ const AlertWebhookType = eg.union([
 
 export type AlertWebhookType = TypeFromCodec<typeof AlertWebhookType>;
 
+export const AlertWebhookHeader = eg.object({
+  name: eg.string,
+  value: eg.string.optional,
+  secret: eg.boolean.optional
+});
+
+export type AlertWebhookHeader = TypeFromCodec<typeof AlertWebhookHeader>;
+
 const AlertWebhookIntegration = eg.object({
   id: eg.string,
   name: eg.string,
   url: eg.string,
   createdAt: eg.string,
   secret: eg.string.optional,
+  headers: eg.array(AlertWebhookHeader).optional,
   last_success: eg.string.optional,
   last_failure: eg.string.optional
 });

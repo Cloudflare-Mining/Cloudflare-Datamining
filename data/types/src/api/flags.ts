@@ -62,9 +62,7 @@ export const ZoneFlags = eg.union([
       secondary_nav: eg.boolean.optional
     }).optional,
     firewall: eg.object({
-      analytics_load_on_scroll: eg.boolean.optional,
       filter_ui: eg.boolean.optional,
-      rule_preview: eg.boolean.optional,
       tab_analytics: eg.boolean.optional
     }).optional,
     quic: eg.object({

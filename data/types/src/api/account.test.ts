@@ -62,3 +62,67 @@ describe('Account enterprise provisioning fields', () => {
     }
   );
 });
+
+describe('Account enforce_twofactor managed settings', () => {
+  it('accepts an unmanaged account with explicit false/null lock fields', () => {
+    expect(
+      Account.is({
+        ...baseAccount,
+        settings: {
+          ...baseAccount.settings,
+          enforce_twofactor_read_only: false,
+          enforce_twofactor_managed_by: null
+        }
+      })
+    ).toBe(true);
+  });
+
+  it('accepts a managed account with policy_id and organization_id', () => {
+    expect(
+      Account.is({
+        ...baseAccount,
+        settings: {
+          ...baseAccount.settings,
+          enforce_twofactor: true,
+          enforce_twofactor_read_only: true,
+          enforce_twofactor_managed_by: {
+            policy_id: 'policy-1',
+            organization_id: 'org-1'
+          }
+        }
+      })
+    ).toBe(true);
+  });
+
+  it('accepts a managed account when organization_id is null', () => {
+    expect(
+      Account.is({
+        ...baseAccount,
+        settings: {
+          ...baseAccount.settings,
+          enforce_twofactor: true,
+          enforce_twofactor_read_only: true,
+          enforce_twofactor_managed_by: {
+            policy_id: 'policy-1',
+            organization_id: null
+          }
+        }
+      })
+    ).toBe(true);
+  });
+
+  it('rejects a managed object missing policy_id', () => {
+    expect(
+      Account.is({
+        ...baseAccount,
+        settings: {
+          ...baseAccount.settings,
+          enforce_twofactor_read_only: true,
+          enforce_twofactor_managed_by: {
+            organization_id: 'org-1'
+          }
+        }
+      })
+    ).toBe(false);
+  });
+});

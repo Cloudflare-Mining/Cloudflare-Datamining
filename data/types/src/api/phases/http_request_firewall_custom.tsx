@@ -13,6 +13,7 @@ export type CustomActionParameters = {
     status_code: number;
     content: string;
     content_type: ContentType;
+    headers?: Array<{ name: string; value?: string; expression?: string }>;
   };
 };
 
