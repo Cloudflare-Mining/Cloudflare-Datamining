@@ -2,7 +2,7 @@
 	"name": "@cloudflare/kumo",
 	"dist-tags": {
 		"backport": "2.3.1",
-		"latest": "2.21.0"
+		"latest": "2.22.0"
 	},
 	"versions": {
 		"1.0.0": {
@@ -4884,8 +4884,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCFZVlxmZXlV8ewOBQ6PmBfzz06BWGethTBu6I9Gj70XgIgF/kUlh6xK+MAApn/ADSIwS/NEoxGGae51x3qjlJRxso="
+						"sig": "MEUCIQCFZVlxmZXlV8ewOBQ6PmBfzz06BWGethTBu6I9Gj70XgIgF/kUlh6xK+MAApn/ADSIwS/NEoxGGae51x3qjlJRxso=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -4895,6 +4895,87 @@
 					}
 				},
 				"unpackedSize": 7717835
+			}
+		},
+		"2.22.0": {
+			"name": "@cloudflare/kumo",
+			"version": "2.22.0",
+			"dependencies": {
+				"cn": "0.4.0",
+				"shiki": "^4.0.0",
+				"d3-geo": "^3.1.1",
+				"motion": "^12.34.1",
+				"@base-ui/react": "^1.9.0",
+				"@shikijs/langs": "^4.0.0",
+				"@shikijs/themes": "^4.0.0",
+				"react-day-picker": "^9.13.2",
+				"use-sync-external-store": "^1.6.0"
+			},
+			"devDependencies": {
+				"tsx": "^4.19.2",
+				"zod": "^4.6.6",
+				"glob": "14.0.2",
+				"plop": "4.0.4",
+				"vite": "npm:@voidzero-dev/vite-plus-core@1.3.0",
+				"vitest": "5.0.5",
+				"esbuild": "0.28.1",
+				"publint": "^0.3.21",
+				"wrangler": "4.127.1",
+				"happy-dom": "^21.0.4",
+				"vite-plus": "1.3.0",
+				"@vitest/ui": "5.0.5",
+				"playwright": "^1.57.0",
+				"typescript": "^5.9.2",
+				"@types/glob": "9.0.0",
+				"@types/node": "^22.10.2",
+				"tailwindcss": "^4.1.17",
+				"@types/react": "19.2.4",
+				"@types/d3-geo": "^3.1.0",
+				"svg-path-parser": "^1.1.0",
+				"@tailwindcss/cli": "^4.1.17",
+				"@types/react-dom": "19.2.3",
+				"@tailwindcss/vite": "^4.1.17",
+				"@vitejs/plugin-react": "~6.0.3",
+				"vitest-browser-react": "^2.3.0",
+				"@arethetypeswrong/core": "^0.18.5",
+				"@testing-library/react": "16.3.1",
+				"@types/svg-path-parser": "^1.1.6",
+				"ts-json-schema-generator": "2.4.0",
+				"@vitest/browser-playwright": "5.0.5",
+				"@testing-library/user-event": "14.6.1"
+			},
+			"peerDependencies": {
+				"zod": "^4.0.0",
+				"react": "^18.0.0 || ^19.0.0",
+				"echarts": "^6.0.0",
+				"react-dom": "^18.0.0 || ^19.0.0",
+				"@phosphor-icons/react": "^2.1.10"
+			},
+			"bin": {
+				"kumo": "./bin/kumo.js"
+			},
+			"dist": {
+				"shasum": "929793144d25e1f541166b0eee5fd84bf96d890a",
+				"tarball": "https://registry.npmjs.org/@cloudflare/kumo/-/kumo-2.22.0.tgz",
+				"fileCount": 593,
+				"integrity": "sha512-l84On85v+ngZgNYOR/AlICihwmJjg96eCSgvOY3oHXM/NDMqdafHpY7RBub/bxE0oPECkgrEOXvv7LCus15yrw==",
+				"signatures": [
+					{
+						"sig": "MEUCIF8HIGfG9/KOI/wUBAbpQChJY7bQW+C10CdLjBo2Q8vwAiEAgAnljvB61uYR5ZpIU/FmFDCDoe2JoBUw4XxygT+fEMQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDX2xp90JUJLReJTSMeSEFY9J6TAUb4mkQfD3sUmVU5KQIhAMqHANQ/mqKocuHBdfN13mEvo8dsBEN72U2c96wnw7z/"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fkumo@2.22.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 8333900
 			}
 		}
 	}

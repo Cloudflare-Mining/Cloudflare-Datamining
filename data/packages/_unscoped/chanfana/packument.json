@@ -1,7 +1,7 @@
 {
 	"name": "chanfana",
 	"dist-tags": {
-		"latest": "3.7.0"
+		"latest": "3.7.1"
 	},
 	"versions": {
 		"2.0.0": {
@@ -1817,8 +1817,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIDFeYY3YYWEifR4W9maLCHPm/o1grRydKXh76c1ivboDAiBM9x560lVg84L3YzobgPNEqD+NO9o/cYayWXQCLgfsZw=="
+						"sig": "MEQCIDFeYY3YYWEifR4W9maLCHPm/o1grRydKXh76c1ivboDAiBM9x560lVg84L3YzobgPNEqD+NO9o/cYayWXQCLgfsZw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1828,6 +1828,65 @@
 					}
 				},
 				"unpackedSize": 875527
+			},
+			"engines": {
+				"node": ">=18"
+			}
+		},
+		"3.7.1": {
+			"name": "chanfana",
+			"version": "3.7.1",
+			"dependencies": {
+				"zod": "^4.6.7",
+				"js-yaml": "^5.6.0",
+				"openapi3-ts": "^4.6.3",
+				"@asteasolutions/zod-to-openapi": "^9.3.0"
+			},
+			"devDependencies": {
+				"hono": "5.0.3",
+				"tsup": "9.0.0",
+				"oxfmt": "0.83.0",
+				"oxlint": "1.98.0",
+				"vitest": "^5.1.2",
+				"wrangler": "4.175.0",
+				"vitepress": "^1.6.4",
+				"pkg-pr-new": "^0.0.95",
+				"typescript": "6.0.3",
+				"@types/node": "26.6.12",
+				"itty-router": "5.0.24",
+				"vitest-openapi": "^1.0.3",
+				"@changesets/cli": "^3.2.0",
+				"oxlint-tsgolint": "7.0.2009",
+				"@cloudflare/vitest-plugin": "^1.12.1",
+				"@cloudflare/workers-types": "5.20261216.1",
+				"@vitest/coverage-istanbul": "^5.1.2",
+				"@changesets/changelog-github": "^2.0.1"
+			},
+			"bin": {
+				"chanfana": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "665d3a0d5ba4342f9d819b62a5cf476be6d62189",
+				"tarball": "https://registry.npmjs.org/chanfana/-/chanfana-3.7.1.tgz",
+				"fileCount": 61,
+				"integrity": "sha512-CE+zQRw8WCOcLkWH/OOBA+riLo2mO5001cmEozWqBIYYOVYKQ5iaUHHzinWGZldQopNdc5X4lXpz0cGE3O2EFw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQC30aLaTP1XHkmQc2/7comK8Im0pJC1vsIoIcZalIqSXQIhAPIVRFQkldeCkVfrIUnOxH281qAO1graNklUoL2zWWGB",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIHkUSzR31owFF21+ujy+U/XFFjikoXyymNEqiFZNk6vBAiEAtI/JwBH0uLfC/waEwLkf+OG+mxVQgmB/OZTR+0XbLFA="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/chanfana@3.7.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 878794
 			},
 			"engines": {
 				"node": ">=18"
