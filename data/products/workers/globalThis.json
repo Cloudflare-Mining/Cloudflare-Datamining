@@ -267,6 +267,7 @@
 			"auto_inject_python_workers": "boolean",
 			"bind_asynclocalstorage_snapshot_to_request": "boolean",
 			"blob_standard_mime_type": "boolean",
+			"blob_string_parts_usvstring": "boolean",
 			"brotli_content_encoding": "boolean",
 			"cache_api_compat_flags": "boolean",
 			"cache_api_request_cf_overrides_cache_rules": "boolean",
@@ -371,6 +372,8 @@
 			"no_cots_on_external_fetch": "boolean",
 			"no_global_importscripts": "boolean",
 			"no_resizable_array_buffer_in_blob": "boolean",
+			"node_assert_loose_equality": "boolean",
+			"node_events_args_standard": "boolean",
 			"nodejs_als": "boolean",
 			"nodejs_compat": "boolean",
 			"nodejs_compat_populate_process_env": "boolean",
@@ -470,7 +473,8 @@
 			"workflows_enable_fast_engine_creation": "boolean",
 			"workflows_preserve_non_retryable_error_message": "boolean",
 			"workflows_step_rollback": "boolean",
-			"writable_stream_spec_compliant_writer": "boolean"
+			"writable_stream_spec_compliant_writer": "boolean",
+			"zlib_string_utf8_standard": "boolean"
 		}
 	},
 	"CompressionStream": {
