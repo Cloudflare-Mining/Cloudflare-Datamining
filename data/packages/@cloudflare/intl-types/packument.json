@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/intl-types",
 	"dist-tags": {
-		"latest": "2.0.0"
+		"latest": "2.0.1"
 	},
 	"versions": {
 		"1.1.0": {
@@ -336,11 +336,39 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDXv2Fq3MsBlILk1a6sDjd0hgNrtDTx9oiW/LudhbEbzQIhAPkVYhF5sQiZ/WJg+ZhAH2PvLCAIKXPkCGlU/r8temyD"
+						"sig": "MEYCIQDXv2Fq3MsBlILk1a6sDjd0hgNrtDTx9oiW/LudhbEbzQIhAPkVYhF5sQiZ/WJg+ZhAH2PvLCAIKXPkCGlU/r8temyD",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 16954
+			},
+			"stratus": {
+				"srcDirectory": "./src",
+				"isStandAloneApp": false
+			}
+		},
+		"2.0.1": {
+			"name": "@cloudflare/intl-types",
+			"version": "2.0.1",
+			"peerDependencies": {
+				"react": "^15.0.0-0 || ^16.0.0-0 || ^17.0.0-0 || ^18.0.0-0 || ^19.0.0-0"
+			},
+			"dist": {
+				"shasum": "f3040452d290e3dcd671270dc07a0b79ae1d014b",
+				"tarball": "https://registry.npmjs.org/@cloudflare/intl-types/-/intl-types-2.0.1.tgz",
+				"fileCount": 9,
+				"integrity": "sha512-nGnwl10jNK1df0TE8b1GDYWps9F6rI1FyB3wbX7DluXy1J5fIKZ+580c6088Z8skvY1u/1TSYAN1SSnNlPD+Ww==",
+				"signatures": [
+					{
+						"sig": "MEUCIGOojbomzMrFPs39jYv+1Yv69/BO+VxqYnsqYqFuZwfmAiEAgx6dN1/9iTMaAtKY4B01LqI031DkyiPXyfZViAt7gtA=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDvGPwlKpUFOGxf3W/m0cf3LZahg9ar6j4RRNBdE+iOvAIhAI9rc8QVXmyVsJ4f2Kdxt1cR39rn/eulT0ZQK8zgdxb8"
+					}
+				],
+				"unpackedSize": 19784
 			},
 			"stratus": {
 				"srcDirectory": "./src",

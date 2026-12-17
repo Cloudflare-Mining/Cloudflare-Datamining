@@ -1,5 +1,12 @@
 # Change Log
 
+## 1.13.2
+
+### Patch Changes
+
+- @cloudflare/intl-core@2.0.1
+- @cloudflare/types@8.0.1
+
 ## 1.13.1
 
 ### Patch Changes

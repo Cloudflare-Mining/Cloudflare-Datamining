@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/component-filter-bar",
 	"dist-tags": {
-		"latest": "8.0.0"
+		"latest": "8.0.1"
 	},
 	"versions": {
 		"1.1.0": {
@@ -32977,11 +32977,57 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDFI88WCNGZ6JBIY4GDbSxm2ZJGmmjwPHC149b+fBl5FAIhANNmUqHBG2q/+vcYZSqg8DQd1EUthlpFcVtWFxaG3qPZ"
+						"sig": "MEYCIQDFI88WCNGZ6JBIY4GDbSxm2ZJGmmjwPHC149b+fBl5FAIhANNmUqHBG2q/+vcYZSqg8DQd1EUthlpFcVtWFxaG3qPZ",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 186332
+			}
+		},
+		"8.0.1": {
+			"name": "@cloudflare/component-filter-bar",
+			"version": "8.0.1",
+			"dependencies": {
+				"prop-types": "^15.8.1",
+				"stickyfilljs": "^2.1.0",
+				"focus-trap-react": "^11.0.6",
+				"@phosphor-icons/react": "^2.1.10",
+				"@cloudflare/intl-react": "^1.13.2",
+				"@cloudflare/cf.datasets": "^2.22.0",
+				"@cloudflare/component-input": "^9.0.8",
+				"@cloudflare/cf.util.patterns": "^0.15.0"
+			},
+			"devDependencies": {
+				"jsdom": "30.1.2",
+				"vitest": "5.1.2",
+				"@testing-library/dom": "^10.4.2",
+				"@stratus/vitest-preset": "0.0.0",
+				"@testing-library/react": "^16.3.3"
+			},
+			"peerDependencies": {
+				"react": ">= 18.0.0 < 20",
+				"lodash": "^4.18.1",
+				"react-dom": ">= 18.0.0 < 20",
+				"@cloudflare/kumo": "^2.19.0",
+				"@cloudflare/style-const": "^6.1.5",
+				"@cloudflare/style-container": "^8.0.8"
+			},
+			"dist": {
+				"shasum": "78a71409b25487b19da2c2b2a658c0ef4c03cfeb",
+				"tarball": "https://registry.npmjs.org/@cloudflare/component-filter-bar/-/component-filter-bar-8.0.1.tgz",
+				"fileCount": 32,
+				"integrity": "sha512-QG7gPaymu2kPjDHpe6e7eaZ9YXqlCdrk+97sBAydPd3eIGwduxRRftkWS+804Qqc9JijhmmCRVV7IiYWl58g3g==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDd0F7fYDeJ/f97SLIL4q73lFNh1fh7rqBBDF8qZszhsQIhALSbeGZygVI8WWbDcnu1NkszxJwPrEb7UefYDXZOEEPQ",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDyIdhRV4XuEWKYSqdlyFhEPrvVCh6jVVAZGL3of5EWagIgWx2OJqkuISXLoFJM9qW+hCK9brskx3R+KvU9SRKNxZo="
+					}
+				],
+				"unpackedSize": 176873
 			}
 		}
 	}

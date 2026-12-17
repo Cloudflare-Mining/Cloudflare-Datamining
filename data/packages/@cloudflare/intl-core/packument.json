@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/intl-core",
 	"dist-tags": {
-		"latest": "2.0.0"
+		"latest": "2.0.1"
 	},
 	"versions": {
 		"1.0.1": {
@@ -2610,11 +2610,52 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIAqCJ6uxk/JrtlpgiEI+aoZG28euUjRypmfJMty23KZoAiAL6+2N2rxcp2zMEvdE+g2xXBchh+Itsuvjd1ybjfRnOQ=="
+						"sig": "MEQCIAqCJ6uxk/JrtlpgiEI+aoZG28euUjRypmfJMty23KZoAiAL6+2N2rxcp2zMEvdE+g2xXBchh+Itsuvjd1ybjfRnOQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 117016
+			},
+			"stratus": {
+				"srcDirectory": "./src",
+				"isStandAloneApp": false
+			}
+		},
+		"2.0.1": {
+			"name": "@cloudflare/intl-core",
+			"version": "2.0.1",
+			"dependencies": {
+				"lodash": "^4.18.1",
+				"@types/lodash": "^4.14.107",
+				"node-polyglot": "^2.6.0",
+				"@types/node-polyglot": "^2.5.0",
+				"@cloudflare/intl-types": "^2.0.1",
+				"@cloudflare/util-markdown": "^1.2.19"
+			},
+			"devDependencies": {
+				"jsdom": "30.1.2",
+				"vitest": "5.1.2",
+				"@stratus/vitest-preset": "0.0.0"
+			},
+			"peerDependencies": {
+				"regenerator-runtime": "0.x"
+			},
+			"dist": {
+				"shasum": "25b853eff953510e698524fadf9a64a2e8be1997",
+				"tarball": "https://registry.npmjs.org/@cloudflare/intl-core/-/intl-core-2.0.1.tgz",
+				"fileCount": 34,
+				"integrity": "sha512-kNo1PMqWVdLeHDJubdhRev4UcBaL6L0HGkJCwIqzjnn3meUtuGfQ5mKQlrd2cSquppPgQEVjXVbt0j9OvCsT0Q==",
+				"signatures": [
+					{
+						"sig": "MEUCIQC9tm9VyN0EGkHVy5oTD53EdWtXEEyC+NzgUQ9DSCUctgIgZg5UEoLFVGC4V9c0UbGC5lXWQ/GkyvM7hQwNmcknTK8=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCID28oyVQmA6ETz651ihdlHBNWmTuuqOCopEeVzMGENtZAiEArkw5m14j22NZpVQo7Z13o9PiphiUNZFeaHAPpohJhnY="
+					}
+				],
+				"unpackedSize": 117120
 			},
 			"stratus": {
 				"srcDirectory": "./src",

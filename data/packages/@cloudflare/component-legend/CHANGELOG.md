@@ -1,5 +1,12 @@
 # Change Log
 
+## 7.0.1
+
+### Patch Changes
+
+- 3cf0875: Publish the `dist/` type declarations and `es/` build again. The previous release left them out of the package.
+  - @cloudflare/intl-react@1.13.2
+
 ## 7.0.0
 
 ### Major Changes
@@ -11,7 +18,7 @@
 
   Compared with Payment Form 5.0.1:
 
-  - Require `@cloudflare/style-provider ^4.0.7` instead of `^3.3.1`.
+  - Remove `@cloudflare/style-provider` (previously `^3.3.1`; dropped in DESENG-3213 below).
   - Require React and React DOM `>=18.0.0 <20` instead of `>=16.8.0 <20`, and add
     the `@cloudflare/kumo ^2.14.0` peer.
   - Use `@cloudflare/component-icon ^13.15.4` instead of exact `13.9.0`.
@@ -25,7 +32,7 @@
     instead of `^7.10.0`. Published peer minimums advance even though these catalog
     floors were already present in the workspace before this batch.
   - Filter Bar additionally requires React and React DOM `>=18.0.0 <20` instead
-    of React 15/16/17, and adds Kumo `^2.14.0` and Lodash `^4.17.21` peers.
+    of React 15/16/17, and adds Kumo `^2.14.0` and Lodash `^4.18.1` peers.
   - These majors also include accumulated runtime dependency updates.
 
 ### Patch Changes

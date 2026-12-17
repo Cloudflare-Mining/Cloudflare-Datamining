@@ -1,5 +1,12 @@
 # Change Log
 
+## 2.0.1
+
+### Patch Changes
+
+- Updated dependencies [3cf0875]
+  - @cloudflare/intl-types@2.0.1
+
 ## 2.0.0
 
 ### Major Changes

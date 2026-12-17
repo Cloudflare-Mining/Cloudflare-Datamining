@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/types",
 	"dist-tags": {
-		"latest": "8.0.0"
+		"latest": "8.0.1"
 	},
 	"versions": {
 		"1.0.1": {
@@ -16336,11 +16336,54 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQC25wXxCgW0Y84Z0VhADipTHp/MpiFARvvyZACeE2aRZQIhAKKhroeazWbSl9B4eDKyU3GMq8H5FNQ5ZmLIM3/UnwOe"
+						"sig": "MEYCIQC25wXxCgW0Y84Z0VhADipTHp/MpiFARvvyZACeE2aRZQIhAKKhroeazWbSl9B4eDKyU3GMq8H5FNQ5ZmLIM3/UnwOe",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 1809352
+			},
+			"stratus": {
+				"srcDirectory": "./src",
+				"isStandAloneApp": false
+			}
+		},
+		"8.0.1": {
+			"name": "@cloudflare/types",
+			"version": "8.0.1",
+			"dependencies": {
+				"zod": "^4.6.7",
+				"io-ts": "2.2.22",
+				"@cloudflare/intl-types": "^2.0.1",
+				"@cloudflare/util-en-garde": "^8.0.15"
+			},
+			"devDependencies": {
+				"redux": "^4.0.1",
+				"vitest": "5.1.2",
+				"react-redux": "^7.1.0",
+				"@types/react-redux": "7.1.35",
+				"@stratus/vitest-preset": "0.0.0"
+			},
+			"peerDependencies": {
+				"react": "^15.0.0-0 || ^16.0.0-0 || ^17.0.0-0 || ^18.0.0-0 || ^19.0.0-0",
+				"redux": "^4.0.1",
+				"react-redux": "^7.1.0"
+			},
+			"dist": {
+				"shasum": "3bcf43c19c447e5adad83011538663564e028ba2",
+				"tarball": "https://registry.npmjs.org/@cloudflare/types/-/types-8.0.1.tgz",
+				"fileCount": 251,
+				"integrity": "sha512-0H42KABL/FYwXQgFrWOmDiPeTBbaGfgUVtyWm4ZfW/AIdXytsad1pWdF/tooadGGIW1gnnrAFX3/+Ril66g3RQ==",
+				"signatures": [
+					{
+						"sig": "MEQCIHFZqBz9ihYnOrM4VKkGjrd9oGy1W1Bp30tUYgdb5UH4AiBQ4GNWAx/CLrNjelATZShPeFT/6ypBHMFnH8Pz9aQcZQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCID5DaZZGgxgqTikfaoBQsFJA3D8PYJiZtvG80O8b3110AiEA3k/nM021WvDmk3vXsRWgjp43dDrdWbyDpTPFZFGXVD0="
+					}
+				],
+				"unpackedSize": 1820822
 			},
 			"stratus": {
 				"srcDirectory": "./src",

@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.0.1
+
+### Patch Changes
+
+- 3cf0875: Publish the `dist/` type declarations and `es/` build again. The previous release left them out of the package.
+
 ## 2.0.0
 
 ### Major Changes
