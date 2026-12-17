@@ -4796,6 +4796,42 @@
 						"experimental": true
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "blobStringPartsUsvString",
+					"annotations": {
+						"compatEnableFlag": "blob_string_parts_usvstring",
+						"compatDisableFlag": "blob_string_parts_wtf8",
+						"compatEnableDate": "2027-01-26"
+					},
+					"type": "Bool"
+				},
+				{
+					"name": "nodeEventsArgsStandard",
+					"annotations": {
+						"compatEnableFlag": "node_events_args_standard",
+						"compatDisableFlag": "node_events_args_legacy",
+						"compatEnableDate": "2027-01-12"
+					},
+					"type": "Bool"
+				},
+				{
+					"name": "nodeAssertLooseEquality",
+					"annotations": {
+						"compatEnableFlag": "node_assert_loose_equality",
+						"compatDisableFlag": "no_node_assert_loose_equality",
+						"compatEnableDate": "2027-01-26"
+					},
+					"type": "Bool"
+				},
+				{
+					"name": "zlibStringUtf8",
+					"annotations": {
+						"compatEnableFlag": "zlib_string_utf8_standard",
+						"compatDisableFlag": "zlib_string_utf8_legacy",
+						"compatEnableDate": "2027-01-19"
+					},
+					"type": "Bool"
 				}
 			]
 		},
@@ -6175,6 +6211,16 @@
 			]
 		},
 		{
+			"name": "workerd/server/workerd.capnp:Worker.Limits",
+			"fields": [
+				{
+					"name": "memoryMb",
+					"annotations": {},
+					"type": "UInt32"
+				}
+			]
+		},
+		{
 			"name": "workerd/server/workerd.capnp:Worker.Binding.DurableObjectNamespaceDesignator",
 			"fields": [
 				{
@@ -6306,6 +6352,11 @@
 					"name": "workflowsEngine",
 					"annotations": {},
 					"type": "workerd/server/workerd.capnp:WorkflowsEngine"
+				},
+				{
+					"name": "limits",
+					"annotations": {},
+					"type": "workerd/server/workerd.capnp:Worker.Limits"
 				}
 			]
 		},
