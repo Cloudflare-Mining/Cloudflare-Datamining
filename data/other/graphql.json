@@ -451,7 +451,7 @@
 	"AccountAgentModelInvocationsAdaptiveGroupsUniq": {
 		"__description": "",
 		"runs": "Unique agent runs, identified by trace ID",
-		"sessions": "Unique agent sessions"
+		"sessions": "Unique agent sessions with a non-empty session ID"
 	},
 	"AccountAiGatewayCacheAdaptiveGroups": {
 		"__description": "AI Gateway Cache",
@@ -3151,14 +3151,16 @@
 		"users": "Unique users"
 	},
 	"AccountCf1GatewayHttpRawGroups": {
-		"__description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups.",
+		"__description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups. Group by dlpProfileId to rank DLP profiles by match count.",
 		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"count": "The number of CF1 Gateway HTTP requests",
 		"dimensions": "List of dimensions to group by",
 		"sum": "",
 		"uniq": ""
 	},
 	"AccountCf1GatewayHttpRawGroupsConfidence": {
 		"__description": "",
+		"count": "The number of CF1 Gateway HTTP requests, with confidence intervals",
 		"level": "Confidence level that was requested",
 		"sum": ""
 	},
@@ -3179,6 +3181,7 @@
 		"directApplicationNames": "Application names for the matched applications",
 		"directApplicationStatuses": "Approval statuses for the matched applications",
 		"directApplicationTypeIds": "Application type IDs for the matched applications",
+		"dlpProfileId": "Matched DLP profile UUID. Selecting or filtering on this field explodes one request into one row per upload or download profile match; filtered aggregates count matches, not requests, and profile filters exclude requests with no DLP matches. Group by dlpProfileId and order by count_DESC to rank profiles.",
 		"email": "User email address. Requires the #teams:pii (legacy) or com.cloudflare.team.gateway.pii.read (Bach) permission; otherwise returned as the literal \"REDACTED\"",
 		"hasDlpScans": "Whether the request had any DLP scans (1 = yes)",
 		"httpHost": "HTTP hostname",
@@ -3536,6 +3539,7 @@
 		"avScanConditions": "Antivirus scan condition codes with one list per scan (0 = scan error, 1 = encrypted, 2 = malformed, 3 = archive bomb, 4 = extraction limit, 5 = unsupported content)",
 		"avScanDirections": "Antivirus scan directions in scan order (0 = unknown, 1 = upload, 2 = download)",
 		"avScanFindingCategories": "Antivirus finding category codes with one list per scan (0 = unknown, 1 = malware, 2 = phishing, 3 = potentially unwanted)",
+		"avScanFindingCategoriesFlattened": "Antivirus finding category codes across all scans for the request (0 = unknown, 1 = malware, 2 = phishing, 3 = potentially unwanted)",
 		"avScanMalwareTypes": "Malware types with one list per scan, aligned with avScanFindingCategories. An empty string indicates an unmapped type.",
 		"avScanSha256s": "Lowercase hexadecimal SHA-256 digests in scan order. A digest of all zeros indicates a missing hash.",
 		"avScanStatuses": "Antivirus scan statuses in scan order (0 = not performed, 1 = completed, 2 = partial, 3 = failed)",
@@ -3547,6 +3551,7 @@
 		"blockedFileType": "Type of the blocked file",
 		"categoryIds": "URL category IDs matched by the request",
 		"coloName": "Cloudflare colo code",
+		"customFunctions": "Custom Function outcomes as JSON text, or an empty string if none ran. The selectors list contains one entry per invocation in recorded order, with a nullable selectorId, public workerId, and error (config, execution, or internal) only on failure.",
 		"datetime": "Request timestamp",
 		"datetimeFiveMinutes": "Request timestamp truncated to five minutes",
 		"datetimeHour": "Request timestamp truncated to hour",
@@ -3631,6 +3636,7 @@
 		"applicationTypeIds": "Application type IDs detected on the session",
 		"categoryIds": "Category IDs detected on the session",
 		"coloName": "Cloudflare colo code",
+		"customFunctions": "Custom Function outcomes as JSON text, or an empty string if none ran. The selectors list contains one entry per invocation in recorded order, with a nullable selectorId, public workerId, and error (config, execution, or internal) only on failure.",
 		"datetime": "Event timestamp",
 		"datetimeFiveMinutes": "Event timestamp truncated to five minutes",
 		"datetimeHour": "Event timestamp truncated to hour",
@@ -6003,6 +6009,35 @@
 	"AccountFirewallEventsAdaptiveOrderBy": {
 		"__description": ""
 	},
+	"AccountFlagshipApiRequestsAdaptiveGroups": {
+		"__description": "Aggregated Flagship control-plane API requests with adaptive sampling. Exposes committed flag publications (management operations).",
+		"confidence": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+		"dimensions": "List of dimensions to group by",
+		"sum": "The sum of values for a metric per dimension"
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsConfidence": {
+		"__description": "",
+		"level": "Confidence level that was requested",
+		"sum": "The sum of values for a metric per dimension, with confidence intervals"
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsDimensions": {
+		"__description": "",
+		"datetime": "The date and time the request occurred"
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsFilter_InputObject": {
+		"__description": ""
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsOrderBy": {
+		"__description": ""
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsSum": {
+		"__description": "",
+		"flagPublications": "The number of flag creates, updates, patches and deletes that committed a change"
+	},
+	"AccountFlagshipApiRequestsAdaptiveGroupsSumConfidence": {
+		"__description": "",
+		"flagPublications": "Confidence interval for the corresponding point estimate"
+	},
 	"AccountFlagshipFlagEvaluationsAdaptive": {
 		"__description": "Flagship feature flag evaluations with adaptive sampling. Each row represents an individual flag evaluation.",
 		"appId": "The Flagship application identifier the evaluation belongs to",
@@ -6077,13 +6112,17 @@
 	},
 	"AccountFlagshipFlagEvaluationsAdaptiveGroupsSum": {
 		"__description": "",
+		"bindingEvaluations": "The number of billable flag evaluations made through the Workers binding",
 		"durationMs": "The total end-to-end evaluation duration in milliseconds",
-		"errors": "The number of flag evaluations that resulted in an error"
+		"errors": "The number of flag evaluations that resulted in an error",
+		"restEvaluations": "The number of billable flag evaluations made through the HTTP and OFREP APIs"
 	},
 	"AccountFlagshipFlagEvaluationsAdaptiveGroupsSumConfidence": {
 		"__description": "",
+		"bindingEvaluations": "Confidence interval for the corresponding point estimate",
 		"durationMs": "Confidence interval for the corresponding point estimate",
-		"errors": "Confidence interval for the corresponding point estimate"
+		"errors": "Confidence interval for the corresponding point estimate",
+		"restEvaluations": "Confidence interval for the corresponding point estimate"
 	},
 	"AccountFlagshipFlagEvaluationsAdaptiveGroupsUniq": {
 		"__description": "",
@@ -7174,6 +7213,7 @@
 		"originResponseStatus": "HTTP origin response status code returned to browser. Note: this may be 0 if requests are fronted by a worker.",
 		"originTcpHandshakeDurationMs": "The time elapsed between the start and completion of the TCP handshake with the origin",
 		"originTlsHandshakeDurationMs": "The time elapsed between the start and completion of the TLS handshake with the origin",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"payPerCrawlStatus": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 		"productMatches": "Cloudflare products (Snippets, Transform Rules, Cloud Connector Rules, etc.) whose rulesets matched this request",
 		"rayName": "The RayId of the request",
@@ -7330,6 +7370,7 @@
 		"originResponseStatus": "HTTP response status code returned by the origin. Note: this may be 0 if requests are fronted by a worker.",
 		"originTcpHandshakeDurationMs": "The time elapsed between the start and completion of the TCP handshake with the origin",
 		"originTlsHandshakeDurationMs": "The time elapsed between the start and completion of the TLS handshake with the origin",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"payPerCrawlStatus": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 		"requestSource": "",
 		"sampleInterval": "ABR sample interval",
@@ -7544,6 +7585,7 @@
 		"edgeResponseContentTypeName": "Content type returned to client",
 		"edgeResponseStatus": "HTTP response status code returned to client",
 		"httpApplicationVersion": "<small>DEPRECATED (Field is deprecated. Use zoneVersion instead.):</small> The version of a zone",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"userAgentBrowser": "Browser parsed from the user agent",
 		"zoneTag": "Associated zone",
 		"zoneVersion": "The version of a zone"
@@ -12385,7 +12427,8 @@
 		"datetimeHour": "Message operation timestamp, truncated to start of an hour",
 		"datetimeMinute": "Message operation timestamp, truncated to start of an minute",
 		"datetimeSixHours": "Message operation timestamp, truncated to start of six hour window",
-		"queueId": "The ID of the Queue"
+		"queueId": "The ID of the Queue",
+		"tag": "Beta. Value of a specific resource tag on the queue when the message operation was recorded. Returns an empty string when the tag is absent or its value is empty. Requires the name argument. Grouping by tag without queueId averages the backlog over every sampled message operation from all queues with that tag value, so queues with more sampled rows carry more weight. The result is not a total across queues."
 	},
 	"AccountQueueBacklogAdaptiveGroupsFilter_InputObject": {
 		"__description": ""
@@ -12439,7 +12482,8 @@
 		"datetimeHour": "Message operation timestamp, truncated to start of an hour",
 		"datetimeMinute": "Message operation timestamp, truncated to start of an minute",
 		"datetimeSixHours": "Message operation timestamp, truncated to start of six hour window",
-		"queueId": "The ID of the Queue"
+		"queueId": "The ID of the Queue",
+		"tag": "Beta. Value of a specific resource tag on the queue when the message operation was recorded. Returns an empty string when the tag is absent or its value is empty. Requires the name argument. Grouping by tag without queueId averages the delayed backlog over every sampled message operation from all queues with that tag value, so queues with more sampled rows carry more weight. The result is not a total across queues."
 	},
 	"AccountQueueDelayedBacklogAdaptiveGroupsFilter_InputObject": {
 		"__description": ""
@@ -13504,6 +13548,7 @@
 		"fbmAttackAnalyticsGroups": "",
 		"firewallEventsAdaptive": "",
 		"firewallEventsAdaptiveGroups": "",
+		"flagshipApiRequestsAdaptiveGroups": "",
 		"flagshipFlagEvaluationsAdaptive": "",
 		"flagshipFlagEvaluationsAdaptiveGroups": "",
 		"flowtrackdNetworkAnalyticsAdaptiveGroups": "",
@@ -16767,7 +16812,8 @@
 		"datetimeFiveMinutes": "",
 		"datetimeHalfOfHour": "",
 		"datetimeHour": "",
-		"datetimeMinute": ""
+		"datetimeMinute": "",
+		"tag": "Beta. Value of a specific resource tag on the zone. Returns an empty string when the tag is absent or its value is empty. Requires the name argument."
 	},
 	"ZoneApiGatewayMatchedSessionIDsAdaptiveGroupsFilter_InputObject": {
 		"__description": ""
@@ -16875,7 +16921,8 @@
 		"datetimeFiveMinutes": "",
 		"datetimeHalfOfHour": "",
 		"datetimeHour": "",
-		"datetimeMinute": ""
+		"datetimeMinute": "",
+		"tag": "Beta. Value of a specific resource tag on the zone. Returns an empty string when the tag is absent or its value is empty. Requires the name argument."
 	},
 	"ZoneApiGatewayMatchedSessionIdsAdaptiveGroupsFilter_InputObject": {
 		"__description": ""
@@ -18506,6 +18553,7 @@
 		"originResponseStatus": "HTTP origin response status code returned to browser. Note: this may be 0 if requests are fronted by a worker.",
 		"originTcpHandshakeDurationMs": "The time elapsed between the start and completion of the TCP handshake with the origin",
 		"originTlsHandshakeDurationMs": "The time elapsed between the start and completion of the TLS handshake with the origin",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"payPerCrawlStatus": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 		"productMatches": "Cloudflare products (Snippets, Transform Rules, Cloud Connector Rules, etc.) whose rulesets matched this request",
 		"rayName": "The RayId of the request",
@@ -18661,6 +18709,7 @@
 		"originResponseStatus": "HTTP response status code returned by the origin. Note: this may be 0 if requests are fronted by a worker.",
 		"originTcpHandshakeDurationMs": "The time elapsed between the start and completion of the TCP handshake with the origin",
 		"originTlsHandshakeDurationMs": "The time elapsed between the start and completion of the TLS handshake with the origin",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"payPerCrawlStatus": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 		"requestSource": "",
 		"sampleInterval": "ABR sample interval",
@@ -18874,6 +18923,7 @@
 		"edgeResponseContentTypeName": "Content type returned to client",
 		"edgeResponseStatus": "HTTP response status code returned to client",
 		"httpApplicationVersion": "<small>DEPRECATED (Field is deprecated. Use zoneVersion instead.):</small> The version of a zone",
+		"originTlsKeyExchangeGroup": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
 		"userAgentBrowser": "Browser parsed from the user agent",
 		"zoneVersion": "The version of a zone"
 	},
@@ -20592,7 +20642,7 @@
 		"cf1GatewayDnsRawGroups": "CF1 Gateway DNS analytics - raw data (max 3h query window). Use cf1GatewayDns1hGroups for longer ranges, or cf1GatewayDns1dGroups for 10d+",
 		"cf1GatewayHttp1dGroups": "<small>DEPRECATED (Deprecated. The cf1GatewayHttpRawGroups ABR ladder is filling in and will be data complete on 2027-01-05. Use cf1GatewayHttpRawGroups instead; this node will be removed on 2027-02-01.):</small> CF1 Gateway HTTP analytics - 1 day rollup (up to 90d window, 365d back)",
 		"cf1GatewayHttp1hGroups": "<small>DEPRECATED (Deprecated. The cf1GatewayHttpRawGroups ABR ladder is filling in and will be data complete on 2027-01-05. Use cf1GatewayHttpRawGroups instead; this node will be removed on 2027-02-01.):</small> CF1 Gateway HTTP analytics - 1 hour rollup (up to 31d window, 62d back)",
-		"cf1GatewayHttpRawGroups": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups.",
+		"cf1GatewayHttpRawGroups": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups. Group by dlpProfileId to rank DLP profiles by match count.",
 		"cf1GatewayNetwork1dGroups": "CF1 Gateway Network analytics (L4 firewall events) - 1 day rollup (up to 90d window, 365d back)",
 		"cf1GatewayNetwork1hGroups": "CF1 Gateway Network analytics (L4 firewall events) - 1 hour rollup (up to 31d window, 62d back)",
 		"cf1GatewayNetworkRawGroups": "CF1 Gateway Network analytics (L4 firewall events) - raw data (max 3h query window, 4d lookback). Use cf1GatewayNetwork1hGroups for longer ranges, or cf1GatewayNetwork1dGroups for 10d+",
@@ -20634,6 +20684,7 @@
 		"fbmAttackAnalyticsGroups": "FBM analytics metadata for attacks detected by dosd",
 		"firewallEventsAdaptive": "Raw Firewall events with adaptive sampling",
 		"firewallEventsAdaptiveGroups": "Aggregated Firewall events with adaptive sampling",
+		"flagshipApiRequestsAdaptiveGroups": "Aggregated Flagship control-plane API requests with adaptive sampling. Exposes committed flag publications (management operations).",
 		"flagshipFlagEvaluationsAdaptive": "Flagship feature flag evaluations with adaptive sampling. Each row represents an individual flag evaluation.",
 		"flagshipFlagEvaluationsAdaptiveGroups": "Aggregated Flagship feature flag evaluations with adaptive sampling. Use this to build dashboards over evaluation volume, latency, and error rates.",
 		"flowtrackdNetworkAnalyticsAdaptiveGroups": "Network analytics data for Advanced TCP Protection",

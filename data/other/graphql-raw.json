@@ -32262,7 +32262,7 @@
 						{
 							"args": [],
 							"deprecationReason": null,
-							"description": "Unique agent sessions",
+							"description": "Unique agent sessions with a non-empty session ID",
 							"isDeprecated": false,
 							"name": "sessions",
 							"type": {
@@ -179217,7 +179217,7 @@
 					"possibleTypes": []
 				},
 				{
-					"description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups.",
+					"description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups. Group by dlpProfileId to rank DLP profiles by match count.",
 					"enumValues": [],
 					"fields": [
 						{
@@ -179247,6 +179247,22 @@
 								"ofType": {
 									"kind": "OBJECT",
 									"name": "AccountCf1GatewayHttpRawGroupsConfidence",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The number of CF1 Gateway HTTP requests",
+							"isDeprecated": false,
+							"name": "count",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint64",
 									"ofType": null
 								}
 							}
@@ -179298,6 +179314,22 @@
 					"description": "",
 					"enumValues": [],
 					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The number of CF1 Gateway HTTP requests, with confidence intervals",
+							"isDeprecated": false,
+							"name": "count",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "Confidence",
+									"ofType": null
+								}
+							}
+						},
 						{
 							"args": [],
 							"deprecationReason": null,
@@ -179622,6 +179654,22 @@
 											"ofType": null
 										}
 									}
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Matched DLP profile UUID. Selecting or filtering on this field explodes one request into one row per upload or download profile match; filtered aggregates count matches, not requests, and profile filters exclude requests with no DLP matches. Group by dlpProfileId and order by count_DESC to rank profiles.",
+							"isDeprecated": false,
+							"name": "dlpProfileId",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
 								}
 							}
 						},
@@ -181308,6 +181356,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "dlpProfileId",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "dlpProfileId_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "email",
 							"type": {
 								"kind": "SCALAR",
@@ -182640,6 +182814,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "count() ascending",
+							"isDeprecated": false,
+							"name": "count_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "count() descending",
+							"isDeprecated": false,
+							"name": "count_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "country ascending",
 							"isDeprecated": false,
 							"name": "country_ASC"
@@ -182745,6 +182931,18 @@
 							"description": "directApplicationTypeIds descending",
 							"isDeprecated": false,
 							"name": "directApplicationTypeIds_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "dlpProfileId ascending",
+							"isDeprecated": false,
+							"name": "dlpProfileId_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "dlpProfileId descending",
+							"isDeprecated": false,
+							"name": "dlpProfileId_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -202261,6 +202459,30 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "Antivirus finding category codes across all scans for the request (0 = unknown, 1 = malware, 2 = phishing, 3 = potentially unwanted)",
+							"isDeprecated": false,
+							"name": "avScanFindingCategoriesFlattened",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "LIST",
+									"name": "",
+									"ofType": {
+										"kind": "NON_NULL",
+										"name": "",
+										"ofType": {
+											"kind": "SCALAR",
+											"name": "uint16",
+											"ofType": null
+										}
+									}
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "Malware types with one list per scan, aligned with avScanFindingCategories. An empty string indicates an unmapped type.",
 							"isDeprecated": false,
 							"name": "avScanMalwareTypes",
@@ -202472,6 +202694,22 @@
 							"description": "Cloudflare colo code",
 							"isDeprecated": false,
 							"name": "coloName",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Custom Function outcomes as JSON text, or an empty string if none ran. The selectors list contains one entry per invocation in recorded order, with a nullable selectorId, public workerId, and error (config, execution, or internal) only on failure.",
+							"isDeprecated": false,
+							"name": "customFunctions",
 							"type": {
 								"kind": "NON_NULL",
 								"name": "",
@@ -204091,6 +204329,204 @@
 							"type": {
 								"kind": "SCALAR",
 								"name": "uint32",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanFindingCategoriesFlattened_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanFindingCategoriesFlattened_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanFindingCategoriesFlattened_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanFindingCategoriesFlattened_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanFindingCategoriesFlattened_nothas",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanStatuses_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanStatuses_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanStatuses_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanStatuses_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanStatuses_nothas",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanVerdicts_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanVerdicts_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanVerdicts_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "uint16",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanVerdicts_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "avScanVerdicts_nothas",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint16",
 								"ofType": null
 							}
 						},
@@ -206067,6 +206503,86 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "isWebsocketUpgrade",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_in",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bytes",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "uint8",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "isWebsocketUpgrade_notin",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bytes",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "offramp",
 							"type": {
 								"kind": "SCALAR",
@@ -207817,6 +208333,42 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "avScanFindingCategoriesFlattened ascending",
+							"isDeprecated": false,
+							"name": "avScanFindingCategoriesFlattened_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "avScanFindingCategoriesFlattened descending",
+							"isDeprecated": false,
+							"name": "avScanFindingCategoriesFlattened_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "avScanStatuses ascending",
+							"isDeprecated": false,
+							"name": "avScanStatuses_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "avScanStatuses descending",
+							"isDeprecated": false,
+							"name": "avScanStatuses_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "avScanVerdicts ascending",
+							"isDeprecated": false,
+							"name": "avScanVerdicts_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "avScanVerdicts descending",
+							"isDeprecated": false,
+							"name": "avScanVerdicts_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "blockedFileHash ascending",
 							"isDeprecated": false,
 							"name": "blockedFileHash_ASC"
@@ -208042,6 +208594,18 @@
 							"description": "isIsolated descending",
 							"isDeprecated": false,
 							"name": "isIsolated_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "isWebsocketUpgrade ascending",
+							"isDeprecated": false,
+							"name": "isWebsocketUpgrade_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "isWebsocketUpgrade descending",
+							"isDeprecated": false,
+							"name": "isWebsocketUpgrade_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -208353,6 +208917,22 @@
 							"description": "Cloudflare colo code",
 							"isDeprecated": false,
 							"name": "coloName",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Custom Function outcomes as JSON text, or an empty string if none ran. The selectors list contains one entry per invocation in recorded order, with a nullable selectorId, public workerId, and error (config, execution, or internal) only on failure.",
+							"isDeprecated": false,
+							"name": "customFunctions",
 							"type": {
 								"kind": "NON_NULL",
 								"name": "",
@@ -345461,6 +346041,382 @@
 					"possibleTypes": []
 				},
 				{
+					"description": "Aggregated Flagship control-plane API requests with adaptive sampling. Exposes committed flag publications (management operations).",
+					"enumValues": [],
+					"fields": [
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "level",
+									"type": {
+										"kind": "NON_NULL",
+										"name": "",
+										"ofType": {
+											"kind": "SCALAR",
+											"name": "float64",
+											"ofType": null
+										}
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Returns confidence intervals for adaptive sampling estimates. The level argument must be between 0.5 and 0.99.",
+							"isDeprecated": false,
+							"name": "confidence",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "AccountFlagshipApiRequestsAdaptiveGroupsConfidence",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "List of dimensions to group by",
+							"isDeprecated": false,
+							"name": "dimensions",
+							"type": {
+								"kind": "OBJECT",
+								"name": "AccountFlagshipApiRequestsAdaptiveGroupsDimensions",
+								"ofType": null
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The sum of values for a metric per dimension",
+							"isDeprecated": false,
+							"name": "sum",
+							"type": {
+								"kind": "OBJECT",
+								"name": "AccountFlagshipApiRequestsAdaptiveGroupsSum",
+								"ofType": null
+							}
+						}
+					],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroups",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [],
+					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Confidence level that was requested",
+							"isDeprecated": false,
+							"name": "level",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "float64",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The sum of values for a metric per dimension, with confidence intervals",
+							"isDeprecated": false,
+							"name": "sum",
+							"type": {
+								"kind": "OBJECT",
+								"name": "AccountFlagshipApiRequestsAdaptiveGroupsSumConfidence",
+								"ofType": null
+							}
+						}
+					],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsConfidence",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [],
+					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The date and time the request occurred",
+							"isDeprecated": false,
+							"name": "datetime",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "Time",
+									"ofType": null
+								}
+							}
+						}
+					],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsDimensions",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [],
+					"fields": [],
+					"inputFields": [
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "AND",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "INPUT_OBJECT",
+										"name": "AccountFlagshipApiRequestsAdaptiveGroupsFilter_InputObject",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "OR",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "INPUT_OBJECT",
+										"name": "AccountFlagshipApiRequestsAdaptiveGroupsFilter_InputObject",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "Time",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "Time",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "datetime_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "Time",
+										"ofType": null
+									}
+								}
+							}
+						}
+					],
+					"interfaces": [],
+					"kind": "INPUT_OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsFilter_InputObject",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [
+						{
+							"deprecationReason": null,
+							"description": "datetime ascending",
+							"isDeprecated": false,
+							"name": "datetime_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "datetime descending",
+							"isDeprecated": false,
+							"name": "datetime_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "environment ascending",
+							"isDeprecated": false,
+							"name": "environment_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "environment descending",
+							"isDeprecated": false,
+							"name": "environment_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "sum(flagPublications) ascending",
+							"isDeprecated": false,
+							"name": "sum_flagPublications_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "sum(flagPublications) descending",
+							"isDeprecated": false,
+							"name": "sum_flagPublications_DESC"
+						}
+					],
+					"fields": [],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "ENUM",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsOrderBy",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [],
+					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The number of flag creates, updates, patches and deletes that committed a change",
+							"isDeprecated": false,
+							"name": "flagPublications",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint64",
+									"ofType": null
+								}
+							}
+						}
+					],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsSum",
+					"possibleTypes": []
+				},
+				{
+					"description": "",
+					"enumValues": [],
+					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Confidence interval for the corresponding point estimate",
+							"isDeprecated": false,
+							"name": "flagPublications",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "Confidence",
+									"ofType": null
+								}
+							}
+						}
+					],
+					"inputFields": [],
+					"interfaces": [],
+					"kind": "OBJECT",
+					"name": "AccountFlagshipApiRequestsAdaptiveGroupsSumConfidence",
+					"possibleTypes": []
+				},
+				{
 					"description": "Flagship feature flag evaluations with adaptive sampling. Each row represents an individual flag evaluation.",
 					"enumValues": [],
 					"fields": [
@@ -349303,6 +350259,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "environment ascending",
+							"isDeprecated": false,
+							"name": "environment_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "environment descending",
+							"isDeprecated": false,
+							"name": "environment_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "evaluationReason ascending",
 							"isDeprecated": false,
 							"name": "evaluationReason_ASC"
@@ -349435,6 +350403,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "sum(bindingEvaluations) ascending",
+							"isDeprecated": false,
+							"name": "sum_bindingEvaluations_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "sum(bindingEvaluations) descending",
+							"isDeprecated": false,
+							"name": "sum_bindingEvaluations_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "sum(durationMs) ascending",
 							"isDeprecated": false,
 							"name": "sum_durationMs_ASC"
@@ -349456,6 +350436,18 @@
 							"description": "sum(errors) descending",
 							"isDeprecated": false,
 							"name": "sum_errors_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "sum(restEvaluations) ascending",
+							"isDeprecated": false,
+							"name": "sum_restEvaluations_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "sum(restEvaluations) descending",
+							"isDeprecated": false,
+							"name": "sum_restEvaluations_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -349631,6 +350623,22 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "The number of billable flag evaluations made through the Workers binding",
+							"isDeprecated": false,
+							"name": "bindingEvaluations",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint64",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "The total end-to-end evaluation duration in milliseconds",
 							"isDeprecated": false,
 							"name": "durationMs",
@@ -349659,6 +350667,22 @@
 									"ofType": null
 								}
 							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "The number of billable flag evaluations made through the HTTP and OFREP APIs",
+							"isDeprecated": false,
+							"name": "restEvaluations",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "uint64",
+									"ofType": null
+								}
+							}
 						}
 					],
 					"inputFields": [],
@@ -349671,6 +350695,22 @@
 					"description": "",
 					"enumValues": [],
 					"fields": [
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Confidence interval for the corresponding point estimate",
+							"isDeprecated": false,
+							"name": "bindingEvaluations",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "Confidence",
+									"ofType": null
+								}
+							}
+						},
 						{
 							"args": [],
 							"deprecationReason": null,
@@ -349693,6 +350733,22 @@
 							"description": "Confidence interval for the corresponding point estimate",
 							"isDeprecated": false,
 							"name": "errors",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "Confidence",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "Confidence interval for the corresponding point estimate",
+							"isDeprecated": false,
+							"name": "restEvaluations",
 							"type": {
 								"kind": "NON_NULL",
 								"name": "",
@@ -404232,6 +405288,22 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus",
@@ -413396,6 +414468,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "payPerCrawlStatus",
 							"type": {
 								"kind": "SCALAR",
@@ -418312,6 +419510,22 @@
 								"ofType": {
 									"kind": "SCALAR",
 									"name": "uint16",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
 									"ofType": null
 								}
 							}
@@ -427885,6 +429099,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "payPerCrawlStatus",
 							"type": {
 								"kind": "SCALAR",
@@ -432211,6 +433551,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "payPerCrawlStatus ascending",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus_ASC"
@@ -436257,6 +437609,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "payPerCrawlStatus ascending",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus_ASC"
@@ -437379,6 +438743,22 @@
 								"ofType": {
 									"kind": "SCALAR",
 									"name": "uint64",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
 									"ofType": null
 								}
 							}
@@ -439258,6 +440638,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "rayName",
 							"type": {
 								"kind": "SCALAR",
@@ -439989,6 +441495,18 @@
 							"description": "httpApplicationVersion descending",
 							"isDeprecated": true,
 							"name": "httpApplicationVersion_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -678569,6 +680087,33 @@
 									"ofType": null
 								}
 							}
+						},
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "name",
+									"type": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Beta. Value of a specific resource tag on the queue when the message operation was recorded. Returns an empty string when the tag is absent or its value is empty. Requires the name argument. Grouping by tag without queueId averages the backlog over every sampled message operation from all queues with that tag value, so queues with more sampled rows carry more weight. The result is not a total across queues.",
+							"isDeprecated": false,
+							"name": "tag",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
 						}
 					],
 					"inputFields": [],
@@ -679410,6 +680955,72 @@
 							"defaultValue": null,
 							"description": "",
 							"name": "queueId_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_nothas",
 							"type": {
 								"kind": "SCALAR",
 								"name": "string",
@@ -680967,6 +682578,33 @@
 									"ofType": null
 								}
 							}
+						},
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "name",
+									"type": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Beta. Value of a specific resource tag on the queue when the message operation was recorded. Returns an empty string when the tag is absent or its value is empty. Requires the name argument. Grouping by tag without queueId averages the delayed backlog over every sampled message operation from all queues with that tag value, so queues with more sampled rows carry more weight. The result is not a total across queues.",
+							"isDeprecated": false,
+							"name": "tag",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
 						}
 					],
 					"inputFields": [],
@@ -681808,6 +683446,72 @@
 							"defaultValue": null,
 							"description": "",
 							"name": "queueId_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_nothas",
 							"type": {
 								"kind": "SCALAR",
 								"name": "string",
@@ -728962,6 +730666,22 @@
 							"description": "",
 							"isDeprecated": false,
 							"name": "firewallEventsAdaptiveGroups",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "OBJECT",
+									"name": "Settings",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "",
+							"isDeprecated": false,
+							"name": "flagshipApiRequestsAdaptiveGroups",
 							"type": {
 								"kind": "NON_NULL",
 								"name": "",
@@ -894859,6 +896579,33 @@
 									"ofType": null
 								}
 							}
+						},
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "name",
+									"type": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Beta. Value of a specific resource tag on the zone. Returns an empty string when the tag is absent or its value is empty. Requires the name argument.",
+							"isDeprecated": false,
+							"name": "tag",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
 						}
 					],
 					"inputFields": [],
@@ -895926,6 +897673,72 @@
 										"ofType": null
 									}
 								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_nothas",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
 							}
 						}
 					],
@@ -899844,6 +901657,33 @@
 									"ofType": null
 								}
 							}
+						},
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "name",
+									"type": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Beta. Value of a specific resource tag on the zone. Returns an empty string when the tag is absent or its value is empty. Requires the name argument.",
+							"isDeprecated": false,
+							"name": "tag",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
 						}
 					],
 					"inputFields": [],
@@ -900911,6 +902751,72 @@
 										"ofType": null
 									}
 								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_has",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasall",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_hasany",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_isempty",
+							"type": {
+								"kind": "SCALAR",
+								"name": "bool",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "tags_nothas",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
 							}
 						}
 					],
@@ -996497,6 +998403,22 @@
 						{
 							"args": [],
 							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
 							"description": "Pay Per Crawl outcome, when applicable (e.g. request enabled for charging and not blocked by a WAF rule)",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus",
@@ -1005645,6 +1007567,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "payPerCrawlStatus",
 							"type": {
 								"kind": "SCALAR",
@@ -1010435,6 +1012483,22 @@
 								"ofType": {
 									"kind": "SCALAR",
 									"name": "uint16",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
 									"ofType": null
 								}
 							}
@@ -1019992,6 +1022056,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "payPerCrawlStatus",
 							"type": {
 								"kind": "SCALAR",
@@ -1024192,6 +1026382,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "payPerCrawlStatus ascending",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus_ASC"
@@ -1028226,6 +1030428,18 @@
 						},
 						{
 							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
+						},
+						{
+							"deprecationReason": null,
 							"description": "payPerCrawlStatus ascending",
 							"isDeprecated": false,
 							"name": "payPerCrawlStatus_ASC"
@@ -1029336,6 +1031550,22 @@
 								"ofType": {
 									"kind": "SCALAR",
 									"name": "uint64",
+									"ofType": null
+								}
+							}
+						},
+						{
+							"args": [],
+							"deprecationReason": null,
+							"description": "TLS key exchange group negotiated between Cloudflare and the origin (for example, 'X25519MLKEM768'). 'UNK' means that the group could not be determined or that Cloudflare did not connect to the origin (for example, a cache hit). 'NONE' means that RSA key exchange was used or that TLS was not used.",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "SCALAR",
+									"name": "string",
 									"ofType": null
 								}
 							}
@@ -1031199,6 +1033429,132 @@
 						{
 							"defaultValue": null,
 							"description": "",
+							"name": "originTlsKeyExchangeGroup",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_geq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_gt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_ilike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_in",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_leq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_like",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_lt",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_neq",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notin",
+							"type": {
+								"kind": "LIST",
+								"name": "",
+								"ofType": {
+									"kind": "NON_NULL",
+									"name": "",
+									"ofType": {
+										"kind": "SCALAR",
+										"name": "string",
+										"ofType": null
+									}
+								}
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
+							"name": "originTlsKeyExchangeGroup_notlike",
+							"type": {
+								"kind": "SCALAR",
+								"name": "string",
+								"ofType": null
+							}
+						},
+						{
+							"defaultValue": null,
+							"description": "",
 							"name": "rayName",
 							"type": {
 								"kind": "SCALAR",
@@ -1031804,6 +1034160,18 @@
 							"description": "httpApplicationVersion descending",
 							"isDeprecated": true,
 							"name": "httpApplicationVersion_DESC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup ascending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_ASC"
+						},
+						{
+							"deprecationReason": null,
+							"description": "originTlsKeyExchangeGroup descending",
+							"isDeprecated": false,
+							"name": "originTlsKeyExchangeGroup_DESC"
 						},
 						{
 							"deprecationReason": null,
@@ -1118000,7 +1120368,7 @@
 								}
 							],
 							"deprecationReason": null,
-							"description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups.",
+							"description": "CF1 Gateway HTTP analytics - adaptive (ABR-sampled) raw data (max 35d query window, 35d lookback). Prefer this node over the deprecated cf1GatewayHttp1hGroups and cf1GatewayHttp1dGroups. Group by dlpProfileId to rank DLP profiles by match count.",
 							"isDeprecated": false,
 							"name": "cf1GatewayHttpRawGroups",
 							"type": {
@@ -1120926,6 +1123294,77 @@
 										"ofType": {
 											"kind": "OBJECT",
 											"name": "AccountFirewallEventsAdaptiveGroups",
+											"ofType": null
+										}
+									}
+								}
+							}
+						},
+						{
+							"args": [
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "filter",
+									"type": {
+										"kind": "NON_NULL",
+										"name": "",
+										"ofType": {
+											"kind": "INPUT_OBJECT",
+											"name": "AccountFlagshipApiRequestsAdaptiveGroupsFilter_InputObject",
+											"ofType": null
+										}
+									}
+								},
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "limit",
+									"type": {
+										"kind": "NON_NULL",
+										"name": "",
+										"ofType": {
+											"kind": "SCALAR",
+											"name": "uint64",
+											"ofType": null
+										}
+									}
+								},
+								{
+									"defaultValue": null,
+									"description": "",
+									"name": "orderBy",
+									"type": {
+										"kind": "LIST",
+										"name": "",
+										"ofType": {
+											"kind": "NON_NULL",
+											"name": "",
+											"ofType": {
+												"kind": "ENUM",
+												"name": "AccountFlagshipApiRequestsAdaptiveGroupsOrderBy",
+												"ofType": null
+											}
+										}
+									}
+								}
+							],
+							"deprecationReason": null,
+							"description": "Aggregated Flagship control-plane API requests with adaptive sampling. Exposes committed flag publications (management operations).",
+							"isDeprecated": false,
+							"name": "flagshipApiRequestsAdaptiveGroups",
+							"type": {
+								"kind": "NON_NULL",
+								"name": "",
+								"ofType": {
+									"kind": "LIST",
+									"name": "",
+									"ofType": {
+										"kind": "NON_NULL",
+										"name": "",
+										"ofType": {
+											"kind": "OBJECT",
+											"name": "AccountFlagshipApiRequestsAdaptiveGroups",
 											"ofType": null
 										}
 									}
