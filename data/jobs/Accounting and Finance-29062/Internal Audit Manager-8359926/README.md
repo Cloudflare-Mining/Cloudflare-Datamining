@@ -9,7 +9,10 @@
 	<li><strong>Dallas, TX</strong></li>
 	<li><strong>Houston, TX</strong></li>
 	<li><strong>San Antonio, TX</strong></li>
+	<li><strong>Atlanta, GA</strong></li>
+	<li><strong>Denver, CO</strong></li>
 </ul>
+<p><strong><strong data-path-to-node="0" data-index-in-node="0">Application Deadline:</strong> March 17, 2027</strong></p>
 <p><strong>Role Summary</strong></p>
 <p>The Internal Audit Manager will lead risk-based audits from planning through reporting and remediation follow-up, partnering with stakeholders across Finance, Go-to-Market, Legal, and People. The Manager will also contribute to the team’s audit innovation efforts, collaborating with our engineers and data scientists to develop continuous auditing capabilities and repeatable AI-enabled workflows. The ideal candidate is highly motivated, has hands-on experience building AI solutions, and adapts quickly to new business areas in a rapidly evolving environment.</p>
 <p><strong>Role Responsibilities</strong></p>
@@ -38,12 +41,11 @@
 	<li>Experience with SOX compliance or ITGCs.</li>
 	<li>Professional certifications such as CIA, CPA, CFE, or CISA.</li>
 </ul>
-<ul>
-	<li>ent and capacity modeling.</li>
-	<li>Advanced degree in Business, HR, Finance, Operations, or equivalent experience</li>
-</ul>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
+<ul>
+	<li>For Colorado based hires: Estimated annual salary of $106,000 - $146,000.</li>
+</ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p><strong>Benefits</strong></p>
