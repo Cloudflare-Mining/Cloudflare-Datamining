@@ -163,6 +163,11 @@
 																								"maxLength": 64,
 																								"minLength": 1
 																							},
+																							"case_sensitive": {
+																								"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																								"type": "boolean",
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
 																							"operator": {
 																								"type": "string",
 																								"enum": [
@@ -225,6 +230,11 @@
 																													"type": "string",
 																													"maxLength": 64,
 																													"minLength": 1
+																												},
+																												"case_sensitive": {
+																													"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																													"type": "boolean",
+																													"x-stainless-terraform-configurability": "computed_optional"
 																												},
 																												"operator": {
 																													"type": "string",
@@ -289,6 +299,11 @@
 																																		"maxLength": 64,
 																																		"minLength": 1
 																																	},
+																																	"case_sensitive": {
+																																		"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																		"type": "boolean",
+																																		"x-stainless-terraform-configurability": "computed_optional"
+																																	},
 																																	"operator": {
 																																		"type": "string",
 																																		"enum": [
@@ -351,6 +366,11 @@
 																																							"type": "string",
 																																							"maxLength": 64,
 																																							"minLength": 1
+																																						},
+																																						"case_sensitive": {
+																																							"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																							"type": "boolean",
+																																							"x-stainless-terraform-configurability": "computed_optional"
 																																						},
 																																						"operator": {
 																																							"type": "string",
@@ -415,6 +435,11 @@
 																																												"maxLength": 64,
 																																												"minLength": 1
 																																											},
+																																											"case_sensitive": {
+																																												"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																												"type": "boolean",
+																																												"x-stainless-terraform-configurability": "computed_optional"
+																																											},
 																																											"operator": {
 																																												"type": "string",
 																																												"enum": [
@@ -475,6 +500,11 @@
 																																															"type": "string",
 																																															"maxLength": 64,
 																																															"minLength": 1
+																																														},
+																																														"case_sensitive": {
+																																															"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																															"type": "boolean",
+																																															"x-stainless-terraform-configurability": "computed_optional"
 																																														},
 																																														"operator": {
 																																															"type": "string",
@@ -796,6 +826,11 @@
 																								"maxLength": 64,
 																								"minLength": 1
 																							},
+																							"case_sensitive": {
+																								"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																								"type": "boolean",
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
 																							"operator": {
 																								"type": "string",
 																								"enum": [
@@ -858,6 +893,11 @@
 																													"type": "string",
 																													"maxLength": 64,
 																													"minLength": 1
+																												},
+																												"case_sensitive": {
+																													"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																													"type": "boolean",
+																													"x-stainless-terraform-configurability": "computed_optional"
 																												},
 																												"operator": {
 																													"type": "string",
@@ -922,6 +962,11 @@
 																																		"maxLength": 64,
 																																		"minLength": 1
 																																	},
+																																	"case_sensitive": {
+																																		"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																		"type": "boolean",
+																																		"x-stainless-terraform-configurability": "computed_optional"
+																																	},
 																																	"operator": {
 																																		"type": "string",
 																																		"enum": [
@@ -984,6 +1029,11 @@
 																																							"type": "string",
 																																							"maxLength": 64,
 																																							"minLength": 1
+																																						},
+																																						"case_sensitive": {
+																																							"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																							"type": "boolean",
+																																							"x-stainless-terraform-configurability": "computed_optional"
 																																						},
 																																						"operator": {
 																																							"type": "string",
@@ -1048,6 +1098,11 @@
 																																												"maxLength": 64,
 																																												"minLength": 1
 																																											},
+																																											"case_sensitive": {
+																																												"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																												"type": "boolean",
+																																												"x-stainless-terraform-configurability": "computed_optional"
+																																											},
 																																											"operator": {
 																																												"type": "string",
 																																												"enum": [
@@ -1108,6 +1163,11 @@
 																																															"type": "string",
 																																															"maxLength": 64,
 																																															"minLength": 1
+																																														},
+																																														"case_sensitive": {
+																																															"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																															"type": "boolean",
+																																															"x-stainless-terraform-configurability": "computed_optional"
 																																														},
 																																														"operator": {
 																																															"type": "string",
@@ -1429,6 +1489,11 @@
 																								"maxLength": 64,
 																								"minLength": 1
 																							},
+																							"case_sensitive": {
+																								"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																								"type": "boolean",
+																								"x-stainless-terraform-configurability": "computed_optional"
+																							},
 																							"operator": {
 																								"type": "string",
 																								"enum": [
@@ -1491,6 +1556,11 @@
 																													"type": "string",
 																													"maxLength": 64,
 																													"minLength": 1
+																												},
+																												"case_sensitive": {
+																													"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																													"type": "boolean",
+																													"x-stainless-terraform-configurability": "computed_optional"
 																												},
 																												"operator": {
 																													"type": "string",
@@ -1555,6 +1625,11 @@
 																																		"maxLength": 64,
 																																		"minLength": 1
 																																	},
+																																	"case_sensitive": {
+																																		"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																		"type": "boolean",
+																																		"x-stainless-terraform-configurability": "computed_optional"
+																																	},
 																																	"operator": {
 																																		"type": "string",
 																																		"enum": [
@@ -1617,6 +1692,11 @@
 																																							"type": "string",
 																																							"maxLength": 64,
 																																							"minLength": 1
+																																						},
+																																						"case_sensitive": {
+																																							"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																							"type": "boolean",
+																																							"x-stainless-terraform-configurability": "computed_optional"
 																																						},
 																																						"operator": {
 																																							"type": "string",
@@ -1681,6 +1761,11 @@
 																																												"maxLength": 64,
 																																												"minLength": 1
 																																											},
+																																											"case_sensitive": {
+																																												"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																												"type": "boolean",
+																																												"x-stainless-terraform-configurability": "computed_optional"
+																																											},
 																																											"operator": {
 																																												"type": "string",
 																																												"enum": [
@@ -1741,6 +1826,11 @@
 																																															"type": "string",
 																																															"maxLength": 64,
 																																															"minLength": 1
+																																														},
+																																														"case_sensitive": {
+																																															"description": "Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.",
+																																															"type": "boolean",
+																																															"x-stainless-terraform-configurability": "computed_optional"
 																																														},
 																																														"operator": {
 																																															"type": "string",
