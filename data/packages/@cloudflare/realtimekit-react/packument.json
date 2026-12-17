@@ -2,7 +2,7 @@
 	"name": "@cloudflare/realtimekit-react",
 	"dist-tags": {
 		"latest": "2.2.0",
-		"staging": "2.2.1-staging.4"
+		"staging": "2.2.1-staging.5"
 	},
 	"versions": {
 		"0.0.0": {
@@ -5929,8 +5929,35 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
+						"sig": "MEYCIQDKnHUQ4Wy3a+4XF5FCf/AF6A1ZiqT2kqfWBjs3Eja3NgIhAJtIXBSemPhSD4J0HbTqxQKIXdPmOld6fQ5EMrXY/aHX",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"unpackedSize": 29938
+			}
+		},
+		"2.2.1-staging.5": {
+			"name": "@cloudflare/realtimekit-react",
+			"version": "2.2.1-staging.5",
+			"dependencies": {
+				"@cloudflare/realtimekit": "2.2.1-staging.5"
+			},
+			"peerDependencies": {
+				"react": ">=16.8.6"
+			},
+			"dist": {
+				"shasum": "d49a2b4762ba06b07ed92590d44bc4bae01dfdf1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit-react/-/realtimekit-react-2.2.1-staging.5.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-Ob2SCGetpS7rRPns3EXYc7192nbPpvVrN9KXoS75b8XNfVxQOfgcZqzNBtIDfxPLyoZ25zNE/H2Jz1cMhbscZA==",
+				"signatures": [
+					{
+						"sig": "MEYCIQC8Du9CY1OwLAAAB2/p4M2DRnuhhmWZVT5nao/KoEeypQIhAKSlM1WtSF0vLmSIL7HNKgayE47q0np1IQfWYNUdIoYi",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDKnHUQ4Wy3a+4XF5FCf/AF6A1ZiqT2kqfWBjs3Eja3NgIhAJtIXBSemPhSD4J0HbTqxQKIXdPmOld6fQ5EMrXY/aHX"
+						"sig": "MEYCIQCSTe6gp9K6Ero/Bsa1jvsmkf1XM+4JdhW58Bf/qjzArAIhAOjjXhbvprsE9hDHYTX2gr+MI9EeGwhPO4ajaqtdSZ9q"
 					}
 				],
 				"unpackedSize": 29938
