@@ -2910,6 +2910,84 @@
 			}
 		}
 	],
+	"PARAMETERS /organizations/{organization_id}/policies/default-deny/exclusions/{excluded_account_id}": [
+		{
+			"description": "Lowercase hexadecimal tag of the selected root or Sub-Org.",
+			"in": "path",
+			"name": "organization_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"maxLength": 32,
+				"minLength": 32,
+				"pattern": "^[0-9a-f]{32}$",
+				"x-auditable": true
+			}
+		},
+		{
+			"description": "Lowercase hexadecimal tag of the Account being excluded.",
+			"in": "path",
+			"name": "excluded_account_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"maxLength": 32,
+				"minLength": 32,
+				"pattern": "^[0-9a-f]{32}$",
+				"x-auditable": true
+			}
+		},
+		{
+			"description": "Expected local policy edit revision; 0 means no local policy.",
+			"in": "header",
+			"name": "If-Policy-Revision",
+			"required": true,
+			"schema": {
+				"type": "integer",
+				"format": "int64",
+				"minimum": 0
+			}
+		}
+	],
+	"PARAMETERS /organizations/{organization_id}/policies/enforce-twofactor/exclusions/{excluded_account_id}": [
+		{
+			"description": "Lowercase hexadecimal tag of the selected root or Sub-Org.",
+			"in": "path",
+			"name": "organization_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"maxLength": 32,
+				"minLength": 32,
+				"pattern": "^[0-9a-f]{32}$",
+				"x-auditable": true
+			}
+		},
+		{
+			"description": "Lowercase hexadecimal tag of the Account being excluded.",
+			"in": "path",
+			"name": "excluded_account_id",
+			"required": true,
+			"schema": {
+				"type": "string",
+				"maxLength": 32,
+				"minLength": 32,
+				"pattern": "^[0-9a-f]{32}$",
+				"x-auditable": true
+			}
+		},
+		{
+			"description": "Expected local policy edit revision; 0 means no local policy.",
+			"in": "header",
+			"name": "If-Policy-Revision",
+			"required": true,
+			"schema": {
+				"type": "integer",
+				"format": "int64",
+				"minimum": 0
+			}
+		}
+	],
 	"PARAMETERS /zones/{zone_id}/api_gateway/configuration": [
 		{
 			"in": "path",

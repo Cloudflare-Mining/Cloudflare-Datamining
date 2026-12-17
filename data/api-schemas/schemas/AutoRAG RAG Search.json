@@ -178,7 +178,8 @@
 								]
 							},
 							"query": {
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"ranking_options": {
 								"type": "object",
@@ -229,7 +230,8 @@
 								"default": false
 							},
 							"system_prompt": {
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -261,7 +263,8 @@
 														"items": {
 															"properties": {
 																"text": {
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																},
 																"type": {
 																	"type": "string"
@@ -299,10 +302,12 @@
 											"type": "string"
 										},
 										"response": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										},
 										"search_query": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										}
 									},
 									"required": [
@@ -542,7 +547,8 @@
 								"minimum": 1
 							},
 							"query": {
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"ranking_options": {
 								"type": "object",
@@ -618,7 +624,8 @@
 														"items": {
 															"properties": {
 																"text": {
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																},
 																"type": {
 																	"type": "string"
@@ -656,7 +663,8 @@
 											"type": "string"
 										},
 										"search_query": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										}
 									},
 									"required": [

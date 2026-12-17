@@ -13702,6 +13702,491 @@
 		],
 		"x-stability": "beta"
 	},
+	"GET /accounts/{account_id}/tags/suggestions": {
+		"operationId": "tags-suggestions",
+		"summary": "Get tag suggestions",
+		"description": "Returns account-wide autocomplete suggestions from committed tags: distinct\ntag keys (kind=key), or the distinct values of one exact, case-sensitive\noriginal tag key (kind=value&key=...). The query must contain at least two\nUnicode code points. Matching uses versioned Unicode simple folding without\nnormalization; %, _, backslash and punctuation are literal characters, not\noperators. Results preserve full original strings and are ordered by match\nquality (exact, word-start, then other substring) with original-byte ties.\n\nThe suggestions are backed by the asynchronously maintained tag catalogue\nand are eventually consistent with committed tags; no cross-page snapshot\nis promised.\n",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"allOf": [
+						{
+							"description": "Identifier.",
+							"type": "string",
+							"example": "023e105f4ecef8ad9ca31a8372d0c353",
+							"maxLength": 32,
+							"x-auditable": true
+						}
+					],
+					"minLength": 32
+				}
+			},
+			{
+				"name": "kind",
+				"in": "query",
+				"description": "Selects key suggestions, or value suggestions scoped to the exact selected key.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"key",
+						"value"
+					]
+				}
+			},
+			{
+				"name": "key",
+				"in": "query",
+				"description": "Required for kind=value: the exact, case-sensitive original tag key whose\nvalues are suggested. Send key= to select the historic empty tag key.\nMust not be supplied for kind=key.\n",
+				"schema": {
+					"type": "string"
+				},
+				"allowEmptyValue": true
+			},
+			{
+				"name": "q",
+				"in": "query",
+				"description": "The query text to match. At least two Unicode code points, counted as\ndecoded code points. Case variants of matched text are preserved and\nreturned in full.\n",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"minLength": 2
+				},
+				"x-fern-parameter-name": "query",
+				"x-forge-parameter-name": "query"
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "Number of suggestions per page. The page size is bound to the traversal cursor.",
+				"schema": {
+					"type": "integer",
+					"default": 20,
+					"maximum": 100,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "The result_info.cursor from the previous page. Send it with the same\nkind, key, q and per_page.\n",
+				"schema": {
+					"type": "string",
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Tag suggestions response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Distinct suggestions in match-quality order.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"text": {
+														"description": "The full original tag key or value string.",
+														"type": "string"
+													},
+													"type": {
+														"description": "Whether text is a tag key, or a value of the selected key.",
+														"type": "string",
+														"enum": [
+															"key",
+															"value"
+														]
+													}
+												},
+												"required": [
+													"type",
+													"text"
+												]
+											}
+										},
+										"result_info": {
+											"type": "object",
+											"properties": {
+												"count": {
+													"description": "Indicates the number of suggestions returned in the current page.",
+													"type": "integer",
+													"example": 20
+												},
+												"cursor": {
+													"description": "Present only when a following page exists; include it, with the same\nkind, key, q and per_page, to continue traversal. Absent on the last\npage. Cursors expire or become invalid on an incompatible request or\nserving generation, or a missing anchor; a rejected cursor must restart\nfrom the first page.\n",
+													"type": "string"
+												},
+												"per_page": {
+													"description": "The page size bound to this traversal.",
+													"type": "integer",
+													"example": 20
+												}
+											},
+											"required": [
+												"count",
+												"per_page"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Tag suggestions response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			},
+			"5XX": {
+				"description": "Tag suggestions response failure. Retry after the delay in the\nRetry-After header, restarting from the first page. No partial\nresults or cursor are returned.\n",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Resource Tagging"
+		],
+		"x-api-token-group": [
+			"Tag Write",
+			"Tag Read"
+		],
+		"x-cfPlanAvailability": {
+			"business": false,
+			"enterprise": true,
+			"free": false,
+			"pro": false
+		},
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "tags.suggestions",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "tags.suggestions",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"tag.read",
+			"tag.write"
+		],
+		"x-stability": "beta"
+	},
 	"GET /accounts/{account_id}/tags/summary": {
 		"operationId": "tags-list-key-summary",
 		"summary": "List tag key summary",

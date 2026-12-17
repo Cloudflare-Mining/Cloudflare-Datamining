@@ -124,6 +124,13 @@
 													"readOnly": true,
 													"x-auditable": true
 												},
+												"enable_post_quantum_keys": {
+													"description": "Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.",
+													"type": "boolean",
+													"example": true,
+													"default": false,
+													"x-auditable": true
+												},
 												"key_rotation_interval_days": {
 													"description": "The number of days between key rotations.",
 													"type": "number",
@@ -314,6 +321,18 @@
 					"maxLength": 32,
 					"x-auditable": true
 				}
+			},
+			{
+				"name": "algorithm",
+				"in": "query",
+				"schema": {
+					"description": "The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. `ML-DSA-44` requires `enable_post_quantum_keys` in the Access key configuration. Post-quantum signing keys are currently in beta.",
+					"type": "string",
+					"enum": [
+						"RS256",
+						"ML-DSA-44"
+					]
+				}
 			}
 		],
 		"responses": {
@@ -421,6 +440,13 @@
 													"type": "number",
 													"example": 1,
 													"readOnly": true,
+													"x-auditable": true
+												},
+												"enable_post_quantum_keys": {
+													"description": "Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.",
+													"type": "boolean",
+													"example": true,
+													"default": false,
 													"x-auditable": true
 												},
 												"key_rotation_interval_days": {
@@ -594,7 +620,7 @@
 	"PUT /accounts/{account_id}/access/keys": {
 		"operationId": "access-key-configuration-update-the-access-key-configuration",
 		"summary": "Update the Access key configuration",
-		"description": "Updates the Access key rotation settings for an account.",
+		"description": "Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -616,6 +642,13 @@
 					"schema": {
 						"type": "object",
 						"properties": {
+							"enable_post_quantum_keys": {
+								"description": "Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.",
+								"type": "boolean",
+								"example": true,
+								"default": false,
+								"x-auditable": true
+							},
 							"key_rotation_interval_days": {
 								"description": "The number of days between key rotations.",
 								"type": "number",
@@ -625,9 +658,7 @@
 								"x-auditable": true
 							}
 						},
-						"required": [
-							"key_rotation_interval_days"
-						]
+						"minProperties": 1
 					}
 				}
 			}
@@ -737,6 +768,13 @@
 													"type": "number",
 													"example": 1,
 													"readOnly": true,
+													"x-auditable": true
+												},
+												"enable_post_quantum_keys": {
+													"description": "Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.",
+													"type": "boolean",
+													"example": true,
+													"default": false,
 													"x-auditable": true
 												},
 												"key_rotation_interval_days": {

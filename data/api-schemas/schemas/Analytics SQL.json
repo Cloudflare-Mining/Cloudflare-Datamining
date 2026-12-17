@@ -1923,11 +1923,13 @@
 										"additionalProperties": true,
 										"type": "object"
 									}
-								]
+								],
+								"x-auditable": false
 							},
 							"query": {
 								"description": "SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset.\n",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"scope": {
 								"description": "Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present.\n",
@@ -2491,11 +2493,13 @@
 										"additionalProperties": true,
 										"type": "object"
 									}
-								]
+								],
+								"x-auditable": false
 							},
 							"query": {
 								"description": "SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset.\n",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"scope": {
 								"description": "Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present.\n",

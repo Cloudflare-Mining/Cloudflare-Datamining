@@ -4668,7 +4668,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -4692,7 +4692,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nDeprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter\non dataset creation is rejected with HTTP 400.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"x-auditable": true,
 								"x-stainless-terraform-configurability": "computed_optional"
@@ -5168,7 +5168,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -5192,7 +5192,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nDeprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter\non dataset creation is rejected with HTTP 400.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"x-auditable": true,
 								"x-stainless-terraform-configurability": "computed_optional"
@@ -5673,7 +5673,7 @@
 								"x-auditable": true
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:\nselecting a partial subset of fields on dataset creation is\nrejected with HTTP 400 (omitting `fields` or enabling all\navailable fields remains allowed).\n",
+								"description": "Controls which fields the API ingests. Defaults to all available\nfields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -5697,7 +5697,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nDeprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter\non dataset creation is rejected with HTTP 400.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are ingested.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"x-auditable": true,
 								"x-stainless-terraform-configurability": "computed_optional"
@@ -6208,7 +6208,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -6232,7 +6232,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely. Deprecated from\n2027-01-01T00:00:00Z onwards: adding a filter or changing it to a\ndifferent filter is rejected with HTTP 400 (omitting the filter,\nclearing it with `\"\"`, or resending the existing filter remains\nallowed).\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"nullable": true,
 								"x-auditable": true,
@@ -6667,7 +6667,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -6691,7 +6691,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely. Deprecated from\n2027-01-01T00:00:00Z onwards: adding a filter or changing it to a\ndifferent filter is rejected with HTTP 400 (omitting the filter,\nclearing it with `\"\"`, or resending the existing filter remains\nallowed).\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"nullable": true,
 								"x-auditable": true,
@@ -7131,7 +7131,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"fields": {
-								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent. Deprecated from\n2027-01-01T00:00:00Z onwards: changing the field selection to a\ndifferent partial subset is rejected with HTTP 400 (omitting\n`fields`, enabling all available fields, or resending the\ndataset's existing field selection remains allowed).\n",
+								"description": "Controls which fields the API ingests after the update. Defaults\nto all available fields when absent.\n",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -7155,7 +7155,7 @@
 								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"filter": {
-								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely. Deprecated from\n2027-01-01T00:00:00Z onwards: adding a filter or changing it to a\ndifferent filter is rejected with HTTP 400 (omitting the filter,\nclearing it with `\"\"`, or resending the existing filter remains\nallowed).\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
+								"description": "Optional Logpush filter predicate to restrict which events are\ningested. If omitted, the existing filter is left unchanged. Set\nto an empty string (`\"\"`) to clear the filter. Otherwise,\nreplaces the dataset's filter entirely.\nSee [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)\nfor syntax and examples.\n",
 								"type": "string",
 								"nullable": true,
 								"x-auditable": true,
