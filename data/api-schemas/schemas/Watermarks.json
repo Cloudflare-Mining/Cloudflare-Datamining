@@ -422,6 +422,7 @@
 			"teams.write"
 		],
 		"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?",
+		"x-stability": "beta",
 		"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`DELETE /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/delete/) instead.",
 		"x-sunset": "2027-02-01T00:00:00Z"
 	},
@@ -840,7 +841,8 @@
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "browser.watermarks",
 		"x-forge-method-name": "delete",
-		"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?"
+		"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?",
+		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/browser-isolation/watermarks": {
 		"operationId": "listWatermarksDeprecated",
@@ -1221,6 +1223,7 @@
 			"teams.read",
 			"teams.write"
 		],
+		"x-stability": "beta",
 		"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`GET /accounts/{account_id}/browser/watermarks`](https://developers.cloudflare.com/api/browser/watermarks/methods/list/) instead.",
 		"x-sunset": "2027-02-01T00:00:00Z"
 	},
@@ -1651,6 +1654,7 @@
 			"teams.read",
 			"teams.write"
 		],
+		"x-stability": "beta",
 		"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`GET /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/get/) instead.",
 		"x-sunset": "2027-02-01T00:00:00Z"
 	},
@@ -2023,7 +2027,8 @@
 		"x-fern-sdk-method-name": "list",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "browser.watermarks",
-		"x-forge-method-name": "list"
+		"x-forge-method-name": "list",
+		"x-stability": "beta"
 	},
 	"GET /accounts/{account_id}/browser/watermarks/{watermarkId}": {
 		"operationId": "getWatermark",
@@ -2442,7 +2447,8 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "browser.watermarks",
-		"x-forge-method-name": "get"
+		"x-forge-method-name": "get",
+		"x-stability": "beta"
 	},
 	"POST /accounts/{account_id}/browser-isolation/watermarks": {
 		"operationId": "createWatermarkDeprecated",
@@ -2862,6 +2868,7 @@
 		"x-forge-oauth-scopes": [
 			"teams.write"
 		],
+		"x-stability": "beta",
 		"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`POST /accounts/{account_id}/browser/watermarks`](https://developers.cloudflare.com/api/browser/watermarks/methods/create/) instead.",
 		"x-sunset": "2027-02-01T00:00:00Z"
 	},
@@ -3275,7 +3282,8 @@
 		"x-fern-sdk-method-name": "create",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "browser.watermarks",
-		"x-forge-method-name": "create"
+		"x-forge-method-name": "create",
+		"x-stability": "beta"
 	},
 	"PUT /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}": {
 		"operationId": "updateWatermarkDeprecated",
@@ -3826,6 +3834,7 @@
 		"x-forge-oauth-scopes": [
 			"teams.write"
 		],
+		"x-stability": "beta",
 		"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`PUT /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/replace/) instead.",
 		"x-sunset": "2027-02-01T00:00:00Z"
 	},
@@ -4370,6 +4379,7 @@
 		"x-fern-sdk-method-name": "replace",
 		"x-forge-availability": "beta",
 		"x-forge-group-name": "browser.watermarks",
-		"x-forge-method-name": "replace"
+		"x-forge-method-name": "replace",
+		"x-stability": "beta"
 	}
 }

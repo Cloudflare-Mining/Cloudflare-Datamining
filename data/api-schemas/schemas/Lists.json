@@ -680,18 +680,6 @@
 									"type": "object",
 									"allOf": [
 										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
-														"type": "object"
-													},
-													"nullable": true
-												}
-											},
-											"type": "object"
-										},
-										{
 											"type": "object",
 											"properties": {
 												"errors": {
@@ -1294,6 +1282,7 @@
 										"result": {
 											"type": "array",
 											"items": {
+												"type": "object",
 												"oneOf": [
 													{
 														"allOf": [
@@ -1636,18 +1625,6 @@
 									"type": "object",
 									"allOf": [
 										{
-											"properties": {
-												"result": {
-													"type": "array",
-													"items": {
-														"type": "object"
-													},
-													"nullable": true
-												}
-											},
-											"type": "object"
-										},
-										{
 											"type": "object",
 											"properties": {
 												"errors": {
@@ -1909,6 +1886,7 @@
 								{
 									"properties": {
 										"result": {
+											"type": "object",
 											"oneOf": [
 												{
 													"allOf": [

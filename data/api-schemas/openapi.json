@@ -53620,153 +53620,6 @@
 					"deletes"
 				]
 			},
-			"cws_BundleCategory": {
-				"type": "object",
-				"properties": {
-					"children": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/cws_BundleCategory"
-						}
-					},
-					"definitions": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/cws_BundleDefinition"
-						}
-					},
-					"description": {
-						"type": "string"
-					},
-					"id": {
-						"type": "string",
-						"format": "uuid",
-						"readOnly": true
-					},
-					"key": {
-						"type": "string"
-					},
-					"kind": {
-						"type": "string"
-					},
-					"legacy_id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"metadata": {
-						"type": "object",
-						"additionalProperties": {
-							"$ref": "#/components/schemas/cws_JSONValue"
-						}
-					},
-					"name": {
-						"type": "string"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"id",
-					"kind",
-					"key",
-					"name",
-					"definitions"
-				]
-			},
-			"cws_BundleDefinition": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string",
-						"format": "uuid",
-						"readOnly": true
-					},
-					"metadata": {
-						"type": "object",
-						"additionalProperties": {
-							"$ref": "#/components/schemas/cws_JSONValue"
-						}
-					},
-					"name": {
-						"type": "string"
-					},
-					"spec": {
-						"type": "object",
-						"additionalProperties": {
-							"$ref": "#/components/schemas/cws_JSONValue"
-						}
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"id",
-					"spec"
-				]
-			},
-			"cws_BundleGroup": {
-				"type": "object",
-				"properties": {
-					"description": {
-						"type": "string"
-					},
-					"id": {
-						"type": "string",
-						"format": "uuid",
-						"readOnly": true
-					},
-					"kind": {
-						"type": "string"
-					},
-					"legacy_id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"member_ids": {
-						"type": "array",
-						"items": {
-							"format": "uuid",
-							"type": "string"
-						}
-					},
-					"metadata": {
-						"type": "object",
-						"additionalProperties": {
-							"$ref": "#/components/schemas/cws_JSONValue"
-						}
-					},
-					"name": {
-						"type": "string"
-					},
-					"scope": {
-						"$ref": "#/components/schemas/cws_BundleScope"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"id",
-					"kind",
-					"name",
-					"scope",
-					"member_ids"
-				]
-			},
-			"cws_BundleScope": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "string",
-						"format": "uuid",
-						"readOnly": true
-					},
-					"kind": {
-						"type": "string"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"id",
-					"kind"
-				]
-			},
 			"cws_CategoryApplication": {
 				"type": "object",
 				"properties": {
@@ -53783,32 +53636,6 @@
 				"required": [
 					"name",
 					"key"
-				]
-			},
-			"cws_CategoryBundle": {
-				"type": "object",
-				"properties": {
-					"format": {
-						"type": "string",
-						"enum": [
-							"v1"
-						],
-						"readOnly": true
-					},
-					"groups": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/cws_BundleGroup"
-						}
-					},
-					"root": {
-						"$ref": "#/components/schemas/cws_BundleCategory"
-					}
-				},
-				"additionalProperties": false,
-				"required": [
-					"format",
-					"root"
 				]
 			},
 			"cws_CategoryName": {
@@ -53882,7 +53709,9 @@
 				"type": "object",
 				"properties": {
 					"bundle": {
-						"$ref": "#/components/schemas/cws_CategoryBundle"
+						"description": "Immutable category bundle.",
+						"type": "object",
+						"additionalProperties": true
 					},
 					"bundle_format": {
 						"type": "string",
@@ -91421,18 +91250,6 @@
 				"type": "object",
 				"allOf": [
 					{
-						"properties": {
-							"result": {
-								"type": "array",
-								"items": {
-									"type": "object"
-								},
-								"nullable": true
-							}
-						},
-						"type": "object"
-					},
-					{
 						"$ref": "#/components/schemas/lists_api-response-common"
 					}
 				]
@@ -91673,6 +91490,7 @@
 				"x-auditable": true
 			},
 			"lists_item": {
+				"type": "object",
 				"oneOf": [
 					{
 						"$ref": "#/components/schemas/lists_list_item_ip_full"
@@ -259336,7 +259154,7 @@
 										}
 									},
 									"model": {
-										"description": "The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`.",
+										"description": "The model the test request asks for, as a caller sends it, such as `openai/gpt-5.5`, or `gpt-5.5` with the provider `openai`. Simulate resolves it to its full ID as the gateway does, and policies match that ID. An alias such as `dynamic/support` or `cloudflare/auto` is matched as an alias only. Policies on the models behind the alias are not evaluated, so the result can differ from the gateway for an alias. A Workers AI model whose `@cf/` name does not resolve to its catalog ID, such as `@cf/black-forest-labs/flux-1-schnell-v2` for `black-forest-labs/flux-schnell`, matches policies on only the name you send here; the gateway matches both.",
 										"type": "string"
 									},
 									"provider": {
@@ -342192,6 +342010,7 @@
 					"teams.read",
 					"teams.write"
 				],
+				"x-stability": "beta",
 				"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`GET /accounts/{account_id}/browser/watermarks`](https://developers.cloudflare.com/api/browser/watermarks/methods/list/) instead.",
 				"x-sunset": "2027-02-01T00:00:00Z"
 			},
@@ -342613,6 +342432,7 @@
 				"x-forge-oauth-scopes": [
 					"teams.write"
 				],
+				"x-stability": "beta",
 				"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`POST /accounts/{account_id}/browser/watermarks`](https://developers.cloudflare.com/api/browser/watermarks/methods/create/) instead.",
 				"x-sunset": "2027-02-01T00:00:00Z"
 			}
@@ -343041,6 +342861,7 @@
 					"teams.write"
 				],
 				"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?",
+				"x-stability": "beta",
 				"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`DELETE /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/delete/) instead.",
 				"x-sunset": "2027-02-01T00:00:00Z"
 			},
@@ -343471,6 +343292,7 @@
 					"teams.read",
 					"teams.write"
 				],
+				"x-stability": "beta",
 				"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`GET /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/get/) instead.",
 				"x-sunset": "2027-02-01T00:00:00Z"
 			},
@@ -344023,6 +343845,7 @@
 				"x-forge-oauth-scopes": [
 					"teams.write"
 				],
+				"x-stability": "beta",
 				"x-stainless-deprecation-message": "Deprecated, will be removed on February 1, 2027. Use [`PUT /accounts/{account_id}/browser/watermarks/{watermarkId}`](https://developers.cloudflare.com/api/browser/watermarks/methods/replace/) instead.",
 				"x-sunset": "2027-02-01T00:00:00Z"
 			}
@@ -386289,7 +386112,8 @@
 				"x-fern-sdk-method-name": "list",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "browser.watermarks",
-				"x-forge-method-name": "list"
+				"x-forge-method-name": "list",
+				"x-stability": "beta"
 			},
 			"post": {
 				"operationId": "createWatermark",
@@ -386701,7 +386525,8 @@
 				"x-fern-sdk-method-name": "create",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "browser.watermarks",
-				"x-forge-method-name": "create"
+				"x-forge-method-name": "create",
+				"x-stability": "beta"
 			}
 		},
 		"/accounts/{account_id}/browser/watermarks/{watermarkId}": {
@@ -387120,7 +386945,8 @@
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "browser.watermarks",
 				"x-forge-method-name": "delete",
-				"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?"
+				"x-forge-require-confirmation": "This operation permanently deletes the watermark. Continue?",
+				"x-stability": "beta"
 			},
 			"get": {
 				"operationId": "getWatermark",
@@ -387539,7 +387365,8 @@
 				"x-fern-sdk-method-name": "get",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "browser.watermarks",
-				"x-forge-method-name": "get"
+				"x-forge-method-name": "get",
+				"x-stability": "beta"
 			},
 			"put": {
 				"operationId": "updateWatermark",
@@ -388082,7 +387909,8 @@
 				"x-fern-sdk-method-name": "replace",
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "browser.watermarks",
-				"x-forge-method-name": "replace"
+				"x-forge-method-name": "replace",
+				"x-stability": "beta"
 			}
 		},
 		"/accounts/{account_id}/builds/account/limits": {
