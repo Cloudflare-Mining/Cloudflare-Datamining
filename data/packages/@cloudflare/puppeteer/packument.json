@@ -2,7 +2,7 @@
 	"name": "@cloudflare/puppeteer",
 	"dist-tags": {
 		"next": "2.0.0-next",
-		"latest": "2.0.1"
+		"latest": "3.0.0"
 	},
 	"versions": {
 		"0.0.0-alpha.1": {
@@ -1795,8 +1795,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDYjPXo0WrPSgBGg8e3us6bMTYyYrgYdGDH1snAwtcGZgIhAMxtDs1NUlEvOaXa8XE0Sd+EAG+EtDqEhiSAs+KSZk9D"
+						"sig": "MEYCIQDYjPXo0WrPSgBGg8e3us6bMTYyYrgYdGDH1snAwtcGZgIhAMxtDs1NUlEvOaXa8XE0Sd+EAG+EtDqEhiSAs+KSZk9D",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1806,6 +1806,47 @@
 					}
 				},
 				"unpackedSize": 1483032
+			}
+		},
+		"3.0.0": {
+			"name": "@cloudflare/puppeteer",
+			"version": "3.0.0",
+			"dependencies": {
+				"mitt": "3.0.1",
+				"rxjs": "7.8.2",
+				"parsel-js": "1.2.3",
+				"@types/node": "^18.17.15",
+				"devtools-protocol": "0.0.1734725",
+				"urlpattern-polyfill": "10.1.0",
+				"typed-query-selector": "^2.12.4"
+			},
+			"devDependencies": {
+				"vite": "^6.4.3",
+				"wrangler": "4.137.0",
+				"@cloudflare/workers-types": "^5.20260921.1"
+			},
+			"dist": {
+				"shasum": "6d5291cdc8e3bac9dc4048acd68b64ba7a55fdee",
+				"tarball": "https://registry.npmjs.org/@cloudflare/puppeteer/-/puppeteer-3.0.0.tgz",
+				"fileCount": 318,
+				"integrity": "sha512-4olCryIQ494sk/wwk/5hOO8IJgQcUaueFH/TBzHCaadbPSzoLN4twWDYr5Hpp7lnKm7OxXJoXXjUILqfPeXi4w==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCigtFt8/2qJ0gEKHzESPuU+g8K7ayr1s4n2hk8Vsv21QIgN8wunJTzU4r6D5rofhnwdFqVphMo2H6+boVPJBAmKr4=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCEr+txOKsqOfNFxikbkCiQRvQ3HKf1yhiJwdm8o6/O9QIhAJ+i1okz40EkgBuRXQW1Su4H8Kai4KCBsuW4c3RGM3vB"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpuppeteer@3.0.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1646073
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/config",
 	"dist-tags": {
-		"latest": "1.2.0"
+		"latest": "1.3.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -2000,8 +2000,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDG1gCRlSAZpLdzZfETRSP9wdh8PipPOfvWFz4S3gJ8xAIgF6wn4HdwWKfzUPCgFR76Waj4Qp3pUJWY2aZBfkvATuI="
+						"sig": "MEUCIQDG1gCRlSAZpLdzZfETRSP9wdh8PipPOfvWFz4S3gJ8xAIgF6wn4HdwWKfzUPCgFR76Waj4Qp3pUJWY2aZBfkvATuI=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2011,6 +2011,45 @@
 					}
 				},
 				"unpackedSize": 350678
+			}
+		},
+		"1.3.0": {
+			"name": "@cloudflare/config",
+			"version": "1.3.0",
+			"dependencies": {
+				"zod": "4.6.6"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"ts-dedent": "^2.2.0",
+				"typescript": "6.0.3",
+				"@cloudflare/workers-types": "5.20261216.1",
+				"@cloudflare/workers-utils": "0.67.0",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "ec7933fa0e5074a750673d02a0121875309d0dc5",
+				"tarball": "https://registry.npmjs.org/@cloudflare/config/-/config-1.3.0.tgz",
+				"fileCount": 8,
+				"integrity": "sha512-1D7zqrBkcsWfGkITn6AnXmn3naP1oyxZSWk+zXIC2y7FCcwEJcEh7pJvufc445HqjErAYa0ciIGYFJkPP0bD7w==",
+				"signatures": [
+					{
+						"sig": "MEUCIHsmgewqeAUpb408WPLJJ5DtlaPJzAeJe/bZjiOFoKbiAiEAkRW/rOQxlrr5La7DOLizxeA5kn7OHOZbfSdnNRu6un8=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIFwZy2TF9KboZfW4a2znOwsJM3Qc7Ncui4+MieyvMg9nAiEA0ID8JHkQUxAdVary0/HpxO6muPbSNbh605tluVP0zhA="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fconfig@1.3.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 356269
 			}
 		}
 	}

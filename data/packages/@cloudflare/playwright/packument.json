@@ -1,8 +1,8 @@
 {
 	"name": "@cloudflare/playwright",
 	"dist-tags": {
-		"latest": "1.4.0",
-		"next": "1.4.0-next"
+		"next": "1.4.0-next",
+		"latest": "1.5.0"
 	},
 	"versions": {
 		"0.0.0-test": {
@@ -515,8 +515,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCRLQ5kW2zAZiSr3+JOoVEIFrY0mySGyZ4PESYXN/FLnAIhAOZtrV8oAEFIVvAw/ESQ+5YUyozoviigvptGdgZuhxXd"
+						"sig": "MEYCIQCRLQ5kW2zAZiSr3+JOoVEIFrY0mySGyZ4PESYXN/FLnAIhAOZtrV8oAEFIVvAw/ESQ+5YUyozoviigvptGdgZuhxXd",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -526,6 +526,40 @@
 					}
 				},
 				"unpackedSize": 8158409
+			}
+		},
+		"1.5.0": {
+			"name": "@cloudflare/playwright",
+			"version": "1.5.0",
+			"devDependencies": {
+				"vite": "^6.4.3",
+				"@tsconfig/node18": "^18.2.6"
+			},
+			"peerDependencies": {
+				"playwright-core": "*"
+			},
+			"dist": {
+				"shasum": "3ef0e90e91fe1aa88b2a6ef1782f45467eb4209e",
+				"tarball": "https://registry.npmjs.org/@cloudflare/playwright/-/playwright-1.5.0.tgz",
+				"fileCount": 352,
+				"integrity": "sha512-K+nl31xMA6NTw8r6lnLGqVLtY7uP+SlaVH78QxguIjyfil+Eb9pmrbYD4wfsOpDgamDOVPdxm20SfXPhwtZdDw==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCbxKfuXiAWtFQOhfROsNivQ7O2sa4szcdZCigDiZNUJQIgOMyiJ7OOy7qhefACEmk7PidlTnEXw4idJfMYgFUPS8g=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIAGqmpcWXAIQPwAnjeM8IFGGNWXOypde4rehE1/EhRjcAiBye4Rf0mnPALjG9Uz8TB0nRUZrsfiunXg8rLLOXWiVBw=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fplaywright@1.5.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 8447768
 			}
 		}
 	}
