@@ -5,65 +5,38 @@
 </div>
 <p><strong>Available Locations: </strong>Austin, TX | &nbsp;New York, NY | Lisbon, Portugal | London, UK</p>
 <h4><strong>About the Role</strong></h4>
-<p>As the Engineering Manager for our Developer Observability Platform you will manage a high-velocity customer-obsessed team. Your mission will be to empower customers by making their telemetry discoverable and actionable in one place.&nbsp;</p>
-<p>The team is international and distributed, they move fast and are deeply attuned to customer feedback. They bring a deep range of observability experience from major companies and fast-moving startups. This is a deeply cross-functional role that will need to understand the nuances of monitoring some of our most complex and high volume primitives such as Workers, Workers for Platforms, Agents, and Durable Objects. This is a high-visibility role that will be directly interfacing with some of our biggest customers.</p>
+<p>As Engineering Manager for Developer Observability, you will lead a fast-moving, customer-focused team building tools that help developers and agents understand, debug, and improve applications on Cloudflare’s Platform.</p>
+<p>This is a customer-facing developer-tools role, not an internal monitoring-platform role. Observability experience is valuable, but we’re looking for a leader who combines engineering depth with product judgment, customer curiosity, and the drive to turn an emerging opportunity into a compelling product. You should bring your own perspective on what developers need in the changing software development landscape.</p>
+<p>Our international, distributed team brings experience from major technology companies and fast-moving startups. We’re looking for a leader who knows how to mentor when needed but also give strong performers the freedom to ship quickly. You’ll work across Cloudflare’s product suite, partnering closely with product and engineering teams and engaging directly with some of our largest customers.</p>
+<p>The way software is built and operated is changing. Developers increasingly work alongside agents, and our tools must serve both people and software acting on their behalf. You’ll help shape what observability becomes in that world: not just displaying telemetry, but making it useful for understanding problems and taking action.</p>
 <h4><strong>Responsibilities</strong></h4>
 <ul>
-	<li>
-		<p>Deliver excellent customer outcomes above all else. Whatever is required - building, planning, deciding, designing, communicating - you are accountable and get it done.</p>
-	</li>
-	<li>Set the technical and product vision along with your PM and Engineers. Build the right thing at the right time.</li>
-	<li>
-		<p>Building an observability platform for the current AI driven ecosystem. Agents empower new types of platforms capabilities even as they require new types of observability.</p>
-	</li>
-	<li>
-		<p>Own the operational aspects of your platform such as SLOs, incident response, customer escalations, and technical debt. Reliability is its own feature.</p>
-	</li>
-	<li>
-		<p>Recruit, mentor, and grow engineers. We have a high bar and expect you to raise it.</p>
-	</li>
-	<li>
-		<p>Cultivate a team culture that values fast iteration, high agency, and ownership.</p>
-	</li>
-	<li>
-		<p>Work cross-functionally with a range of platform and product teams to instrument and surface meaningful data in actionable ways.</p>
-	</li>
+	<li>Deliver <strong>excellent customer outcomes. </strong>Bring the judgment to decide when the team needs to build, simplify, investigate, or change direction.</li>
+	<li>Set <strong>technical and product direction</strong> with your Product Manager and engineers. Translate customer needs into clear priorities and make deliberate tradeoffs about what to build—and what not to build.&nbsp;</li>
+	<li>Bring the <strong>developer’s perspective</strong> into architectural decisions, API design, and everyday engineering work.<strong> </strong>Challenge your team to do the same.</li>
+	<li><strong>Build for scale</strong>. As Cloudflare continues its explosive growth you need to guide your team's investments in software optimizations, platform primitives, and hardware allocation.</li>
+	<li>Build tools for an ecosystem where <strong>humans and agents</strong> both develop, debug, and operate applications.</li>
+	<li>Own <strong>platform reliability</strong>, including SLOs, incident response, customer escalations, and technical debt. Reliability is a product feature.</li>
+	<li>Recruit, coach, and grow <strong>excellent engineers</strong>. Build an inclusive team with high standards, ownership, and fast feedback loops.</li>
+	<li>Partner across Cloudflare to turn complex platform behavior into useful, actionable <strong>developer experiences</strong>.</li>
 </ul>
 <h4><strong>Desirable Skills, Knowledge &amp; Experience</strong></h4>
 <ul>
-	<li>
-		<p>A minimum of 8 years of relevant industry experience, including at least 4 years managing software engineering teams.</p>
-	</li>
-	<li>
-		<p>Proven track record leading teams that have shipped and operated complex, large-scale systems and data-driven applications. Preferably in observability, developer platforms, cloud infrastructure, edge/proxy systems, or high-scale APIs.</p>
-	</li>
-	<li>
-		<p>Significant technical depth, with the ability to guide architectural discussions, make credible technical decisions, review designs, and unblock your team.</p>
-	</li>
-	<li>
-		<p>Strong developer tools taste. You have used and built enough observability products to know what makes them delightful or painful.</p>
-	</li>
-	<li>
-		<p>Demonstrated ability to hire, coach, and develop senior engineers, and to build high-performing, inclusive teams that ship. You care about teams and team culture.</p>
-	</li>
-	<li>
-		<p>A hands-on approach to leadership: you consider yourself a builder, stay close to the code, know the numbers, know the customer, and know what to build next.</p>
-	</li>
+	<li>At least eight years of relevant industry experience, including four years <strong>managing software engineering teams</strong>.</li>
+	<li>A track record of shipping and operating <strong>customer-facing developer tools</strong>, platforms, or technically complex software products.</li>
+	<li><strong>Strong product judgment</strong>: you can connect customer problems to technical choices and explain why a particular solution is worth building.</li>
+	<li>Significant <strong>technical depth</strong> and credibility in architectural discussions, design reviews, and engineering tradeoffs.</li>
+	<li>Strong <strong>developer-tools taste</strong>. You can articulate what makes an API, debugging workflow, or diagnostic tool effective—and where unnecessary complexity gets in the way.</li>
+	<li>Demonstrated ability to <strong>hire, develop, and challenge</strong> senior engineers.</li>
+	<li><strong>A builder’s approach to leadership</strong>: you stay close to the technology, understand product usage, talk to customers, and help your team move from ambiguity to delivery.</li>
 </ul>
 <h4><strong>Bonus Points&nbsp;</strong></h4>
 <ul>
-	<li>
-		<p>Working on hosted customer-facing observability products</p>
-	</li>
-	<li>
-		<p>Instrumenting observability in global-scale, production environments&nbsp;</p>
-	</li>
-	<li>
-		<p>Implementing observability (OTLP, OLAP databases such as Clickhouse, Grafana, Elasticsearch, Kibana, etc)</p>
-	</li>
-	<li>
-		<p>Experience building with Cloudflare’s Developer Platform and have opinions on where we could improve, especially with respect to observability.</p>
-	</li>
+	<li>Experience building <strong>customer-facing observability products</strong>.</li>
+	<li><strong>Startup or early-stage</strong> product experience, particularly finding focus and shipping under uncertainty.</li>
+	<li>Experience building <strong>tools used by AI agents</strong> or developing agent-driven workflows.</li>
+	<li>Familiarity with <strong>telemetry pipelines</strong>, OpenTelemetry/OTLP, analytical databases such as ClickHouse, or observability tools.</li>
+	<li>Experience with <strong>Cloudflare’s Developer Platform</strong>—and opinions about how its developer experience could improve.</li>
 </ul>
 <h4>Compensation</h4>
 <p>Compensation may be adjusted depending on work location.</p>

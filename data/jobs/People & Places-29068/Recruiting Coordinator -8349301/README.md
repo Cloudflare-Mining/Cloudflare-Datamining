@@ -3,80 +3,46 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<h2>Available Locations</h2>
+<p><strong>Available Locations: </strong>Lisbon, Portugal&nbsp;</p>
+<h4>About the Role</h4>
+<p>Cloudflare is looking for a highly organized and detail-oriented Recruiting Coordinator to be a cornerstone of our hiring engine in Austin, Texas. This isn't just about managing calendars; you'll be a key player in bringing structure to our hiring efforts, ensuring an exceptional global candidate experience, and supporting the high-quality hiring decisions that drive our mission forward.</p>
+<p>If you're someone who thrives in a collaborative, fast-paced setting, possesses a keen eye for detail, and is dedicated to delivering positive experiences, we want to hear from you. You'll work closely with recruiters, hiring managers, and interviewers, ensuring every candidate interaction truly reflects Cloudflare's best. This is a fantastic opportunity to launch or pivot into a career in Talent Acquisition, where your organizational skills and candidate-centric approach will directly influence our ability to attract top talent and shape their perception of Cloudflare.&nbsp;</p>
+<h4>Responsibilities</h4>
 <ul>
-	<li>Austin, US</li>
-	<li>Atlanta, GA</li>
-	<li>Denver, CO</li>
+	<li>Manage interview logistics across various formats (video, phone, and in-person) with precision and efficiency, ensuring a seamless experience for all participants.</li>
+	<li>Deliver an exceptional candidate experience, both virtually and in-person, demonstrating empathy and a customer/candidate-oriented approach.</li>
+	<li>Utilize applicant tracking system, scheduling tools, dashboards, and candidate trackers to ensure accuracy and maximize efficiency for Cloudflare’s Interview Experience program.</li>
+	<li>Handle sensitive and confidential information with the utmost professionalism.&nbsp;</li>
+	<li>Communicate clearly, directly, and transparently with candidates, recruiters, and internal stakeholders</li>
+	<li>Partner with Recruiters and Hiring Managers to streamline processes and contribute to cross-functional recruiting operations projects and improvements.&nbsp;</li>
+	<li>Actively identify opportunities for process enhancements and suggesting solutions, as well as supporting program initiatives where bandwidth allows.</li>
+	<li>Collaborate with and provide mutual support to team members on shared tasks and challenges.</li>
 </ul>
-<p><strong>Applications will be accepted until December 01, 2026.</strong></p>
-<h2>About the Role</h2>
-<p>Cloudflare operates one of the world's largest and most interconnected networks, spanning 335+ cities across every region of the globe. We are looking for a Senior Network Engineer to join our Edge Network &amp; Backbone team — someone who brings deep operational experience, an AI-first mindset, and the instinct to mentor and lift the engineers around them. In your first year, this role is deliberately hands-on: you'll be in the operational trenches, owning complex faults, driving capacity work, and setting the standard for how we run the network. Beyond that, you'll help shape how the team works — building AI-enabled tooling and agents that reduce toil, accelerate troubleshooting, and make the whole team more effective. This is a North American based role, but you'll be joining one global team: the sun never sets on Cloudflare, and our engineers hand off work across every time zone to keep the network running around the clock.</p>
-<h2>Responsibilities</h2>
+<h4>Desirable Skills, Knowledge, and Experience</h4>
 <ul>
-	<li>Own the technical operation, engineering, and architecture of Cloudflare's global network, including planning, installation, and day-to-day management of hardware and software across the edge and backbone.</li>
-	<li>Serve as a hands-on operational anchor for the team — diagnosing and resolving complex network faults, owning incident response end-to-end including on-call rotation, and contributing to post-incident reviews to drive continuous improvement.</li>
-	<li>Build production AI agents for network operations. Design, ship, and own LLM-powered tools that integrate with our operational systems of record via tool calling. Ship them with evals, observability of agent decisions, cost tracking, and human-in-the-loop checkpoints where autonomous action carries blast radius.</li>
-	<li>Apply AI to accelerate troubleshooting. Use and extend our internal AI platform (Workers AI, AI Gateway) to speed up root cause analysis, pattern recognition across faults, and operational decision-making under pressure.</li>
-	<li>Architect network improvements that lower latency, reduce packet loss, and increase scale — optimising end user experience across Cloudflare's global infrastructure.</li>
-	<li>Mentor and develop junior engineers on the team, setting technical standards, conducting structured troubleshooting sessions, and building a culture of operational excellence and continuous learning.</li>
-	<li>Collaborate with internal teams on cross-functional network projects, contributing to design documentation, SOPs, and knowledge base articles that outlast any individual contributor.</li>
-</ul>
-<h2>Desirable Skills, Knowledge, and Experience</h2>
-<ul>
-	<li>Proven track record in large-scale network engineering and operations.</li>
-	<li>Proficiency in Python and/or TypeScript and/or Go sufficient to build, debug, and maintain agent code, not just to glue scripts together.</li>
-	<li>Working knowledge of agent integration patterns: function/tool calling, MCP or equivalent, retrieval over operational corpora (runbooks, postmortems, change history), and prompt iteration with evals.</li>
-	<li>Experience reasoning about agent failure modes in production: hallucination guards, fallback paths, rollback, blast-radius control.</li>
-	<li>Deep expertise in BGP and anycast routing, with the ability to diagnose and resolve complex routing issues in a production environment.</li>
-	<li>Strong understanding of MPLS and Segment Routing.</li>
-	<li>Proficiency across multiple network vendor operating systems (Juniper, Cisco, Arista, or similar).</li>
-	<li>Experience with network automation frameworks such as SaltStack, Ansible, or equivalent, and a strong instinct for solving operational problems through code.</li>
-	<li>Ability to prioritise effectively and lead calmly when faced with high-pressure scenarios.</li>
-	<li>An effective communicator who can adapt their style to any audience — whether guiding a junior engineer through a fault or presenting a network architecture decision to senior leadership.</li>
-</ul>
-<h2>Bonus Points</h2>
-<ul>
-	<li>Shipped LLM-powered tooling into production use by a team other than your own, with measurable operational impact.</li>
-	<li>Professional-level network certification (JNCIP, CCNP, or equivalent or higher).</li>
-	<li>Experience with optical transport technologies such as CWDM and DWDM.</li>
-	<li>Linux system administration.</li>
-	<li>Experience writing network configuration and design documentation at an architectural level.</li>
+	<li>Experience in a fast-paced environment where exceptional <strong>organizational skills</strong>, <strong>high-volume coordination</strong>, or extensive <strong>client/customer support</strong> were essential.</li>
+	<li>Proven ability to prioritize tasks and manage time effectively.</li>
+	<li>Maintain meticulous attention to detail, even under pressure.</li>
+	<li>Consistently meet deadlines and service standards.</li>
+	<li>A resourceful and proactive approach to identifying and resolving routine challenges independently.</li>
+	<li>Quick to learn and adapt to ambiguous or changing situations.</li>
+	<li>View mistakes as opportunities for growth.</li>
+	<li>Outstanding written and verbal communication skills.</li>
+	<li>Able to engage professionally and empathetically with diverse stakeholders.</li>
+	<li>Possess a strong collaborative spirit.</li>
+	<li>Build positive professional relationships and contribute to a supportive team environment.</li>
+	<li>A genuine passion for delivering positive experiences.</li>
+	<li>Lead with empathy and assume good intentions in all interactions.</li>
 </ul>
 <p>&nbsp;</p>
-<h3>Compensation</h3>
+<p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li>For Colorado based hires: Estimated annual salary of $168,000 - $231,000</li>
+	<li><span data-sheets-root="1">For Portugal based hires: Estimated annual salary of €22,000 to 31,000.&nbsp;</span></li>
 </ul>
+<p><strong>Equity</strong></p>
+<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p>&nbsp;</p>
-<h3>Equity</h3>
-<p>This role is eligible to participate in Cloudflare's equity plan.</p>
-<h3>Benefits</h3>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family. Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun! The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p>Health &amp; Welfare Benefits</p>
-<ul>
-	<li>Medical/Rx Insurance</li>
-	<li>Dental Insurance</li>
-	<li>Vision Insurance</li>
-	<li>Flexible Spending Accounts</li>
-	<li>Commuter Spending Accounts</li>
-	<li>Fertility &amp; Family Forming Benefits</li>
-	<li>On-demand mental health support and Employee Assistance Program</li>
-	<li>Global Travel Medical Insurance</li>
-</ul>
-<p>Financial Benefits</p>
-<ul>
-	<li>Short and Long Term Disability Insurance</li>
-	<li>Life &amp; Accident Insurance</li>
-	<li>401(k) Retirement Savings Plan</li>
-	<li>Employee Stock Participation Plan</li>
-</ul>
-<p>Time Off</p>
-<ul>
-	<li>Flexible paid time off covering vacation and sick leave</li>
-	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
-</ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
