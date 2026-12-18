@@ -2538,7 +2538,8 @@
 														]
 													},
 													"message": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"name": {
 														"type": "string"
@@ -2547,7 +2548,8 @@
 														"type": "string"
 													},
 													"stack": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"required": [
@@ -2638,7 +2640,8 @@
 													"headers": {
 														"type": "object",
 														"additionalProperties": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													}
 												},
@@ -2660,7 +2663,8 @@
 																	"type": "string"
 																},
 																"message": {
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																},
 																"timestamp": {
 																	"type": "number"

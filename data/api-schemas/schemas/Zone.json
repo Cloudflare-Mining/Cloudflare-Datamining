@@ -228,6 +228,1099 @@
 			"zone.write"
 		]
 	},
+	"DELETE /zones/{zone_id}/environments/{environment_id}/purge_cache": {
+		"operationId": "zone-environment-purge-delete",
+		"summary": "Purge Cached Content by Environment (DELETE, deprecated)",
+		"description": "Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.\n\nThis is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.\n",
+		"parameters": [
+			{
+				"name": "zone_id",
+				"in": "path",
+				"description": "The zone ID.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32
+				}
+			},
+			{
+				"name": "environment_id",
+				"in": "path",
+				"description": "The environment ID, from Version Management.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"examples": {
+						"Cache tags": {
+							"summary": "Content with these Cache-Tag values",
+							"value": {
+								"tags": [
+									"product-1234",
+									"homepage"
+								]
+							}
+						},
+						"Everything": {
+							"summary": "All cached content",
+							"value": {
+								"purge_everything": true
+							}
+						},
+						"Hostnames": {
+							"summary": "Content cached for these hostnames",
+							"value": {
+								"hosts": [
+									"www.example.com",
+									"images.example.com"
+								]
+							}
+						},
+						"Prefixes": {
+							"summary": "Content under these URL prefixes",
+							"value": {
+								"prefixes": [
+									"www.example.com/blog/",
+									"images.example.com/avatars/"
+								]
+							}
+						},
+						"URLs": {
+							"summary": "Specific URLs",
+							"value": {
+								"files": [
+									"https://www.example.com/css/styles.css",
+									"https://www.example.com/js/index.js"
+								]
+							}
+						},
+						"URLs with cache key headers": {
+							"summary": "URLs cached with request headers in the cache key",
+							"value": {
+								"files": [
+									{
+										"headers": {
+											"Accept-Language": "zh-CN",
+											"CF-Device-Type": "desktop",
+											"CF-IPCountry": "US"
+										},
+										"url": "https://www.example.com/cat_picture.jpg"
+									},
+									{
+										"headers": {
+											"Accept-Language": "en-US",
+											"CF-Device-Type": "mobile",
+											"CF-IPCountry": "DE"
+										},
+										"url": "https://www.example.com/dog_picture.jpg"
+									}
+								]
+							}
+						}
+					},
+					"schema": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"tags": {
+										"description": "Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"product-1234",
+											"homepage"
+										]
+									}
+								},
+								"title": "Purge by tags"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"hosts": {
+										"description": "Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"www.example.com",
+											"images.example.com"
+										]
+									}
+								},
+								"title": "Purge by hostnames"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"prefixes": {
+										"description": "URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"www.example.com/blog/",
+											"images.example.com/avatars/"
+										]
+									}
+								},
+								"title": "Purge by prefixes"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"purge_everything": {
+										"description": "Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/).",
+										"type": "boolean",
+										"example": true,
+										"x-auditable": true
+									}
+								},
+								"title": "Purge everything"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"files": {
+										"description": "Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"https://www.example.com/css/styles.css",
+											"https://www.example.com/js/index.js"
+										]
+									}
+								},
+								"title": "Purge files"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"files": {
+										"description": "URLs with the request headers your cache key uses. Use this form when your cache key includes request headers, or the visitor's device type, country, or language: send the header values each URL was cached with, such as `CF-Device-Type`, `CF-IPCountry`, or `Accept-Language`.\n\nWhen you send the `Origin` header, include the scheme and hostname. Include the port unless it is the default for the scheme: 80 for `http`, 443 for `https`.\n\nSee [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/).\n",
+										"type": "array",
+										"items": {
+											"properties": {
+												"headers": {
+													"description": "Request headers and the values the content was cached with.",
+													"type": "object",
+													"example": {
+														"CF-Device-Type": "desktop",
+														"CF-IPCountry": "US"
+													},
+													"additionalProperties": {
+														"type": "string",
+														"x-auditable": true
+													}
+												},
+												"url": {
+													"description": "Full URL of the content.",
+													"type": "string",
+													"example": "https://www.example.com/cat_picture.jpg",
+													"x-auditable": true
+												}
+											},
+											"type": "object"
+										},
+										"example": [
+											{
+												"headers": {
+													"Accept-Language": "zh-CN",
+													"CF-Device-Type": "desktop",
+													"CF-IPCountry": "US"
+												},
+												"url": "https://www.example.com/cat_picture.jpg"
+											},
+											{
+												"headers": {
+													"Accept-Language": "en-US",
+													"CF-Device-Type": "mobile",
+													"CF-IPCountry": "DE"
+												},
+												"url": "https://www.example.com/dog_picture.jpg"
+											}
+										]
+									}
+								},
+								"title": "Purge files with URL and headers"
+							}
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Cloudflare accepted the request. If Cloudflare could not accept some of the items, `success` is `false` and `errors` lists them, followed by error `1016`.\n",
+				"content": {
+					"application/json": {
+						"example": {
+							"errors": [],
+							"messages": [],
+							"result": {
+								"id": "023e105f4ecef8ad9ca31a8372d0c353"
+							},
+							"success": true
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
+									},
+									"example": []
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
+									},
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"nullable": true,
+									"properties": {
+										"id": {
+											"type": "string",
+											"example": "023e105f4ecef8ad9ca31a8372d0c353",
+											"maxLength": 32
+										}
+									},
+									"required": [
+										"id"
+									]
+								},
+								"success": {
+									"description": "Indicates the API call's success or failure.",
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Cloudflare rejected the request. `errors` explains why.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"Invalid request body": {
+								"summary": "purge_everything sent with other fields (HTTP 400)",
+								"value": {
+									"errors": [
+										{
+											"code": 1092,
+											"message": "Request cannot contain \"purge_everything\" and any of \"files\", \"tags\", \"hosts\" or \"prefixes\""
+										}
+									],
+									"messages": [],
+									"result": null,
+									"success": false
+								}
+							},
+							"Rate limited": {
+								"summary": "Rate limit reached (HTTP 429)",
+								"value": {
+									"errors": [
+										{
+											"code": 1134,
+											"message": "Unable to purge, rate limit reached. Please wait and consider throttling your request speed"
+										}
+									],
+									"messages": [],
+									"result": null,
+									"success": false
+								}
+							}
+						},
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"result": {
+											"type": "object",
+											"nullable": true,
+											"properties": {
+												"id": {
+													"type": "string",
+													"example": "023e105f4ecef8ad9ca31a8372d0c353",
+													"maxLength": 32
+												}
+											},
+											"required": [
+												"id"
+											]
+										},
+										"success": {
+											"description": "Indicates the API call's success or failure.",
+											"type": "boolean",
+											"example": true
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"example": [
+												{
+													"code": 7003,
+													"message": "No route for the URI"
+												}
+											],
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											],
+											"minLength": 1
+										},
+										"messages": {
+											"example": [],
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											]
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"description": "Indicates the API call's success or failure.",
+											"type": "boolean",
+											"example": false
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages",
+										"result"
+									]
+								}
+							]
+						}
+					}
+				}
+			}
+		},
+		"deprecated": true,
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zone"
+		],
+		"x-api-token-group": [
+			"Cache Purge"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#cache_purge:edit"
+			]
+		},
+		"x-fern-availability": "deprecated",
+		"x-fern-sdk-group-name": "cache",
+		"x-fern-sdk-method-name": "purge-environment-delete",
+		"x-forge-availability": "deprecated",
+		"x-forge-group-name": "cache",
+		"x-forge-method-name": "purge-environment-delete",
+		"x-forge-oauth-scopes": [
+			"cache.purge"
+		],
+		"x-forge-require-confirmation": "This operation deletes the selected content from the environment's cache.",
+		"x-stainless-deprecation-message": "Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead."
+	},
+	"DELETE /zones/{zone_id}/purge_cache": {
+		"operationId": "zone-purge-delete",
+		"summary": "Purge Cached Content (DELETE, deprecated)",
+		"description": "Deprecated. Use `POST /zones/{zone_id}/purge_cache` instead.\n\nThis is the same operation as `POST /zones/{zone_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.\n",
+		"parameters": [
+			{
+				"name": "zone_id",
+				"in": "path",
+				"description": "The zone ID.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"examples": {
+						"Cache tags": {
+							"summary": "Content with these Cache-Tag values",
+							"value": {
+								"tags": [
+									"product-1234",
+									"homepage"
+								]
+							}
+						},
+						"Everything": {
+							"summary": "All cached content",
+							"value": {
+								"purge_everything": true
+							}
+						},
+						"Hostnames": {
+							"summary": "Content cached for these hostnames",
+							"value": {
+								"hosts": [
+									"www.example.com",
+									"images.example.com"
+								]
+							}
+						},
+						"Prefixes": {
+							"summary": "Content under these URL prefixes",
+							"value": {
+								"prefixes": [
+									"www.example.com/blog/",
+									"images.example.com/avatars/"
+								]
+							}
+						},
+						"URLs": {
+							"summary": "Specific URLs",
+							"value": {
+								"files": [
+									"https://www.example.com/css/styles.css",
+									"https://www.example.com/js/index.js"
+								]
+							}
+						},
+						"URLs with cache key headers": {
+							"summary": "URLs cached with request headers in the cache key",
+							"value": {
+								"files": [
+									{
+										"headers": {
+											"Accept-Language": "zh-CN",
+											"CF-Device-Type": "desktop",
+											"CF-IPCountry": "US"
+										},
+										"url": "https://www.example.com/cat_picture.jpg"
+									},
+									{
+										"headers": {
+											"Accept-Language": "en-US",
+											"CF-Device-Type": "mobile",
+											"CF-IPCountry": "DE"
+										},
+										"url": "https://www.example.com/dog_picture.jpg"
+									}
+								]
+							}
+						}
+					},
+					"schema": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"tags": {
+										"description": "Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"product-1234",
+											"homepage"
+										]
+									}
+								},
+								"title": "Purge by tags"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"hosts": {
+										"description": "Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"www.example.com",
+											"images.example.com"
+										]
+									}
+								},
+								"title": "Purge by hostnames"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"prefixes": {
+										"description": "URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"www.example.com/blog/",
+											"images.example.com/avatars/"
+										]
+									}
+								},
+								"title": "Purge by prefixes"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"purge_everything": {
+										"description": "Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/).",
+										"type": "boolean",
+										"example": true,
+										"x-auditable": true
+									}
+								},
+								"title": "Purge everything"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"files": {
+										"description": "Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/).",
+										"type": "array",
+										"items": {
+											"type": "string",
+											"x-auditable": true
+										},
+										"example": [
+											"https://www.example.com/css/styles.css",
+											"https://www.example.com/js/index.js"
+										]
+									}
+								},
+								"title": "Purge files"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"files": {
+										"description": "URLs with the request headers your cache key uses. Use this form when your cache key includes request headers, or the visitor's device type, country, or language: send the header values each URL was cached with, such as `CF-Device-Type`, `CF-IPCountry`, or `Accept-Language`.\n\nWhen you send the `Origin` header, include the scheme and hostname. Include the port unless it is the default for the scheme: 80 for `http`, 443 for `https`.\n\nSee [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/).\n",
+										"type": "array",
+										"items": {
+											"properties": {
+												"headers": {
+													"description": "Request headers and the values the content was cached with.",
+													"type": "object",
+													"example": {
+														"CF-Device-Type": "desktop",
+														"CF-IPCountry": "US"
+													},
+													"additionalProperties": {
+														"type": "string",
+														"x-auditable": true
+													}
+												},
+												"url": {
+													"description": "Full URL of the content.",
+													"type": "string",
+													"example": "https://www.example.com/cat_picture.jpg",
+													"x-auditable": true
+												}
+											},
+											"type": "object"
+										},
+										"example": [
+											{
+												"headers": {
+													"Accept-Language": "zh-CN",
+													"CF-Device-Type": "desktop",
+													"CF-IPCountry": "US"
+												},
+												"url": "https://www.example.com/cat_picture.jpg"
+											},
+											{
+												"headers": {
+													"Accept-Language": "en-US",
+													"CF-Device-Type": "mobile",
+													"CF-IPCountry": "DE"
+												},
+												"url": "https://www.example.com/dog_picture.jpg"
+											}
+										]
+									}
+								},
+								"title": "Purge files with URL and headers"
+							}
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "Cloudflare accepted the request. If Cloudflare could not accept some of the items, `success` is `false` and `errors` lists them, followed by error `1016`.\n",
+				"content": {
+					"application/json": {
+						"example": {
+							"errors": [],
+							"messages": [],
+							"result": {
+								"id": "023e105f4ecef8ad9ca31a8372d0c353"
+							},
+							"success": true
+						},
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
+									},
+									"example": []
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"code": {
+												"type": "integer",
+												"minimum": 1000
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										],
+										"type": "object",
+										"uniqueItems": true
+									},
+									"example": []
+								},
+								"result": {
+									"type": "object",
+									"nullable": true,
+									"properties": {
+										"id": {
+											"type": "string",
+											"example": "023e105f4ecef8ad9ca31a8372d0c353",
+											"maxLength": 32
+										}
+									},
+									"required": [
+										"id"
+									]
+								},
+								"success": {
+									"description": "Indicates the API call's success or failure.",
+									"type": "boolean",
+									"example": true
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Cloudflare rejected the request. `errors` explains why.",
+				"content": {
+					"application/json": {
+						"examples": {
+							"Invalid request body": {
+								"summary": "purge_everything sent with other fields (HTTP 400)",
+								"value": {
+									"errors": [
+										{
+											"code": 1092,
+											"message": "Request cannot contain \"purge_everything\" and any of \"files\", \"tags\", \"hosts\" or \"prefixes\""
+										}
+									],
+									"messages": [],
+									"result": null,
+									"success": false
+								}
+							},
+							"Rate limited": {
+								"summary": "Rate limit reached (HTTP 429)",
+								"value": {
+									"errors": [
+										{
+											"code": 1134,
+											"message": "Unable to purge, rate limit reached. Please wait and consider throttling your request speed"
+										}
+									],
+									"messages": [],
+									"result": null,
+									"success": false
+								}
+							}
+						},
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"result": {
+											"type": "object",
+											"nullable": true,
+											"properties": {
+												"id": {
+													"type": "string",
+													"example": "023e105f4ecef8ad9ca31a8372d0c353",
+													"maxLength": 32
+												}
+											},
+											"required": [
+												"id"
+											]
+										},
+										"success": {
+											"description": "Indicates the API call's success or failure.",
+											"type": "boolean",
+											"example": true
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"example": [
+												{
+													"code": 7003,
+													"message": "No route for the URI"
+												}
+											],
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											],
+											"minLength": 1
+										},
+										"messages": {
+											"example": [],
+											"allOf": [
+												{
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"message": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												}
+											]
+										},
+										"result": {
+											"type": "object",
+											"nullable": true
+										},
+										"success": {
+											"description": "Indicates the API call's success or failure.",
+											"type": "boolean",
+											"example": false
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages",
+										"result"
+									]
+								}
+							]
+						}
+					}
+				}
+			}
+		},
+		"deprecated": true,
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Zone"
+		],
+		"x-api-token-group": [
+			"Cache Purge"
+		],
+		"x-cfPermissionsRequired": {
+			"enum": [
+				"#cache_purge:edit"
+			]
+		},
+		"x-fern-availability": "deprecated",
+		"x-fern-sdk-group-name": "cache",
+		"x-fern-sdk-method-name": "purge-delete",
+		"x-forge-availability": "deprecated",
+		"x-forge-group-name": "cache",
+		"x-forge-method-name": "purge-delete",
+		"x-forge-oauth-scopes": [
+			"cache.purge"
+		],
+		"x-forge-require-confirmation": "This operation deletes the selected content from the zone's cache.",
+		"x-stainless-deprecation-message": "Use `POST /zones/{zone_id}/purge_cache` instead."
+	},
 	"GET /zones": {
 		"operationId": "zones-get",
 		"summary": "List Zones",

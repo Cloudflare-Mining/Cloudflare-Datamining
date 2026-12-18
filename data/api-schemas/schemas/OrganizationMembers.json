@@ -7,6 +7,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization containing the membership.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -19,6 +20,7 @@
 			{
 				"name": "member_id",
 				"in": "path",
+				"description": "The ID of the organization membership to delete.",
 				"required": true,
 				"schema": {
 					"description": "Organization Member ID",
@@ -35,57 +37,76 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"id": {
-											"type": "string",
-											"x-auditable": true
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
+											},
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
 										}
 									},
 									"required": [
-										"id"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "Result containing the deleted organization membership ID.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"x-auditable": true
+														}
+													},
+													"required": [
+														"id"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -99,6 +120,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -117,6 +139,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -135,10 +158,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -162,6 +187,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -180,6 +206,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -198,10 +225,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -243,6 +272,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization whose members to list.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -334,188 +364,211 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
 											},
-											"message": {
-												"type": "string"
-											}
+											"maxItems": 0
 										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"create_time": {
-												"type": "string",
-												"format": "date-time"
-											},
-											"id": {
-												"description": "Organization Member ID",
-												"type": "string",
-												"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-												"pattern": "^[a-f0-9]{32}$",
-												"x-auditable": true
-											},
-											"meta": {
-												"type": "object",
-												"additionalProperties": {
-													"type": "object"
-												}
-											},
-											"policies": {
-												"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"id": {
-															"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
-															"type": "string"
-														},
-														"roles": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"id": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"id"
-																]
-															},
-															"maxItems": 10,
-															"minItems": 1
-														},
-														"scopes": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"key": {
-																		"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
-																		"type": "string"
-																	},
-																	"subset_of": {
-																		"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
-																		"type": "array",
-																		"items": "[Circular ~.GET /organizations/{organization_id}/members.responses.200.content.application/json.schema.properties.result.items.properties.policies.items.properties.scopes.items]"
-																	}
-																},
-																"required": [
-																	"key"
-																]
-															},
-															"maxItems": 10,
-															"minItems": 1
-														}
-													},
-													"required": [
-														"roles",
-														"scopes"
-													]
-												}
-											},
-											"status": {
-												"type": "string",
-												"enum": [
-													"active",
-													"pending",
-													"rejected",
-													"canceled"
-												],
-												"x-auditable": true
-											},
-											"update_time": {
-												"type": "string",
-												"format": "date-time"
-											},
-											"user": {
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
 												"type": "object",
 												"properties": {
-													"email": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Organization memberships matching the query.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"create_time": {
 														"type": "string",
-														"x-auditable": true
+														"format": "date-time"
 													},
 													"id": {
+														"description": "Organization Member ID",
 														"type": "string",
+														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+														"pattern": "^[a-f0-9]{32}$",
 														"x-auditable": true
 													},
-													"name": {
+													"meta": {
+														"type": "object",
+														"additionalProperties": {
+															"type": "object"
+														}
+													},
+													"policies": {
+														"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"roles": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"id": {
+																				"type": "string",
+																				"x-auditable": true
+																			}
+																		},
+																		"required": [
+																			"id"
+																		]
+																	},
+																	"maxItems": 10,
+																	"minItems": 1
+																},
+																"scopes": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"key": {
+																				"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																				"type": "string",
+																				"x-auditable": true
+																			},
+																			"subset_of": {
+																				"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																				"type": "array",
+																				"items": "[Circular ~.GET /organizations/{organization_id}/members.responses.200.content.application/json.schema.allOf.1.properties.result.items.properties.policies.items.properties.scopes.items]"
+																			}
+																		},
+																		"required": [
+																			"key"
+																		]
+																	},
+																	"maxItems": 10,
+																	"minItems": 1
+																}
+															},
+															"required": [
+																"roles",
+																"scopes"
+															]
+														}
+													},
+													"status": {
 														"type": "string",
+														"enum": [
+															"active",
+															"pending",
+															"rejected",
+															"canceled"
+														],
 														"x-auditable": true
 													},
-													"two_factor_authentication_enabled": {
-														"type": "boolean",
-														"x-auditable": true
+													"update_time": {
+														"type": "string",
+														"format": "date-time"
+													},
+													"user": {
+														"type": "object",
+														"properties": {
+															"email": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"id": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"name": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"two_factor_authentication_enabled": {
+																"type": "boolean",
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id",
+															"email",
+															"name",
+															"two_factor_authentication_enabled"
+														]
 													}
 												},
 												"required": [
 													"id",
-													"email",
-													"name",
-													"two_factor_authentication_enabled"
+													"status",
+													"user",
+													"meta",
+													"create_time",
+													"update_time"
 												]
 											}
 										},
-										"required": [
-											"id",
-											"status",
-											"user",
-											"meta",
-											"create_time",
-											"update_time"
-										]
-									}
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"next_page_token": {
-											"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
-											"type": "string"
-										},
-										"total_size": {
-											"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
-											"type": "integer"
+										"result_info": {
+											"description": "Pagination metadata for the returned list.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"next_page_token": {
+															"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
+															"type": "string"
+														},
+														"total_size": {
+															"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
+															"type": "integer"
+														}
+													}
+												}
+											]
 										}
-									}
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+									},
+									"required": [
+										"result",
+										"result_info"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result",
-								"result_info"
 							]
 						}
 					}
@@ -529,6 +582,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -547,6 +601,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -565,10 +620,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -592,6 +649,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -610,6 +668,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -628,10 +687,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -672,6 +733,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization containing the membership.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -684,6 +746,7 @@
 			{
 				"name": "member_id",
 				"in": "path",
+				"description": "The ID of the organization membership to retrieve.",
 				"required": true,
 				"schema": {
 					"description": "Organization Member ID",
@@ -700,171 +763,193 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"id": {
-											"description": "Organization Member ID",
-											"type": "string",
-											"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-											"pattern": "^[a-f0-9]{32}$",
-											"x-auditable": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
-											}
+											},
+											"maxItems": 0
 										},
-										"policies": {
-											"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+										"messages": {
+											"description": "Informational messages returned by the API call.",
 											"type": "array",
 											"items": {
 												"type": "object",
 												"properties": {
-													"id": {
-														"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+													"code": {
+														"type": "integer"
+													},
+													"message": {
 														"type": "string"
-													},
-													"roles": {
-														"type": "array",
-														"items": {
-															"type": "object",
-															"properties": {
-																"id": {
-																	"type": "string"
-																}
-															},
-															"required": [
-																"id"
-															]
-														},
-														"maxItems": 10,
-														"minItems": 1
-													},
-													"scopes": {
-														"type": "array",
-														"items": {
-															"type": "object",
-															"properties": {
-																"key": {
-																	"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
-																	"type": "string"
-																},
-																"subset_of": {
-																	"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
-																	"type": "array",
-																	"items": "[Circular ~.GET /organizations/{organization_id}/members/{member_id}.responses.200.content.application/json.schema.properties.result.properties.policies.items.properties.scopes.items]"
-																}
-															},
-															"required": [
-																"key"
-															]
-														},
-														"maxItems": 10,
-														"minItems": 1
 													}
 												},
 												"required": [
-													"roles",
-													"scopes"
+													"code",
+													"message"
 												]
 											}
 										},
-										"status": {
-											"type": "string",
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
 											"enum": [
-												"active",
-												"pending",
-												"rejected",
-												"canceled"
-											],
-											"x-auditable": true
-										},
-										"update_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"user": {
-											"type": "object",
-											"properties": {
-												"email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"id": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"two_factor_authentication_enabled": {
-													"type": "boolean",
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"email",
-												"name",
-												"two_factor_authentication_enabled"
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"status",
-										"user",
-										"meta",
-										"create_time",
-										"update_time"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "The requested organization membership.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"id": {
+															"description": "Organization Member ID",
+															"type": "string",
+															"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+															"pattern": "^[a-f0-9]{32}$",
+															"x-auditable": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															}
+														},
+														"policies": {
+															"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+																		"type": "string",
+																		"x-auditable": true
+																	},
+																	"roles": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"id": {
+																					"type": "string",
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"id"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	},
+																	"scopes": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																					"type": "string",
+																					"x-auditable": true
+																				},
+																				"subset_of": {
+																					"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																					"type": "array",
+																					"items": "[Circular ~.GET /organizations/{organization_id}/members/{member_id}.responses.200.content.application/json.schema.allOf.1.properties.result.allOf.0.properties.policies.items.properties.scopes.items]"
+																				}
+																			},
+																			"required": [
+																				"key"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	}
+																},
+																"required": [
+																	"roles",
+																	"scopes"
+																]
+															}
+														},
+														"status": {
+															"type": "string",
+															"enum": [
+																"active",
+																"pending",
+																"rejected",
+																"canceled"
+															],
+															"x-auditable": true
+														},
+														"update_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"user": {
+															"type": "object",
+															"properties": {
+																"email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"id": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"two_factor_authentication_enabled": {
+																	"type": "boolean",
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"email",
+																"name",
+																"two_factor_authentication_enabled"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"status",
+														"user",
+														"meta",
+														"create_time",
+														"update_time"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -878,6 +963,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -896,6 +982,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -914,10 +1001,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -941,6 +1030,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -959,6 +1049,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -977,10 +1068,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1021,6 +1114,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization to add a member to.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -1041,6 +1135,67 @@
 							"member": {
 								"type": "object",
 								"properties": {
+									"policies": {
+										"description": "Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.\nPolicies supplied for an already-active membership do not replace its existing policies.\nUse `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.",
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+													"type": "string",
+													"x-auditable": true
+												},
+												"roles": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string",
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id"
+														]
+													},
+													"maxItems": 10,
+													"minItems": 1
+												},
+												"scopes": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"key": {
+																"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																"type": "string",
+																"x-auditable": true
+															},
+															"subset_of": {
+																"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																"type": "array",
+																"items": "[Circular ~.POST /organizations/{organization_id}/members.requestBody.content.application/json.schema.properties.member.properties.policies.items.properties.scopes.items]"
+															}
+														},
+														"required": [
+															"key"
+														]
+													},
+													"maxItems": 10,
+													"minItems": 1
+												}
+											},
+											"required": [
+												"roles",
+												"scopes"
+											]
+										},
+										"maxItems": 10,
+										"minItems": 1,
+										"nullable": true
+									},
 									"user": {
 										"type": "object",
 										"properties": {
@@ -1072,171 +1227,193 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"id": {
-											"description": "Organization Member ID",
-											"type": "string",
-											"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-											"pattern": "^[a-f0-9]{32}$",
-											"x-auditable": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
-											}
+											},
+											"maxItems": 0
 										},
-										"policies": {
-											"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+										"messages": {
+											"description": "Informational messages returned by the API call.",
 											"type": "array",
 											"items": {
 												"type": "object",
 												"properties": {
-													"id": {
-														"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+													"code": {
+														"type": "integer"
+													},
+													"message": {
 														"type": "string"
-													},
-													"roles": {
-														"type": "array",
-														"items": {
-															"type": "object",
-															"properties": {
-																"id": {
-																	"type": "string"
-																}
-															},
-															"required": [
-																"id"
-															]
-														},
-														"maxItems": 10,
-														"minItems": 1
-													},
-													"scopes": {
-														"type": "array",
-														"items": {
-															"type": "object",
-															"properties": {
-																"key": {
-																	"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
-																	"type": "string"
-																},
-																"subset_of": {
-																	"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
-																	"type": "array",
-																	"items": "[Circular ~.POST /organizations/{organization_id}/members.responses.200.content.application/json.schema.properties.result.properties.policies.items.properties.scopes.items]"
-																}
-															},
-															"required": [
-																"key"
-															]
-														},
-														"maxItems": 10,
-														"minItems": 1
 													}
 												},
 												"required": [
-													"roles",
-													"scopes"
+													"code",
+													"message"
 												]
 											}
 										},
-										"status": {
-											"type": "string",
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
 											"enum": [
-												"active",
-												"pending",
-												"rejected",
-												"canceled"
-											],
-											"x-auditable": true
-										},
-										"update_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"user": {
-											"type": "object",
-											"properties": {
-												"email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"id": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"two_factor_authentication_enabled": {
-													"type": "boolean",
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"email",
-												"name",
-												"two_factor_authentication_enabled"
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"status",
-										"user",
-										"meta",
-										"create_time",
-										"update_time"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "The created organization membership.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"id": {
+															"description": "Organization Member ID",
+															"type": "string",
+															"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+															"pattern": "^[a-f0-9]{32}$",
+															"x-auditable": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															}
+														},
+														"policies": {
+															"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+																		"type": "string",
+																		"x-auditable": true
+																	},
+																	"roles": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"id": {
+																					"type": "string",
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"id"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	},
+																	"scopes": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																					"type": "string",
+																					"x-auditable": true
+																				},
+																				"subset_of": {
+																					"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																					"type": "array",
+																					"items": "[Circular ~.POST /organizations/{organization_id}/members.responses.200.content.application/json.schema.allOf.1.properties.result.allOf.0.properties.policies.items.properties.scopes.items]"
+																				}
+																			},
+																			"required": [
+																				"key"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	}
+																},
+																"required": [
+																	"roles",
+																	"scopes"
+																]
+															}
+														},
+														"status": {
+															"type": "string",
+															"enum": [
+																"active",
+																"pending",
+																"rejected",
+																"canceled"
+															],
+															"x-auditable": true
+														},
+														"update_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"user": {
+															"type": "object",
+															"properties": {
+																"email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"id": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"two_factor_authentication_enabled": {
+																	"type": "boolean",
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"email",
+																"name",
+																"two_factor_authentication_enabled"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"status",
+														"user",
+														"meta",
+														"create_time",
+														"update_time"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -1250,6 +1427,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1282,6 +1460,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1300,10 +1479,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1327,6 +1508,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1345,6 +1527,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1363,10 +1546,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1407,6 +1592,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization to add members to.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -1430,6 +1616,67 @@
 								"items": {
 									"type": "object",
 									"properties": {
+										"policies": {
+											"description": "Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.\nPolicies supplied for an already-active membership do not replace its existing policies.\nUse `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+														"type": "string",
+														"x-auditable": true
+													},
+													"roles": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string",
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id"
+															]
+														},
+														"maxItems": 10,
+														"minItems": 1
+													},
+													"scopes": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"subset_of": {
+																	"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																	"type": "array",
+																	"items": "[Circular ~.POST /organizations/{organization_id}/members:batchCreate.requestBody.content.application/json.schema.properties.members.items.properties.policies.items.properties.scopes.items]"
+																}
+															},
+															"required": [
+																"key"
+															]
+														},
+														"maxItems": 10,
+														"minItems": 1
+													}
+												},
+												"required": [
+													"roles",
+													"scopes"
+												]
+											},
+											"maxItems": 10,
+											"minItems": 1,
+											"nullable": true
+										},
 										"user": {
 											"type": "object",
 											"properties": {
@@ -1461,174 +1708,192 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
 											},
-											"message": {
-												"type": "string"
-											}
+											"maxItems": 0
 										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"create_time": {
-												"type": "string",
-												"format": "date-time"
-											},
-											"id": {
-												"description": "Organization Member ID",
-												"type": "string",
-												"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-												"pattern": "^[a-f0-9]{32}$",
-												"x-auditable": true
-											},
-											"meta": {
-												"type": "object",
-												"additionalProperties": {
-													"type": "object"
-												}
-											},
-											"policies": {
-												"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"id": {
-															"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
-															"type": "string"
-														},
-														"roles": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"id": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"id"
-																]
-															},
-															"maxItems": 10,
-															"minItems": 1
-														},
-														"scopes": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"key": {
-																		"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
-																		"type": "string"
-																	},
-																	"subset_of": {
-																		"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
-																		"type": "array",
-																		"items": "[Circular ~.POST /organizations/{organization_id}/members:batchCreate.responses.200.content.application/json.schema.properties.result.items.properties.policies.items.properties.scopes.items]"
-																	}
-																},
-																"required": [
-																	"key"
-																]
-															},
-															"maxItems": 10,
-															"minItems": 1
-														}
-													},
-													"required": [
-														"roles",
-														"scopes"
-													]
-												}
-											},
-											"status": {
-												"type": "string",
-												"enum": [
-													"active",
-													"pending",
-													"rejected",
-													"canceled"
-												],
-												"x-auditable": true
-											},
-											"update_time": {
-												"type": "string",
-												"format": "date-time"
-											},
-											"user": {
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
 												"type": "object",
 												"properties": {
-													"email": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "The created organization memberships.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"create_time": {
 														"type": "string",
-														"x-auditable": true
+														"format": "date-time"
 													},
 													"id": {
+														"description": "Organization Member ID",
 														"type": "string",
+														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+														"pattern": "^[a-f0-9]{32}$",
 														"x-auditable": true
 													},
-													"name": {
+													"meta": {
+														"type": "object",
+														"additionalProperties": {
+															"type": "object"
+														}
+													},
+													"policies": {
+														"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"roles": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"id": {
+																				"type": "string",
+																				"x-auditable": true
+																			}
+																		},
+																		"required": [
+																			"id"
+																		]
+																	},
+																	"maxItems": 10,
+																	"minItems": 1
+																},
+																"scopes": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"key": {
+																				"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																				"type": "string",
+																				"x-auditable": true
+																			},
+																			"subset_of": {
+																				"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																				"type": "array",
+																				"items": "[Circular ~.POST /organizations/{organization_id}/members:batchCreate.responses.200.content.application/json.schema.allOf.1.properties.result.items.properties.policies.items.properties.scopes.items]"
+																			}
+																		},
+																		"required": [
+																			"key"
+																		]
+																	},
+																	"maxItems": 10,
+																	"minItems": 1
+																}
+															},
+															"required": [
+																"roles",
+																"scopes"
+															]
+														}
+													},
+													"status": {
 														"type": "string",
+														"enum": [
+															"active",
+															"pending",
+															"rejected",
+															"canceled"
+														],
 														"x-auditable": true
 													},
-													"two_factor_authentication_enabled": {
-														"type": "boolean",
-														"x-auditable": true
+													"update_time": {
+														"type": "string",
+														"format": "date-time"
+													},
+													"user": {
+														"type": "object",
+														"properties": {
+															"email": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"id": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"name": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"two_factor_authentication_enabled": {
+																"type": "boolean",
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id",
+															"email",
+															"name",
+															"two_factor_authentication_enabled"
+														]
 													}
 												},
 												"required": [
 													"id",
-													"email",
-													"name",
-													"two_factor_authentication_enabled"
+													"status",
+													"user",
+													"meta",
+													"create_time",
+													"update_time"
 												]
 											}
-										},
-										"required": [
-											"id",
-											"status",
-											"user",
-											"meta",
-											"create_time",
-											"update_time"
-										]
-									}
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -1642,6 +1907,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1674,6 +1940,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1692,10 +1959,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1719,6 +1988,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1737,6 +2007,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1755,10 +2026,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1790,5 +2063,460 @@
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "organizations.members",
 		"x-forge-method-name": "bulk-create"
+	},
+	"PUT /organizations/{organization_id}/members/{member_id}": {
+		"operationId": "Members_update",
+		"summary": "Replace organization member policies",
+		"description": "Replace an active organization member's policies.\n\n**Access Control:** Availability depends on the organization's capabilities.\nOrganization Roles must be available for the member, and actors cannot update their own membership.",
+		"parameters": [
+			{
+				"name": "organization_id",
+				"in": "path",
+				"description": "The ID of the organization containing the membership.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+					"pattern": "^[a-f0-9]{32}$",
+					"title": "Organization ID",
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "member_id",
+				"in": "path",
+				"description": "The ID of the organization membership to update.",
+				"required": true,
+				"schema": {
+					"description": "Organization Member ID",
+					"type": "string",
+					"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+					"pattern": "^[a-f0-9]{32}$",
+					"x-auditable": true
+				}
+			}
+		],
+		"requestBody": {
+			"required": true,
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"policies": {
+								"description": "The complete desired policy assignment. An empty array removes every policy.",
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+											"type": "string",
+											"x-auditable": true
+										},
+										"roles": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"x-auditable": true
+													}
+												},
+												"required": [
+													"id"
+												]
+											},
+											"maxItems": 10,
+											"minItems": 1
+										},
+										"scopes": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"key": {
+														"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+														"type": "string",
+														"x-auditable": true
+													},
+													"subset_of": {
+														"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+														"type": "array",
+														"items": "[Circular ~.PUT /organizations/{organization_id}/members/{member_id}.requestBody.content.application/json.schema.properties.policies.items.properties.scopes.items]"
+													}
+												},
+												"required": [
+													"key"
+												]
+											},
+											"maxItems": 10,
+											"minItems": 1
+										}
+									},
+									"required": [
+										"roles",
+										"scopes"
+									]
+								},
+								"maxItems": 10
+							}
+						},
+						"required": [
+							"policies"
+						]
+					}
+				}
+			}
+		},
+		"responses": {
+			"200": {
+				"description": "The request has succeeded.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
+											},
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "The updated organization membership.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"id": {
+															"description": "Organization Member ID",
+															"type": "string",
+															"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+															"pattern": "^[a-f0-9]{32}$",
+															"x-auditable": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															}
+														},
+														"policies": {
+															"description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
+																		"type": "string",
+																		"x-auditable": true
+																	},
+																	"roles": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"id": {
+																					"type": "string",
+																					"x-auditable": true
+																				}
+																			},
+																			"required": [
+																				"id"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	},
+																	"scopes": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
+																					"type": "string",
+																					"x-auditable": true
+																				},
+																				"subset_of": {
+																					"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
+																					"type": "array",
+																					"items": "[Circular ~.PUT /organizations/{organization_id}/members/{member_id}.responses.200.content.application/json.schema.allOf.1.properties.result.allOf.0.properties.policies.items.properties.scopes.items]"
+																				}
+																			},
+																			"required": [
+																				"key"
+																			]
+																		},
+																		"maxItems": 10,
+																		"minItems": 1
+																	}
+																},
+																"required": [
+																	"roles",
+																	"scopes"
+																]
+															}
+														},
+														"status": {
+															"type": "string",
+															"enum": [
+																"active",
+																"pending",
+																"rejected",
+																"canceled"
+															],
+															"x-auditable": true
+														},
+														"update_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"user": {
+															"type": "object",
+															"properties": {
+																"email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"id": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"two_factor_authentication_enabled": {
+																	"type": "boolean",
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"email",
+																"name",
+																"two_factor_authentication_enabled"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"status",
+														"user",
+														"meta",
+														"create_time",
+														"update_time"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "The request failed due to a client error.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "Errors returned by the API call.",
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									}
+								},
+								"messages": {
+									"description": "Informational messages returned by the API call.",
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									}
+								},
+								"result": {
+									"description": "Response payload, null when the request fails.",
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"5XX": {
+				"description": "The request failed due to a server error.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"description": "Errors returned by the API call.",
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									}
+								},
+								"messages": {
+									"description": "Informational messages returned by the API call.",
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									}
+								},
+								"result": {
+									"description": "Response payload, null when the request fails.",
+									"type": "object",
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"OrganizationMembers"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "organizations.members",
+		"x-fern-sdk-method-name": "replace",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "organizations.members",
+		"x-forge-method-name": "replace"
 	}
 }

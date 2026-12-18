@@ -597,7 +597,8 @@
 								"description": "The EPP/authorization code from your current registrar, base64-encoded\nper RFC 4648 §4. Obtain this from your current registrar's control panel.\nRequired for all extensions, except for UK.\n",
 								"type": "string",
 								"format": "byte",
-								"example": "bml4b3M+Pj5hcmNoLWxpbnV4"
+								"example": "bml4b3M+Pj5hcmNoLWxpbnV4",
+								"x-auditable": false
 							},
 							"auto_renew": {
 								"description": "Enable or disable automatic renewal after transfer. Defaults to `false` if omitted.\n",

@@ -35271,10 +35271,20 @@
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed_optional"
 			},
+			"bot-management_ai_bots_migration_opt_out": {
+				"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+				"type": "boolean",
+				"example": false,
+				"default": false,
+				"deprecated": true,
+				"x-auditable": true,
+				"x-stainless-terraform-configurability": "computed_optional"
+			},
 			"bot-management_ai_bots_protection": {
-				"description": "Enable rule to block AI Scrapers and Crawlers.",
+				"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 				"type": "string",
 				"example": "block",
+				"deprecated": true,
 				"enum": [
 					"block",
 					"disabled",
@@ -35413,6 +35423,9 @@
 						"properties": {
 							"ai_agents": {
 								"$ref": "#/components/schemas/bot-management_ai_agents"
+							},
+							"ai_bots_migration_opt_out": {
+								"$ref": "#/components/schemas/bot-management_ai_bots_migration_opt_out"
 							},
 							"ai_bots_protection": {
 								"$ref": "#/components/schemas/bot-management_ai_bots_protection"
@@ -35590,9 +35603,10 @@
 				"x-stainless-terraform-configurability": "computed_optional"
 			},
 			"bot-management_cf_robots_variant": {
-				"description": "Specifies the Robots Access Control License variant to use.",
+				"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 				"type": "string",
 				"example": "policy_only",
+				"deprecated": true,
 				"enum": [
 					"off",
 					"policy_only"
@@ -35732,10 +35746,11 @@
 				"x-auditable": true
 			},
 			"bot-management_is_robots_txt_managed": {
-				"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+				"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 				"type": "boolean",
 				"example": false,
 				"default": false,
+				"deprecated": true,
 				"x-auditable": true,
 				"x-stainless-terraform-configurability": "computed_optional"
 			},
@@ -113776,6 +113791,16 @@
 			"organizations_CreateSingleMember": {
 				"type": "object",
 				"properties": {
+					"policies": {
+						"description": "Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.\nPolicies supplied for an already-active membership do not replace its existing policies.\nUse `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/organizations_MemberPolicy"
+						},
+						"maxItems": 10,
+						"minItems": 1,
+						"nullable": true
+					},
 					"user": {
 						"type": "object",
 						"properties": {
@@ -114129,22 +114154,26 @@
 				"type": "object",
 				"properties": {
 					"errors": {
+						"description": "Errors returned by the API call.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/organizations_MemberCreateError"
 						}
 					},
 					"messages": {
+						"description": "Informational messages returned by the API call.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/organizations_V4Message"
 						}
 					},
 					"result": {
+						"description": "Response payload, null when the request fails.",
 						"type": "object",
 						"nullable": true
 					},
 					"success": {
+						"description": "Whether the API call was successful.",
 						"type": "boolean",
 						"enum": [
 							false
@@ -114180,7 +114209,8 @@
 				"properties": {
 					"id": {
 						"description": "Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": true
 					},
 					"roles": {
 						"type": "array",
@@ -114208,7 +114238,8 @@
 				"type": "object",
 				"properties": {
 					"id": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": true
 					}
 				},
 				"required": [
@@ -114220,7 +114251,8 @@
 				"properties": {
 					"key": {
 						"description": "An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": true
 					},
 					"subset_of": {
 						"description": "The route Organization for Account scopes. Optional in requests and always returned for Account scopes.",
@@ -114555,36 +114587,26 @@
 				]
 			},
 			"organizations_ProfileResponse": {
-				"type": "object",
-				"properties": {
-					"errors": {
-						"type": "array",
-						"items": {
-							"type": "object"
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+					},
+					{
+						"properties": {
+							"result": {
+								"description": "Business profile associated with the organization.",
+								"allOf": [
+									{
+										"$ref": "#/components/schemas/organizations_Profile"
+									}
+								]
+							}
 						},
-						"maxItems": 0
-					},
-					"messages": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/organizations_V4Message"
-						}
-					},
-					"result": {
-						"$ref": "#/components/schemas/organizations_Profile"
-					},
-					"success": {
-						"type": "boolean",
-						"enum": [
-							true
-						]
+						"required": [
+							"result"
+						],
+						"type": "object"
 					}
-				},
-				"required": [
-					"success",
-					"errors",
-					"messages",
-					"result"
 				]
 			},
 			"organizations_TenantUnit": {
@@ -114635,6 +114657,22 @@
 					"member_tag",
 					"member_status",
 					"member_metadata"
+				]
+			},
+			"organizations_UpdateMemberRequest": {
+				"type": "object",
+				"properties": {
+					"policies": {
+						"description": "The complete desired policy assignment. An empty array removes every policy.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/organizations_MemberPolicy"
+						},
+						"maxItems": 10
+					}
+				},
+				"required": [
+					"policies"
 				]
 			},
 			"organizations_UserTenantAllocation": {
@@ -114695,22 +114733,26 @@
 				"type": "object",
 				"properties": {
 					"errors": {
+						"description": "Errors returned by the API call.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/organizations_V4Message"
 						}
 					},
 					"messages": {
+						"description": "Informational messages returned by the API call.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/organizations_V4Message"
 						}
 					},
 					"result": {
+						"description": "Response payload, null when the request fails.",
 						"type": "object",
 						"nullable": true
 					},
 					"success": {
+						"description": "Whether the API call was successful.",
 						"type": "boolean",
 						"enum": [
 							false
@@ -114736,6 +114778,38 @@
 				"required": [
 					"code",
 					"message"
+				]
+			},
+			"organizations_V4SuccessEnvelope": {
+				"type": "object",
+				"properties": {
+					"errors": {
+						"description": "Errors returned by the API call. Always empty on success.",
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"maxItems": 0
+					},
+					"messages": {
+						"description": "Informational messages returned by the API call.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/organizations_V4Message"
+						}
+					},
+					"success": {
+						"description": "Whether the API call was successful.",
+						"type": "boolean",
+						"enum": [
+							true
+						]
+					}
+				},
+				"required": [
+					"success",
+					"errors",
+					"messages"
 				]
 			},
 			"pages_api-response-collection": {
@@ -133168,7 +133242,8 @@
 									"description": "Base64-encoded auth/EPP code from the current registrar.\nRequired for most TLDs. `.uk` namespaces do not use auth\ncodes.\n",
 									"type": "string",
 									"format": "byte",
-									"example": "YmFzZTY0LWF1dGgtY29kZQ=="
+									"example": "YmFzZTY0LWF1dGgtY29kZQ==",
+									"x-auditable": false
 								},
 								"domain_name": {
 									"description": "Fully qualified domain name (FQDN) to check for transfer eligibility.",
@@ -134062,7 +134137,8 @@
 						"description": "The EPP/authorization code from your current registrar, base64-encoded\nper RFC 4648 §4. Obtain this from your current registrar's control panel.\nRequired for all extensions, except for UK.\n",
 						"type": "string",
 						"format": "byte",
-						"example": "bml4b3M+Pj5hcmNoLWxpbnV4"
+						"example": "bml4b3M+Pj5hcmNoLWxpbnV4",
+						"x-auditable": false
 					},
 					"auto_renew": {
 						"description": "Enable or disable automatic renewal after transfer. Defaults to `false` if omitted.\n",
@@ -141450,7 +141526,7 @@
 				]
 			},
 			"resource-tagging_tags": {
-				"description": "Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.",
+				"description": "Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.",
 				"type": "object",
 				"example": {
 					"environment": "production",
@@ -142015,7 +142091,7 @@
 				]
 			},
 			"risk-scoring_UpdateBehavior": {
-				"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,\npoints must be in the range of risk_level. When you supply only one, the server derives the\nother.\n",
+				"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both and\npoints fall outside the range of risk_level, the server replaces points with the default for\nrisk_level. When you supply only one, the server derives the other.\n",
 				"type": "object",
 				"properties": {
 					"enabled": {
@@ -142056,7 +142132,7 @@
 				]
 			},
 			"risk-scoring_UpdateHighDlpBehavior": {
-				"description": "Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply\nboth, points must be in the range of risk_level. An omitted or null config keeps the stored\nconfiguration.\n",
+				"description": "Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply\nboth and points fall outside the range of risk_level, the server replaces points with the\ndefault for risk_level. An omitted or null config keeps the stored configuration.\n",
 				"type": "object",
 				"properties": {
 					"config": {
@@ -152910,7 +152986,8 @@
 									"uploadURL": {
 										"description": "The URL an unauthenticated upload can use for a single `HTTP POST multipart/form-data` request.",
 										"type": "string",
-										"example": "www.example.com/samplepath"
+										"example": "www.example.com/samplepath",
+										"x-auditable": false
 									},
 									"watermark": {
 										"$ref": "#/components/schemas/stream_watermarks"
@@ -156094,6 +156171,386 @@
 						"$ref": "#/components/schemas/teams-devices_type"
 					}
 				}
+			},
+			"teams-devices_device_posture_check": {
+				"type": "object",
+				"properties": {
+					"access": {
+						"description": "IDs of Access policies that use the posture rule. Omitted when `enrich` is `false`.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"check": {
+						"description": "Values reported by the device or integration.",
+						"type": "object",
+						"additionalProperties": true
+					},
+					"description": {
+						"description": "Posture rule description.",
+						"type": "string"
+					},
+					"device_id": {
+						"description": "Device ID.",
+						"type": "string"
+					},
+					"error": {
+						"description": "Why the check failed, e.g. `Rule was not checked` or `Check expired.`",
+						"type": "string"
+					},
+					"gateway": {
+						"description": "IDs of Gateway rules that use the posture rule. Omitted when `enrich` is `false`.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"input": {
+						"description": "Posture rule definition.",
+						"type": "object",
+						"additionalProperties": true
+					},
+					"registration_id": {
+						"description": "Registration ID.",
+						"type": "string"
+					},
+					"rule_id": {
+						"description": "Posture rule ID.",
+						"type": "string"
+					},
+					"rule_name": {
+						"description": "Posture rule name.",
+						"type": "string"
+					},
+					"schedule": {
+						"description": "The interval used for running the posture rule.",
+						"type": "string"
+					},
+					"success": {
+						"description": "Whether the device passes the posture rule.",
+						"type": "boolean"
+					},
+					"timestamp": {
+						"description": "When the check result was uploaded.",
+						"type": "string"
+					},
+					"type": {
+						"description": "Posture rule type.",
+						"type": "string"
+					},
+					"user_email": {
+						"description": "Email of the user the registration belongs to.",
+						"type": "string"
+					}
+				},
+				"example": {
+					"access": [],
+					"check": {
+						"exists": true,
+						"path": "/tmp/foo"
+					},
+					"description": "",
+					"device_id": "accbb67d-0b9c-4644-85b7-95346e626554",
+					"gateway": [],
+					"input": {
+						"exists": true,
+						"path": "/tmp/foo"
+					},
+					"registration_id": "fed4c453-85be-4d88-9748-705b1dfc197d",
+					"rule_id": "b55b6cab-a0dc-4c52-853a-5d901f46597e",
+					"rule_name": "/tmp/foo exists",
+					"schedule": "5m",
+					"success": true,
+					"timestamp": "2025-03-11T09:28:27.668Z",
+					"type": "file",
+					"user_email": "bob@example.org"
+				},
+				"required": [
+					"rule_id",
+					"rule_name",
+					"device_id",
+					"registration_id",
+					"user_email",
+					"type",
+					"success"
+				]
+			},
+			"teams-devices_device_posture_check_result_info": {
+				"description": "Page-based pagination metadata.",
+				"type": "object",
+				"properties": {
+					"count": {
+						"description": "Number of posture checks in this response.",
+						"type": "integer"
+					},
+					"page": {
+						"description": "Current page number.",
+						"type": "integer"
+					},
+					"per_page": {
+						"description": "Requested page size.",
+						"type": "integer"
+					},
+					"total_count": {
+						"description": "Total number of posture checks across all pages.",
+						"type": "integer"
+					},
+					"total_pages": {
+						"description": "Total number of pages.",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"page",
+					"per_page",
+					"count",
+					"total_count",
+					"total_pages"
+				]
+			},
+			"teams-devices_device_posture_error_response": {
+				"type": "object",
+				"properties": {
+					"errors": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/teams-devices_v4_response_message"
+						},
+						"minItems": 1
+					},
+					"success": {
+						"description": "Whether the API call was successful.",
+						"type": "boolean",
+						"enum": [
+							false
+						]
+					}
+				},
+				"required": [
+					"success",
+					"errors"
+				]
+			},
+			"teams-devices_device_posture_log": {
+				"type": "object",
+				"properties": {
+					"device": {
+						"type": "object",
+						"properties": {
+							"device_type": {
+								"description": "Device operating system, e.g. `windows` or `mac`.",
+								"type": "string"
+							},
+							"id": {
+								"description": "Device ID.",
+								"type": "string"
+							},
+							"manufacturer": {
+								"description": "Device manufacturer.",
+								"type": "string"
+							},
+							"model": {
+								"description": "Device model.",
+								"type": "string"
+							},
+							"name": {
+								"description": "Device name.",
+								"type": "string"
+							},
+							"os_version": {
+								"description": "Operating system version.",
+								"type": "string"
+							},
+							"serial_number": {
+								"description": "Device serial number.",
+								"type": "string"
+							},
+							"version": {
+								"description": "WARP client version.",
+								"type": "string"
+							}
+						},
+						"required": [
+							"id",
+							"manufacturer",
+							"model",
+							"name",
+							"serial_number",
+							"device_type",
+							"os_version",
+							"version"
+						]
+					},
+					"id": {
+						"description": "Posture log ID.",
+						"type": "string"
+					},
+					"posture": {
+						"type": "object",
+						"properties": {
+							"access_apps": {
+								"description": "Access applications with policies that use the posture rule, keyed by application ID. Each value lists the IDs of those policies.\n",
+								"type": "object",
+								"additionalProperties": {
+									"items": {
+										"type": "string"
+									},
+									"type": "array"
+								}
+							},
+							"check": {
+								"description": "Values reported by the device or integration.",
+								"type": "object",
+								"additionalProperties": true,
+								"nullable": true
+							},
+							"gateway_policies": {
+								"description": "IDs of Gateway rules that use the posture rule.",
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"id": {
+								"description": "Posture rule ID.",
+								"type": "string"
+							},
+							"input": {
+								"description": "Posture rule definition.",
+								"type": "object",
+								"additionalProperties": true
+							},
+							"name": {
+								"description": "Posture rule name.",
+								"type": "string"
+							},
+							"success": {
+								"description": "Whether the device passed the posture rule.",
+								"type": "boolean"
+							},
+							"type": {
+								"description": "Posture rule type.",
+								"type": "string"
+							}
+						},
+						"required": [
+							"id",
+							"name",
+							"type",
+							"success",
+							"input",
+							"check",
+							"access_apps",
+							"gateway_policies"
+						]
+					},
+					"registration_id": {
+						"description": "Registration ID.",
+						"type": "string"
+					},
+					"timestamp": {
+						"description": "When the posture check was reported.",
+						"type": "string",
+						"format": "date-time"
+					},
+					"user": {
+						"type": "object",
+						"properties": {
+							"email": {
+								"description": "User email.",
+								"type": "string"
+							},
+							"id": {
+								"description": "User ID.",
+								"type": "string"
+							},
+							"name": {
+								"description": "User name.",
+								"type": "string"
+							}
+						},
+						"required": [
+							"id",
+							"email",
+							"name"
+						]
+					}
+				},
+				"example": {
+					"device": {
+						"device_type": "mac",
+						"id": "4599bc42-8702-11ef-a48d-06d969f9b01b",
+						"manufacturer": "",
+						"model": "Mac14,2",
+						"name": "My Laptop",
+						"os_version": "13.0.0",
+						"serial_number": "QQ4QLQ4630",
+						"version": "2025.1.861"
+					},
+					"id": "73f64f3058b64cfbaa9cb79262cc6390",
+					"posture": {
+						"access_apps": {},
+						"check": {
+							"exists": true,
+							"path": "/tmp/foo",
+							"sha256": null,
+							"thumbprint": null
+						},
+						"gateway_policies": [],
+						"id": "b55b6cab-a0dc-4c52-853a-5d901f46597e",
+						"input": {
+							"exists": true,
+							"path": "/tmp/foo"
+						},
+						"name": "/tmp/foo exists",
+						"success": true,
+						"type": "file"
+					},
+					"registration_id": "fed4c453-85be-4d88-9748-705b1dfc197d",
+					"timestamp": "2025-03-11T09:28:31Z",
+					"user": {
+						"email": "bob@example.org",
+						"id": "8e90093c-0d9b-5c2d-9cb3-7a781ce044d5",
+						"name": ""
+					}
+				},
+				"required": [
+					"id",
+					"registration_id",
+					"device",
+					"user",
+					"posture",
+					"timestamp"
+				]
+			},
+			"teams-devices_device_posture_log_result_info": {
+				"description": "Page-based pagination metadata.",
+				"type": "object",
+				"properties": {
+					"count": {
+						"description": "Number of posture logs in this response.",
+						"type": "integer"
+					},
+					"page": {
+						"description": "Zero-based index of the returned page (the requested `page` minus 1).",
+						"type": "integer"
+					},
+					"per_page": {
+						"description": "The requested `per_page`, or `0` when it was not sent.",
+						"type": "integer"
+					},
+					"total_count": {
+						"description": "Same as `count`. The total across all pages is not computed.",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"page",
+					"per_page",
+					"count",
+					"total_count"
+				]
 			},
 			"teams-devices_device_response": {
 				"allOf": [
@@ -164434,7 +164891,7 @@
 				"x-auditable": true
 			},
 			"tunnel_hostname": {
-				"description": "The hostname of the route.",
+				"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 				"type": "string",
 				"example": "office-1.local",
 				"x-auditable": true
@@ -164565,6 +165022,9 @@
 					"id": {
 						"$ref": "#/components/schemas/tunnel_hostname_route_id"
 					},
+					"match_type": {
+						"$ref": "#/components/schemas/tunnel_hostname_route_match_type"
+					},
 					"tun_type": {
 						"allOf": [
 							{
@@ -164583,7 +165043,12 @@
 						"$ref": "#/components/schemas/tunnel_tunnel_id-3"
 					},
 					"tunnel_name": {
-						"$ref": "#/components/schemas/tunnel_tunnel_name-2"
+						"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/tunnel_tunnel_name-2"
+							}
+						]
 					}
 				}
 			},
@@ -164593,6 +165058,75 @@
 				"format": "uuid",
 				"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 				"x-auditable": true
+			},
+			"tunnel_hostname_route_match_type": {
+				"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+				"type": "string",
+				"example": "suffix",
+				"enum": [
+					"suffix",
+					"exact"
+				],
+				"x-auditable": true,
+				"x-stainless-terraform-configurability": "computed_optional"
+			},
+			"tunnel_hostname_route_resolution": {
+				"type": "object",
+				"properties": {
+					"covering_routes": {
+						"description": "All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/tunnel_hostname_route"
+						}
+					},
+					"effective_route": {
+						"description": "The first covering route, or `null` if no configured route covers the hostname.",
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/tunnel_hostname_route"
+							},
+							{
+								"enum": [
+									null
+								],
+								"nullable": true,
+								"type": "object"
+							}
+						]
+					},
+					"hostname": {
+						"description": "The normalized lookup hostname.",
+						"type": "string",
+						"example": "ssh.example.com"
+					},
+					"id": {
+						"description": "An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID.",
+						"type": "string",
+						"example": "ssh.example.com"
+					}
+				},
+				"required": [
+					"id",
+					"hostname",
+					"effective_route",
+					"covering_routes"
+				]
+			},
+			"tunnel_hostname_route_resolution_response": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/tunnel_api-response-common"
+					},
+					{
+						"properties": {
+							"result": {
+								"$ref": "#/components/schemas/tunnel_hostname_route_resolution"
+							}
+						},
+						"type": "object"
+					}
+				]
 			},
 			"tunnel_hostname_route_response_collection": {
 				"allOf": [
@@ -172835,7 +173369,8 @@
 								]
 							},
 							"message": {
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"name": {
 								"type": "string"
@@ -172844,7 +173379,8 @@
 								"type": "string"
 							},
 							"stack": {
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -172935,7 +173471,8 @@
 							"headers": {
 								"type": "object",
 								"additionalProperties": {
-									"type": "string"
+									"type": "string",
+									"x-auditable": false
 								}
 							}
 						},
@@ -172957,7 +173494,8 @@
 											"type": "string"
 										},
 										"message": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										},
 										"timestamp": {
 											"type": "number"
@@ -179011,7 +179549,7 @@
 								"x-auditable": true
 							},
 							"workers/triggered_by": {
-								"description": "Operation that triggered the creation of the deployment.",
+								"description": "Operation that triggered the creation of the deployment. This is read-only and set by the server.",
 								"type": "string",
 								"example": "deployment",
 								"readOnly": true
@@ -181229,11 +181767,13 @@
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/workers_query-param"
-						}
+						},
+						"x-auditable": false
 					},
 					"sql": {
 						"type": "string",
-						"minLength": 1
+						"minLength": 1,
+						"x-auditable": false
 					}
 				},
 				"required": [
@@ -181303,7 +181843,8 @@
 				"properties": {
 					"error": {
 						"description": "The error that stopped the queries. Omitted when every query succeeds.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"results": {
 						"description": "One entry per query, in request order.",
@@ -181314,7 +181855,8 @@
 									"type": "array",
 									"items": {
 										"type": "string"
-									}
+									},
+									"x-auditable": false
 								},
 								"meta": {
 									"type": "object",
@@ -181335,7 +181877,8 @@
 											"$ref": "#/components/schemas/workers_query-value"
 										},
 										"type": "array"
-									}
+									},
+									"x-auditable": false
 								}
 							},
 							"required": [
@@ -218426,7 +218969,7 @@
 																	"readOnly": true
 																},
 																"automatic_xaa_enabled": {
-																	"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+																	"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 																	"type": "boolean"
 																},
 																"created_at": {
@@ -218668,7 +219211,7 @@
 																	"readOnly": true
 																},
 																"xaa_mode": {
-																	"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+																	"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 																	"type": "string",
 																	"enum": [
 																		"automatic",
@@ -219134,7 +219677,7 @@
 																"readOnly": true
 															},
 															"automatic_xaa_enabled": {
-																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 																"type": "boolean"
 															},
 															"created_at": {
@@ -219376,7 +219919,7 @@
 																"readOnly": true
 															},
 															"xaa_mode": {
-																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 																"type": "string",
 																"enum": [
 																	"automatic",
@@ -219914,7 +220457,7 @@
 																"readOnly": true
 															},
 															"automatic_xaa_enabled": {
-																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 																"type": "boolean"
 															},
 															"created_at": {
@@ -220156,7 +220699,7 @@
 																"readOnly": true
 															},
 															"xaa_mode": {
-																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 																"type": "string",
 																"enum": [
 																	"automatic",
@@ -220624,7 +221167,7 @@
 																"readOnly": true
 															},
 															"automatic_xaa_enabled": {
-																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+																"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 																"type": "boolean"
 															},
 															"created_at": {
@@ -220866,7 +221409,7 @@
 																"readOnly": true
 															},
 															"xaa_mode": {
-																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+																"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 																"type": "string",
 																"enum": [
 																	"automatic",
@@ -221359,7 +221902,7 @@
 														"readOnly": true
 													},
 													"automatic_xaa_enabled": {
-														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 														"type": "boolean"
 													},
 													"created_at": {
@@ -221565,7 +222108,7 @@
 														"readOnly": true
 													},
 													"xaa_mode": {
-														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 														"type": "string",
 														"enum": [
 															"automatic",
@@ -221724,7 +222267,7 @@
 										]
 									},
 									"automatic_xaa_enabled": {
-										"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+										"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 										"type": "boolean"
 									},
 									"client_secret": {
@@ -221836,7 +222379,7 @@
 										}
 									},
 									"xaa_mode": {
-										"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+										"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 										"type": "string",
 										"enum": [
 											"automatic",
@@ -221949,7 +222492,7 @@
 													"readOnly": true
 												},
 												"automatic_xaa_enabled": {
-													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 													"type": "boolean"
 												},
 												"created_at": {
@@ -222155,7 +222698,7 @@
 													"readOnly": true
 												},
 												"xaa_mode": {
-													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 													"type": "string",
 													"enum": [
 														"automatic",
@@ -222406,7 +222949,7 @@
 													"readOnly": true
 												},
 												"automatic_xaa_enabled": {
-													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 													"type": "boolean"
 												},
 												"created_at": {
@@ -222612,7 +223155,7 @@
 													"readOnly": true
 												},
 												"xaa_mode": {
-													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 													"type": "string",
 													"enum": [
 														"automatic",
@@ -222854,7 +223397,7 @@
 													"readOnly": true
 												},
 												"automatic_xaa_enabled": {
-													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 													"type": "boolean"
 												},
 												"created_at": {
@@ -223060,7 +223603,7 @@
 													"readOnly": true
 												},
 												"xaa_mode": {
-													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 													"type": "string",
 													"enum": [
 														"automatic",
@@ -223224,7 +223767,7 @@
 										"x-sensitive": true
 									},
 									"automatic_xaa_enabled": {
-										"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+										"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 										"type": "boolean"
 									},
 									"client_secret": {
@@ -223324,7 +223867,7 @@
 										"nullable": true
 									},
 									"xaa_mode": {
-										"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+										"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 										"type": "string",
 										"enum": [
 											"automatic",
@@ -223431,7 +223974,7 @@
 													"readOnly": true
 												},
 												"automatic_xaa_enabled": {
-													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+													"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 													"type": "boolean"
 												},
 												"created_at": {
@@ -223637,7 +224180,7 @@
 													"readOnly": true
 												},
 												"xaa_mode": {
-													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+													"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 													"type": "string",
 													"enum": [
 														"automatic",
@@ -476037,6 +476580,180 @@
 				]
 			}
 		},
+		"/accounts/{account_id}/devices/logs/posture": {
+			"get": {
+				"operationId": "list-device-posture-logs",
+				"summary": "List posture logs",
+				"description": "Lists posture check results reported by an account's devices, newest first.\n",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "since",
+						"in": "query",
+						"description": "Start of the time range, in RFC 3339 format.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "until",
+						"in": "query",
+						"description": "End of the time range, in RFC 3339 format.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						}
+					},
+					{
+						"name": "device_id",
+						"in": "query",
+						"description": "Filter by device ID or registration ID.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "rule_id",
+						"in": "query",
+						"description": "Filter by posture rule ID.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "os",
+						"in": "query",
+						"description": "Filter by device operating system, e.g. `windows`, `mac`, `linux`, `android`, `ios` or `chromeos`. Repeat to match any of several.\n",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"explode": true,
+						"style": "form"
+					},
+					{
+						"name": "result",
+						"in": "query",
+						"description": "Filter by rule evaluation result. `true` returns passed evaluation, `false` failed evaluation.",
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"description": "The page number of the response.",
+						"schema": {
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "The maximum number of posture logs to return in a single response.",
+						"schema": {
+							"type": "integer",
+							"default": 25,
+							"minimum": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a list of posture logs.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_v4_response_message"
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_v4_response_message"
+											},
+											"example": []
+										},
+										"result": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_device_posture_log"
+											}
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/teams-devices_device_posture_log_result_info"
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"errors",
+										"messages",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/teams-devices_device_posture_error_response"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Posture"
+				],
+				"x-api-token-group": [
+					"Zero Trust Read",
+					"Zero Trust Write"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.posture.logs",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.posture.logs",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"teams.read",
+					"teams.write"
+				]
+			}
+		},
 		"/accounts/{account_id}/devices/networks": {
 			"get": {
 				"operationId": "device-managed-networks-list-device-managed-networks",
@@ -476932,6 +477649,153 @@
 				"x-forge-availability": "beta",
 				"x-forge-group-name": "zero-trust.devices",
 				"x-forge-method-name": "update"
+			}
+		},
+		"/accounts/{account_id}/devices/physical-devices/{device_id}/posture/check": {
+			"get": {
+				"operationId": "list-device-posture-checks",
+				"summary": "List posture checks for a device",
+				"description": "Lists the current posture check results of a device.\n",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "device_id",
+						"in": "path",
+						"description": "Device ID.",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "posture_category",
+						"in": "query",
+						"description": "Category of posture rules to return. `client` returns WARP client checks, `integration` returns third-party service provider integration checks.\n",
+						"schema": {
+							"type": "string",
+							"default": "client",
+							"enum": [
+								"client",
+								"integration"
+							]
+						}
+					},
+					{
+						"name": "platform",
+						"in": "query",
+						"description": "When `true`, omits rules whose `match` platforms do not include the device's platform. Has no effect when `enrich` is `false`.\n",
+						"schema": {
+							"type": "boolean",
+							"default": false
+						}
+					},
+					{
+						"name": "enrich",
+						"in": "query",
+						"description": "When `false`, skips the Access and Gateway policy lookups: items omit `access` and `gateway`, and `platform` has no effect.\n",
+						"schema": {
+							"type": "boolean",
+							"default": true
+						}
+					},
+					{
+						"name": "page",
+						"in": "query",
+						"description": "The page number of the response.",
+						"schema": {
+							"type": "integer",
+							"default": 1,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "The maximum number of posture checks to return in a single response.",
+						"schema": {
+							"type": "integer",
+							"default": 10,
+							"minimum": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Returns a list of posture checks.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_v4_response_message"
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_v4_response_message"
+											},
+											"example": []
+										},
+										"result": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/teams-devices_device_posture_check"
+											}
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/teams-devices_device_posture_check_result_info"
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"result",
+										"success",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Client error response.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/teams-devices_device_posture_error_response"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					}
+				],
+				"tags": [
+					"Posture"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.devices.posture.checks",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.devices.posture.checks",
+				"x-forge-method-name": "list"
 			}
 		},
 		"/accounts/{account_id}/devices/physical-devices/{device_id}/revoke": {
@@ -556927,36 +557791,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Result of moving the account between organizations.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_MoveAccountResult"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_MoveAccountResult"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -566660,6 +567514,7 @@
 					{
 						"name": "account_id",
 						"in": "path",
+						"description": "The ID of the account whose organizations to list.",
 						"required": true,
 						"schema": {
 							"type": "string"
@@ -566672,39 +567527,25 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Organizations containing the account, ordered from root to immediate parent.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_Organization"
+													}
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_Organization"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -577883,36 +578724,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Business profile associated with the account.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Profile"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Profile"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -647918,7 +648749,8 @@
 																"type": "object",
 																"additionalProperties": {
 																	"nullable": true,
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																}
 															},
 															"jobStatus": {
@@ -647969,7 +648801,8 @@
 																]
 															},
 															"url": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														},
 														"required": [
@@ -648253,7 +649086,8 @@
 											"headers": {
 												"type": "object",
 												"additionalProperties": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"logpushDataset": {
@@ -648285,7 +649119,8 @@
 												]
 											},
 											"url": {
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											}
 										},
 										"required": [
@@ -648364,7 +649199,8 @@
 															"type": "object",
 															"additionalProperties": {
 																"nullable": true,
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														},
 														"jobStatus": {
@@ -648415,7 +649251,8 @@
 															]
 														},
 														"url": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"required": [
@@ -648786,7 +649623,8 @@
 															"type": "object",
 															"additionalProperties": {
 																"nullable": true,
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														},
 														"jobStatus": {
@@ -648837,7 +649675,8 @@
 															]
 														},
 														"url": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"required": [
@@ -649208,7 +650047,8 @@
 															"type": "object",
 															"additionalProperties": {
 																"nullable": true,
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														},
 														"jobStatus": {
@@ -649259,7 +650099,8 @@
 															]
 														},
 														"url": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"required": [
@@ -649552,7 +650393,8 @@
 												"type": "object",
 												"additionalProperties": {
 													"nullable": true,
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"replaceHeaders": {
@@ -649565,7 +650407,8 @@
 												]
 											},
 											"url": {
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											}
 										},
 										"required": [
@@ -649634,7 +650477,8 @@
 															"type": "object",
 															"additionalProperties": {
 																"nullable": true,
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														},
 														"jobStatus": {
@@ -649685,7 +650529,8 @@
 															]
 														},
 														"url": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"required": [
@@ -683833,6 +684678,23 @@
 						}
 					},
 					{
+						"name": "match_type",
+						"in": "query",
+						"description": "If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.",
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_hostname_route_match_type"
+						}
+					},
+					{
+						"name": "hostname_suffix",
+						"in": "query",
+						"description": "If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.",
+						"schema": {
+							"type": "string",
+							"example": "example.com"
+						}
+					},
+					{
 						"name": "tunnel_id",
 						"in": "query",
 						"description": "If set, only list hostname routes that point to a specific tunnel.",
@@ -683938,7 +684800,7 @@
 			"post": {
 				"operationId": "zero-trust-networks-route-hostname-create",
 				"summary": "Create hostname route",
-				"description": "Create a hostname route.",
+				"description": "Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -683961,6 +684823,14 @@
 									},
 									"hostname": {
 										"$ref": "#/components/schemas/tunnel_hostname"
+									},
+									"match_type": {
+										"default": "suffix",
+										"allOf": [
+											{
+												"$ref": "#/components/schemas/tunnel_hostname_route_match_type"
+											}
+										]
 									},
 									"tunnel_id": {
 										"$ref": "#/components/schemas/tunnel_tunnel_id-3"
@@ -684180,7 +685050,7 @@
 			"patch": {
 				"operationId": "zero-trust-networks-route-hostname-update",
 				"summary": "Update hostname route",
-				"description": "Updates a hostname route.",
+				"description": "Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -684211,6 +685081,9 @@
 									},
 									"hostname": {
 										"$ref": "#/components/schemas/tunnel_hostname"
+									},
+									"match_type": {
+										"$ref": "#/components/schemas/tunnel_hostname_route_match_type"
 									},
 									"tunnel_id": {
 										"$ref": "#/components/schemas/tunnel_tunnel_id-3"
@@ -684268,6 +685141,89 @@
 				"x-forge-group-name": "network.routes.hostname",
 				"x-forge-method-name": "edit",
 				"x-forge-oauth-scopes": [
+					"teams-networks.write",
+					"argotunnel.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}": {
+			"get": {
+				"operationId": "zero-trust-networks-route-hostname-resolve",
+				"summary": "Resolve hostname routes",
+				"description": "Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/tunnel_account_id"
+						}
+					},
+					{
+						"name": "hostname",
+						"in": "path",
+						"description": "The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters.",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"example": "ssh.example.com",
+							"maxLength": 255
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Resolve hostname routes response, including when no route covers the hostname",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_hostname_route_resolution_response"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Resolve hostname routes failure",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/tunnel_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					},
+					{
+						"api_token": []
+					},
+					{
+						"user_service_key": []
+					}
+				],
+				"tags": [
+					"Zero Trust Hostname Route"
+				],
+				"x-api-token-group": [
+					"Cloudflare One Networks Write",
+					"Cloudflare One Networks Read",
+					"Cloudflare Tunnel Write",
+					"Cloudflare Tunnel Read"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "network.routes.hostname",
+				"x-fern-sdk-method-name": "resolve",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "network.routes.hostname",
+				"x-forge-method-name": "resolve",
+				"x-forge-oauth-scopes": [
+					"teams-networks.read",
+					"argotunnel.read",
 					"teams-networks.write",
 					"argotunnel.write"
 				]
@@ -689139,43 +690095,34 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Organizations matching the query.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_Organization"
+													}
+												},
+												"result_info": {
+													"description": "Pagination metadata for the returned list.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_PageTokenResultInfo"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_Organization"
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/organizations_PageTokenResultInfo"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result",
+												"result_info"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result",
-										"result_info"
 									]
 								}
 							}
@@ -689249,36 +690196,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The created organization.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Organization"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Organization"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -689353,36 +690290,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Result containing the deleted organization ID.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_DeleteOrganizationResult"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_DeleteOrganizationResult"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -689447,36 +690374,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The requested organization.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Organization"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Organization"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -689551,36 +690468,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The updated organization.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Organization"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Organization"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -689803,50 +690710,41 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
-											},
-											"maxItems": 0
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
 										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"anyOf": [
-													{
-														"$ref": "#/components/schemas/organizations_Account"
-													},
-													{
-														"$ref": "#/components/schemas/organizations_LegacyAccount"
+										{
+											"properties": {
+												"result": {
+													"description": "Accounts in the organization matching the query.",
+													"type": "array",
+													"items": {
+														"anyOf": [
+															{
+																"$ref": "#/components/schemas/organizations_Account"
+															},
+															{
+																"$ref": "#/components/schemas/organizations_LegacyAccount"
+															}
+														]
 													}
-												]
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/organizations_AccountListResultInfo"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+												},
+												"result_info": {
+													"description": "Pagination metadata for the returned list.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_AccountListResultInfo"
+														}
+													]
+												}
+											},
+											"required": [
+												"result",
+												"result_info"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result",
-										"result_info"
 									]
 								}
 							}
@@ -689996,36 +690894,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Membership resulting from handling the invitation.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_OrganizationInviteMember"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_OrganizationInviteMember"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -690839,6 +691727,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization whose members to list.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -690912,43 +691801,34 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Organization memberships matching the query.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_Member"
+													}
+												},
+												"result_info": {
+													"description": "Pagination metadata for the returned list.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_PageTokenResultInfo"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_Member"
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/organizations_PageTokenResultInfo"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result",
+												"result_info"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result",
-										"result_info"
 									]
 								}
 							}
@@ -690999,6 +691879,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization to add a member to.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -691021,36 +691902,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The created organization membership.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Member"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Member"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -691103,6 +691974,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization to add members to.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -691125,39 +691997,25 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The created organization memberships.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_Member"
+													}
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_Member"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -691210,6 +692068,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization containing the membership.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -691218,6 +692077,7 @@
 					{
 						"name": "member_id",
 						"in": "path",
+						"description": "The ID of the organization membership to delete.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_MemberID"
@@ -691230,36 +692090,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Result containing the deleted organization membership ID.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_DeleteOrganizationMemberResult"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_DeleteOrganizationMemberResult"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -691311,6 +692161,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization containing the membership.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -691319,6 +692170,7 @@
 					{
 						"name": "member_id",
 						"in": "path",
+						"description": "The ID of the organization membership to retrieve.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_MemberID"
@@ -691331,36 +692183,26 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The requested organization membership.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Member"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/organizations_Member"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -691402,6 +692244,108 @@
 				"x-forge-availability": "generally-available",
 				"x-forge-group-name": "organizations.members",
 				"x-forge-method-name": "get"
+			},
+			"put": {
+				"operationId": "Members_update",
+				"summary": "Replace organization member policies",
+				"description": "Replace an active organization member's policies.\n\n**Access Control:** Availability depends on the organization's capabilities.\nOrganization Roles must be available for the member, and actors cannot update their own membership.",
+				"parameters": [
+					{
+						"name": "organization_id",
+						"in": "path",
+						"description": "The ID of the organization containing the membership.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/organizations_OrganizationID"
+						}
+					},
+					{
+						"name": "member_id",
+						"in": "path",
+						"description": "The ID of the organization membership to update.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/organizations_MemberID"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/organizations_UpdateMemberRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The request has succeeded.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "The updated organization membership.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_Member"
+														}
+													]
+												}
+											},
+											"required": [
+												"result"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "The request failed due to a client error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/organizations_V4ErrorResponse"
+								}
+							}
+						}
+					},
+					"5XX": {
+						"description": "The request failed due to a server error.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/organizations_V4ErrorResponse"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"OrganizationMembers"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "organizations.members",
+				"x-fern-sdk-method-name": "replace",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "organizations.members",
+				"x-forge-method-name": "replace"
 			}
 		},
 		"/organizations/{organization_id}/policies": {
@@ -692354,6 +693298,7 @@
 					{
 						"name": "organization_id",
 						"in": "path",
+						"description": "The ID of the organization whose business profile to update.",
 						"required": true,
 						"schema": {
 							"$ref": "#/components/schemas/organizations_OrganizationID"
@@ -833365,43 +834310,34 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Accounts in the tenant matching the query.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_LegacyAccount"
+													}
+												},
+												"result_info": {
+													"description": "Pagination metadata for the returned list.",
+													"allOf": [
+														{
+															"$ref": "#/components/schemas/organizations_AccountListResultInfo"
+														}
+													]
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_LegacyAccount"
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/organizations_AccountListResultInfo"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result",
+												"result_info"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result",
-										"result_info"
 									]
 								}
 							}
@@ -838131,39 +839067,25 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"type": "object"
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/organizations_V4SuccessEnvelope"
+										},
+										{
+											"properties": {
+												"result": {
+													"description": "Tenants in which the authenticated user has direct membership.",
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/organizations_LegacyTenant"
+													}
+												}
 											},
-											"maxItems": 0
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_V4Message"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/organizations_LegacyTenant"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
+											"required": [
+												"result"
+											],
+											"type": "object"
 										}
-									},
-									"required": [
-										"success",
-										"errors",
-										"messages",
-										"result"
 									]
 								}
 							}
@@ -862766,6 +863688,226 @@
 			}
 		},
 		"/zones/{zone_id}/environments/{environment_id}/purge_cache": {
+			"delete": {
+				"operationId": "zone-environment-purge-delete",
+				"summary": "Purge Cached Content by Environment (DELETE, deprecated)",
+				"description": "Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.\n\nThis is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.\n",
+				"parameters": [
+					{
+						"name": "zone_id",
+						"in": "path",
+						"description": "The zone ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/cache-purge_identifier"
+						}
+					},
+					{
+						"name": "environment_id",
+						"in": "path",
+						"description": "The environment ID, from Version Management.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/cache-purge_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"examples": {
+								"Cache tags": {
+									"summary": "Content with these Cache-Tag values",
+									"value": {
+										"tags": [
+											"product-1234",
+											"homepage"
+										]
+									}
+								},
+								"Everything": {
+									"summary": "All cached content",
+									"value": {
+										"purge_everything": true
+									}
+								},
+								"Hostnames": {
+									"summary": "Content cached for these hostnames",
+									"value": {
+										"hosts": [
+											"www.example.com",
+											"images.example.com"
+										]
+									}
+								},
+								"Prefixes": {
+									"summary": "Content under these URL prefixes",
+									"value": {
+										"prefixes": [
+											"www.example.com/blog/",
+											"images.example.com/avatars/"
+										]
+									}
+								},
+								"URLs": {
+									"summary": "Specific URLs",
+									"value": {
+										"files": [
+											"https://www.example.com/css/styles.css",
+											"https://www.example.com/js/index.js"
+										]
+									}
+								},
+								"URLs with cache key headers": {
+									"summary": "URLs cached with request headers in the cache key",
+									"value": {
+										"files": [
+											{
+												"headers": {
+													"Accept-Language": "zh-CN",
+													"CF-Device-Type": "desktop",
+													"CF-IPCountry": "US"
+												},
+												"url": "https://www.example.com/cat_picture.jpg"
+											},
+											{
+												"headers": {
+													"Accept-Language": "en-US",
+													"CF-Device-Type": "mobile",
+													"CF-IPCountry": "DE"
+												},
+												"url": "https://www.example.com/dog_picture.jpg"
+											}
+										]
+									}
+								}
+							},
+							"schema": {
+								"anyOf": [
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByTags"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByHostnames"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByPrefixes"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_Everything"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_SingleFile"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_SingleFileWithUrlAndHeaders"
+									}
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Cloudflare accepted the request. If Cloudflare could not accept some of the items, `success` is `false` and `errors` lists them, followed by error `1016`.\n",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [],
+									"messages": [],
+									"result": {
+										"id": "023e105f4ecef8ad9ca31a8372d0c353"
+									},
+									"success": true
+								},
+								"schema": {
+									"$ref": "#/components/schemas/cache-purge_api-response-single-id"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Cloudflare rejected the request. `errors` explains why.",
+						"content": {
+							"application/json": {
+								"examples": {
+									"Invalid request body": {
+										"summary": "purge_everything sent with other fields (HTTP 400)",
+										"value": {
+											"errors": [
+												{
+													"code": 1092,
+													"message": "Request cannot contain \"purge_everything\" and any of \"files\", \"tags\", \"hosts\" or \"prefixes\""
+												}
+											],
+											"messages": [],
+											"result": null,
+											"success": false
+										}
+									},
+									"Rate limited": {
+										"summary": "Rate limit reached (HTTP 429)",
+										"value": {
+											"errors": [
+												{
+													"code": 1134,
+													"message": "Unable to purge, rate limit reached. Please wait and consider throttling your request speed"
+												}
+											],
+											"messages": [],
+											"result": null,
+											"success": false
+										}
+									}
+								},
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cache-purge_api-response-single-id"
+										},
+										{
+											"$ref": "#/components/schemas/cache-purge_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"deprecated": true,
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zone"
+				],
+				"x-api-token-group": [
+					"Cache Purge"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"#cache_purge:edit"
+					]
+				},
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "cache",
+				"x-fern-sdk-method-name": "purge-environment-delete",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "cache",
+				"x-forge-method-name": "purge-environment-delete",
+				"x-forge-oauth-scopes": [
+					"cache.purge"
+				],
+				"x-forge-require-confirmation": "This operation deletes the selected content from the environment's cache.",
+				"x-stainless-deprecation-message": "Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead."
+			},
 			"post": {
 				"operationId": "zone-environment-purge",
 				"summary": "Purge Cached Content by Environment",
@@ -883592,6 +884734,217 @@
 			}
 		},
 		"/zones/{zone_id}/purge_cache": {
+			"delete": {
+				"operationId": "zone-purge-delete",
+				"summary": "Purge Cached Content (DELETE, deprecated)",
+				"description": "Deprecated. Use `POST /zones/{zone_id}/purge_cache` instead.\n\nThis is the same operation as `POST /zones/{zone_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.\n",
+				"parameters": [
+					{
+						"name": "zone_id",
+						"in": "path",
+						"description": "The zone ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/cache-purge_identifier"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"examples": {
+								"Cache tags": {
+									"summary": "Content with these Cache-Tag values",
+									"value": {
+										"tags": [
+											"product-1234",
+											"homepage"
+										]
+									}
+								},
+								"Everything": {
+									"summary": "All cached content",
+									"value": {
+										"purge_everything": true
+									}
+								},
+								"Hostnames": {
+									"summary": "Content cached for these hostnames",
+									"value": {
+										"hosts": [
+											"www.example.com",
+											"images.example.com"
+										]
+									}
+								},
+								"Prefixes": {
+									"summary": "Content under these URL prefixes",
+									"value": {
+										"prefixes": [
+											"www.example.com/blog/",
+											"images.example.com/avatars/"
+										]
+									}
+								},
+								"URLs": {
+									"summary": "Specific URLs",
+									"value": {
+										"files": [
+											"https://www.example.com/css/styles.css",
+											"https://www.example.com/js/index.js"
+										]
+									}
+								},
+								"URLs with cache key headers": {
+									"summary": "URLs cached with request headers in the cache key",
+									"value": {
+										"files": [
+											{
+												"headers": {
+													"Accept-Language": "zh-CN",
+													"CF-Device-Type": "desktop",
+													"CF-IPCountry": "US"
+												},
+												"url": "https://www.example.com/cat_picture.jpg"
+											},
+											{
+												"headers": {
+													"Accept-Language": "en-US",
+													"CF-Device-Type": "mobile",
+													"CF-IPCountry": "DE"
+												},
+												"url": "https://www.example.com/dog_picture.jpg"
+											}
+										]
+									}
+								}
+							},
+							"schema": {
+								"anyOf": [
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByTags"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByHostnames"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_FlexPurgeByPrefixes"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_Everything"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_SingleFile"
+									},
+									{
+										"$ref": "#/components/schemas/cache-purge_SingleFileWithUrlAndHeaders"
+									}
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Cloudflare accepted the request. If Cloudflare could not accept some of the items, `success` is `false` and `errors` lists them, followed by error `1016`.\n",
+						"content": {
+							"application/json": {
+								"example": {
+									"errors": [],
+									"messages": [],
+									"result": {
+										"id": "023e105f4ecef8ad9ca31a8372d0c353"
+									},
+									"success": true
+								},
+								"schema": {
+									"$ref": "#/components/schemas/cache-purge_api-response-single-id"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Cloudflare rejected the request. `errors` explains why.",
+						"content": {
+							"application/json": {
+								"examples": {
+									"Invalid request body": {
+										"summary": "purge_everything sent with other fields (HTTP 400)",
+										"value": {
+											"errors": [
+												{
+													"code": 1092,
+													"message": "Request cannot contain \"purge_everything\" and any of \"files\", \"tags\", \"hosts\" or \"prefixes\""
+												}
+											],
+											"messages": [],
+											"result": null,
+											"success": false
+										}
+									},
+									"Rate limited": {
+										"summary": "Rate limit reached (HTTP 429)",
+										"value": {
+											"errors": [
+												{
+													"code": 1134,
+													"message": "Unable to purge, rate limit reached. Please wait and consider throttling your request speed"
+												}
+											],
+											"messages": [],
+											"result": null,
+											"success": false
+										}
+									}
+								},
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/cache-purge_api-response-single-id"
+										},
+										{
+											"$ref": "#/components/schemas/cache-purge_api-response-common-failure"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"deprecated": true,
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Zone"
+				],
+				"x-api-token-group": [
+					"Cache Purge"
+				],
+				"x-cfPermissionsRequired": {
+					"enum": [
+						"#cache_purge:edit"
+					]
+				},
+				"x-fern-availability": "deprecated",
+				"x-fern-sdk-group-name": "cache",
+				"x-fern-sdk-method-name": "purge-delete",
+				"x-forge-availability": "deprecated",
+				"x-forge-group-name": "cache",
+				"x-forge-method-name": "purge-delete",
+				"x-forge-oauth-scopes": [
+					"cache.purge"
+				],
+				"x-forge-require-confirmation": "This operation deletes the selected content from the zone's cache.",
+				"x-stainless-deprecation-message": "Use `POST /zones/{zone_id}/purge_cache` instead."
+			},
 			"post": {
 				"operationId": "zone-purge",
 				"summary": "Purge Cached Content",

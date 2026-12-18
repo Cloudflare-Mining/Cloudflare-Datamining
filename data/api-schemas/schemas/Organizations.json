@@ -24,57 +24,76 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"id": {
-											"type": "string",
-											"x-auditable": true
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
+											},
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
 										}
 									},
 									"required": [
-										"id"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "Result containing the deleted organization ID.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string",
+															"x-auditable": true
+														}
+													},
+													"required": [
+														"id"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -88,6 +107,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -106,6 +126,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -124,10 +145,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -151,6 +174,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -169,6 +193,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -187,10 +212,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -658,221 +685,241 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
 											},
-											"message": {
-												"type": "string"
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
 											}
 										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
+									]
 								},
-								"result": {
-									"type": "array",
-									"items": {
-										"description": "References an Organization in the Cloudflare data model.",
-										"type": "object",
-										"properties": {
-											"create_time": {
-												"type": "string",
-												"format": "date-time",
-												"readOnly": true
-											},
-											"id": {
-												"allOf": [
-													{
-														"type": "string",
-														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-														"pattern": "^[a-f0-9]{32}$",
-														"title": "Organization ID",
-														"x-auditable": true
-													}
-												],
-												"readOnly": true
-											},
-											"meta": {
+								{
+									"properties": {
+										"result": {
+											"description": "Organizations matching the query.",
+											"type": "array",
+											"items": {
+												"description": "References an Organization in the Cloudflare data model.",
 												"type": "object",
-												"additionalProperties": {
-													"type": "object"
-												},
 												"properties": {
-													"are_child_accounts_accessible_by_org_members": {
-														"type": "boolean",
+													"create_time": {
+														"type": "string",
+														"format": "date-time",
 														"readOnly": true
 													},
-													"hierarchy_tags": {
-														"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													},
-													"managed_by": {
-														"type": "string"
-													},
-													"tenant_flags": {
+													"id": {
 														"allOf": [
 															{
-																"description": "Enable features for Organizations.",
-																"type": "object",
-																"properties": {
-																	"account_creation": {
-																		"type": "string"
-																	},
-																	"account_creation_applies_tenant_defaults": {
-																		"type": "string"
-																	},
-																	"account_deletion": {
-																		"type": "string"
-																	},
-																	"account_migration": {
-																		"type": "string"
-																	},
-																	"account_mobility": {
-																		"type": "string"
-																	},
-																	"enterprise_account_creation": {
-																		"type": "string"
-																	},
-																	"enterprise_capability": {
-																		"type": "string"
-																	},
-																	"member_management": {
-																		"type": "string"
-																	},
-																	"sub_org_creation": {
-																		"type": "string"
-																	}
-																},
-																"required": [
-																	"account_creation",
-																	"account_creation_applies_tenant_defaults",
-																	"account_deletion",
-																	"account_migration",
-																	"account_mobility",
-																	"enterprise_capability",
-																	"enterprise_account_creation",
-																	"member_management",
-																	"sub_org_creation"
-																]
+																"type": "string",
+																"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																"pattern": "^[a-f0-9]{32}$",
+																"title": "Organization ID",
+																"x-auditable": true
 															}
-														]
+														],
+														"readOnly": true
 													},
-													"tenant_type": {
-														"type": "string"
-													}
-												},
-												"readOnly": true
-											},
-											"name": {
-												"type": "string",
-												"x-auditable": true
-											},
-											"parent": {
-												"type": "object",
-												"properties": {
-													"id": {
-														"type": "string",
-														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-														"pattern": "^[a-f0-9]{32}$",
-														"title": "Organization ID",
-														"x-auditable": true
+													"meta": {
+														"type": "object",
+														"additionalProperties": {
+															"type": "object"
+														},
+														"properties": {
+															"are_child_accounts_accessible_by_org_members": {
+																"type": "boolean",
+																"readOnly": true
+															},
+															"hierarchy_tags": {
+																"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
+																"type": "array",
+																"items": {
+																	"type": "string"
+																}
+															},
+															"managed_by": {
+																"type": "string"
+															},
+															"tenant_flags": {
+																"allOf": [
+																	{
+																		"description": "Enable features for Organizations.",
+																		"type": "object",
+																		"properties": {
+																			"account_creation": {
+																				"type": "string"
+																			},
+																			"account_creation_applies_tenant_defaults": {
+																				"type": "string"
+																			},
+																			"account_deletion": {
+																				"type": "string"
+																			},
+																			"account_migration": {
+																				"type": "string"
+																			},
+																			"account_mobility": {
+																				"type": "string"
+																			},
+																			"enterprise_account_creation": {
+																				"type": "string"
+																			},
+																			"enterprise_capability": {
+																				"type": "string"
+																			},
+																			"member_management": {
+																				"type": "string"
+																			},
+																			"sub_org_creation": {
+																				"type": "string"
+																			}
+																		},
+																		"required": [
+																			"account_creation",
+																			"account_creation_applies_tenant_defaults",
+																			"account_deletion",
+																			"account_migration",
+																			"account_mobility",
+																			"enterprise_capability",
+																			"enterprise_account_creation",
+																			"member_management",
+																			"sub_org_creation"
+																		]
+																	}
+																]
+															},
+															"tenant_type": {
+																"type": "string"
+															}
+														},
+														"readOnly": true
 													},
 													"name": {
 														"type": "string",
-														"readOnly": true,
 														"x-auditable": true
+													},
+													"parent": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string",
+																"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																"pattern": "^[a-f0-9]{32}$",
+																"title": "Organization ID",
+																"x-auditable": true
+															},
+															"name": {
+																"type": "string",
+																"readOnly": true,
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id",
+															"name"
+														]
+													},
+													"profile": {
+														"type": "object",
+														"properties": {
+															"business_address": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"business_email": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"business_name": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"business_phone": {
+																"type": "string",
+																"x-auditable": true
+															},
+															"external_metadata": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"business_name",
+															"business_email",
+															"business_phone",
+															"business_address",
+															"external_metadata"
+														]
 													}
 												},
 												"required": [
 													"id",
-													"name"
-												]
-											},
-											"profile": {
-												"type": "object",
-												"properties": {
-													"business_address": {
-														"type": "string",
-														"x-auditable": true
-													},
-													"business_email": {
-														"type": "string",
-														"x-auditable": true
-													},
-													"business_name": {
-														"type": "string",
-														"x-auditable": true
-													},
-													"business_phone": {
-														"type": "string",
-														"x-auditable": true
-													},
-													"external_metadata": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"business_name",
-													"business_email",
-													"business_phone",
-													"business_address",
-													"external_metadata"
+													"name",
+													"create_time",
+													"meta"
 												]
 											}
 										},
-										"required": [
-											"id",
-											"name",
-											"create_time",
-											"meta"
-										]
-									}
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"next_page_token": {
-											"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
-											"type": "string"
-										},
-										"total_size": {
-											"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
-											"type": "integer"
+										"result_info": {
+											"description": "Pagination metadata for the returned list.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"next_page_token": {
+															"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
+															"type": "string"
+														},
+														"total_size": {
+															"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
+															"type": "integer"
+														}
+													}
+												}
+											]
 										}
-									}
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+									},
+									"required": [
+										"result",
+										"result_info"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result",
-								"result_info"
 							]
 						}
 					}
@@ -886,6 +933,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -904,6 +952,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -922,10 +971,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -949,6 +1000,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -967,6 +1019,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -985,10 +1038,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1057,204 +1112,223 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"description": "References an Organization in the Cloudflare data model.",
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time",
-											"readOnly": true
-										},
-										"id": {
-											"allOf": [
-												{
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												}
-											],
-											"readOnly": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
 											},
-											"properties": {
-												"are_child_accounts_accessible_by_org_members": {
-													"type": "boolean",
-													"readOnly": true
-												},
-												"hierarchy_tags": {
-													"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
-													"type": "array",
-													"items": {
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
 														"type": "string"
 													}
 												},
-												"managed_by": {
-													"type": "string"
-												},
-												"tenant_flags": {
-													"allOf": [
-														{
-															"description": "Enable features for Organizations.",
-															"type": "object",
-															"properties": {
-																"account_creation": {
-																	"type": "string"
-																},
-																"account_creation_applies_tenant_defaults": {
-																	"type": "string"
-																},
-																"account_deletion": {
-																	"type": "string"
-																},
-																"account_migration": {
-																	"type": "string"
-																},
-																"account_mobility": {
-																	"type": "string"
-																},
-																"enterprise_account_creation": {
-																	"type": "string"
-																},
-																"enterprise_capability": {
-																	"type": "string"
-																},
-																"member_management": {
-																	"type": "string"
-																},
-																"sub_org_creation": {
-																	"type": "string"
-																}
-															},
-															"required": [
-																"account_creation",
-																"account_creation_applies_tenant_defaults",
-																"account_deletion",
-																"account_migration",
-																"account_mobility",
-																"enterprise_capability",
-																"enterprise_account_creation",
-																"member_management",
-																"sub_org_creation"
-															]
-														}
-													]
-												},
-												"tenant_type": {
-													"type": "string"
-												}
-											},
-											"readOnly": true
+												"required": [
+													"code",
+													"message"
+												]
+											}
 										},
-										"name": {
-											"type": "string",
-											"x-auditable": true
-										},
-										"parent": {
-											"type": "object",
-											"properties": {
-												"id": {
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"readOnly": true,
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"name"
-											]
-										},
-										"profile": {
-											"type": "object",
-											"properties": {
-												"business_address": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_phone": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"external_metadata": {
-													"type": "string"
-												}
-											},
-											"required": [
-												"business_name",
-												"business_email",
-												"business_phone",
-												"business_address",
-												"external_metadata"
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"name",
-										"create_time",
-										"meta"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "The requested organization.",
+											"allOf": [
+												{
+													"description": "References an Organization in the Cloudflare data model.",
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time",
+															"readOnly": true
+														},
+														"id": {
+															"allOf": [
+																{
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																}
+															],
+															"readOnly": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															},
+															"properties": {
+																"are_child_accounts_accessible_by_org_members": {
+																	"type": "boolean",
+																	"readOnly": true
+																},
+																"hierarchy_tags": {
+																	"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"managed_by": {
+																	"type": "string"
+																},
+																"tenant_flags": {
+																	"allOf": [
+																		{
+																			"description": "Enable features for Organizations.",
+																			"type": "object",
+																			"properties": {
+																				"account_creation": {
+																					"type": "string"
+																				},
+																				"account_creation_applies_tenant_defaults": {
+																					"type": "string"
+																				},
+																				"account_deletion": {
+																					"type": "string"
+																				},
+																				"account_migration": {
+																					"type": "string"
+																				},
+																				"account_mobility": {
+																					"type": "string"
+																				},
+																				"enterprise_account_creation": {
+																					"type": "string"
+																				},
+																				"enterprise_capability": {
+																					"type": "string"
+																				},
+																				"member_management": {
+																					"type": "string"
+																				},
+																				"sub_org_creation": {
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"account_creation",
+																				"account_creation_applies_tenant_defaults",
+																				"account_deletion",
+																				"account_migration",
+																				"account_mobility",
+																				"enterprise_capability",
+																				"enterprise_account_creation",
+																				"member_management",
+																				"sub_org_creation"
+																			]
+																		}
+																	]
+																},
+																"tenant_type": {
+																	"type": "string"
+																}
+															},
+															"readOnly": true
+														},
+														"name": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"parent": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"readOnly": true,
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"name"
+															]
+														},
+														"profile": {
+															"type": "object",
+															"properties": {
+																"business_address": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_phone": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"external_metadata": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"business_name",
+																"business_email",
+																"business_phone",
+																"business_address",
+																"external_metadata"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"name",
+														"create_time",
+														"meta"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -1268,6 +1342,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1286,6 +1361,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1304,10 +1380,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1331,6 +1409,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1349,6 +1428,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1367,10 +1447,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1599,220 +1681,240 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"type": "array",
-									"items": {
-										"anyOf": [
-											{
-												"type": "object",
-												"properties": {
-													"created_on": {
-														"type": "string",
-														"format": "date-time"
-													},
-													"enterprise_provisioning_status": {
-														"type": "string",
-														"enum": [
-															"pending",
-															"completed",
-															"rejected",
-															"cancelled"
-														]
-													},
-													"id": {
-														"type": "string"
-													},
-													"name": {
-														"type": "string",
-														"nullable": true
-													},
-													"parent_organization_id": {
-														"description": "ID of the organization the account is directly attached to. Not included in the\nLegacyAccount representation.",
-														"type": "string",
-														"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
-													},
-													"provisioning_mode": {
-														"type": "string",
-														"enum": [
-															"assisted"
-														]
-													},
-													"settings": {
-														"type": "object",
-														"properties": {
-															"abuse_contact_email": {
-																"type": "string",
-																"nullable": true
-															},
-															"access_approval_expiry": {
-																"type": "string",
-																"format": "date-time",
-																"nullable": true
-															},
-															"api_access_enabled": {
-																"type": "boolean",
-																"nullable": true
-															},
-															"default_nameservers": {
-																"description": "Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated.",
-																"type": "string",
-																"deprecated": true,
-																"nullable": true
-															},
-															"enforce_twofactor": {
-																"type": "boolean",
-																"nullable": true
-															},
-															"use_account_custom_ns_by_default": {
-																"description": "Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated.",
-																"type": "boolean",
-																"deprecated": true,
-																"nullable": true
-															}
-														},
-														"required": [
-															"enforce_twofactor",
-															"api_access_enabled",
-															"access_approval_expiry",
-															"abuse_contact_email",
-															"use_account_custom_ns_by_default",
-															"default_nameservers"
-														]
-													},
-													"tags": {
-														"description": "Account tags, present only when `include_tags=true` is requested.",
-														"type": "object",
-														"additionalProperties": {
-															"type": "string"
-														}
-													},
-													"type": {
-														"type": "string",
-														"enum": [
-															"standard",
-															"enterprise"
-														]
-													}
-												},
-												"required": [
-													"id",
-													"name",
-													"type",
-													"settings",
-													"created_on"
-												]
-											},
-											{
-												"type": "object",
-												"properties": {
-													"account_pubname": {
-														"type": "string",
-														"nullable": true
-													},
-													"account_tag": {
-														"type": "string"
-													},
-													"account_type": {
-														"type": "string",
-														"enum": [
-															"standard",
-															"enterprise"
-														]
-													},
-													"created_on": {
-														"type": "string",
-														"format": "date-time"
-													},
-													"settings": {
-														"type": "object",
-														"properties": {
-															"access_approval_expiry": {
-																"type": "string",
-																"format": "date-time",
-																"nullable": true
-															},
-															"api_access_enabled": {
-																"type": "boolean"
-															},
-															"enforce_two_factor": {
-																"type": "boolean"
-															},
-															"use_account_custom_ns_by_default": {
-																"type": "boolean"
-															}
-														},
-														"required": [
-															"enforce_two_factor",
-															"api_access_enabled",
-															"access_approval_expiry",
-															"use_account_custom_ns_by_default"
-														]
-													}
-												},
-												"required": [
-													"account_tag",
-													"account_pubname",
-													"account_type",
-													"created_on",
-													"settings"
-												]
-											}
-										]
-									}
-								},
-								"result_info": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"next_page_token": {
-											"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
-											"type": "string"
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
+											},
+											"maxItems": 0
 										},
-										"total_size": {
-											"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
-											"type": "integer"
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
 										}
-									}
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
 									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Accounts in the organization matching the query.",
+											"type": "array",
+											"items": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"created_on": {
+																"type": "string",
+																"format": "date-time"
+															},
+															"enterprise_provisioning_status": {
+																"type": "string",
+																"enum": [
+																	"pending",
+																	"completed",
+																	"rejected",
+																	"cancelled"
+																]
+															},
+															"id": {
+																"type": "string"
+															},
+															"name": {
+																"type": "string",
+																"nullable": true
+															},
+															"parent_organization_id": {
+																"description": "ID of the organization the account is directly attached to. Not included in the\nLegacyAccount representation.",
+																"type": "string",
+																"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
+															},
+															"provisioning_mode": {
+																"type": "string",
+																"enum": [
+																	"assisted"
+																]
+															},
+															"settings": {
+																"type": "object",
+																"properties": {
+																	"abuse_contact_email": {
+																		"type": "string",
+																		"nullable": true
+																	},
+																	"access_approval_expiry": {
+																		"type": "string",
+																		"format": "date-time",
+																		"nullable": true
+																	},
+																	"api_access_enabled": {
+																		"type": "boolean",
+																		"nullable": true
+																	},
+																	"default_nameservers": {
+																		"description": "Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated.",
+																		"type": "string",
+																		"deprecated": true,
+																		"nullable": true
+																	},
+																	"enforce_twofactor": {
+																		"type": "boolean",
+																		"nullable": true
+																	},
+																	"use_account_custom_ns_by_default": {
+																		"description": "Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated.",
+																		"type": "boolean",
+																		"deprecated": true,
+																		"nullable": true
+																	}
+																},
+																"required": [
+																	"enforce_twofactor",
+																	"api_access_enabled",
+																	"access_approval_expiry",
+																	"abuse_contact_email",
+																	"use_account_custom_ns_by_default",
+																	"default_nameservers"
+																]
+															},
+															"tags": {
+																"description": "Account tags, present only when `include_tags=true` is requested.",
+																"type": "object",
+																"additionalProperties": {
+																	"type": "string"
+																}
+															},
+															"type": {
+																"type": "string",
+																"enum": [
+																	"standard",
+																	"enterprise"
+																]
+															}
+														},
+														"required": [
+															"id",
+															"name",
+															"type",
+															"settings",
+															"created_on"
+														]
+													},
+													{
+														"type": "object",
+														"properties": {
+															"account_pubname": {
+																"type": "string",
+																"nullable": true
+															},
+															"account_tag": {
+																"type": "string"
+															},
+															"account_type": {
+																"type": "string",
+																"enum": [
+																	"standard",
+																	"enterprise"
+																]
+															},
+															"created_on": {
+																"type": "string",
+																"format": "date-time"
+															},
+															"settings": {
+																"type": "object",
+																"properties": {
+																	"access_approval_expiry": {
+																		"type": "string",
+																		"format": "date-time",
+																		"nullable": true
+																	},
+																	"api_access_enabled": {
+																		"type": "boolean"
+																	},
+																	"enforce_two_factor": {
+																		"type": "boolean"
+																	},
+																	"use_account_custom_ns_by_default": {
+																		"type": "boolean"
+																	}
+																},
+																"required": [
+																	"enforce_two_factor",
+																	"api_access_enabled",
+																	"access_approval_expiry",
+																	"use_account_custom_ns_by_default"
+																]
+															}
+														},
+														"required": [
+															"account_tag",
+															"account_pubname",
+															"account_type",
+															"created_on",
+															"settings"
+														]
+													}
+												]
+											}
+										},
+										"result_info": {
+											"description": "Pagination metadata for the returned list.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"next_page_token": {
+															"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
+															"type": "string"
+														},
+														"total_size": {
+															"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
+															"type": "integer"
+														}
+													}
+												}
+											]
+										}
+									},
+									"required": [
+										"result",
+										"result_info"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result",
-								"result_info"
 							]
 						}
 					}
@@ -1826,6 +1928,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1844,6 +1947,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1862,10 +1966,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1889,6 +1995,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1907,6 +2014,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -1925,10 +2033,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -1986,76 +2096,95 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"business_address": {
-											"type": "string",
-											"x-auditable": true
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
+											},
+											"maxItems": 0
 										},
-										"business_email": {
-											"type": "string",
-											"x-auditable": true
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
 										},
-										"business_name": {
-											"type": "string",
-											"x-auditable": true
-										},
-										"business_phone": {
-											"type": "string",
-											"x-auditable": true
-										},
-										"external_metadata": {
-											"type": "string"
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
 										}
 									},
 									"required": [
-										"business_name",
-										"business_email",
-										"business_phone",
-										"business_address",
-										"external_metadata"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "Business profile associated with the organization.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"business_address": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"business_email": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"business_name": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"business_phone": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"external_metadata": {
+															"type": "string"
+														}
+													},
+													"required": [
+														"business_name",
+														"business_email",
+														"business_phone",
+														"business_address",
+														"external_metadata"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -2069,6 +2198,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2087,6 +2217,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2105,10 +2236,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -2132,6 +2265,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2150,6 +2284,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2168,10 +2303,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -2275,204 +2412,223 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"description": "References an Organization in the Cloudflare data model.",
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time",
-											"readOnly": true
-										},
-										"id": {
-											"allOf": [
-												{
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												}
-											],
-											"readOnly": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
 											},
-											"properties": {
-												"are_child_accounts_accessible_by_org_members": {
-													"type": "boolean",
-													"readOnly": true
-												},
-												"hierarchy_tags": {
-													"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
-													"type": "array",
-													"items": {
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
 														"type": "string"
 													}
 												},
-												"managed_by": {
-													"type": "string"
-												},
-												"tenant_flags": {
-													"allOf": [
-														{
-															"description": "Enable features for Organizations.",
-															"type": "object",
-															"properties": {
-																"account_creation": {
-																	"type": "string"
-																},
-																"account_creation_applies_tenant_defaults": {
-																	"type": "string"
-																},
-																"account_deletion": {
-																	"type": "string"
-																},
-																"account_migration": {
-																	"type": "string"
-																},
-																"account_mobility": {
-																	"type": "string"
-																},
-																"enterprise_account_creation": {
-																	"type": "string"
-																},
-																"enterprise_capability": {
-																	"type": "string"
-																},
-																"member_management": {
-																	"type": "string"
-																},
-																"sub_org_creation": {
-																	"type": "string"
-																}
-															},
-															"required": [
-																"account_creation",
-																"account_creation_applies_tenant_defaults",
-																"account_deletion",
-																"account_migration",
-																"account_mobility",
-																"enterprise_capability",
-																"enterprise_account_creation",
-																"member_management",
-																"sub_org_creation"
-															]
-														}
-													]
-												},
-												"tenant_type": {
-													"type": "string"
-												}
-											},
-											"readOnly": true
+												"required": [
+													"code",
+													"message"
+												]
+											}
 										},
-										"name": {
-											"type": "string",
-											"x-auditable": true
-										},
-										"parent": {
-											"type": "object",
-											"properties": {
-												"id": {
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"readOnly": true,
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"name"
-											]
-										},
-										"profile": {
-											"type": "object",
-											"properties": {
-												"business_address": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_phone": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"external_metadata": {
-													"type": "string"
-												}
-											},
-											"required": [
-												"business_name",
-												"business_email",
-												"business_phone",
-												"business_address",
-												"external_metadata"
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"name",
-										"create_time",
-										"meta"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "The created organization.",
+											"allOf": [
+												{
+													"description": "References an Organization in the Cloudflare data model.",
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time",
+															"readOnly": true
+														},
+														"id": {
+															"allOf": [
+																{
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																}
+															],
+															"readOnly": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															},
+															"properties": {
+																"are_child_accounts_accessible_by_org_members": {
+																	"type": "boolean",
+																	"readOnly": true
+																},
+																"hierarchy_tags": {
+																	"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"managed_by": {
+																	"type": "string"
+																},
+																"tenant_flags": {
+																	"allOf": [
+																		{
+																			"description": "Enable features for Organizations.",
+																			"type": "object",
+																			"properties": {
+																				"account_creation": {
+																					"type": "string"
+																				},
+																				"account_creation_applies_tenant_defaults": {
+																					"type": "string"
+																				},
+																				"account_deletion": {
+																					"type": "string"
+																				},
+																				"account_migration": {
+																					"type": "string"
+																				},
+																				"account_mobility": {
+																					"type": "string"
+																				},
+																				"enterprise_account_creation": {
+																					"type": "string"
+																				},
+																				"enterprise_capability": {
+																					"type": "string"
+																				},
+																				"member_management": {
+																					"type": "string"
+																				},
+																				"sub_org_creation": {
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"account_creation",
+																				"account_creation_applies_tenant_defaults",
+																				"account_deletion",
+																				"account_migration",
+																				"account_mobility",
+																				"enterprise_capability",
+																				"enterprise_account_creation",
+																				"member_management",
+																				"sub_org_creation"
+																			]
+																		}
+																	]
+																},
+																"tenant_type": {
+																	"type": "string"
+																}
+															},
+															"readOnly": true
+														},
+														"name": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"parent": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"readOnly": true,
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"name"
+															]
+														},
+														"profile": {
+															"type": "object",
+															"properties": {
+																"business_address": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_phone": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"external_metadata": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"business_name",
+																"business_email",
+																"business_phone",
+																"business_address",
+																"external_metadata"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"name",
+														"create_time",
+														"meta"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -2486,6 +2642,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2504,6 +2661,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2522,10 +2680,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -2549,6 +2709,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2567,6 +2728,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2585,10 +2747,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -2685,204 +2849,223 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"description": "References an Organization in the Cloudflare data model.",
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time",
-											"readOnly": true
-										},
-										"id": {
-											"allOf": [
-												{
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												}
-											],
-											"readOnly": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
 											},
-											"properties": {
-												"are_child_accounts_accessible_by_org_members": {
-													"type": "boolean",
-													"readOnly": true
-												},
-												"hierarchy_tags": {
-													"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
-													"type": "array",
-													"items": {
+											"maxItems": 0
+										},
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
 														"type": "string"
 													}
 												},
-												"managed_by": {
-													"type": "string"
-												},
-												"tenant_flags": {
-													"allOf": [
-														{
-															"description": "Enable features for Organizations.",
-															"type": "object",
-															"properties": {
-																"account_creation": {
-																	"type": "string"
-																},
-																"account_creation_applies_tenant_defaults": {
-																	"type": "string"
-																},
-																"account_deletion": {
-																	"type": "string"
-																},
-																"account_migration": {
-																	"type": "string"
-																},
-																"account_mobility": {
-																	"type": "string"
-																},
-																"enterprise_account_creation": {
-																	"type": "string"
-																},
-																"enterprise_capability": {
-																	"type": "string"
-																},
-																"member_management": {
-																	"type": "string"
-																},
-																"sub_org_creation": {
-																	"type": "string"
-																}
-															},
-															"required": [
-																"account_creation",
-																"account_creation_applies_tenant_defaults",
-																"account_deletion",
-																"account_migration",
-																"account_mobility",
-																"enterprise_capability",
-																"enterprise_account_creation",
-																"member_management",
-																"sub_org_creation"
-															]
-														}
-													]
-												},
-												"tenant_type": {
-													"type": "string"
-												}
-											},
-											"readOnly": true
+												"required": [
+													"code",
+													"message"
+												]
+											}
 										},
-										"name": {
-											"type": "string",
-											"x-auditable": true
-										},
-										"parent": {
-											"type": "object",
-											"properties": {
-												"id": {
-													"type": "string",
-													"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-													"pattern": "^[a-f0-9]{32}$",
-													"title": "Organization ID",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"readOnly": true,
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"name"
-											]
-										},
-										"profile": {
-											"type": "object",
-											"properties": {
-												"business_address": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"business_phone": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"external_metadata": {
-													"type": "string"
-												}
-											},
-											"required": [
-												"business_name",
-												"business_email",
-												"business_phone",
-												"business_address",
-												"external_metadata"
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"name",
-										"create_time",
-										"meta"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "The updated organization.",
+											"allOf": [
+												{
+													"description": "References an Organization in the Cloudflare data model.",
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time",
+															"readOnly": true
+														},
+														"id": {
+															"allOf": [
+																{
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																}
+															],
+															"readOnly": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															},
+															"properties": {
+																"are_child_accounts_accessible_by_org_members": {
+																	"type": "boolean",
+																	"readOnly": true
+																},
+																"hierarchy_tags": {
+																	"description": "Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.",
+																	"type": "array",
+																	"items": {
+																		"type": "string"
+																	}
+																},
+																"managed_by": {
+																	"type": "string"
+																},
+																"tenant_flags": {
+																	"allOf": [
+																		{
+																			"description": "Enable features for Organizations.",
+																			"type": "object",
+																			"properties": {
+																				"account_creation": {
+																					"type": "string"
+																				},
+																				"account_creation_applies_tenant_defaults": {
+																					"type": "string"
+																				},
+																				"account_deletion": {
+																					"type": "string"
+																				},
+																				"account_migration": {
+																					"type": "string"
+																				},
+																				"account_mobility": {
+																					"type": "string"
+																				},
+																				"enterprise_account_creation": {
+																					"type": "string"
+																				},
+																				"enterprise_capability": {
+																					"type": "string"
+																				},
+																				"member_management": {
+																					"type": "string"
+																				},
+																				"sub_org_creation": {
+																					"type": "string"
+																				}
+																			},
+																			"required": [
+																				"account_creation",
+																				"account_creation_applies_tenant_defaults",
+																				"account_deletion",
+																				"account_migration",
+																				"account_mobility",
+																				"enterprise_capability",
+																				"enterprise_account_creation",
+																				"member_management",
+																				"sub_org_creation"
+																			]
+																		}
+																	]
+																},
+																"tenant_type": {
+																	"type": "string"
+																}
+															},
+															"readOnly": true
+														},
+														"name": {
+															"type": "string",
+															"x-auditable": true
+														},
+														"parent": {
+															"type": "object",
+															"properties": {
+																"id": {
+																	"type": "string",
+																	"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+																	"pattern": "^[a-f0-9]{32}$",
+																	"title": "Organization ID",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"readOnly": true,
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"name"
+															]
+														},
+														"profile": {
+															"type": "object",
+															"properties": {
+																"business_address": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"business_phone": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"external_metadata": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"business_name",
+																"business_email",
+																"business_phone",
+																"business_address",
+																"external_metadata"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"name",
+														"create_time",
+														"meta"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -2896,6 +3079,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2914,6 +3098,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2932,10 +3117,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -2959,6 +3146,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2977,6 +3165,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -2995,10 +3184,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -3089,118 +3280,137 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
-											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"description": "Membership returned after handling an Organization invitation. Invite handling populates\nuser ID and email; name, two-factor status, and timestamps contain placeholder values.",
+							"allOf": [
+								{
 									"type": "object",
 									"properties": {
-										"create_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"id": {
-											"description": "Organization Member ID",
-											"type": "string",
-											"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
-											"pattern": "^[a-f0-9]{32}$",
-											"x-auditable": true
-										},
-										"meta": {
-											"type": "object",
-											"additionalProperties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
 												"type": "object"
 											},
-											"nullable": true
+											"maxItems": 0
 										},
-										"status": {
-											"type": "string",
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"code": {
+														"type": "integer"
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												]
+											}
+										},
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
 											"enum": [
-												"active",
-												"pending",
-												"rejected",
-												"canceled"
-											],
-											"x-auditable": true
-										},
-										"update_time": {
-											"type": "string",
-											"format": "date-time"
-										},
-										"user": {
-											"type": "object",
-											"properties": {
-												"email": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"id": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"name": {
-													"type": "string",
-													"x-auditable": true
-												},
-												"two_factor_authentication_enabled": {
-													"type": "boolean",
-													"x-auditable": true
-												}
-											},
-											"required": [
-												"id",
-												"email",
-												"name",
-												"two_factor_authentication_enabled"
+												true
 											]
 										}
 									},
 									"required": [
-										"id",
-										"status",
-										"user",
-										"meta",
-										"create_time",
-										"update_time"
+										"success",
+										"errors",
+										"messages"
 									]
 								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
-									]
+								{
+									"properties": {
+										"result": {
+											"description": "Membership resulting from handling the invitation.",
+											"allOf": [
+												{
+													"description": "Membership returned after handling an Organization invitation. Invite handling populates\nuser ID and email; name, two-factor status, and timestamps contain placeholder values.",
+													"type": "object",
+													"properties": {
+														"create_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"id": {
+															"description": "Organization Member ID",
+															"type": "string",
+															"example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+															"pattern": "^[a-f0-9]{32}$",
+															"x-auditable": true
+														},
+														"meta": {
+															"type": "object",
+															"additionalProperties": {
+																"type": "object"
+															},
+															"nullable": true
+														},
+														"status": {
+															"type": "string",
+															"enum": [
+																"active",
+																"pending",
+																"rejected",
+																"canceled"
+															],
+															"x-auditable": true
+														},
+														"update_time": {
+															"type": "string",
+															"format": "date-time"
+														},
+														"user": {
+															"type": "object",
+															"properties": {
+																"email": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"id": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"name": {
+																	"type": "string",
+																	"x-auditable": true
+																},
+																"two_factor_authentication_enabled": {
+																	"type": "boolean",
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"id",
+																"email",
+																"name",
+																"two_factor_authentication_enabled"
+															]
+														}
+													},
+													"required": [
+														"id",
+														"status",
+														"user",
+														"meta",
+														"create_time",
+														"update_time"
+													]
+												}
+											]
+										}
+									},
+									"required": [
+										"result"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result"
 							]
 						}
 					}
@@ -3214,6 +3424,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3232,6 +3443,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3250,10 +3462,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -3277,6 +3491,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3295,6 +3510,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3313,10 +3529,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -3360,6 +3578,7 @@
 			{
 				"name": "organization_id",
 				"in": "path",
+				"description": "The ID of the organization whose business profile to update.",
 				"required": true,
 				"schema": {
 					"type": "string",
@@ -3419,6 +3638,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3437,6 +3657,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3455,10 +3676,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -3482,6 +3705,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3500,6 +3724,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -3518,10 +3743,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false

@@ -1,0 +1,782 @@
+{
+	"GET /accounts/{account_id}/devices/logs/posture": {
+		"operationId": "list-device-posture-logs",
+		"summary": "List posture logs",
+		"description": "Lists posture check results reported by an account's devices, newest first.\n",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"description": "Start of the time range, in RFC 3339 format.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "until",
+				"in": "query",
+				"description": "End of the time range, in RFC 3339 format.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "date-time"
+				}
+			},
+			{
+				"name": "device_id",
+				"in": "query",
+				"description": "Filter by device ID or registration ID.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "rule_id",
+				"in": "query",
+				"description": "Filter by posture rule ID.",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "os",
+				"in": "query",
+				"description": "Filter by device operating system, e.g. `windows`, `mac`, `linux`, `android`, `ios` or `chromeos`. Repeat to match any of several.\n",
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"explode": true,
+				"style": "form"
+			},
+			{
+				"name": "result",
+				"in": "query",
+				"description": "Filter by rule evaluation result. `true` returns passed evaluation, `false` failed evaluation.",
+				"schema": {
+					"type": "boolean"
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"description": "The page number of the response.",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "The maximum number of posture logs to return in a single response.",
+				"schema": {
+					"type": "integer",
+					"default": 25,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a list of posture logs.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"example": []
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"example": []
+								},
+								"result": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"device": {
+												"type": "object",
+												"properties": {
+													"device_type": {
+														"description": "Device operating system, e.g. `windows` or `mac`.",
+														"type": "string"
+													},
+													"id": {
+														"description": "Device ID.",
+														"type": "string"
+													},
+													"manufacturer": {
+														"description": "Device manufacturer.",
+														"type": "string"
+													},
+													"model": {
+														"description": "Device model.",
+														"type": "string"
+													},
+													"name": {
+														"description": "Device name.",
+														"type": "string"
+													},
+													"os_version": {
+														"description": "Operating system version.",
+														"type": "string"
+													},
+													"serial_number": {
+														"description": "Device serial number.",
+														"type": "string"
+													},
+													"version": {
+														"description": "WARP client version.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"manufacturer",
+													"model",
+													"name",
+													"serial_number",
+													"device_type",
+													"os_version",
+													"version"
+												]
+											},
+											"id": {
+												"description": "Posture log ID.",
+												"type": "string"
+											},
+											"posture": {
+												"type": "object",
+												"properties": {
+													"access_apps": {
+														"description": "Access applications with policies that use the posture rule, keyed by application ID. Each value lists the IDs of those policies.\n",
+														"type": "object",
+														"additionalProperties": {
+															"items": {
+																"type": "string"
+															},
+															"type": "array"
+														}
+													},
+													"check": {
+														"description": "Values reported by the device or integration.",
+														"type": "object",
+														"additionalProperties": true,
+														"nullable": true
+													},
+													"gateway_policies": {
+														"description": "IDs of Gateway rules that use the posture rule.",
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"id": {
+														"description": "Posture rule ID.",
+														"type": "string"
+													},
+													"input": {
+														"description": "Posture rule definition.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"name": {
+														"description": "Posture rule name.",
+														"type": "string"
+													},
+													"success": {
+														"description": "Whether the device passed the posture rule.",
+														"type": "boolean"
+													},
+													"type": {
+														"description": "Posture rule type.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"name",
+													"type",
+													"success",
+													"input",
+													"check",
+													"access_apps",
+													"gateway_policies"
+												]
+											},
+											"registration_id": {
+												"description": "Registration ID.",
+												"type": "string"
+											},
+											"timestamp": {
+												"description": "When the posture check was reported.",
+												"type": "string",
+												"format": "date-time"
+											},
+											"user": {
+												"type": "object",
+												"properties": {
+													"email": {
+														"description": "User email.",
+														"type": "string"
+													},
+													"id": {
+														"description": "User ID.",
+														"type": "string"
+													},
+													"name": {
+														"description": "User name.",
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"email",
+													"name"
+												]
+											}
+										},
+										"example": {
+											"device": {
+												"device_type": "mac",
+												"id": "4599bc42-8702-11ef-a48d-06d969f9b01b",
+												"manufacturer": "",
+												"model": "Mac14,2",
+												"name": "My Laptop",
+												"os_version": "13.0.0",
+												"serial_number": "QQ4QLQ4630",
+												"version": "2025.1.861"
+											},
+											"id": "73f64f3058b64cfbaa9cb79262cc6390",
+											"posture": {
+												"access_apps": {},
+												"check": {
+													"exists": true,
+													"path": "/tmp/foo",
+													"sha256": null,
+													"thumbprint": null
+												},
+												"gateway_policies": [],
+												"id": "b55b6cab-a0dc-4c52-853a-5d901f46597e",
+												"input": {
+													"exists": true,
+													"path": "/tmp/foo"
+												},
+												"name": "/tmp/foo exists",
+												"success": true,
+												"type": "file"
+											},
+											"registration_id": "fed4c453-85be-4d88-9748-705b1dfc197d",
+											"timestamp": "2025-03-11T09:28:31Z",
+											"user": {
+												"email": "bob@example.org",
+												"id": "8e90093c-0d9b-5c2d-9cb3-7a781ce044d5",
+												"name": ""
+											}
+										},
+										"required": [
+											"id",
+											"registration_id",
+											"device",
+											"user",
+											"posture",
+											"timestamp"
+										]
+									}
+								},
+								"result_info": {
+									"description": "Page-based pagination metadata.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of posture logs in this response.",
+											"type": "integer"
+										},
+										"page": {
+											"description": "Zero-based index of the returned page (the requested `page` minus 1).",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "The requested `per_page`, or `0` when it was not sent.",
+											"type": "integer"
+										},
+										"total_count": {
+											"description": "Same as `count`. The total across all pages is not computed.",
+											"type": "integer"
+										}
+									},
+									"required": [
+										"page",
+										"per_page",
+										"count",
+										"total_count"
+									]
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"errors",
+								"messages",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Client error response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"minItems": 1
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Posture"
+		],
+		"x-api-token-group": [
+			"Zero Trust Read",
+			"Zero Trust Write"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.devices.posture.logs",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.devices.posture.logs",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"GET /accounts/{account_id}/devices/physical-devices/{device_id}/posture/check": {
+		"operationId": "list-device-posture-checks",
+		"summary": "List posture checks for a device",
+		"description": "Lists the current posture check results of a device.\n",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "device_id",
+				"in": "path",
+				"description": "Device ID.",
+				"required": true,
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "posture_category",
+				"in": "query",
+				"description": "Category of posture rules to return. `client` returns WARP client checks, `integration` returns third-party service provider integration checks.\n",
+				"schema": {
+					"type": "string",
+					"default": "client",
+					"enum": [
+						"client",
+						"integration"
+					]
+				}
+			},
+			{
+				"name": "platform",
+				"in": "query",
+				"description": "When `true`, omits rules whose `match` platforms do not include the device's platform. Has no effect when `enrich` is `false`.\n",
+				"schema": {
+					"type": "boolean",
+					"default": false
+				}
+			},
+			{
+				"name": "enrich",
+				"in": "query",
+				"description": "When `false`, skips the Access and Gateway policy lookups: items omit `access` and `gateway`, and `platform` has no effect.\n",
+				"schema": {
+					"type": "boolean",
+					"default": true
+				}
+			},
+			{
+				"name": "page",
+				"in": "query",
+				"description": "The page number of the response.",
+				"schema": {
+					"type": "integer",
+					"default": 1,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "The maximum number of posture checks to return in a single response.",
+				"schema": {
+					"type": "integer",
+					"default": 10,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Returns a list of posture checks.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"example": []
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"example": []
+								},
+								"result": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"access": {
+												"description": "IDs of Access policies that use the posture rule. Omitted when `enrich` is `false`.",
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"check": {
+												"description": "Values reported by the device or integration.",
+												"type": "object",
+												"additionalProperties": true
+											},
+											"description": {
+												"description": "Posture rule description.",
+												"type": "string"
+											},
+											"device_id": {
+												"description": "Device ID.",
+												"type": "string"
+											},
+											"error": {
+												"description": "Why the check failed, e.g. `Rule was not checked` or `Check expired.`",
+												"type": "string"
+											},
+											"gateway": {
+												"description": "IDs of Gateway rules that use the posture rule. Omitted when `enrich` is `false`.",
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"input": {
+												"description": "Posture rule definition.",
+												"type": "object",
+												"additionalProperties": true
+											},
+											"registration_id": {
+												"description": "Registration ID.",
+												"type": "string"
+											},
+											"rule_id": {
+												"description": "Posture rule ID.",
+												"type": "string"
+											},
+											"rule_name": {
+												"description": "Posture rule name.",
+												"type": "string"
+											},
+											"schedule": {
+												"description": "The interval used for running the posture rule.",
+												"type": "string"
+											},
+											"success": {
+												"description": "Whether the device passes the posture rule.",
+												"type": "boolean"
+											},
+											"timestamp": {
+												"description": "When the check result was uploaded.",
+												"type": "string"
+											},
+											"type": {
+												"description": "Posture rule type.",
+												"type": "string"
+											},
+											"user_email": {
+												"description": "Email of the user the registration belongs to.",
+												"type": "string"
+											}
+										},
+										"example": {
+											"access": [],
+											"check": {
+												"exists": true,
+												"path": "/tmp/foo"
+											},
+											"description": "",
+											"device_id": "accbb67d-0b9c-4644-85b7-95346e626554",
+											"gateway": [],
+											"input": {
+												"exists": true,
+												"path": "/tmp/foo"
+											},
+											"registration_id": "fed4c453-85be-4d88-9748-705b1dfc197d",
+											"rule_id": "b55b6cab-a0dc-4c52-853a-5d901f46597e",
+											"rule_name": "/tmp/foo exists",
+											"schedule": "5m",
+											"success": true,
+											"timestamp": "2025-03-11T09:28:27.668Z",
+											"type": "file",
+											"user_email": "bob@example.org"
+										},
+										"required": [
+											"rule_id",
+											"rule_name",
+											"device_id",
+											"registration_id",
+											"user_email",
+											"type",
+											"success"
+										]
+									}
+								},
+								"result_info": {
+									"description": "Page-based pagination metadata.",
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Number of posture checks in this response.",
+											"type": "integer"
+										},
+										"page": {
+											"description": "Current page number.",
+											"type": "integer"
+										},
+										"per_page": {
+											"description": "Requested page size.",
+											"type": "integer"
+										},
+										"total_count": {
+											"description": "Total number of posture checks across all pages.",
+											"type": "integer"
+										},
+										"total_pages": {
+											"description": "Total number of pages.",
+											"type": "integer"
+										}
+									},
+									"required": [
+										"page",
+										"per_page",
+										"count",
+										"total_count",
+										"total_pages"
+									]
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean"
+								}
+							},
+							"required": [
+								"result",
+								"success",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Client error response.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"description": "A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer"
+											},
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"code",
+											"message"
+										]
+									},
+									"minItems": 1
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			}
+		],
+		"tags": [
+			"Posture"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.devices.posture.checks",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.devices.posture.checks",
+		"x-forge-method-name": "list"
+	}
+}

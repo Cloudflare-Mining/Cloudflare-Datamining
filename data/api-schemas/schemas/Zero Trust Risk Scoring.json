@@ -2650,7 +2650,7 @@
 								"description": "Settings for each behavior to update, keyed by behavior ID.",
 								"type": "object",
 								"additionalProperties": {
-									"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,\npoints must be in the range of risk_level. When you supply only one, the server derives the\nother.\n",
+									"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both and\npoints fall outside the range of risk_level, the server replaces points with the default for\nrisk_level. When you supply only one, the server derives the other.\n",
 									"type": "object",
 									"properties": {
 										"enabled": {
@@ -3042,7 +3042,7 @@
 			"content": {
 				"application/json": {
 					"schema": {
-						"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,\npoints must be in the range of risk_level. When you supply only one, the server derives the\nother.\n",
+						"description": "Settings for one risk behavior. Supply risk_level, points, or both. When you supply both and\npoints fall outside the range of risk_level, the server replaces points with the default for\nrisk_level. When you supply only one, the server derives the other.\n",
 						"type": "object",
 						"properties": {
 							"enabled": {
@@ -3385,7 +3385,7 @@
 			"content": {
 				"application/json": {
 					"schema": {
-						"description": "Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply\nboth, points must be in the range of risk_level. An omitted or null config keeps the stored\nconfiguration.\n",
+						"description": "Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply\nboth and points fall outside the range of risk_level, the server replaces points with the\ndefault for risk_level. An omitted or null config keeps the stored configuration.\n",
 						"type": "object",
 						"properties": {
 							"config": {

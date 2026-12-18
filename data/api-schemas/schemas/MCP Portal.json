@@ -412,7 +412,7 @@
 															"readOnly": true
 														},
 														"automatic_xaa_enabled": {
-															"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+															"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 															"type": "boolean"
 														},
 														"created_at": {
@@ -654,7 +654,7 @@
 															"readOnly": true
 														},
 														"xaa_mode": {
-															"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+															"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 															"type": "string",
 															"enum": [
 																"automatic",
@@ -977,7 +977,7 @@
 														"readOnly": true
 													},
 													"automatic_xaa_enabled": {
-														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 														"type": "boolean"
 													},
 													"created_at": {
@@ -1219,7 +1219,7 @@
 														"readOnly": true
 													},
 													"xaa_mode": {
-														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 														"type": "string",
 														"enum": [
 															"automatic",
@@ -1851,7 +1851,7 @@
 														"readOnly": true
 													},
 													"automatic_xaa_enabled": {
-														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 														"type": "boolean"
 													},
 													"created_at": {
@@ -2093,7 +2093,7 @@
 														"readOnly": true
 													},
 													"xaa_mode": {
-														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 														"type": "string",
 														"enum": [
 															"automatic",
@@ -2567,7 +2567,7 @@
 														"readOnly": true
 													},
 													"automatic_xaa_enabled": {
-														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.",
+														"description": "Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.",
 														"type": "boolean"
 													},
 													"created_at": {
@@ -2809,7 +2809,7 @@
 														"readOnly": true
 													},
 													"xaa_mode": {
-														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.",
+														"description": "Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.",
 														"type": "string",
 														"enum": [
 															"automatic",

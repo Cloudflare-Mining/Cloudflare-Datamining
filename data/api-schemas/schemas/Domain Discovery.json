@@ -2743,7 +2743,8 @@
 											"description": "Base64-encoded auth/EPP code from the current registrar.\nRequired for most TLDs. `.uk` namespaces do not use auth\ncodes.\n",
 											"type": "string",
 											"format": "byte",
-											"example": "YmFzZTY0LWF1dGgtY29kZQ=="
+											"example": "YmFzZTY0LWF1dGgtY29kZQ==",
+											"x-auditable": false
 										},
 										"domain_name": {
 											"description": "Fully qualified domain name (FQDN) to check for transfer eligibility.",

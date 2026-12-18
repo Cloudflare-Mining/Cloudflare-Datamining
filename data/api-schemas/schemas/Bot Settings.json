@@ -180,10 +180,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -238,9 +248,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -278,10 +289,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -433,10 +445,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -491,9 +513,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -531,10 +554,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -690,10 +714,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -748,9 +782,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -788,10 +823,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -953,10 +989,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -1011,9 +1057,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -1051,10 +1098,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -1402,10 +1450,20 @@
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
+													"ai_bots_migration_opt_out": {
+														"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+														"type": "boolean",
+														"example": false,
+														"default": false,
+														"deprecated": true,
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed_optional"
+													},
 													"ai_bots_protection": {
-														"description": "Enable rule to block AI Scrapers and Crawlers.",
+														"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 														"type": "string",
 														"example": "block",
+														"deprecated": true,
 														"enum": [
 															"block",
 															"disabled",
@@ -1460,9 +1518,10 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"cf_robots_variant": {
-														"description": "Specifies the Robots Access Control License variant to use.",
+														"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 														"type": "string",
 														"example": "policy_only",
+														"deprecated": true,
 														"enum": [
 															"off",
 															"policy_only"
@@ -1500,10 +1559,11 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"is_robots_txt_managed": {
-														"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+														"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 														"type": "boolean",
 														"example": false,
 														"default": false,
+														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
@@ -1655,10 +1715,20 @@
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
+													"ai_bots_migration_opt_out": {
+														"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+														"type": "boolean",
+														"example": false,
+														"default": false,
+														"deprecated": true,
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed_optional"
+													},
 													"ai_bots_protection": {
-														"description": "Enable rule to block AI Scrapers and Crawlers.",
+														"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 														"type": "string",
 														"example": "block",
+														"deprecated": true,
 														"enum": [
 															"block",
 															"disabled",
@@ -1713,9 +1783,10 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"cf_robots_variant": {
-														"description": "Specifies the Robots Access Control License variant to use.",
+														"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 														"type": "string",
 														"example": "policy_only",
+														"deprecated": true,
 														"enum": [
 															"off",
 															"policy_only"
@@ -1753,10 +1824,11 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"is_robots_txt_managed": {
-														"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+														"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 														"type": "boolean",
 														"example": false,
 														"default": false,
+														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
@@ -1912,10 +1984,20 @@
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
+													"ai_bots_migration_opt_out": {
+														"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+														"type": "boolean",
+														"example": false,
+														"default": false,
+														"deprecated": true,
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed_optional"
+													},
 													"ai_bots_protection": {
-														"description": "Enable rule to block AI Scrapers and Crawlers.",
+														"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 														"type": "string",
 														"example": "block",
+														"deprecated": true,
 														"enum": [
 															"block",
 															"disabled",
@@ -1970,9 +2052,10 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"cf_robots_variant": {
-														"description": "Specifies the Robots Access Control License variant to use.",
+														"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 														"type": "string",
 														"example": "policy_only",
+														"deprecated": true,
 														"enum": [
 															"off",
 															"policy_only"
@@ -2010,10 +2093,11 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"is_robots_txt_managed": {
-														"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+														"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 														"type": "boolean",
 														"example": false,
 														"default": false,
+														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
@@ -2175,10 +2259,20 @@
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
+													"ai_bots_migration_opt_out": {
+														"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+														"type": "boolean",
+														"example": false,
+														"default": false,
+														"deprecated": true,
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed_optional"
+													},
 													"ai_bots_protection": {
-														"description": "Enable rule to block AI Scrapers and Crawlers.",
+														"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 														"type": "string",
 														"example": "block",
+														"deprecated": true,
 														"enum": [
 															"block",
 															"disabled",
@@ -2233,9 +2327,10 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"cf_robots_variant": {
-														"description": "Specifies the Robots Access Control License variant to use.",
+														"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 														"type": "string",
 														"example": "policy_only",
+														"deprecated": true,
 														"enum": [
 															"off",
 															"policy_only"
@@ -2273,10 +2368,11 @@
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"is_robots_txt_managed": {
-														"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+														"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 														"type": "boolean",
 														"example": false,
 														"default": false,
+														"deprecated": true,
 														"x-auditable": true,
 														"x-stainless-terraform-configurability": "computed_optional"
 													},
@@ -2545,10 +2641,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -2603,9 +2709,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -2643,10 +2750,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -2798,10 +2906,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -2856,9 +2974,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -2896,10 +3015,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -3055,10 +3175,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -3113,9 +3243,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -3153,10 +3284,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
@@ -3318,10 +3450,20 @@
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
+																		"ai_bots_migration_opt_out": {
+																			"description": "Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+																			"type": "boolean",
+																			"example": false,
+																			"default": false,
+																			"deprecated": true,
+																			"x-auditable": true,
+																			"x-stainless-terraform-configurability": "computed_optional"
+																		},
 																		"ai_bots_protection": {
-																			"description": "Enable rule to block AI Scrapers and Crawlers.",
+																			"description": "Deprecated. Use ai_training, ai_search, and ai_user instead.",
 																			"type": "string",
 																			"example": "block",
+																			"deprecated": true,
 																			"enum": [
 																				"block",
 																				"disabled",
@@ -3376,9 +3518,10 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"cf_robots_variant": {
-																			"description": "Specifies the Robots Access Control License variant to use.",
+																			"description": "Deprecated Robots Access Control License variant used for managed robots.txt content.",
 																			"type": "string",
 																			"example": "policy_only",
+																			"deprecated": true,
 																			"enum": [
 																				"off",
 																				"policy_only"
@@ -3416,10 +3559,11 @@
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},
 																		"is_robots_txt_managed": {
-																			"description": "Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+																			"description": "Deprecated. Use bot_preference_sync_enabled instead.",
 																			"type": "boolean",
 																			"example": false,
 																			"default": false,
+																			"deprecated": true,
 																			"x-auditable": true,
 																			"x-stainless-terraform-configurability": "computed_optional"
 																		},

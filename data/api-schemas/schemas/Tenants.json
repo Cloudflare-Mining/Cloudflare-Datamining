@@ -164,117 +164,137 @@
 				"content": {
 					"application/json": {
 						"schema": {
-							"type": "object",
-							"properties": {
-								"errors": {
-									"type": "array",
-									"items": {
-										"type": "object"
-									},
-									"maxItems": 0
-								},
-								"messages": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"code": {
-												"type": "integer"
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"description": "Errors returned by the API call. Always empty on success.",
+											"type": "array",
+											"items": {
+												"type": "object"
 											},
-											"message": {
-												"type": "string"
-											}
+											"maxItems": 0
 										},
-										"required": [
-											"code",
-											"message"
-										]
-									}
-								},
-								"result": {
-									"type": "array",
-									"items": {
-										"type": "object",
-										"properties": {
-											"account_pubname": {
-												"type": "string",
-												"nullable": true
-											},
-											"account_tag": {
-												"type": "string"
-											},
-											"account_type": {
-												"type": "string",
-												"enum": [
-													"standard",
-													"enterprise"
-												]
-											},
-											"created_on": {
-												"type": "string",
-												"format": "date-time"
-											},
-											"settings": {
+										"messages": {
+											"description": "Informational messages returned by the API call.",
+											"type": "array",
+											"items": {
 												"type": "object",
 												"properties": {
-													"access_approval_expiry": {
-														"type": "string",
-														"format": "date-time",
-														"nullable": true
+													"code": {
+														"type": "integer"
 													},
-													"api_access_enabled": {
-														"type": "boolean"
-													},
-													"enforce_two_factor": {
-														"type": "boolean"
-													},
-													"use_account_custom_ns_by_default": {
-														"type": "boolean"
+													"message": {
+														"type": "string"
 													}
 												},
 												"required": [
-													"enforce_two_factor",
-													"api_access_enabled",
-													"access_approval_expiry",
-													"use_account_custom_ns_by_default"
+													"code",
+													"message"
 												]
 											}
 										},
-										"required": [
-											"account_tag",
-											"account_pubname",
-											"account_type",
-											"created_on",
-											"settings"
-										]
-									}
-								},
-								"result_info": {
-									"type": "object",
-									"properties": {
-										"next_page_token": {
-											"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
-											"type": "string"
-										},
-										"total_size": {
-											"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
-											"type": "integer"
+										"success": {
+											"description": "Whether the API call was successful.",
+											"type": "boolean",
+											"enum": [
+												true
+											]
 										}
-									}
-								},
-								"success": {
-									"type": "boolean",
-									"enum": [
-										true
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages"
 									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Accounts in the tenant matching the query.",
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"account_pubname": {
+														"type": "string",
+														"nullable": true
+													},
+													"account_tag": {
+														"type": "string"
+													},
+													"account_type": {
+														"type": "string",
+														"enum": [
+															"standard",
+															"enterprise"
+														]
+													},
+													"created_on": {
+														"type": "string",
+														"format": "date-time"
+													},
+													"settings": {
+														"type": "object",
+														"properties": {
+															"access_approval_expiry": {
+																"type": "string",
+																"format": "date-time",
+																"nullable": true
+															},
+															"api_access_enabled": {
+																"type": "boolean"
+															},
+															"enforce_two_factor": {
+																"type": "boolean"
+															},
+															"use_account_custom_ns_by_default": {
+																"type": "boolean"
+															}
+														},
+														"required": [
+															"enforce_two_factor",
+															"api_access_enabled",
+															"access_approval_expiry",
+															"use_account_custom_ns_by_default"
+														]
+													}
+												},
+												"required": [
+													"account_tag",
+													"account_pubname",
+													"account_type",
+													"created_on",
+													"settings"
+												]
+											}
+										},
+										"result_info": {
+											"description": "Pagination metadata for the returned list.",
+											"allOf": [
+												{
+													"type": "object",
+													"properties": {
+														"next_page_token": {
+															"description": "Use this opaque token in the next request to retrieve the\nnext page.\n\nParameters used to filter the retrieved list must remain in subsequent\nrequests with a page token.",
+															"type": "string"
+														},
+														"total_size": {
+															"description": "Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.",
+															"type": "integer"
+														}
+													}
+												}
+											]
+										}
+									},
+									"required": [
+										"result",
+										"result_info"
+									],
+									"type": "object"
 								}
-							},
-							"required": [
-								"success",
-								"errors",
-								"messages",
-								"result",
-								"result_info"
 							]
 						}
 					}
@@ -288,6 +308,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -306,6 +327,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -324,10 +346,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false
@@ -351,6 +375,7 @@
 							"type": "object",
 							"properties": {
 								"errors": {
+									"description": "Errors returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -369,6 +394,7 @@
 									}
 								},
 								"messages": {
+									"description": "Informational messages returned by the API call.",
 									"type": "array",
 									"items": {
 										"type": "object",
@@ -387,10 +413,12 @@
 									}
 								},
 								"result": {
+									"description": "Response payload, null when the request fails.",
 									"type": "object",
 									"nullable": true
 								},
 								"success": {
+									"description": "Whether the API call was successful.",
 									"type": "boolean",
 									"enum": [
 										false

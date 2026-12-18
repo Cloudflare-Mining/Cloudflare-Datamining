@@ -62,7 +62,8 @@
 													"type": "object",
 													"additionalProperties": {
 														"nullable": true,
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"jobStatus": {
@@ -113,7 +114,8 @@
 													]
 												},
 												"url": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -518,7 +520,8 @@
 														"type": "object",
 														"additionalProperties": {
 															"nullable": true,
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													},
 													"jobStatus": {
@@ -569,7 +572,8 @@
 														]
 													},
 													"url": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"required": [
@@ -891,7 +895,8 @@
 													"type": "object",
 													"additionalProperties": {
 														"nullable": true,
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"jobStatus": {
@@ -942,7 +947,8 @@
 													]
 												},
 												"url": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -1224,7 +1230,8 @@
 										"type": "object",
 										"additionalProperties": {
 											"nullable": true,
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										}
 									},
 									"replaceHeaders": {
@@ -1237,7 +1244,8 @@
 										]
 									},
 									"url": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -1306,7 +1314,8 @@
 													"type": "object",
 													"additionalProperties": {
 														"nullable": true,
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"jobStatus": {
@@ -1357,7 +1366,8 @@
 													]
 												},
 												"url": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -1736,7 +1746,8 @@
 									"headers": {
 										"type": "object",
 										"additionalProperties": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										}
 									},
 									"logpushDataset": {
@@ -1768,7 +1779,8 @@
 										]
 									},
 									"url": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -1847,7 +1859,8 @@
 													"type": "object",
 													"additionalProperties": {
 														"nullable": true,
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"jobStatus": {
@@ -1898,7 +1911,8 @@
 													]
 												},
 												"url": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [

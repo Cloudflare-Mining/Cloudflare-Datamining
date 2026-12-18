@@ -1255,11 +1255,13 @@
 																"type": "number"
 															}
 														]
-													}
+													},
+													"x-auditable": false
 												},
 												"sql": {
 													"type": "string",
-													"minLength": 1
+													"minLength": 1,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -1306,11 +1308,13 @@
 																"type": "number"
 															}
 														]
-													}
+													},
+													"x-auditable": false
 												},
 												"sql": {
 													"type": "string",
-													"minLength": 1
+													"minLength": 1,
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -1426,7 +1430,8 @@
 											"properties": {
 												"error": {
 													"description": "The error that stopped the queries. Omitted when every query succeeds.",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												"results": {
 													"description": "One entry per query, in request order.",
@@ -1437,7 +1442,8 @@
 																"type": "array",
 																"items": {
 																	"type": "string"
-																}
+																},
+																"x-auditable": false
 															},
 															"meta": {
 																"type": "object",
@@ -1473,7 +1479,8 @@
 																		]
 																	},
 																	"type": "array"
-																}
+																},
+																"x-auditable": false
 															}
 														},
 														"required": [

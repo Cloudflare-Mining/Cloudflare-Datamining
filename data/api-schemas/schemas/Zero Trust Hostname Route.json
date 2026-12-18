@@ -151,7 +151,7 @@
 													"readOnly": true
 												},
 												"hostname": {
-													"description": "The hostname of the route.",
+													"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 													"type": "string",
 													"example": "office-1.local",
 													"x-auditable": true
@@ -162,6 +162,17 @@
 													"format": "uuid",
 													"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 													"x-auditable": true
+												},
+												"match_type": {
+													"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+													"type": "string",
+													"example": "suffix",
+													"enum": [
+														"suffix",
+														"exact"
+													],
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"tun_type": {
 													"allOf": [
@@ -198,9 +209,14 @@
 													"x-auditable": true
 												},
 												"tunnel_name": {
-													"description": "A user-friendly name for a tunnel.",
-													"type": "string",
-													"example": "api-tunnel"
+													"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+													"allOf": [
+														{
+															"description": "A user-friendly name for a tunnel.",
+															"type": "string",
+															"example": "api-tunnel"
+														}
+													]
 												}
 											}
 										}
@@ -379,10 +395,35 @@
 				"in": "query",
 				"description": "If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.",
 				"schema": {
-					"description": "The hostname of the route.",
+					"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 					"type": "string",
 					"example": "office-1.local",
 					"x-auditable": true
+				}
+			},
+			{
+				"name": "match_type",
+				"in": "query",
+				"description": "If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.",
+				"schema": {
+					"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+					"type": "string",
+					"example": "suffix",
+					"enum": [
+						"suffix",
+						"exact"
+					],
+					"x-auditable": true,
+					"x-stainless-terraform-configurability": "computed_optional"
+				}
+			},
+			{
+				"name": "hostname_suffix",
+				"in": "query",
+				"description": "If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.",
+				"schema": {
+					"type": "string",
+					"example": "example.com"
 				}
 			},
 			{
@@ -613,7 +654,7 @@
 														"readOnly": true
 													},
 													"hostname": {
-														"description": "The hostname of the route.",
+														"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 														"type": "string",
 														"example": "office-1.local",
 														"x-auditable": true
@@ -624,6 +665,17 @@
 														"format": "uuid",
 														"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 														"x-auditable": true
+													},
+													"match_type": {
+														"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+														"type": "string",
+														"example": "suffix",
+														"enum": [
+															"suffix",
+															"exact"
+														],
+														"x-auditable": true,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"tun_type": {
 														"allOf": [
@@ -660,9 +712,14 @@
 														"x-auditable": true
 													},
 													"tunnel_name": {
-														"description": "A user-friendly name for a tunnel.",
-														"type": "string",
-														"example": "api-tunnel"
+														"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+														"allOf": [
+															{
+																"description": "A user-friendly name for a tunnel.",
+																"type": "string",
+																"example": "api-tunnel"
+															}
+														]
 													}
 												}
 											}
@@ -963,7 +1020,7 @@
 													"readOnly": true
 												},
 												"hostname": {
-													"description": "The hostname of the route.",
+													"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 													"type": "string",
 													"example": "office-1.local",
 													"x-auditable": true
@@ -974,6 +1031,17 @@
 													"format": "uuid",
 													"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 													"x-auditable": true
+												},
+												"match_type": {
+													"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+													"type": "string",
+													"example": "suffix",
+													"enum": [
+														"suffix",
+														"exact"
+													],
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"tun_type": {
 													"allOf": [
@@ -1010,9 +1078,14 @@
 													"x-auditable": true
 												},
 												"tunnel_name": {
-													"description": "A user-friendly name for a tunnel.",
-													"type": "string",
-													"example": "api-tunnel"
+													"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+													"allOf": [
+														{
+															"description": "A user-friendly name for a tunnel.",
+															"type": "string",
+															"example": "api-tunnel"
+														}
+													]
 												}
 											}
 										}
@@ -1160,10 +1233,505 @@
 			"argotunnel.write"
 		]
 	},
+	"GET /accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}": {
+		"operationId": "zero-trust-networks-route-hostname-resolve",
+		"summary": "Resolve hostname routes",
+		"description": "Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Cloudflare account ID",
+					"type": "string",
+					"example": "699d98642c564d2e855e9661899b7252",
+					"maxLength": 32,
+					"readOnly": true,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "hostname",
+				"in": "path",
+				"description": "The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters.",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"example": "ssh.example.com",
+					"maxLength": 255
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Resolve hostname routes response, including when no route covers the hostname",
+				"content": {
+					"application/json": {
+						"schema": {
+							"allOf": [
+								{
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										},
+										"result": {
+											"anyOf": [
+												{
+													"type": "object"
+												},
+												{
+													"items": {
+														"type": "object"
+													},
+													"type": "array"
+												},
+												{
+													"type": "string"
+												}
+											]
+										},
+										"success": {
+											"description": "Whether the API call was successful",
+											"type": "boolean",
+											"example": true,
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"success",
+										"errors",
+										"messages",
+										"result"
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"type": "object",
+											"properties": {
+												"covering_routes": {
+													"description": "All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches.",
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"comment": {
+																"description": "An optional description of the hostname route.",
+																"type": "string",
+																"example": "example comment",
+																"default": "",
+																"x-auditable": true
+															},
+															"created_at": {
+																"description": "Timestamp of when the resource was created.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2021-01-25T18:22:34.317854Z",
+																"readOnly": true
+															},
+															"deleted_at": {
+																"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
+																"type": "string",
+																"format": "date-time",
+																"example": "2009-11-10T23:00:00.000000Z",
+																"readOnly": true
+															},
+															"hostname": {
+																"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
+																"type": "string",
+																"example": "office-1.local",
+																"x-auditable": true
+															},
+															"id": {
+																"description": "The hostname route ID.",
+																"type": "string",
+																"format": "uuid",
+																"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+																"x-auditable": true
+															},
+															"match_type": {
+																"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+																"type": "string",
+																"example": "suffix",
+																"enum": [
+																	"suffix",
+																	"exact"
+																],
+																"x-auditable": true,
+																"x-stainless-terraform-configurability": "computed_optional"
+															},
+															"tun_type": {
+																"allOf": [
+																	{
+																		"description": "The type of tunnel.",
+																		"type": "string",
+																		"example": "cfd_tunnel",
+																		"enum": [
+																			"cfd_tunnel",
+																			"warp_connector",
+																			"warp",
+																			"magic",
+																			"ip_sec",
+																			"gre",
+																			"cni"
+																		],
+																		"x-auditable": true
+																	},
+																	{
+																		"enum": [
+																			"cfd_tunnel",
+																			"warp_connector"
+																		],
+																		"type": "string"
+																	}
+																]
+															},
+															"tunnel_id": {
+																"description": "UUID of the tunnel.",
+																"type": "string",
+																"format": "uuid",
+																"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+																"maxLength": 36,
+																"x-auditable": true
+															},
+															"tunnel_name": {
+																"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+																"allOf": [
+																	{
+																		"description": "A user-friendly name for a tunnel.",
+																		"type": "string",
+																		"example": "api-tunnel"
+																	}
+																]
+															}
+														}
+													}
+												},
+												"effective_route": {
+													"description": "The first covering route, or `null` if no configured route covers the hostname.",
+													"anyOf": [
+														{
+															"type": "object",
+															"properties": {
+																"comment": {
+																	"description": "An optional description of the hostname route.",
+																	"type": "string",
+																	"example": "example comment",
+																	"default": "",
+																	"x-auditable": true
+																},
+																"created_at": {
+																	"description": "Timestamp of when the resource was created.",
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2021-01-25T18:22:34.317854Z",
+																	"readOnly": true
+																},
+																"deleted_at": {
+																	"description": "Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.",
+																	"type": "string",
+																	"format": "date-time",
+																	"example": "2009-11-10T23:00:00.000000Z",
+																	"readOnly": true
+																},
+																"hostname": {
+																	"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
+																	"type": "string",
+																	"example": "office-1.local",
+																	"x-auditable": true
+																},
+																"id": {
+																	"description": "The hostname route ID.",
+																	"type": "string",
+																	"format": "uuid",
+																	"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+																	"x-auditable": true
+																},
+																"match_type": {
+																	"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+																	"type": "string",
+																	"example": "suffix",
+																	"enum": [
+																		"suffix",
+																		"exact"
+																	],
+																	"x-auditable": true,
+																	"x-stainless-terraform-configurability": "computed_optional"
+																},
+																"tun_type": {
+																	"allOf": [
+																		{
+																			"description": "The type of tunnel.",
+																			"type": "string",
+																			"example": "cfd_tunnel",
+																			"enum": [
+																				"cfd_tunnel",
+																				"warp_connector",
+																				"warp",
+																				"magic",
+																				"ip_sec",
+																				"gre",
+																				"cni"
+																			],
+																			"x-auditable": true
+																		},
+																		{
+																			"enum": [
+																				"cfd_tunnel",
+																				"warp_connector"
+																			],
+																			"type": "string"
+																		}
+																	]
+																},
+																"tunnel_id": {
+																	"description": "UUID of the tunnel.",
+																	"type": "string",
+																	"format": "uuid",
+																	"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+																	"maxLength": 36,
+																	"x-auditable": true
+																},
+																"tunnel_name": {
+																	"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+																	"allOf": [
+																		{
+																			"description": "A user-friendly name for a tunnel.",
+																			"type": "string",
+																			"example": "api-tunnel"
+																		}
+																	]
+																}
+															}
+														},
+														{
+															"enum": [
+																null
+															],
+															"nullable": true,
+															"type": "object"
+														}
+													]
+												},
+												"hostname": {
+													"description": "The normalized lookup hostname.",
+													"type": "string",
+													"example": "ssh.example.com"
+												},
+												"id": {
+													"description": "An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID.",
+													"type": "string",
+													"example": "ssh.example.com"
+												}
+											},
+											"required": [
+												"id",
+												"hostname",
+												"effective_route",
+												"covering_routes"
+											]
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Resolve hostname routes failure",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"context": {
+														"description": "Optional error-specific context.",
+														"type": "object",
+														"additionalProperties": true
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_email": [],
+				"api_key": []
+			},
+			{
+				"api_token": []
+			},
+			{
+				"user_service_key": []
+			}
+		],
+		"tags": [
+			"Zero Trust Hostname Route"
+		],
+		"x-api-token-group": [
+			"Cloudflare One Networks Write",
+			"Cloudflare One Networks Read",
+			"Cloudflare Tunnel Write",
+			"Cloudflare Tunnel Read"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "network.routes.hostname",
+		"x-fern-sdk-method-name": "resolve",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "network.routes.hostname",
+		"x-forge-method-name": "resolve",
+		"x-forge-oauth-scopes": [
+			"teams-networks.read",
+			"argotunnel.read",
+			"teams-networks.write",
+			"argotunnel.write"
+		]
+	},
 	"PATCH /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}": {
 		"operationId": "zero-trust-networks-route-hostname-update",
 		"summary": "Update hostname route",
-		"description": "Updates a hostname route.",
+		"description": "Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1206,10 +1774,21 @@
 								"x-auditable": true
 							},
 							"hostname": {
-								"description": "The hostname of the route.",
+								"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 								"type": "string",
 								"example": "office-1.local",
 								"x-auditable": true
+							},
+							"match_type": {
+								"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+								"type": "string",
+								"example": "suffix",
+								"enum": [
+									"suffix",
+									"exact"
+								],
+								"x-auditable": true,
+								"x-stainless-terraform-configurability": "computed_optional"
 							},
 							"tunnel_id": {
 								"description": "UUID of the tunnel.",
@@ -1345,7 +1924,7 @@
 													"readOnly": true
 												},
 												"hostname": {
-													"description": "The hostname of the route.",
+													"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 													"type": "string",
 													"example": "office-1.local",
 													"x-auditable": true
@@ -1356,6 +1935,17 @@
 													"format": "uuid",
 													"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 													"x-auditable": true
+												},
+												"match_type": {
+													"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+													"type": "string",
+													"example": "suffix",
+													"enum": [
+														"suffix",
+														"exact"
+													],
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"tun_type": {
 													"allOf": [
@@ -1392,9 +1982,14 @@
 													"x-auditable": true
 												},
 												"tunnel_name": {
-													"description": "A user-friendly name for a tunnel.",
-													"type": "string",
-													"example": "api-tunnel"
+													"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+													"allOf": [
+														{
+															"description": "A user-friendly name for a tunnel.",
+															"type": "string",
+															"example": "api-tunnel"
+														}
+													]
 												}
 											}
 										}
@@ -1541,7 +2136,7 @@
 	"POST /accounts/{account_id}/zerotrust/routes/hostname": {
 		"operationId": "zero-trust-networks-route-hostname-create",
 		"summary": "Create hostname route",
-		"description": "Create a hostname route.",
+		"description": "Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1572,10 +2167,26 @@
 								"x-auditable": true
 							},
 							"hostname": {
-								"description": "The hostname of the route.",
+								"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 								"type": "string",
 								"example": "office-1.local",
 								"x-auditable": true
+							},
+							"match_type": {
+								"default": "suffix",
+								"allOf": [
+									{
+										"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+										"type": "string",
+										"example": "suffix",
+										"enum": [
+											"suffix",
+											"exact"
+										],
+										"x-auditable": true,
+										"x-stainless-terraform-configurability": "computed_optional"
+									}
+								]
 							},
 							"tunnel_id": {
 								"description": "UUID of the tunnel.",
@@ -1711,7 +2322,7 @@
 													"readOnly": true
 												},
 												"hostname": {
-													"description": "The hostname of the route.",
+													"description": "The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.",
 													"type": "string",
 													"example": "office-1.local",
 													"x-auditable": true
@@ -1722,6 +2333,17 @@
 													"format": "uuid",
 													"example": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
 													"x-auditable": true
+												},
+												"match_type": {
+													"description": "Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.",
+													"type": "string",
+													"example": "suffix",
+													"enum": [
+														"suffix",
+														"exact"
+													],
+													"x-auditable": true,
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"tun_type": {
 													"allOf": [
@@ -1758,9 +2380,14 @@
 													"x-auditable": true
 												},
 												"tunnel_name": {
-													"description": "A user-friendly name for a tunnel.",
-													"type": "string",
-													"example": "api-tunnel"
+													"description": "The name of the tunnel the route points to. Returned only by the list and resolve operations.",
+													"allOf": [
+														{
+															"description": "A user-friendly name for a tunnel.",
+															"type": "string",
+															"example": "api-tunnel"
+														}
+													]
 												}
 											}
 										}
