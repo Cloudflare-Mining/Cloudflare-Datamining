@@ -4832,6 +4832,14 @@
 						"compatEnableDate": "2027-01-19"
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "udpEgress",
+					"annotations": {
+						"compatEnableFlag": "udp_egress",
+						"experimental": true
+					},
+					"type": "Bool"
 				}
 			]
 		},
