@@ -152,7 +152,7 @@
 		"enabled": false
 	},
 	"ai-evals": {
-		"enabled": false
+		"enabled": true
 	},
 	"ai-gateway-account-ui": {
 		"enabled": false
@@ -1233,9 +1233,6 @@
 	},
 	"deseng-skip-accounts-list": {
 		"enabled": true
-	},
-	"deseng-speed-settings-kumo": {
-		"enabled": false
 	},
 	"deseng-ssl-tls-kumo": {
 		"enabled": true
@@ -2986,7 +2983,7 @@
 		"enabled": true
 	},
 	"security-precursor-interstitial-analytics": {
-		"enabled": false
+		"enabled": true
 	},
 	"security-precursor-monitor-mode": {
 		"enabled": true
@@ -3568,6 +3565,9 @@
 			"modal",
 			"drawer"
 		]
+	},
+	"worker-continuous-profiling": {
+		"enabled": true
 	},
 	"worker-preview-profiling": {
 		"enabled": true
