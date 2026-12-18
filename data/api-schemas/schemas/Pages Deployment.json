@@ -2999,9 +2999,9 @@
 								"format": "binary"
 							},
 							"manifest": {
-								"description": "JSON-encoded object mapping deployment file paths to their uploaded content hashes.\nEach hash must be the 32-character lowercase hexadecimal key the file was uploaded with.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
+								"description": "JSON-encoded object mapping paths relative to the deployment root, each starting with `/`, to the corresponding asset upload `key`.\nEach asset ID is the first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`, where `extension` is the file extension without the leading dot (or the empty string if none).\nFor example, the asset ID for `hello.txt` containing `Hello, World!` with no trailing newline is `7d210d8a1c7bde2e87e5d0e0a8d701ba`.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
 								"type": "string",
-								"example": "{\"/index.html\": \"a948904f2f0f479b8f936b8a0c5d9882\", \"/style.css\": \"b026324c6904b2a9cb4b88d6d61c81d1\"}"
+								"example": "{\"/hello.txt\": \"7d210d8a1c7bde2e87e5d0e0a8d701ba\"}"
 							},
 							"pages_build_output_dir": {
 								"description": "The build output directory path.",
@@ -3719,7 +3719,7 @@
 				}
 			},
 			"4XX": {
-				"description": "Create deployment response failure.",
+				"description": "Create deployment response failure. An invalid Direct Upload manifest returns HTTP 400.",
 				"content": {
 					"application/json": {
 						"schema": {

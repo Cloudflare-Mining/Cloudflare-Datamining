@@ -62,6 +62,17 @@
 					"minimum": 1
 				}
 			},
+			"access_per_page-2": {
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"description": "Number of results per page.",
+					"type": "integer",
+					"default": 100,
+					"maximum": 1000,
+					"minimum": 1
+				}
+			},
 			"access_startIndex": {
 				"in": "query",
 				"name": "startIndex",
@@ -20326,6 +20337,94 @@
 					},
 					{
 						"$ref": "#/components/schemas/access_timestamp"
+					}
+				]
+			},
+			"access_usage_response": {
+				"description": "Reusable policy usage and pagination details.",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/access_api-response-single"
+					},
+					{
+						"properties": {
+							"result": {
+								"description": "Local applications and application counts for other accounts using the policy.",
+								"type": "object",
+								"properties": {
+									"apps": {
+										"description": "Applications in the policy owner's account on the requested page.",
+										"type": "array",
+										"items": {
+											"properties": {
+												"id": {
+													"description": "The application ID.",
+													"type": "string",
+													"format": "uuid",
+													"x-auditable": true
+												},
+												"name": {
+													"$ref": "#/components/schemas/access_name-8"
+												}
+											},
+											"required": [
+												"id",
+												"name"
+											],
+											"type": "object"
+										}
+									},
+									"cross_account": {
+										"description": "Application counts for all other accounts using the policy.",
+										"type": "array",
+										"items": {
+											"properties": {
+												"account_tag": {
+													"description": "The consumer account ID.",
+													"type": "string",
+													"x-auditable": true
+												},
+												"app_count": {
+													"$ref": "#/components/schemas/access_app_count"
+												}
+											},
+											"required": [
+												"account_tag",
+												"app_count"
+											],
+											"type": "object"
+										}
+									}
+								},
+								"required": [
+									"apps",
+									"cross_account"
+								]
+							},
+							"result_info": {
+								"description": "Pagination details for applications in the policy owner's account.",
+								"type": "object",
+								"properties": {
+									"page": {
+										"description": "Current page number, starting at 1.",
+										"type": "integer",
+										"x-auditable": true
+									},
+									"per_page": {
+										"description": "Maximum number of local applications per page.",
+										"type": "integer",
+										"x-auditable": true
+									},
+									"total_count": {
+										"description": "Number of readable local applications before pagination.",
+										"type": "integer",
+										"x-auditable": true
+									}
+								}
+							}
+						},
+						"type": "object"
 					}
 				]
 			},
@@ -116439,18 +116538,22 @@
 				},
 				"example": []
 			},
+			"pages_pages_asset_id": {
+				"description": "The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.\nUse the file extension without its leading dot, or the empty string for a file without an extension.\nReuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.\nThis example is for `hello.txt` containing `Hello, World!` with no trailing newline.\n",
+				"type": "string",
+				"example": "7d210d8a1c7bde2e87e5d0e0a8d701ba"
+			},
 			"pages_pages_assets_check_missing_request": {
 				"type": "object",
 				"properties": {
 					"hashes": {
-						"description": "List of file content hashes to check for existence in the asset store.",
+						"description": "List of asset IDs to check before uploading.",
 						"type": "array",
 						"items": {
-							"type": "string"
+							"$ref": "#/components/schemas/pages_pages_asset_id"
 						},
 						"example": [
-							"a948904f2f0f479b8f936b8a0c5d9882",
-							"b026324c6904b2a9cb4b88d6d61c81d1"
+							"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 						]
 					}
 				},
@@ -116466,13 +116569,13 @@
 					{
 						"properties": {
 							"result": {
-								"description": "List of file content hashes that are missing from the asset store and need to be uploaded.",
+								"description": "List of asset IDs that need to be uploaded.",
 								"type": "array",
 								"items": {
-									"type": "string"
+									"$ref": "#/components/schemas/pages_pages_asset_id"
 								},
 								"example": [
-									"b026324c6904b2a9cb4b88d6d61c81d1"
+									"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								]
 							}
 						},
@@ -116493,9 +116596,7 @@
 							"example": true
 						},
 						"key": {
-							"description": "File content hash used as the object key in the Pages asset store.",
-							"type": "string",
-							"example": "b026324c6904b2a9cb4b88d6d61c81d1"
+							"$ref": "#/components/schemas/pages_pages_asset_id"
 						},
 						"metadata": {
 							"type": "object",
@@ -116529,14 +116630,13 @@
 				"type": "object",
 				"properties": {
 					"hashes": {
-						"description": "List of file content hashes to register in the asset store.",
+						"description": "List of asset IDs to register as uploaded.",
 						"type": "array",
 						"items": {
-							"type": "string"
+							"$ref": "#/components/schemas/pages_pages_asset_id"
 						},
 						"example": [
-							"a948904f2f0f479b8f936b8a0c5d9882",
-							"b026324c6904b2a9cb4b88d6d61c81d1"
+							"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 						]
 					}
 				},
@@ -231407,15 +231507,7 @@
 						"$ref": "#/components/parameters/access_page"
 					},
 					{
-						"name": "per_page",
-						"in": "query",
-						"schema": {
-							"description": "Number of results per page.",
-							"type": "integer",
-							"default": 100,
-							"maximum": 1000,
-							"minimum": 1
-						}
+						"$ref": "#/components/parameters/access_per_page-2"
 					}
 				],
 				"responses": {
@@ -231784,6 +231876,93 @@
 				"x-forge-oauth-scopes": [
 					"access-policy.write",
 					"access.write",
+					"teams.write"
+				]
+			}
+		},
+		"/accounts/{account_id}/access/policies/{policy_id}/usage": {
+			"get": {
+				"operationId": "access-policies-get-access-reusable-policy-usage",
+				"summary": "Get Access reusable policy usage",
+				"description": "Lists applications you can read in the policy owner's account that use this policy.\nFor each other account using the policy, returns only the account tag and application count.\nReturns HTTP 403 if you have no read access to policies or no read access to applications.\nPagination and `result_info` apply only to `apps`.\nLocal applications are sorted by `name` ascending, then `created_at` (oldest first), then `uid` ascending.\n",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/access_identifier"
+						}
+					},
+					{
+						"name": "policy_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/access_uuid-2"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/access_page"
+					},
+					{
+						"$ref": "#/components/parameters/access_per_page-2"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Applications using the reusable policy.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/access_usage_response"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"description": "Get Access reusable policy usage response failure.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/access_api-response-common-failure"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_token": []
+					},
+					{
+						"api_email": [],
+						"api_key": []
+					}
+				],
+				"tags": [
+					"Access reusable policies"
+				],
+				"x-api-token-group": [
+					"Access: Policies Write",
+					"Access: Policies Read",
+					"Zero Trust Read",
+					"Zero Trust Write",
+					"Access: Apps and Policies Write",
+					"Access: Apps and Policies Read"
+				],
+				"x-fern-availability": "generally-available",
+				"x-fern-sdk-group-name": "zero-trust.access.policies.usage",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-availability": "generally-available",
+				"x-forge-group-name": "zero-trust.access.policies.usage",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"access-policy.read",
+					"access.read",
+					"access-policy.write",
+					"access.write",
+					"teams.read",
 					"teams.write"
 				]
 			}
@@ -564397,9 +564576,9 @@
 										"format": "binary"
 									},
 									"manifest": {
-										"description": "JSON-encoded object mapping deployment file paths to their uploaded content hashes.\nEach hash must be the 32-character lowercase hexadecimal key the file was uploaded with.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
+										"description": "JSON-encoded object mapping paths relative to the deployment root, each starting with `/`, to the corresponding asset upload `key`.\nEach asset ID is the first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`, where `extension` is the file extension without the leading dot (or the empty string if none).\nFor example, the asset ID for `hello.txt` containing `Hello, World!` with no trailing newline is `7d210d8a1c7bde2e87e5d0e0a8d701ba`.\nRequired for Direct Upload deployments. Maximum 20,000 entries.\n",
 										"type": "string",
-										"example": "{\"/index.html\": \"a948904f2f0f479b8f936b8a0c5d9882\", \"/style.css\": \"b026324c6904b2a9cb4b88d6d61c81d1\"}"
+										"example": "{\"/hello.txt\": \"7d210d8a1c7bde2e87e5d0e0a8d701ba\"}"
 									},
 									"pages_build_output_dir": {
 										"description": "The build output directory path.",
@@ -564442,7 +564621,7 @@
 						}
 					},
 					"4XX": {
-						"description": "Create deployment response failure.",
+						"description": "Create deployment response failure. An invalid Direct Upload manifest returns HTTP 400.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -565966,7 +566145,7 @@
 			"get": {
 				"operationId": "pages-project-get-upload-token",
 				"summary": "Get upload token",
-				"description": "Get a short-lived JWT for Pages Direct Upload asset operations.",
+				"description": "Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate\n`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.\nUse the same asset IDs in these requests and in the deployment `manifest`.\n",
 				"parameters": [
 					{
 						"name": "project_name",
@@ -690709,8 +690888,7 @@
 						"application/json": {
 							"example": {
 								"hashes": [
-									"a948904f2f0f479b8f936b8a0c5d9882",
-									"b026324c6904b2a9cb4b88d6d61c81d1"
+									"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								]
 							},
 							"schema": {
@@ -690728,7 +690906,7 @@
 									"errors": [],
 									"messages": [],
 									"result": [
-										"b026324c6904b2a9cb4b88d6d61c81d1"
+										"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 									],
 									"success": true
 								},
@@ -690779,7 +690957,7 @@
 							"example": [
 								{
 									"base64": true,
-									"key": "b026324c6904b2a9cb4b88d6d61c81d1",
+									"key": "7d210d8a1c7bde2e87e5d0e0a8d701ba",
 									"metadata": {
 										"contentType": "text/plain"
 									},
@@ -690843,8 +691021,7 @@
 						"application/json": {
 							"example": {
 								"hashes": [
-									"a948904f2f0f479b8f936b8a0c5d9882",
-									"b026324c6904b2a9cb4b88d6d61c81d1"
+									"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								]
 							},
 							"schema": {

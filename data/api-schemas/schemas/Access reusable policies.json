@@ -316,8 +316,8 @@
 				}
 			},
 			{
-				"name": "per_page",
 				"in": "query",
+				"name": "per_page",
 				"schema": {
 					"description": "Number of results per page.",
 					"type": "integer",
@@ -5909,6 +5909,391 @@
 		"x-fern-sdk-method-name": "get",
 		"x-forge-availability": "generally-available",
 		"x-forge-group-name": "zero-trust.access.policies",
+		"x-forge-method-name": "get",
+		"x-forge-oauth-scopes": [
+			"access-policy.read",
+			"access.read",
+			"access-policy.write",
+			"access.write",
+			"teams.read",
+			"teams.write"
+		]
+	},
+	"GET /accounts/{account_id}/access/policies/{policy_id}/usage": {
+		"operationId": "access-policies-get-access-reusable-policy-usage",
+		"summary": "Get Access reusable policy usage",
+		"description": "Lists applications you can read in the policy owner's account that use this policy.\nFor each other account using the policy, returns only the account tag and application count.\nReturns HTTP 403 if you have no read access to policies or no read access to applications.\nPagination and `result_info` apply only to `apps`.\nLocal applications are sorted by `name` ascending, then `created_at` (oldest first), then `uid` ascending.\n",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "policy_id",
+				"in": "path",
+				"required": true,
+				"schema": {
+					"description": "The UUID of the policy",
+					"type": "string",
+					"example": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+					"maxLength": 36,
+					"x-auditable": true
+				}
+			},
+			{
+				"in": "query",
+				"name": "page",
+				"schema": {
+					"description": "Page number of results.",
+					"type": "integer",
+					"default": 1
+				}
+			},
+			{
+				"in": "query",
+				"name": "per_page",
+				"schema": {
+					"description": "Number of results per page.",
+					"type": "integer",
+					"default": 100,
+					"maximum": 1000,
+					"minimum": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Applications using the reusable policy.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"description": "Reusable policy usage and pagination details.",
+							"type": "object",
+							"allOf": [
+								{
+									"type": "object",
+									"allOf": [
+										{
+											"type": "object",
+											"properties": {
+												"errors": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"documentation_url": {
+																"type": "string"
+															},
+															"message": {
+																"type": "string"
+															},
+															"source": {
+																"type": "object",
+																"properties": {
+																	"pointer": {
+																		"type": "string"
+																	}
+																}
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"messages": {
+													"type": "array",
+													"items": {
+														"properties": {
+															"code": {
+																"type": "integer",
+																"minimum": 1000
+															},
+															"documentation_url": {
+																"type": "string"
+															},
+															"message": {
+																"type": "string"
+															},
+															"source": {
+																"type": "object",
+																"properties": {
+																	"pointer": {
+																		"type": "string"
+																	}
+																}
+															}
+														},
+														"required": [
+															"code",
+															"message"
+														],
+														"type": "object",
+														"uniqueItems": true
+													},
+													"example": []
+												},
+												"success": {
+													"description": "Whether the API call was successful.",
+													"type": "boolean",
+													"example": true,
+													"enum": [
+														true
+													]
+												}
+											},
+											"required": [
+												"success",
+												"errors",
+												"messages"
+											]
+										}
+									]
+								},
+								{
+									"properties": {
+										"result": {
+											"description": "Local applications and application counts for other accounts using the policy.",
+											"type": "object",
+											"properties": {
+												"apps": {
+													"description": "Applications in the policy owner's account on the requested page.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"id": {
+																"description": "The application ID.",
+																"type": "string",
+																"format": "uuid",
+																"x-auditable": true
+															},
+															"name": {
+																"description": "The name of the application.",
+																"type": "string",
+																"example": "Admin Site",
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"id",
+															"name"
+														],
+														"type": "object"
+													}
+												},
+												"cross_account": {
+													"description": "Application counts for all other accounts using the policy.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"account_tag": {
+																"description": "The consumer account ID.",
+																"type": "string",
+																"x-auditable": true
+															},
+															"app_count": {
+																"description": "Number of access applications currently using this policy.",
+																"type": "integer",
+																"example": 2,
+																"x-auditable": true
+															}
+														},
+														"required": [
+															"account_tag",
+															"app_count"
+														],
+														"type": "object"
+													}
+												}
+											},
+											"required": [
+												"apps",
+												"cross_account"
+											]
+										},
+										"result_info": {
+											"description": "Pagination details for applications in the policy owner's account.",
+											"type": "object",
+											"properties": {
+												"page": {
+													"description": "Current page number, starting at 1.",
+													"type": "integer",
+													"x-auditable": true
+												},
+												"per_page": {
+													"description": "Maximum number of local applications per page.",
+													"type": "integer",
+													"x-auditable": true
+												},
+												"total_count": {
+													"description": "Number of readable local applications before pagination.",
+													"type": "integer",
+													"x-auditable": true
+												}
+											}
+										}
+									},
+									"type": "object"
+								}
+							]
+						}
+					}
+				}
+			},
+			"4XX": {
+				"description": "Get Access reusable policy usage response failure.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"example": [
+										{
+											"code": 7003,
+											"message": "No route for the URI"
+										}
+									],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									],
+									"minLength": 1
+								},
+								"messages": {
+									"example": [],
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"documentation_url": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"source": {
+														"type": "object",
+														"properties": {
+															"pointer": {
+																"type": "string"
+															}
+														}
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
+											},
+											"example": []
+										}
+									]
+								},
+								"result": {
+									"type": "object",
+									"enum": [
+										null
+									],
+									"nullable": true
+								},
+								"success": {
+									"description": "Whether the API call was successful.",
+									"type": "boolean",
+									"example": false,
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"success",
+								"errors",
+								"messages",
+								"result"
+							]
+						}
+					}
+				}
+			}
+		},
+		"security": [
+			{
+				"api_token": []
+			},
+			{
+				"api_email": [],
+				"api_key": []
+			}
+		],
+		"tags": [
+			"Access reusable policies"
+		],
+		"x-api-token-group": [
+			"Access: Policies Write",
+			"Access: Policies Read",
+			"Zero Trust Read",
+			"Zero Trust Write",
+			"Access: Apps and Policies Write",
+			"Access: Apps and Policies Read"
+		],
+		"x-fern-availability": "generally-available",
+		"x-fern-sdk-group-name": "zero-trust.access.policies.usage",
+		"x-fern-sdk-method-name": "get",
+		"x-forge-availability": "generally-available",
+		"x-forge-group-name": "zero-trust.access.policies.usage",
 		"x-forge-method-name": "get",
 		"x-forge-oauth-scopes": [
 			"access-policy.read",

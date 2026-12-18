@@ -9,22 +9,22 @@
 				"application/json": {
 					"example": {
 						"hashes": [
-							"a948904f2f0f479b8f936b8a0c5d9882",
-							"b026324c6904b2a9cb4b88d6d61c81d1"
+							"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 						]
 					},
 					"schema": {
 						"type": "object",
 						"properties": {
 							"hashes": {
-								"description": "List of file content hashes to check for existence in the asset store.",
+								"description": "List of asset IDs to check before uploading.",
 								"type": "array",
 								"items": {
-									"type": "string"
+									"description": "The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.\nUse the file extension without its leading dot, or the empty string for a file without an extension.\nReuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.\nThis example is for `hello.txt` containing `Hello, World!` with no trailing newline.\n",
+									"type": "string",
+									"example": "7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								},
 								"example": [
-									"a948904f2f0f479b8f936b8a0c5d9882",
-									"b026324c6904b2a9cb4b88d6d61c81d1"
+									"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								]
 							}
 						},
@@ -44,7 +44,7 @@
 							"errors": [],
 							"messages": [],
 							"result": [
-								"b026324c6904b2a9cb4b88d6d61c81d1"
+								"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 							],
 							"success": true
 						},
@@ -135,13 +135,15 @@
 								{
 									"properties": {
 										"result": {
-											"description": "List of file content hashes that are missing from the asset store and need to be uploaded.",
+											"description": "List of asset IDs that need to be uploaded.",
 											"type": "array",
 											"items": {
-												"type": "string"
+												"description": "The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.\nUse the file extension without its leading dot, or the empty string for a file without an extension.\nReuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.\nThis example is for `hello.txt` containing `Hello, World!` with no trailing newline.\n",
+												"type": "string",
+												"example": "7d210d8a1c7bde2e87e5d0e0a8d701ba"
 											},
 											"example": [
-												"b026324c6904b2a9cb4b88d6d61c81d1"
+												"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 											]
 										}
 									},
@@ -297,7 +299,7 @@
 					"example": [
 						{
 							"base64": true,
-							"key": "b026324c6904b2a9cb4b88d6d61c81d1",
+							"key": "7d210d8a1c7bde2e87e5d0e0a8d701ba",
 							"metadata": {
 								"contentType": "text/plain"
 							},
@@ -314,9 +316,9 @@
 									"example": true
 								},
 								"key": {
-									"description": "File content hash used as the object key in the Pages asset store.",
+									"description": "The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.\nUse the file extension without its leading dot, or the empty string for a file without an extension.\nReuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.\nThis example is for `hello.txt` containing `Hello, World!` with no trailing newline.\n",
 									"type": "string",
-									"example": "b026324c6904b2a9cb4b88d6d61c81d1"
+									"example": "7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								},
 								"metadata": {
 									"type": "object",
@@ -580,22 +582,22 @@
 				"application/json": {
 					"example": {
 						"hashes": [
-							"a948904f2f0f479b8f936b8a0c5d9882",
-							"b026324c6904b2a9cb4b88d6d61c81d1"
+							"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 						]
 					},
 					"schema": {
 						"type": "object",
 						"properties": {
 							"hashes": {
-								"description": "List of file content hashes to register in the asset store.",
+								"description": "List of asset IDs to register as uploaded.",
 								"type": "array",
 								"items": {
-									"type": "string"
+									"description": "The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.\nUse the file extension without its leading dot, or the empty string for a file without an extension.\nReuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.\nThis example is for `hello.txt` containing `Hello, World!` with no trailing newline.\n",
+									"type": "string",
+									"example": "7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								},
 								"example": [
-									"a948904f2f0f479b8f936b8a0c5d9882",
-									"b026324c6904b2a9cb4b88d6d61c81d1"
+									"7d210d8a1c7bde2e87e5d0e0a8d701ba"
 								]
 							}
 						},

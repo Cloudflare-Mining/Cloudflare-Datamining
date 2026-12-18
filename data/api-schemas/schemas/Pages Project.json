@@ -8616,7 +8616,7 @@
 	"GET /accounts/{account_id}/pages/projects/{project_name}/upload-token": {
 		"operationId": "pages-project-get-upload-token",
 		"summary": "Get upload token",
-		"description": "Get a short-lived JWT for Pages Direct Upload asset operations.",
+		"description": "Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate\n`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.\nUse the same asset IDs in these requests and in the deployment `manifest`.\n",
 		"parameters": [
 			{
 				"name": "project_name",
