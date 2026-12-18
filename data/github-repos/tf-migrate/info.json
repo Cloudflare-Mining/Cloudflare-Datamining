@@ -21,6 +21,7 @@
 	"is_template": false,
 	"default_branch": "main",
 	"branches": [
+		"ci/opentofu-smoke",
 		"feat/cloud-connector-rules",
 		"feat/hostname-tls-setting",
 		"feat/workers-cron-trigger",
@@ -28,7 +29,6 @@
 		"feat/zone-cache-reserve",
 		"fix/access-application-block-references",
 		"fix/access-policy-for-filter",
-		"fix/pages-env-vars-access-app-account",
 		"main",
 		"vaishak/api-token-scope-from-resources"
 	]
