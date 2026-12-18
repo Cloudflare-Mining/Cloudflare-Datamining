@@ -3,7 +3,7 @@
 	"dist-tags": {
 		"agent": "1.1.7-agent.1",
 		"latest": "2.2.0",
-		"staging": "2.2.1-staging.6"
+		"staging": "2.2.1-staging.7"
 	},
 	"versions": {
 		"0.0.0": {
@@ -9282,11 +9282,50 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCOpToQdle10ct92vnTBIZYvnju9LcIcPArc/147dnUXwIhAPwT+sMjN/eTovYJSUcpUCGGUCLJJ3mJL7SAMgFLWlez"
+						"sig": "MEYCIQCOpToQdle10ct92vnTBIZYvnju9LcIcPArc/147dnUXwIhAPwT+sMjN/eTovYJSUcpUCGGUCLJJ3mJL7SAMgFLWlez",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 4845955
+			}
+		},
+		"2.2.1-staging.7": {
+			"name": "@cloudflare/realtimekit",
+			"version": "2.2.1-staging.7",
+			"dependencies": {
+				"uuid": "^8.3.2",
+				"bowser": "2.15.1",
+				"sdp-transform": "^2.14.1",
+				"worker-timers": "7.0.60",
+				"@protobuf-ts/runtime": "^2.7.0"
+			},
+			"devDependencies": {
+				"type-fest": "^2.12.1",
+				"@types/long": "4.0.0",
+				"@types/node": "^16.0.0",
+				"@types/uuid": "^8.3.4",
+				"@types/events": "^3.0.0",
+				"@types/lodash-es": "^4.17.6",
+				"@types/sdp-transform": "^2.4.5",
+				"@cloudflare/realtimekit-utils": "1.0.0",
+				"@cloudflare/realtimekit-proto-entities": "2.118.0"
+			},
+			"dist": {
+				"shasum": "6a776427172ef08082fda86629ee95bb16e4abe0",
+				"tarball": "https://registry.npmjs.org/@cloudflare/realtimekit/-/realtimekit-2.2.1-staging.7.tgz",
+				"fileCount": 19,
+				"integrity": "sha512-3w2DSnB5gUcD5EpXolsRMPm6sR0O29QsprJ8IhwmJh74eurPiFBxVJt/9SJ5fr4TiG15BjlsGnhecveWkx4alg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDuYqwSitAr1ihwsOBDU6/I/vEGqBwLeFZaEUbgDSw9WwIhALVUe73lx9bpUU4vMxIdL2C5o3t4kLOQZrZAeSZUGFdS",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIEwI2QmC/usnSDCAS8JdUrnRJWtsbeS1PWgKMQ5JY8zqAiA7vtsZN0RCQc8zKgTr8ubyDrW4mr4POHjIQRXePMlVAg=="
+					}
+				],
+				"unpackedSize": 4860232
 			}
 		}
 	}

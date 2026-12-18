@@ -2,7 +2,7 @@
 	"name": "@cloudflare/workerd-darwin-64",
 	"dist-tags": {
 		"beta": "0.20250124.2",
-		"latest": "1.20261216.1"
+		"latest": "1.20261217.1"
 	},
 	"versions": {
 		"1.20220926.0": {
@@ -14944,8 +14944,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCID0QHD/5p+C8mtc1fYemMXBU3tsVmaHWerSJJ9mDmBDAAiEArWPrEk6d1/0CXVnv3wQU3PmqYUBBMdQGy3voP14Orn8="
+						"sig": "MEUCID0QHD/5p+C8mtc1fYemMXBU3tsVmaHWerSJJ9mDmBDAAiEArWPrEk6d1/0CXVnv3wQU3PmqYUBBMdQGy3voP14Orn8=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -14955,6 +14955,36 @@
 					}
 				},
 				"unpackedSize": 153979847
+			},
+			"engines": {
+				"node": ">=16"
+			}
+		},
+		"1.20261217.1": {
+			"name": "@cloudflare/workerd-darwin-64",
+			"version": "1.20261217.1",
+			"dist": {
+				"shasum": "ba51197a94754e124e621f3d0a2addb276c77225",
+				"tarball": "https://registry.npmjs.org/@cloudflare/workerd-darwin-64/-/workerd-darwin-64-1.20261217.1.tgz",
+				"fileCount": 3,
+				"integrity": "sha512-k1IwYOb1yEq/a8fxjs/Gm/VZj+4Qu15JPRN+XOcBOIgWCXQOaIcBdKtp6NMg2juIRKes0cgTwOd/MDVh+ArVhA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDUZIiRd7Xi1aEwrUbpHvqZKgLZE66IXgnPeazNF560NgIgKmDFOIIv0WUK5+5uSxtyd+irSF+1bxs6ZLJu5qV1JZc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDRfS09KpNmMp2j3er9dH7htY5JEchBemJTvgAsqNJO0AIhAOstmwhFe+yZQEQcclz+TcKBfD9aT9TkTPOMvYYjLQ0b"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkerd-darwin-64@1.20261217.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 154738247
 			},
 			"engines": {
 				"node": ">=16"
