@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/calls/apps/{app_id}": {
 		"operationId": "calls-apps-delete-app",
 		"summary": "Delete an SFU app (deprecated endpoint)",
-		"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+		"description": "Deletes a Realtime SFU app. Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "app_id",
@@ -205,7 +205,8 @@
 			"realtime.admin"
 		],
 		"x-forge-require-confirmation": "This operation permanently deletes the SFU app.",
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}": {
 		"operationId": "realtime-sfu-apps-delete",
@@ -406,7 +407,7 @@
 	"GET /accounts/{account_id}/calls/apps": {
 		"operationId": "calls-apps-list",
 		"summary": "List apps (deprecated endpoint)",
-		"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.",
+		"description": "Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -704,12 +705,13 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"GET /accounts/{account_id}/calls/apps/{app_id}": {
 		"operationId": "calls-apps-retrieve-app-details",
 		"summary": "Retrieve SFU app details (deprecated endpoint)",
-		"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+		"description": "Fetches details for a single Realtime SFU app. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "app_id",
@@ -1022,7 +1024,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"GET /accounts/{account_id}/realtime/sfu_apps": {
 		"operationId": "realtime-sfu-apps-list",
@@ -1616,7 +1619,7 @@
 	"POST /accounts/{account_id}/calls/apps": {
 		"operationId": "calls-apps-create-a-new-app",
 		"summary": "Create an SFU app (deprecated endpoint)",
-		"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.",
+		"description": "Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1942,7 +1945,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use POST /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"POST /accounts/{account_id}/calls/apps/{app_id}/secrets/rotate": {
 		"operationId": "calls-apps-rotate-secret",
@@ -3104,7 +3108,7 @@
 	"PUT /accounts/{account_id}/calls/apps/{app_id}": {
 		"operationId": "calls-apps-update-app-details",
 		"summary": "Update SFU app details (deprecated endpoint)",
-		"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+		"description": "Updates details for a single Realtime SFU app. Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "app_id",
@@ -3432,7 +3436,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use PUT /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}": {
 		"operationId": "realtime-sfu-apps-update",

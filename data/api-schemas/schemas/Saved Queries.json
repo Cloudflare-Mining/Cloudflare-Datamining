@@ -333,6 +333,7 @@
 													"items": {
 														"properties": {
 															"type": {
+																"description": "Data type of the group-by field.",
 																"type": "string",
 																"enum": [
 																	"string",
@@ -341,6 +342,7 @@
 																]
 															},
 															"value": {
+																"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 																"type": "string"
 															}
 														},
@@ -1053,6 +1055,7 @@
 														"items": {
 															"properties": {
 																"type": {
+																	"description": "Data type of the group-by field.",
 																	"type": "string",
 																	"enum": [
 																		"string",
@@ -1061,6 +1064,7 @@
 																	]
 																},
 																"value": {
+																	"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 																	"type": "string"
 																}
 															},
@@ -1742,6 +1746,7 @@
 													"items": {
 														"properties": {
 															"type": {
+																"description": "Data type of the group-by field.",
 																"type": "string",
 																"enum": [
 																	"string",
@@ -1750,6 +1755,7 @@
 																]
 															},
 															"value": {
+																"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 																"type": "string"
 															}
 														},
@@ -2382,6 +2388,7 @@
 										"items": {
 											"properties": {
 												"type": {
+													"description": "Data type of the group-by field.",
 													"type": "string",
 													"enum": [
 														"string",
@@ -2390,6 +2397,7 @@
 													]
 												},
 												"value": {
+													"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 													"type": "string"
 												}
 											},
@@ -2827,6 +2835,7 @@
 													"items": {
 														"properties": {
 															"type": {
+																"description": "Data type of the group-by field.",
 																"type": "string",
 																"enum": [
 																	"string",
@@ -2835,6 +2844,7 @@
 																]
 															},
 															"value": {
+																"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 																"type": "string"
 															}
 														},
@@ -3451,6 +3461,7 @@
 										"items": {
 											"properties": {
 												"type": {
+													"description": "Data type of the group-by field.",
 													"type": "string",
 													"enum": [
 														"string",
@@ -3459,6 +3470,7 @@
 													]
 												},
 												"value": {
+													"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 													"type": "string"
 												}
 											},
@@ -3896,6 +3908,7 @@
 													"items": {
 														"properties": {
 															"type": {
+																"description": "Data type of the group-by field.",
 																"type": "string",
 																"enum": [
 																	"string",
@@ -3904,6 +3917,7 @@
 																]
 															},
 															"value": {
+																"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 																"type": "string"
 															}
 														},

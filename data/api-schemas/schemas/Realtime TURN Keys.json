@@ -2,7 +2,7 @@
 	"DELETE /accounts/{account_id}/calls/turn_keys/{key_id}": {
 		"operationId": "calls-delete-turn-key",
 		"summary": "Delete TURN key (deprecated endpoint)",
-		"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+		"description": "Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "key_id",
@@ -205,7 +205,8 @@
 			"realtime.admin"
 		],
 		"x-forge-require-confirmation": "This operation permanently deletes the TURN key. Clients using it can no longer generate credentials.",
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use DELETE /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}": {
 		"operationId": "realtime-turn-keys-delete",
@@ -406,7 +407,7 @@
 	"GET /accounts/{account_id}/calls/turn_keys": {
 		"operationId": "calls-turn-key-list",
 		"summary": "List TURN keys (deprecated endpoint)",
-		"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.",
+		"description": "Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -704,12 +705,13 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"GET /accounts/{account_id}/calls/turn_keys/{key_id}": {
 		"operationId": "calls-retrieve-turn-key-details",
 		"summary": "Retrieve TURN key details (deprecated endpoint)",
-		"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+		"description": "Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "key_id",
@@ -1022,7 +1024,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"GET /accounts/{account_id}/realtime/turn_keys": {
 		"operationId": "realtime-turn-keys-list",
@@ -1616,7 +1619,7 @@
 	"POST /accounts/{account_id}/calls/turn_keys": {
 		"operationId": "calls-turn-key-create",
 		"summary": "Create a TURN key (deprecated endpoint)",
-		"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.",
+		"description": "Creates a new Realtime TURN key. Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -1947,7 +1950,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use POST /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"POST /accounts/{account_id}/realtime/turn_keys": {
 		"operationId": "realtime-turn-keys-create",
@@ -2276,7 +2280,7 @@
 	"PUT /accounts/{account_id}/calls/turn_keys/{key_id}": {
 		"operationId": "calls-update-turn-key",
 		"summary": "Update TURN key details (deprecated endpoint)",
-		"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+		"description": "Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 		"parameters": [
 			{
 				"name": "key_id",
@@ -2604,7 +2608,8 @@
 			"realtime.write",
 			"realtime.admin"
 		],
-		"x-stainless-skip": true
+		"x-stainless-deprecation-message": "Use PUT /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+		"x-sunset": "2027-09-15"
 	},
 	"PUT /accounts/{account_id}/realtime/turn_keys/{key_id}": {
 		"operationId": "realtime-turn-keys-update",

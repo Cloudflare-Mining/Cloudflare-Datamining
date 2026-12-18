@@ -6540,7 +6540,8 @@
 						"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 						"type": "string",
 						"maxLength": 2000,
-						"minLength": 1
+						"minLength": 1,
+						"x-auditable": false
 					},
 					"company": {
 						"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -6578,7 +6579,8 @@
 						"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 						"type": "string",
 						"maxLength": 20,
-						"minLength": 1
+						"minLength": 1,
+						"x-auditable": false
 					},
 					"title": {
 						"description": "Text not exceeding 255 characters",
@@ -6631,7 +6633,8 @@
 								"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 								"type": "string",
 								"maxLength": 5000,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"ncmec_notification": {
 								"description": "Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -6725,13 +6728,15 @@
 				"type": "object",
 				"properties": {
 					"city": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"company": {
 						"type": "string"
 					},
 					"counter_notice_response": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"country": {
 						"type": "string"
@@ -6750,16 +6755,20 @@
 						"type": "boolean"
 					},
 					"phone_number": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"signature": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"state": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"street_address": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"urls": {
 						"type": "array",
@@ -6769,7 +6778,8 @@
 						}
 					},
 					"zip_code": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					}
 				},
 				"required": [
@@ -6805,7 +6815,8 @@
 								"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 								"type": "string",
 								"maxLength": 100,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"agent_name": {
 								"description": "The name of the copyright holder. Text not exceeding 60 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -6824,7 +6835,8 @@
 								"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 								"type": "string",
 								"maxLength": 255,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"country": {
 								"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
@@ -6843,7 +6855,8 @@
 								"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
 								"type": "string",
 								"maxLength": 255,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"owner_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -6854,13 +6867,15 @@
 							},
 							"signature": {
 								"description": "Required for DMCA reports, should be same as Name. An affirmation that all information in the report is true and accurate while agreeing to the policies of Cloudflare's abuse reports",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"state": {
 								"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 								"type": "string",
 								"maxLength": 255,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -6898,7 +6913,8 @@
 				"properties": {
 					"body": {
 						"description": "Body content of the email.",
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					},
 					"id": {
 						"description": "Unique identifier of the email.",
@@ -7096,7 +7112,8 @@
 							},
 							"destination_ips": {
 								"description": "A list of IP addresses separated by ‘\\n’ (new line character). The list of destination IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique.",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							},
 							"host_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -7110,7 +7127,8 @@
 								"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 								"type": "string",
 								"maxLength": 5000,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"owner_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -7126,7 +7144,8 @@
 							},
 							"source_ips": {
 								"description": "A list of IP addresses separated by ‘\\n’ (new line character). The list of source IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique.",
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -7469,13 +7488,15 @@
 								"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 								"type": "string",
 								"maxLength": 5000,
-								"minLength": 20
+								"minLength": 20,
+								"x-auditable": false
 							},
 							"original_work": {
 								"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
 								"type": "string",
 								"maxLength": 255,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"owner_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -7548,7 +7569,8 @@
 					"reg_who_authorization_statement": {
 						"description": "Optional authorization statement or power of attorney per RDP 10.2.1.3.",
 						"type": "string",
-						"maxLength": 5000
+						"maxLength": 5000,
+						"x-auditable": false
 					},
 					"reg_who_good_faith_affirmation": {
 						"description": "Affirmation that the request is made in good faith per RDP 10.2.4. Must be true.",
@@ -7561,7 +7583,8 @@
 					"reg_who_legal_basis": {
 						"description": "Legal rights and rationale for the request per RDP 10.2.3. Required for all WHOIS requests.",
 						"type": "string",
-						"maxLength": 5000
+						"maxLength": 5000,
+						"x-auditable": false
 					},
 					"reg_who_request_type": {
 						"description": "The type of WHOIS data request per RDP procedure.",
@@ -8082,7 +8105,8 @@
 						"type": "string"
 					},
 					"telephone": {
-						"type": "string"
+						"type": "string",
+						"x-auditable": false
 					}
 				}
 			},
@@ -8112,7 +8136,8 @@
 								"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 								"type": "string",
 								"maxLength": 5000,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"owner_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -8158,7 +8183,8 @@
 								"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 								"type": "string",
 								"maxLength": 5000,
-								"minLength": 1
+								"minLength": 1,
+								"x-auditable": false
 							},
 							"owner_notification": {
 								"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -173797,6 +173823,7 @@
 								"items": {
 									"properties": {
 										"type": {
+											"description": "Data type of the group-by field.",
 											"type": "string",
 											"enum": [
 												"string",
@@ -173805,6 +173832,7 @@
 											]
 										},
 										"value": {
+											"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 											"type": "string"
 										}
 									},
@@ -392915,7 +392943,7 @@
 			"get": {
 				"operationId": "calls-apps-list",
 				"summary": "List apps (deprecated endpoint)",
-				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.",
+				"description": "Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -392977,12 +393005,13 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"post": {
 				"operationId": "calls-apps-create-a-new-app",
 				"summary": "Create an SFU app (deprecated endpoint)",
-				"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.",
+				"description": "Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -393050,14 +393079,15 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use POST /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			}
 		},
 		"/accounts/{account_id}/calls/apps/{app_id}": {
 			"delete": {
 				"operationId": "calls-apps-delete-app",
 				"summary": "Delete an SFU app (deprecated endpoint)",
-				"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+				"description": "Deletes a Realtime SFU app. Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -393120,12 +393150,13 @@
 					"realtime.admin"
 				],
 				"x-forge-require-confirmation": "This operation permanently deletes the SFU app.",
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"get": {
 				"operationId": "calls-apps-retrieve-app-details",
 				"summary": "Retrieve SFU app details (deprecated endpoint)",
-				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+				"description": "Fetches details for a single Realtime SFU app. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -393195,12 +393226,13 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"put": {
 				"operationId": "calls-apps-update-app-details",
 				"summary": "Update SFU app details (deprecated endpoint)",
-				"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.",
+				"description": "Updates details for a single Realtime SFU app. Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "app_id",
@@ -393276,7 +393308,8 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use PUT /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			}
 		},
 		"/accounts/{account_id}/calls/apps/{app_id}/secrets/rotate": {
@@ -393367,7 +393400,7 @@
 			"get": {
 				"operationId": "calls-turn-key-list",
 				"summary": "List TURN keys (deprecated endpoint)",
-				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.",
+				"description": "Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -393429,12 +393462,13 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"post": {
 				"operationId": "calls-turn-key-create",
 				"summary": "Create a TURN key (deprecated endpoint)",
-				"description": "Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.",
+				"description": "Creates a new Realtime TURN key. Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -393502,14 +393536,15 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use POST /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			}
 		},
 		"/accounts/{account_id}/calls/turn_keys/{key_id}": {
 			"delete": {
 				"operationId": "calls-delete-turn-key",
 				"summary": "Delete TURN key (deprecated endpoint)",
-				"description": "Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+				"description": "Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -393572,12 +393607,13 @@
 					"realtime.admin"
 				],
 				"x-forge-require-confirmation": "This operation permanently deletes the TURN key. Clients using it can no longer generate credentials.",
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use DELETE /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"get": {
 				"operationId": "calls-retrieve-turn-key-details",
 				"summary": "Retrieve TURN key details (deprecated endpoint)",
-				"description": "Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+				"description": "Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -393647,12 +393683,13 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use GET /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			},
 			"put": {
 				"operationId": "calls-update-turn-key",
 				"summary": "Update TURN key details (deprecated endpoint)",
-				"description": "Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.",
+				"description": "Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.",
 				"parameters": [
 					{
 						"name": "key_id",
@@ -393728,7 +393765,8 @@
 					"realtime.write",
 					"realtime.admin"
 				],
-				"x-stainless-skip": true
+				"x-stainless-deprecation-message": "Use PUT /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.",
+				"x-sunset": "2027-09-15"
 			}
 		},
 		"/accounts/{account_id}/cfd_tunnel": {
@@ -414281,7 +414319,7 @@
 												"type": "integer"
 											},
 											"alert_enabled": {
-												"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+												"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 												"type": "boolean"
 											},
 											"alert_rollup_enabled": {
@@ -414554,7 +414592,7 @@
 											"type": "integer"
 										},
 										"alert_enabled": {
-											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 											"type": "boolean"
 										},
 										"alert_rollup_enabled": {
@@ -414715,6 +414753,17 @@
 							"description": "Event query ID",
 							"type": "integer"
 						}
+					},
+					{
+						"name": "dry_run",
+						"in": "query",
+						"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+						"schema": {
+							"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+							"type": "boolean"
+						},
+						"x-fern-parameter-name": "validate-only",
+						"x-forge-parameter-name": "validate-only"
 					}
 				],
 				"requestBody": {
@@ -414724,7 +414773,7 @@
 								"type": "object",
 								"properties": {
 									"alert_enabled": {
-										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 										"type": "boolean"
 									},
 									"alert_rollup_enabled": {
@@ -414762,7 +414811,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the updated event query.",
+						"description": "Returns the updated event query; with dry_run, the event query as it would be saved.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -414773,7 +414822,7 @@
 											"type": "integer"
 										},
 										"alert_enabled": {
-											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 											"type": "boolean"
 										},
 										"alert_rollup_enabled": {
@@ -414849,7 +414898,7 @@
 						}
 					},
 					"400": {
-						"description": "Bad Request.",
+						"description": "Invalid request, or the saved view cannot have alerts.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -414859,9 +414908,76 @@
 											"type": "array",
 											"items": {
 												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"filter_key": {
+														"description": "The saved view filter key that alerts cannot use.",
+														"type": "string"
+													},
+													"filter_limit": {
+														"description": "The most filter conditions an alert supports.",
+														"type": "integer",
+														"minimum": 0
+													},
 													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"reason": {
 														"type": "string",
-														"example": "An error occurred."
+														"enum": [
+															"saved_view_alert_plan_not_eligible",
+															"saved_view_alert_invalid_query",
+															"saved_view_alert_invalid_filter",
+															"saved_view_alert_unsupported_filter",
+															"saved_view_alert_too_many_filters",
+															"saved_view_alert_limit"
+														]
+													},
+													"saved_view_alert_count": {
+														"description": "The account's current count of saved views with alerts on.",
+														"type": "integer",
+														"minimum": 0
+													},
+													"saved_view_alert_limit": {
+														"description": "The most saved views with alerts on that the account can have.",
+														"type": "integer",
+														"minimum": 0
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
 													}
 												},
 												"required": [
@@ -414874,13 +414990,17 @@
 											"type": "object"
 										},
 										"success": {
-											"type": "boolean"
+											"type": "boolean",
+											"enum": [
+												false
+											]
 										}
 									},
 									"required": [
 										"result",
 										"success",
-										"errors"
+										"errors",
+										"messages"
 									]
 								}
 							}
@@ -414970,6 +415090,17 @@
 							"description": "Event query ID",
 							"type": "integer"
 						}
+					},
+					{
+						"name": "dry_run",
+						"in": "query",
+						"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+						"schema": {
+							"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+							"type": "boolean"
+						},
+						"x-fern-parameter-name": "validate-only",
+						"x-forge-parameter-name": "validate-only"
 					}
 				],
 				"requestBody": {
@@ -414979,7 +415110,7 @@
 								"type": "object",
 								"properties": {
 									"alert_enabled": {
-										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 										"type": "boolean"
 									},
 									"alert_rollup_enabled": {
@@ -415017,7 +415148,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the updated event query.",
+						"description": "Returns the updated event query; with dry_run, the event query as it would be saved.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -415028,7 +415159,7 @@
 											"type": "integer"
 										},
 										"alert_enabled": {
-											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 											"type": "boolean"
 										},
 										"alert_rollup_enabled": {
@@ -415104,7 +415235,7 @@
 						}
 					},
 					"400": {
-						"description": "Bad Request.",
+						"description": "Invalid request, or the saved view cannot have alerts.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -415114,9 +415245,76 @@
 											"type": "array",
 											"items": {
 												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"filter_key": {
+														"description": "The saved view filter key that alerts cannot use.",
+														"type": "string"
+													},
+													"filter_limit": {
+														"description": "The most filter conditions an alert supports.",
+														"type": "integer",
+														"minimum": 0
+													},
 													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"reason": {
 														"type": "string",
-														"example": "An error occurred."
+														"enum": [
+															"saved_view_alert_plan_not_eligible",
+															"saved_view_alert_invalid_query",
+															"saved_view_alert_invalid_filter",
+															"saved_view_alert_unsupported_filter",
+															"saved_view_alert_too_many_filters",
+															"saved_view_alert_limit"
+														]
+													},
+													"saved_view_alert_count": {
+														"description": "The account's current count of saved views with alerts on.",
+														"type": "integer",
+														"minimum": 0
+													},
+													"saved_view_alert_limit": {
+														"description": "The most saved views with alerts on that the account can have.",
+														"type": "integer",
+														"minimum": 0
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
 													}
 												},
 												"required": [
@@ -415129,13 +415327,17 @@
 											"type": "object"
 										},
 										"success": {
-											"type": "boolean"
+											"type": "boolean",
+											"enum": [
+												false
+											]
 										}
 									},
 									"required": [
 										"result",
 										"success",
-										"errors"
+										"errors",
+										"messages"
 									]
 								}
 							}
@@ -415221,6 +415423,17 @@
 							"description": "Account ID.",
 							"type": "string"
 						}
+					},
+					{
+						"name": "dry_run",
+						"in": "query",
+						"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+						"schema": {
+							"description": "Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.",
+							"type": "boolean"
+						},
+						"x-fern-parameter-name": "validate-only",
+						"x-forge-parameter-name": "validate-only"
 					}
 				],
 				"requestBody": {
@@ -415230,7 +415443,7 @@
 								"type": "object",
 								"properties": {
 									"alert_enabled": {
-										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+										"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 										"type": "boolean",
 										"default": false
 									},
@@ -415275,7 +415488,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the created event query.",
+						"description": "Returns the created event query; with dry_run, the event query as it would be saved.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -415286,7 +415499,7 @@
 											"type": "integer"
 										},
 										"alert_enabled": {
-											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.",
+											"description": "Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.",
 											"type": "boolean"
 										},
 										"alert_rollup_enabled": {
@@ -415362,7 +415575,7 @@
 						}
 					},
 					"400": {
-						"description": "Bad Request.",
+						"description": "Invalid request, or the saved view cannot have alerts.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -415372,9 +415585,76 @@
 											"type": "array",
 											"items": {
 												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"filter_key": {
+														"description": "The saved view filter key that alerts cannot use.",
+														"type": "string"
+													},
+													"filter_limit": {
+														"description": "The most filter conditions an alert supports.",
+														"type": "integer",
+														"minimum": 0
+													},
 													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"reason": {
 														"type": "string",
-														"example": "An error occurred."
+														"enum": [
+															"saved_view_alert_plan_not_eligible",
+															"saved_view_alert_invalid_query",
+															"saved_view_alert_invalid_filter",
+															"saved_view_alert_unsupported_filter",
+															"saved_view_alert_too_many_filters",
+															"saved_view_alert_limit"
+														]
+													},
+													"saved_view_alert_count": {
+														"description": "The account's current count of saved views with alerts on.",
+														"type": "integer",
+														"minimum": 0
+													},
+													"saved_view_alert_limit": {
+														"description": "The most saved views with alerts on that the account can have.",
+														"type": "integer",
+														"minimum": 0
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "number"
+													},
+													"expected": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string"
+													},
+													"path": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
 													}
 												},
 												"required": [
@@ -415387,13 +415667,17 @@
 											"type": "object"
 										},
 										"success": {
-											"type": "boolean"
+											"type": "boolean",
+											"enum": [
+												false
+											]
 										}
 									},
 									"required": [
 										"result",
 										"success",
-										"errors"
+										"errors",
+										"messages"
 									]
 								}
 							}
@@ -659316,6 +659600,7 @@
 												"items": {
 													"properties": {
 														"type": {
+															"description": "Data type of the group-by field.",
 															"type": "string",
 															"enum": [
 																"string",
@@ -659324,6 +659609,7 @@
 															]
 														},
 														"value": {
+															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 															"type": "string"
 														}
 													},
@@ -660426,6 +660712,7 @@
 												"items": {
 													"properties": {
 														"type": {
+															"description": "Data type of the group-by field.",
 															"type": "string",
 															"enum": [
 																"string",
@@ -660434,6 +660721,7 @@
 															]
 														},
 														"value": {
+															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 															"type": "string"
 														}
 													},
@@ -661095,7 +661383,7 @@
 															]
 														},
 														"value": {
-															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode).",
+															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 															"type": "string"
 														}
 													},
@@ -661210,7 +661498,7 @@
 										"type": "object"
 									},
 									"queryId": {
-										"description": "Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).",
+										"description": "Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.",
 										"type": "string"
 									},
 									"timeframe": {
@@ -663465,7 +663753,7 @@
 															]
 														},
 														"value": {
-															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode).",
+															"description": "Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.",
 															"type": "string"
 														}
 													},
@@ -663580,7 +663868,7 @@
 										"type": "object"
 									},
 									"queryId": {
-										"description": "Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).",
+										"description": "Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.",
 										"type": "string"
 									},
 									"timeframe": {
@@ -908715,11 +909003,17 @@
 				"sfu.apps": {
 					"description": "SFU application namespaces for sessions and tracks"
 				},
+				"sfu.apps.legacy": {
+					"description": "Deprecated legacy /calls/apps aliases; use sfu.apps instead (scheduled for removal on 2027-09-15)"
+				},
 				"turn": {
 					"description": "TURN keys that help clients traverse NATs and firewalls"
 				},
 				"turn.keys": {
 					"description": "Keys used to generate short-lived TURN credentials"
+				},
+				"turn.keys.legacy": {
+					"description": "Deprecated legacy /calls/turn_keys aliases; use turn.keys instead (scheduled for removal on 2027-09-15)"
 				}
 			}
 		},

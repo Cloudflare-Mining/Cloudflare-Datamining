@@ -268,7 +268,8 @@
 																"type": "string"
 															},
 															"telephone": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														}
 													},
@@ -1163,7 +1164,8 @@
 												"properties": {
 													"body": {
 														"description": "Body content of the email.",
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"id": {
 														"description": "Unique identifier of the email.",
@@ -2285,7 +2287,8 @@
 													"type": "string"
 												},
 												"telephone": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										},
@@ -2460,7 +2463,8 @@
 													"type": "string"
 												},
 												"telephone": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										},
@@ -2852,7 +2856,8 @@
 													"type": "string"
 												},
 												"telephone": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										},
@@ -3169,7 +3174,8 @@
 																"type": "string"
 															},
 															"telephone": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															}
 														}
 													},
@@ -3629,7 +3635,8 @@
 															"type": "string"
 														},
 														"telephone": {
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													}
 												},
@@ -3721,7 +3728,8 @@
 														"reg_who_authorization_statement": {
 															"description": "Optional authorization statement or power of attorney per RDP 10.2.1.3.",
 															"type": "string",
-															"maxLength": 5000
+															"maxLength": 5000,
+															"x-auditable": false
 														},
 														"reg_who_good_faith_affirmation": {
 															"description": "Affirmation that the request is made in good faith per RDP 10.2.4. Must be true.",
@@ -3734,7 +3742,8 @@
 														"reg_who_legal_basis": {
 															"description": "Legal rights and rationale for the request per RDP 10.2.3. Required for all WHOIS requests.",
 															"type": "string",
-															"maxLength": 5000
+															"maxLength": 5000,
+															"x-auditable": false
 														},
 														"reg_who_request_type": {
 															"description": "The type of WHOIS data request per RDP procedure.",
@@ -4202,7 +4211,8 @@
 												"properties": {
 													"body": {
 														"description": "Body content of the email.",
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"id": {
 														"description": "Unique identifier of the email.",
@@ -4590,13 +4600,15 @@
 								"type": "object",
 								"properties": {
 									"city": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"company": {
 										"type": "string"
 									},
 									"counter_notice_response": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"country": {
 										"type": "string"
@@ -4615,16 +4627,20 @@
 										"type": "boolean"
 									},
 									"phone_number": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"signature": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"state": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"street_address": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									},
 									"urls": {
 										"type": "array",
@@ -4634,7 +4650,8 @@
 										}
 									},
 									"zip_code": {
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -5372,7 +5389,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5410,7 +5428,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -5443,7 +5462,8 @@
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 100,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"agent_name": {
 												"description": "The name of the copyright holder. Text not exceeding 60 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5462,7 +5482,8 @@
 												"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 255,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"country": {
 												"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
@@ -5481,7 +5502,8 @@
 												"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
 												"type": "string",
 												"maxLength": 255,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"owner_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -5492,13 +5514,15 @@
 											},
 											"signature": {
 												"description": "Required for DMCA reports, should be same as Name. An affirmation that all information in the report is true and accurate while agreeing to the policies of Cloudflare's abuse reports",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"state": {
 												"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 255,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											}
 										},
 										"required": [
@@ -5532,7 +5556,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5570,7 +5595,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -5610,7 +5636,8 @@
 												"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 												"type": "string",
 												"maxLength": 5000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"owner_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -5665,7 +5692,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5703,7 +5731,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -5734,7 +5763,8 @@
 											},
 											"destination_ips": {
 												"description": "A list of IP addresses separated by ‘\\n’ (new line character). The list of destination IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique.",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"host_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -5748,7 +5778,8 @@
 												"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 												"type": "string",
 												"maxLength": 5000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"owner_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -5764,7 +5795,8 @@
 											},
 											"source_ips": {
 												"description": "A list of IP addresses separated by ‘\\n’ (new line character). The list of source IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique.",
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											}
 										},
 										"required": [
@@ -5791,7 +5823,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5829,7 +5862,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -5870,13 +5904,15 @@
 												"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 												"type": "string",
 												"maxLength": 5000,
-												"minLength": 20
+												"minLength": 20,
+												"x-auditable": false
 											},
 											"original_work": {
 												"description": "Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).\n",
 												"type": "string",
 												"maxLength": 255,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"owner_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -5911,7 +5947,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -5949,7 +5986,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -5996,7 +6034,8 @@
 												"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 												"type": "string",
 												"maxLength": 5000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"ncmec_notification": {
 												"description": "Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -6041,7 +6080,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -6079,7 +6119,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -6120,7 +6161,8 @@
 												"description": "A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters.\n",
 												"type": "string",
 												"maxLength": 5000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"owner_notification": {
 												"description": "Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.\n",
@@ -6155,7 +6197,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -6193,7 +6236,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
@@ -6238,7 +6282,8 @@
 													"reg_who_authorization_statement": {
 														"description": "Optional authorization statement or power of attorney per RDP 10.2.1.3.",
 														"type": "string",
-														"maxLength": 5000
+														"maxLength": 5000,
+														"x-auditable": false
 													},
 													"reg_who_good_faith_affirmation": {
 														"description": "Affirmation that the request is made in good faith per RDP 10.2.4. Must be true.",
@@ -6251,7 +6296,8 @@
 													"reg_who_legal_basis": {
 														"description": "Legal rights and rationale for the request per RDP 10.2.3. Required for all WHOIS requests.",
 														"type": "string",
-														"maxLength": 5000
+														"maxLength": 5000,
+														"x-auditable": false
 													},
 													"reg_who_request_type": {
 														"description": "The type of WHOIS data request per RDP procedure.",
@@ -6330,7 +6376,8 @@
 												"description": "Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full.",
 												"type": "string",
 												"maxLength": 2000,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"company": {
 												"description": "Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
@@ -6368,7 +6415,8 @@
 												"description": "Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/).",
 												"type": "string",
 												"maxLength": 20,
-												"minLength": 1
+												"minLength": 1,
+												"x-auditable": false
 											},
 											"title": {
 												"description": "Text not exceeding 255 characters",
