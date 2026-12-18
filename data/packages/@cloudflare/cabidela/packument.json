@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/cabidela",
 	"dist-tags": {
-		"latest": "0.2.4"
+		"latest": "0.3.0"
 	},
 	"versions": {
 		"0.0.15": {
@@ -266,6 +266,43 @@
 					}
 				],
 				"unpackedSize": 50003
+			}
+		},
+		"0.3.0": {
+			"name": "@cloudflare/cabidela",
+			"version": "0.3.0",
+			"devDependencies": {
+				"ajv": "^8.17.1",
+				"tsup": "^8.3.6",
+				"vitest": "^3.0.3",
+				"@vitest/ui": "^3.0.3",
+				"ajv-errors": "^3.0.0",
+				"typescript": "^5.7.3",
+				"@types/node": "^22.13.1",
+				"ajv-merge-patch": "^5.0.1"
+			},
+			"dist": {
+				"shasum": "44e81c466ff9c4bd1f6edc42735db3a5f831530f",
+				"tarball": "https://registry.npmjs.org/@cloudflare/cabidela/-/cabidela-0.3.0.tgz",
+				"fileCount": 8,
+				"integrity": "sha512-Av3Xzj/0q0VuTNNBpr63mDT9FTIAKIfPiL4ZK11L1xhGRAarrxWT70j2DlAXYADmpianMp9tC/GRmkkXtWXV+g==",
+				"signatures": [
+					{
+						"sig": "MEUCIFwyLM28OASl28lndlWuAU1F8Ke6eeFPnPGvnOOQoFC2AiEA8E8ra6FLq5CovL1rGem4qPkyJlGDsQmwKUZGxQqu1b8=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIFhWC2JvhnSubzNLuPWiIj7DW585pQKZvj8MnethJVj+AiBOq1fsNsZVEyo1TXXKyV1RGWfwmTF1xO1QhORBHvblEg=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcabidela@0.3.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 79332
 			}
 		}
 	}
