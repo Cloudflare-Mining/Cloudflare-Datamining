@@ -2505,51 +2505,6 @@
 			}
 		}
 	],
-	"PARAMETERS /accounts/{account_id}/workers/observability/agents/traces": [
-		{
-			"name": "account_id",
-			"in": "path",
-			"description": "Your Cloudflare account ID.",
-			"required": true,
-			"schema": {
-				"description": "Identifier.",
-				"type": "string",
-				"example": "023e105f4ecef8ad9ca31a8372d0c353",
-				"maxLength": 32,
-				"x-auditable": true
-			}
-		}
-	],
-	"PARAMETERS /accounts/{account_id}/workers/observability/agents/traces/{traceId}": [
-		{
-			"name": "account_id",
-			"in": "path",
-			"description": "Your Cloudflare account ID.",
-			"required": true,
-			"schema": {
-				"description": "Identifier.",
-				"type": "string",
-				"example": "023e105f4ecef8ad9ca31a8372d0c353",
-				"maxLength": 32,
-				"x-auditable": true
-			}
-		}
-	],
-	"PARAMETERS /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events": [
-		{
-			"name": "account_id",
-			"in": "path",
-			"description": "Your Cloudflare account ID.",
-			"required": true,
-			"schema": {
-				"description": "Identifier.",
-				"type": "string",
-				"example": "023e105f4ecef8ad9ca31a8372d0c353",
-				"maxLength": 32,
-				"x-auditable": true
-			}
-		}
-	],
 	"PARAMETERS /accounts/{account_id}/workers/observability/destinations": [
 		{
 			"name": "account_id",

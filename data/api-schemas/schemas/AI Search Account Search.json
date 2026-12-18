@@ -222,7 +222,8 @@
 										"content": {
 											"anyOf": [
 												{
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												{
 													"items": {
@@ -231,7 +232,8 @@
 																"properties": {
 																	"text": {
 																		"type": "string",
-																		"minLength": 1
+																		"minLength": 1,
+																		"x-auditable": false
 																	},
 																	"type": {
 																		"type": "string",
@@ -283,7 +285,8 @@
 																			"file_data": {
 																				"type": "string",
 																				"maxLength": 13981144,
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"file_id": {
 																				"type": "string"
@@ -383,7 +386,8 @@
 													"content": {
 														"anyOf": [
 															{
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															},
 															{
 																"items": {
@@ -392,7 +396,8 @@
 																			"properties": {
 																				"text": {
 																					"type": "string",
-																					"minLength": 1
+																					"minLength": 1,
+																					"x-auditable": false
 																				},
 																				"type": {
 																					"type": "string",
@@ -444,7 +449,8 @@
 																						"file_data": {
 																							"type": "string",
 																							"maxLength": 13981144,
-																							"minLength": 1
+																							"minLength": 1,
+																							"x-auditable": false
 																						},
 																						"file_id": {
 																							"type": "string"
@@ -593,7 +599,8 @@
 												]
 											},
 											"text": {
-												"type": "string"
+												"type": "string",
+												"x-auditable": false
 											},
 											"type": {
 												"type": "string"
@@ -1175,7 +1182,8 @@
 										"content": {
 											"anyOf": [
 												{
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												},
 												{
 													"items": {
@@ -1184,7 +1192,8 @@
 																"properties": {
 																	"text": {
 																		"type": "string",
-																		"minLength": 1
+																		"minLength": 1,
+																		"x-auditable": false
 																	},
 																	"type": {
 																		"type": "string",
@@ -1236,7 +1245,8 @@
 																			"file_data": {
 																				"type": "string",
 																				"maxLength": 13981144,
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"file_id": {
 																				"type": "string"
@@ -1300,7 +1310,8 @@
 							"query": {
 								"description": "A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both.",
 								"minLength": 1,
-								"type": "string"
+								"type": "string",
+								"x-auditable": false
 							}
 						},
 						"required": [
@@ -1405,7 +1416,8 @@
 														]
 													},
 													"text": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"type": {
 														"type": "string"
@@ -1448,7 +1460,8 @@
 											]
 										},
 										"search_query": {
-											"type": "string"
+											"type": "string",
+											"x-auditable": false
 										}
 									},
 									"required": [

@@ -2134,7 +2134,8 @@
 																				"query": {
 																					"description": "The SQL statement text, as sent to the database.",
 																					"example": "SELECT * FROM OrderDetail WHERE OrderId = ?",
-																					"type": "string"
+																					"type": "string",
+																					"x-auditable": false
 																				}
 																			},
 																			"required": [
@@ -3585,7 +3586,8 @@
 														},
 														"signed_url": {
 															"description": "The URL to download the exported SQL. Available for one hour.",
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													}
 												},
@@ -4177,7 +4179,8 @@
 												},
 												"upload_url": {
 													"description": "The R2 presigned URL to use for uploading. Only returned when for the 'init' action.",
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											}
 										}
@@ -4472,12 +4475,14 @@
 										"example": [
 											"firstParam",
 											"secondParam"
-										]
+										],
+										"x-auditable": false
 									},
 									"sql": {
 										"description": "Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.",
 										"type": "string",
-										"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;"
+										"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -4501,12 +4506,14 @@
 													"example": [
 														"firstParam",
 														"secondParam"
-													]
+													],
+													"x-auditable": false
 												},
 												"sql": {
 													"description": "Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.",
 													"type": "string",
-													"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;"
+													"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -4682,7 +4689,8 @@
 														"type": "array",
 														"items": {
 															"type": "object"
-														}
+														},
+														"x-auditable": false
 													},
 													"success": {
 														"type": "boolean"
@@ -4870,12 +4878,14 @@
 										"example": [
 											"firstParam",
 											"secondParam"
-										]
+										],
+										"x-auditable": false
 									},
 									"sql": {
 										"description": "Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.",
 										"type": "string",
-										"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;"
+										"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -4899,12 +4909,14 @@
 													"example": [
 														"firstParam",
 														"secondParam"
-													]
+													],
+													"x-auditable": false
 												},
 												"sql": {
 													"description": "Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.",
 													"type": "string",
-													"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;"
+													"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -5102,7 +5114,8 @@
 																		]
 																	},
 																	"type": "array"
-																}
+																},
+																"x-auditable": false
 															}
 														}
 													},

@@ -104,7 +104,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]
@@ -382,7 +381,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]
@@ -663,7 +661,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]
@@ -979,7 +976,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]
@@ -1198,61 +1194,66 @@
 							"type": "object",
 							"properties": {
 								"errors": {
-									"type": "array",
-									"items": {
-										"properties": {
-											"code": {
-												"type": "integer",
-												"minimum": 1000
+									"description": "Errors returned by the API call. Empty on success.",
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										],
-										"type": "object",
-										"uniqueItems": true
-									},
-									"example": []
+											"example": []
+										}
+									]
 								},
 								"messages": {
-									"type": "array",
-									"items": {
-										"properties": {
-											"code": {
-												"type": "integer",
-												"minimum": 1000
+									"description": "Informational messages returned by the API call.",
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										],
-										"type": "object",
-										"uniqueItems": true
-									},
-									"example": []
+											"example": []
+										}
+									]
 								},
 								"result": {
+									"description": "Always `null`; enabling or disabling Content Scanning returns no result.",
 									"anyOf": [
 										{
-											"type": "object"
-										},
-										{
-											"items": {
-												"type": "object"
-											},
-											"type": "array"
-										},
-										{
+											"enum": [
+												null
+											],
 											"nullable": true,
-											"type": "string"
+											"type": "object"
 										}
 									]
 								},
@@ -1424,61 +1425,66 @@
 							"type": "object",
 							"properties": {
 								"errors": {
-									"type": "array",
-									"items": {
-										"properties": {
-											"code": {
-												"type": "integer",
-												"minimum": 1000
+									"description": "Errors returned by the API call. Empty on success.",
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										],
-										"type": "object",
-										"uniqueItems": true
-									},
-									"example": []
+											"example": []
+										}
+									]
 								},
 								"messages": {
-									"type": "array",
-									"items": {
-										"properties": {
-											"code": {
-												"type": "integer",
-												"minimum": 1000
+									"description": "Informational messages returned by the API call.",
+									"allOf": [
+										{
+											"type": "array",
+											"items": {
+												"properties": {
+													"code": {
+														"type": "integer",
+														"minimum": 1000
+													},
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"code",
+													"message"
+												],
+												"type": "object",
+												"uniqueItems": true
 											},
-											"message": {
-												"type": "string"
-											}
-										},
-										"required": [
-											"code",
-											"message"
-										],
-										"type": "object",
-										"uniqueItems": true
-									},
-									"example": []
+											"example": []
+										}
+									]
 								},
 								"result": {
+									"description": "Always `null`; enabling or disabling Content Scanning returns no result.",
 									"anyOf": [
 										{
-											"type": "object"
-										},
-										{
-											"items": {
-												"type": "object"
-											},
-											"type": "array"
-										},
-										{
+											"enum": [
+												null
+											],
 											"nullable": true,
-											"type": "string"
+											"type": "object"
 										}
 									]
 								},
@@ -1733,7 +1739,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]
@@ -2035,7 +2040,6 @@
 															"type": "array"
 														},
 														{
-															"nullable": true,
 															"type": "string"
 														}
 													]

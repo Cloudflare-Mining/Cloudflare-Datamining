@@ -56982,7 +56982,8 @@
 								"query": {
 									"description": "The SQL statement text, as sent to the database.",
 									"example": "SELECT * FROM OrderDetail WHERE OrderId = ?",
-									"type": "string"
+									"type": "string",
+									"x-auditable": false
 								}
 							},
 							"required": [
@@ -57163,7 +57164,8 @@
 				"example": [
 					"firstParam",
 					"secondParam"
-				]
+				],
+				"x-auditable": false
 			},
 			"d1_primary-location-hint": {
 				"description": "Specify the region to create the D1 primary, if available. If this option is omitted, the D1 will be created as close as possible to the current user.",
@@ -57251,7 +57253,8 @@
 						"type": "array",
 						"items": {
 							"type": "object"
-						}
+						},
+						"x-auditable": false
 					},
 					"success": {
 						"type": "boolean"
@@ -57290,7 +57293,8 @@
 										]
 									},
 									"type": "array"
-								}
+								},
+								"x-auditable": false
 							}
 						}
 					},
@@ -57377,7 +57381,8 @@
 			"d1_sql": {
 				"description": "Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.",
 				"type": "string",
-				"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;"
+				"example": "SELECT * FROM myTable WHERE field = ? OR field = ?;",
+				"x-auditable": false
 			},
 			"d1_table-count": {
 				"description": "The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.",
@@ -70393,13 +70398,15 @@
 						"description": "Enable or disable DMARC reports for this zone",
 						"type": "boolean",
 						"example": true,
-						"nullable": true
+						"nullable": true,
+						"x-stainless-terraform-configurability": "computed_optional"
 					},
 					"skip_wizard": {
 						"description": "Skip the DMARC setup wizard",
 						"type": "boolean",
 						"example": false,
-						"nullable": true
+						"nullable": true,
+						"x-stainless-terraform-configurability": "computed_optional"
 					}
 				}
 			},
@@ -70414,15 +70421,6 @@
 							"$ref": "#/components/schemas/email-auth_ApprovedSourceResponse"
 						}
 					},
-					"created": {
-						"description": "Deprecated, use created_at",
-						"type": "string",
-						"format": "date-time",
-						"example": "2024-01-15T10:30:00.12345Z",
-						"deprecated": true,
-						"x-stainless-deprecation-message": "Use `created_at` instead.",
-						"x-sunset": "2026-11-01"
-					},
 					"created_at": {
 						"description": "Creation timestamp",
 						"type": "string",
@@ -70433,15 +70431,6 @@
 						"description": "Whether DMARC reports are enabled",
 						"type": "boolean",
 						"example": true
-					},
-					"modified": {
-						"description": "Deprecated, use modified_at",
-						"type": "string",
-						"format": "date-time",
-						"example": "2024-01-15T11:45:00.12345Z",
-						"deprecated": true,
-						"x-stainless-deprecation-message": "Use `modified_at` instead.",
-						"x-sunset": "2026-11-01"
 					},
 					"modified_at": {
 						"description": "Last modification timestamp",
@@ -70464,14 +70453,6 @@
 					},
 					"status": {
 						"$ref": "#/components/schemas/email-auth_DmarcStatus"
-					},
-					"tag": {
-						"description": "Use `zone_id` instead",
-						"type": "string",
-						"example": "023e105f4ecef8ad9ca31a8372d0c353",
-						"deprecated": true,
-						"x-stainless-deprecation-message": "Use `zone_id` instead.",
-						"x-sunset": "2026-11-01"
 					},
 					"zone_id": {
 						"description": "Zone identifier",
@@ -77520,7 +77501,7 @@
 				"type": "object",
 				"properties": {
 					"error": {
-						"description": "A short error code, such as `rate_limited` or `invalid_json`.",
+						"description": "A short error code, such as `missing_client_header`, `rate_limited`, or `invalid_json`.",
 						"type": "string",
 						"example": "rate_limited"
 					}
@@ -168874,7 +168855,6 @@
 								"type": "array"
 							},
 							{
-								"nullable": true,
 								"type": "string"
 							}
 						]
@@ -169320,6 +169300,53 @@
 						},
 						"type": "object"
 					}
+				]
+			},
+			"wad-public_response-toggle": {
+				"type": "object",
+				"properties": {
+					"errors": {
+						"description": "Errors returned by the API call. Empty on success.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/wad-public_messages"
+							}
+						]
+					},
+					"messages": {
+						"description": "Informational messages returned by the API call.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/wad-public_messages"
+							}
+						]
+					},
+					"result": {
+						"description": "Always `null`; enabling or disabling Content Scanning returns no result.",
+						"anyOf": [
+							{
+								"enum": [
+									null
+								],
+								"nullable": true,
+								"type": "object"
+							}
+						]
+					},
+					"success": {
+						"description": "Whether the API call was successful.",
+						"type": "boolean",
+						"example": true,
+						"enum": [
+							true
+						]
+					}
+				},
+				"required": [
+					"success",
+					"errors",
+					"messages",
+					"result"
 				]
 			},
 			"wad-public_settings": {
@@ -172456,6 +172483,42 @@
 					"from",
 					"to",
 					"cursors"
+				]
+			},
+			"workers-observability_agent_session": {
+				"type": "object",
+				"properties": {
+					"conversationId": {
+						"description": "OpenTelemetry gen_ai.conversation.id value that identifies the session within the account.",
+						"type": "string"
+					},
+					"lastActiveMs": {
+						"description": "End of the latest observed agent invocation in the session, as Unix epoch milliseconds. Sessions are ordered by this value.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"sessionDurationMs": {
+						"description": "Elapsed time from sessionStartMs to lastActiveMs, in milliseconds.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"sessionStartMs": {
+						"description": "Start of the earliest observed agent invocation in the session, as Unix epoch milliseconds.",
+						"type": "integer",
+						"minimum": 0
+					},
+					"traceCount": {
+						"description": "Distinct traces with an agent invocation in the session during the requested window.",
+						"type": "integer",
+						"minimum": 0
+					}
+				},
+				"required": [
+					"conversationId",
+					"sessionStartMs",
+					"lastActiveMs",
+					"sessionDurationMs",
+					"traceCount"
 				]
 			},
 			"workers-observability_agent_trace_summary": {
@@ -280564,7 +280627,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -280573,7 +280637,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -280625,7 +280690,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -280724,7 +280790,8 @@
 															"content": {
 																"anyOf": [
 																	{
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	},
 																	{
 																		"items": {
@@ -280733,7 +280800,8 @@
 																					"properties": {
 																						"text": {
 																							"type": "string",
-																							"minLength": 1
+																							"minLength": 1,
+																							"x-auditable": false
 																						},
 																						"type": {
 																							"type": "string",
@@ -280785,7 +280853,8 @@
 																								"file_data": {
 																									"type": "string",
 																									"maxLength": 13981144,
-																									"minLength": 1
+																									"minLength": 1,
+																									"x-auditable": false
 																								},
 																								"file_id": {
 																									"type": "string"
@@ -280931,7 +281000,8 @@
 														]
 													},
 													"text": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"type": {
 														"type": "string"
@@ -282937,7 +283007,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -282946,7 +283017,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -282998,7 +283070,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -283062,7 +283135,8 @@
 									"query": {
 										"description": "A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both.",
 										"minLength": 1,
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								}
 							}
@@ -283161,7 +283235,8 @@
 																]
 															},
 															"text": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															},
 															"type": {
 																"type": "string"
@@ -283185,7 +283260,8 @@
 													]
 												},
 												"search_query": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -285724,7 +285800,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -285733,7 +285810,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -285785,7 +285863,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -285885,7 +285964,8 @@
 															"content": {
 																"anyOf": [
 																	{
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	},
 																	{
 																		"items": {
@@ -285894,7 +285974,8 @@
 																					"properties": {
 																						"text": {
 																							"type": "string",
-																							"minLength": 1
+																							"minLength": 1,
+																							"x-auditable": false
 																						},
 																						"type": {
 																							"type": "string",
@@ -285946,7 +286027,8 @@
 																								"file_data": {
 																									"type": "string",
 																									"maxLength": 13981144,
-																									"minLength": 1
+																									"minLength": 1,
+																									"x-auditable": false
 																								},
 																								"file_id": {
 																									"type": "string"
@@ -286095,7 +286177,8 @@
 														]
 													},
 													"text": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"type": {
 														"type": "string"
@@ -286679,7 +286762,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -286688,7 +286772,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -286740,7 +286825,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -286804,7 +286890,8 @@
 									"query": {
 										"description": "A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both.",
 										"minLength": 1,
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								},
 								"required": [
@@ -286909,7 +286996,8 @@
 																]
 															},
 															"text": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															},
 															"type": {
 																"type": "string"
@@ -286952,7 +287040,8 @@
 													]
 												},
 												"search_query": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -294695,7 +294784,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -294704,7 +294794,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -294756,7 +294847,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -294855,7 +294947,8 @@
 															"content": {
 																"anyOf": [
 																	{
-																		"type": "string"
+																		"type": "string",
+																		"x-auditable": false
 																	},
 																	{
 																		"items": {
@@ -294864,7 +294957,8 @@
 																					"properties": {
 																						"text": {
 																							"type": "string",
-																							"minLength": 1
+																							"minLength": 1,
+																							"x-auditable": false
 																						},
 																						"type": {
 																							"type": "string",
@@ -294916,7 +295010,8 @@
 																								"file_data": {
 																									"type": "string",
 																									"maxLength": 13981144,
-																									"minLength": 1
+																									"minLength": 1,
+																									"x-auditable": false
 																								},
 																								"file_id": {
 																									"type": "string"
@@ -295062,7 +295157,8 @@
 														]
 													},
 													"text": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													},
 													"type": {
 														"type": "string"
@@ -298360,7 +298456,8 @@
 														"type": "number"
 													},
 													"text": {
-														"type": "string"
+														"type": "string",
+														"x-auditable": false
 													}
 												},
 												"required": [
@@ -301290,7 +301387,8 @@
 												"content": {
 													"anyOf": [
 														{
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														},
 														{
 															"items": {
@@ -301299,7 +301397,8 @@
 																		"properties": {
 																			"text": {
 																				"type": "string",
-																				"minLength": 1
+																				"minLength": 1,
+																				"x-auditable": false
 																			},
 																			"type": {
 																				"type": "string",
@@ -301351,7 +301450,8 @@
 																					"file_data": {
 																						"type": "string",
 																						"maxLength": 13981144,
-																						"minLength": 1
+																						"minLength": 1,
+																						"x-auditable": false
 																					},
 																					"file_id": {
 																						"type": "string"
@@ -301415,7 +301515,8 @@
 									"query": {
 										"description": "A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both.",
 										"minLength": 1,
-										"type": "string"
+										"type": "string",
+										"x-auditable": false
 									}
 								}
 							}
@@ -301514,7 +301615,8 @@
 																]
 															},
 															"text": {
-																"type": "string"
+																"type": "string",
+																"x-auditable": false
 															},
 															"type": {
 																"type": "string"
@@ -301538,7 +301640,8 @@
 													]
 												},
 												"search_query": {
-													"type": "string"
+													"type": "string",
+													"x-auditable": false
 												}
 											},
 											"required": [
@@ -350101,6 +350204,10 @@
 													}
 												}
 											},
+											"ownedZoneCrawl": {
+												"description": "Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.",
+												"type": "boolean"
+											},
 											"pdfOptions": {
 												"type": "object",
 												"additionalProperties": false,
@@ -350758,6 +350865,10 @@
 														"default": false
 													}
 												}
+											},
+											"ownedZoneCrawl": {
+												"description": "Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.",
+												"type": "boolean"
 											},
 											"render": {
 												"description": "Whether to render the page or fetch static content. True by default.",
@@ -362365,7 +362476,7 @@
 								"type": "object",
 								"properties": {
 									"code": {
-										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
+										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.",
 										"type": "string"
 									},
 									"library": {
@@ -362394,7 +362505,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the script result as `{ success: true, result }`. Non-JSON output is returned as is. The `cf-browser-session-id` and `cf-browser-target-id` headers identify the session.",
+						"description": "Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is. The `cf-browser-session-id` and `cf-browser-target-id` headers identify the session.",
 						"headers": {
 							"cf-browser-script-library": {
 								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
@@ -362424,6 +362535,100 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
+										},
 										"result": {
 											"description": "The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.",
 											"anyOf": [
@@ -362546,6 +362751,10 @@
 														"description": "Error code.",
 														"type": "number"
 													},
+													"detail": {
+														"description": "Where the script failed, such as `Script location: line 2, column 4`.",
+														"type": "string"
+													},
 													"message": {
 														"description": "Error message.",
 														"type": "string"
@@ -362557,6 +362766,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -362634,8 +362937,15 @@
 						}
 					},
 					"413": {
-						"description": "The script request body exceeds the 10 MiB limit.",
+						"description": "The script request body exceeds the 10 MiB limit, or the script's JSON result or error exceeds 32 MiB.",
 						"headers": {
+							"cf-browser-script-library": {
+								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+								"schema": {
+									"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+									"type": "string"
+								}
+							},
 							"cf-browser-session-id": {
 								"description": "Browser session the script ran in.",
 								"schema": {
@@ -362742,6 +363052,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -363033,7 +363437,7 @@
 								"type": "object",
 								"properties": {
 									"code": {
-										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
+										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.",
 										"type": "string"
 									},
 									"library": {
@@ -363067,7 +363471,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the script result as `{ success: true, result }`. Non-JSON output is returned as is.",
+						"description": "Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is.",
 						"headers": {
 							"cf-browser-script-library": {
 								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
@@ -363083,6 +363487,100 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
+										},
 										"result": {
 											"description": "The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.",
 											"anyOf": [
@@ -363205,6 +363703,10 @@
 														"description": "Error code.",
 														"type": "number"
 													},
+													"detail": {
+														"description": "Where the script failed, such as `Script location: line 2, column 4`.",
+														"type": "string"
+													},
 													"message": {
 														"description": "Error message.",
 														"type": "string"
@@ -363216,6 +363718,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -363318,7 +363914,16 @@
 						}
 					},
 					"413": {
-						"description": "The script request body exceeds the 10 MiB limit.",
+						"description": "The script request body exceeds the 10 MiB limit, or the script's JSON result or error exceeds 32 MiB.",
+						"headers": {
+							"cf-browser-script-library": {
+								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+								"schema": {
+									"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+									"type": "string"
+								}
+							}
+						},
 						"content": {
 							"application/json": {
 								"schema": {
@@ -363396,6 +364001,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -371183,6 +371882,10 @@
 													}
 												}
 											},
+											"ownedZoneCrawl": {
+												"description": "Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.",
+												"type": "boolean"
+											},
 											"pdfOptions": {
 												"type": "object",
 												"additionalProperties": false,
@@ -371840,6 +372543,10 @@
 														"default": false
 													}
 												}
+											},
+											"ownedZoneCrawl": {
+												"description": "Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.",
+												"type": "boolean"
 											},
 											"render": {
 												"description": "Whether to render the page or fetch static content. True by default.",
@@ -383132,7 +383839,7 @@
 								"type": "object",
 								"properties": {
 									"code": {
-										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
+										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.",
 										"type": "string"
 									},
 									"library": {
@@ -383161,7 +383868,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the script result as `{ success: true, result }`. Non-JSON output is returned as is. The `cf-browser-session-id` and `cf-browser-target-id` headers identify the session.",
+						"description": "Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is. The `cf-browser-session-id` and `cf-browser-target-id` headers identify the session.",
 						"headers": {
 							"cf-browser-script-library": {
 								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
@@ -383191,6 +383898,100 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
+										},
 										"result": {
 											"description": "The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.",
 											"anyOf": [
@@ -383313,6 +384114,10 @@
 														"description": "Error code.",
 														"type": "number"
 													},
+													"detail": {
+														"description": "Where the script failed, such as `Script location: line 2, column 4`.",
+														"type": "string"
+													},
 													"message": {
 														"description": "Error message.",
 														"type": "string"
@@ -383324,6 +384129,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -383401,8 +384300,15 @@
 						}
 					},
 					"413": {
-						"description": "The script request body exceeds the 10 MiB limit.",
+						"description": "The script request body exceeds the 10 MiB limit, or the script's JSON result or error exceeds 32 MiB.",
 						"headers": {
+							"cf-browser-script-library": {
+								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+								"schema": {
+									"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+									"type": "string"
+								}
+							},
 							"cf-browser-session-id": {
 								"description": "Browser session the script ran in.",
 								"schema": {
@@ -383509,6 +384415,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -383787,7 +384787,7 @@
 								"type": "object",
 								"properties": {
 									"code": {
-										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
+										"description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.",
 										"type": "string"
 									},
 									"library": {
@@ -383821,7 +384821,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Returns the script result as `{ success: true, result }`. Non-JSON output is returned as is.",
+						"description": "Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is.",
 						"headers": {
 							"cf-browser-script-library": {
 								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
@@ -383837,6 +384837,100 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
+										},
 										"result": {
 											"description": "The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.",
 											"anyOf": [
@@ -383959,6 +385053,10 @@
 														"description": "Error code.",
 														"type": "number"
 													},
+													"detail": {
+														"description": "Where the script failed, such as `Script location: line 2, column 4`.",
+														"type": "string"
+													},
 													"message": {
 														"description": "Error message.",
 														"type": "string"
@@ -383970,6 +385068,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -384072,7 +385264,16 @@
 						}
 					},
 					"413": {
-						"description": "The script request body exceeds the 10 MiB limit.",
+						"description": "The script request body exceeds the 10 MiB limit, or the script's JSON result or error exceeds 32 MiB.",
+						"headers": {
+							"cf-browser-script-library": {
+								"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+								"schema": {
+									"description": "Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.",
+									"type": "string"
+								}
+							}
+						},
 						"content": {
 							"application/json": {
 								"schema": {
@@ -384150,6 +385351,100 @@
 												],
 												"type": "object"
 											}
+										},
+										"meta": {
+											"type": "object",
+											"properties": {
+												"console": {
+													"description": "The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.",
+													"type": "array",
+													"items": {
+														"properties": {
+															"args": {
+																"description": "The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.",
+																"type": "array",
+																"items": {
+																	"anyOf": [
+																		{
+																			"nullable": true,
+																			"type": "string"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "number"
+																		},
+																		{
+																			"nullable": true,
+																			"type": "boolean"
+																		},
+																		{
+																			"additionalProperties": true,
+																			"nullable": true,
+																			"type": "object"
+																		},
+																		{
+																			"items": {
+																				"anyOf": [
+																					{
+																						"nullable": true,
+																						"type": "string"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "number"
+																					},
+																					{
+																						"nullable": true,
+																						"type": "boolean"
+																					},
+																					{
+																						"additionalProperties": true,
+																						"nullable": true,
+																						"type": "object"
+																					}
+																				]
+																			},
+																			"nullable": true,
+																			"type": "array"
+																		}
+																	]
+																},
+																"maxItems": 101
+															},
+															"level": {
+																"description": "Console method the script called.",
+																"type": "string",
+																"enum": [
+																	"log",
+																	"info",
+																	"warn",
+																	"error",
+																	"debug"
+																]
+															},
+															"timestamp": {
+																"description": "When the script made the call, in milliseconds since the Unix epoch.",
+																"type": "number"
+															}
+														},
+														"required": [
+															"level",
+															"args",
+															"timestamp"
+														],
+														"type": "object"
+													},
+													"maxItems": 1000
+												},
+												"consoleTruncated": {
+													"description": "Whether older console calls were dropped to stay within the limits.",
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"console",
+												"consoleTruncated"
+											]
 										},
 										"success": {
 											"description": "Response status.",
@@ -440523,7 +441818,7 @@
 			"post": {
 				"operationId": "post_PirResolve",
 				"summary": "Resolve structured PIR answers without saving",
-				"description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
+				"description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. CVEs are matched in event text, on either kind. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -467454,7 +468749,8 @@
 																},
 																"signed_url": {
 																	"description": "The URL to download the exported SQL. Available for one hour.",
-																	"type": "string"
+																	"type": "string",
+																	"x-auditable": false
 																}
 															}
 														},
@@ -467769,7 +469065,8 @@
 														},
 														"upload_url": {
 															"description": "The R2 presigned URL to use for uploading. Only returned when for the 'init' action.",
-															"type": "string"
+															"type": "string",
+															"x-auditable": false
 														}
 													}
 												}
@@ -557053,6 +558350,2214 @@
 				"x-forge-method-name": "rotate-secret"
 			}
 		},
+		"/accounts/{account_id}/observability/agents/sessions": {
+			"get": {
+				"operationId": "agents.sessions.list",
+				"summary": "List Agent sessions (beta)",
+				"description": "Lists Conversations (gen_ai.conversation.id) with named Agent invocations in the window, newest activity first. Read from the invocation lookup only: no status, model or token usage.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Your Cloudflare account ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/workers-observability_identifier"
+						}
+					},
+					{
+						"name": "service",
+						"in": "query",
+						"description": "Only include work in which an Agent of this Worker service took part.",
+						"schema": {
+							"description": "Only include work in which an Agent of this Worker service took part.",
+							"type": "string",
+							"maxLength": 512,
+							"minLength": 1
+						}
+					},
+					{
+						"name": "agent",
+						"in": "query",
+						"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+						"schema": {
+							"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+							"type": "string",
+							"maxLength": 512,
+							"minLength": 1
+						}
+					},
+					{
+						"name": "from",
+						"in": "query",
+						"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+						"schema": {
+							"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "to",
+						"in": "query",
+						"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+						"schema": {
+							"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Maximum items to return per page. Defaults to 20.",
+						"schema": {
+							"description": "Maximum items to return per page. Defaults to 20.",
+							"type": "integer",
+							"maximum": 100,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+						"schema": {
+							"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+							"type": "string",
+							"maxLength": 4096,
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string",
+														"enum": [
+															"Successful request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/workers-observability_agent_session"
+											}
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/workers-observability_agent_result_info"
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"messages",
+										"success",
+										"errors",
+										"result",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Bad Request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Unauthorized"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "Too many requests",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Too many requests"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Internal error"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "Gateway timeout",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Gateway timeout"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Agents"
+				],
+				"x-api-token-group": [
+					"Observability Write",
+					"Observability Read",
+					"Workers Metadata Read-Only",
+					"Workers Observability Write",
+					"Workers Observability Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "observability.agents.sessions",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-aliases": [
+					{
+						"x-forge-group-name": "o11y.agents.sessions",
+						"x-forge-method-name": "list"
+					}
+				],
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "observability.agents.sessions",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"workers-observability.read",
+					"workers-observability.write",
+					"observability.read",
+					"observability.write",
+					"workers-scripts.metadata_read"
+				],
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/observability/agents/traces": {
+			"get": {
+				"operationId": "agents.traces.list",
+				"summary": "List Agent Traces",
+				"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Your Cloudflare account ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/workers-observability_identifier"
+						}
+					},
+					{
+						"name": "service",
+						"in": "query",
+						"description": "Only include work in which an Agent of this Worker service took part.",
+						"schema": {
+							"description": "Only include work in which an Agent of this Worker service took part.",
+							"type": "string",
+							"maxLength": 512,
+							"minLength": 1
+						}
+					},
+					{
+						"name": "agent",
+						"in": "query",
+						"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+						"schema": {
+							"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+							"type": "string",
+							"maxLength": 512,
+							"minLength": 1
+						}
+					},
+					{
+						"name": "from",
+						"in": "query",
+						"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+						"schema": {
+							"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "to",
+						"in": "query",
+						"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+						"schema": {
+							"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Maximum items to return per page. Defaults to 20.",
+						"schema": {
+							"description": "Maximum items to return per page. Defaults to 20.",
+							"type": "integer",
+							"maximum": 100,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+						"schema": {
+							"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+							"type": "string",
+							"maxLength": 4096,
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string",
+														"enum": [
+															"Successful request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/workers-observability_agent_trace_summary"
+											}
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/workers-observability_agent_result_info"
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"messages",
+										"success",
+										"errors",
+										"result",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Bad Request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Unauthorized"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Not found"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "Too many requests",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Too many requests"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Internal error"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "Gateway timeout",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Gateway timeout"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Agents"
+				],
+				"x-api-token-group": [
+					"Observability Write",
+					"Observability Read",
+					"Workers Metadata Read-Only",
+					"Workers Observability Write",
+					"Workers Observability Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "observability.agents.traces",
+				"x-fern-sdk-method-name": "list",
+				"x-forge-aliases": [
+					{
+						"x-forge-group-name": "o11y.agents.traces",
+						"x-forge-method-name": "list"
+					}
+				],
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "observability.agents.traces",
+				"x-forge-method-name": "list",
+				"x-forge-oauth-scopes": [
+					"workers-observability.read",
+					"workers-observability.write",
+					"observability.read",
+					"observability.write",
+					"workers-scripts.metadata_read"
+				],
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/observability/agents/traces/{traceId}": {
+			"get": {
+				"operationId": "agents.traces.get",
+				"summary": "Get an Agent Trace",
+				"description": "Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Your Cloudflare account ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/workers-observability_identifier"
+						}
+					},
+					{
+						"name": "traceId",
+						"in": "path",
+						"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
+						"required": true,
+						"schema": {
+							"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
+							"type": "string",
+							"pattern": "^[0-9a-f]{32}$"
+						}
+					},
+					{
+						"name": "from",
+						"in": "query",
+						"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
+						"schema": {
+							"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "to",
+						"in": "query",
+						"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
+						"schema": {
+							"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
+							"type": "integer",
+							"minimum": 0
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string",
+														"enum": [
+															"Successful request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"$ref": "#/components/schemas/workers-observability_agent_trace_summary"
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/workers-observability_agent_window_info"
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"messages",
+										"success",
+										"errors",
+										"result",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Bad Request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Unauthorized"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Not found"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "Too many requests",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Too many requests"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Internal error"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "Gateway timeout",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Gateway timeout"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Agents"
+				],
+				"x-api-token-group": [
+					"Observability Write",
+					"Observability Read",
+					"Workers Metadata Read-Only",
+					"Workers Observability Write",
+					"Workers Observability Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "observability.agents.traces",
+				"x-fern-sdk-method-name": "get",
+				"x-forge-aliases": [
+					{
+						"x-forge-group-name": "o11y.agents.traces",
+						"x-forge-method-name": "get"
+					}
+				],
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "observability.agents.traces",
+				"x-forge-method-name": "get",
+				"x-forge-oauth-scopes": [
+					"workers-observability.read",
+					"workers-observability.write",
+					"observability.read",
+					"observability.write",
+					"workers-scripts.metadata_read"
+				],
+				"x-stability": "beta"
+			}
+		},
+		"/accounts/{account_id}/observability/agents/traces/{traceId}/events": {
+			"get": {
+				"operationId": "agents.traces.events",
+				"summary": "List Agent Trace events",
+				"description": "Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.",
+				"parameters": [
+					{
+						"name": "account_id",
+						"in": "path",
+						"description": "Your Cloudflare account ID.",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/workers-observability_identifier"
+						}
+					},
+					{
+						"name": "traceId",
+						"in": "path",
+						"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
+						"required": true,
+						"schema": {
+							"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
+							"type": "string",
+							"pattern": "^[0-9a-f]{32}$"
+						}
+					},
+					{
+						"name": "from",
+						"in": "query",
+						"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
+						"schema": {
+							"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "to",
+						"in": "query",
+						"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
+						"schema": {
+							"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
+							"type": "integer",
+							"minimum": 0
+						}
+					},
+					{
+						"name": "per_page",
+						"in": "query",
+						"description": "Maximum items to return per page. Defaults to 100.",
+						"schema": {
+							"description": "Maximum items to return per page. Defaults to 100.",
+							"type": "integer",
+							"maximum": 500,
+							"minimum": 1
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+						"schema": {
+							"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+							"type": "string",
+							"maxLength": 4096,
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string",
+														"enum": [
+															"Successful request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"result": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/workers-observability_telemetry_event"
+											}
+										},
+										"result_info": {
+											"$ref": "#/components/schemas/workers-observability_agent_result_info"
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												true
+											]
+										}
+									},
+									"required": [
+										"messages",
+										"success",
+										"errors",
+										"result",
+										"result_info"
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Bad Request"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Unauthorized"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Not found"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "Too many requests",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Too many requests"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Internal error"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "Gateway timeout",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Gateway timeout"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Agents"
+				],
+				"x-api-token-group": [
+					"Observability Write",
+					"Observability Read",
+					"Workers Metadata Read-Only",
+					"Workers Observability Write",
+					"Workers Observability Read"
+				],
+				"x-fern-availability": "beta",
+				"x-fern-sdk-group-name": "observability.agents.traces",
+				"x-fern-sdk-method-name": "events",
+				"x-forge-aliases": [
+					{
+						"x-forge-group-name": "o11y.agents.traces",
+						"x-forge-method-name": "events"
+					}
+				],
+				"x-forge-availability": "beta",
+				"x-forge-group-name": "observability.agents.traces",
+				"x-forge-method-name": "events",
+				"x-forge-oauth-scopes": [
+					"workers-observability.read",
+					"workers-observability.write",
+					"observability.read",
+					"observability.write",
+					"workers-scripts.metadata_read"
+				],
+				"x-stability": "beta"
+			}
+		},
 		"/accounts/{account_id}/observability/config": {
 			"get": {
 				"operationId": "observability.config.get",
@@ -644313,1699 +647818,6 @@
 				]
 			}
 		},
-		"/accounts/{account_id}/workers/observability/agents/traces": {
-			"get": {
-				"operationId": "agents.traces.list",
-				"summary": "List Agent Traces",
-				"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
-				"parameters": [
-					{
-						"name": "service",
-						"in": "query",
-						"description": "Only include work in which an Agent of this Worker service took part.",
-						"schema": {
-							"description": "Only include work in which an Agent of this Worker service took part.",
-							"type": "string",
-							"maxLength": 512,
-							"minLength": 1
-						}
-					},
-					{
-						"name": "agent",
-						"in": "query",
-						"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
-						"schema": {
-							"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
-							"type": "string",
-							"maxLength": 512,
-							"minLength": 1
-						}
-					},
-					{
-						"name": "from",
-						"in": "query",
-						"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
-						"schema": {
-							"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
-							"type": "integer",
-							"minimum": 0
-						}
-					},
-					{
-						"name": "to",
-						"in": "query",
-						"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
-						"schema": {
-							"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
-							"type": "integer",
-							"minimum": 0
-						}
-					},
-					{
-						"name": "per_page",
-						"in": "query",
-						"description": "Maximum items to return per page. Defaults to 20.",
-						"schema": {
-							"description": "Maximum items to return per page. Defaults to 20.",
-							"type": "integer",
-							"maximum": 100,
-							"minimum": 1
-						}
-					},
-					{
-						"name": "cursor",
-						"in": "query",
-						"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
-						"schema": {
-							"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
-							"type": "string",
-							"maxLength": 4096,
-							"minLength": 1
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Successful request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string",
-														"enum": [
-															"Successful request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/workers-observability_agent_trace_summary"
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/workers-observability_agent_result_info"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
-										}
-									},
-									"required": [
-										"messages",
-										"success",
-										"errors",
-										"result",
-										"result_info"
-									]
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "Bad Request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Bad Request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"401": {
-						"description": "Unauthorized",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Unauthorized"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "Forbidden",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Forbidden"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not found",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Not found"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"429": {
-						"description": "Too many requests",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Too many requests"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"500": {
-						"description": "Internal error",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Internal error"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"504": {
-						"description": "Gateway timeout",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Gateway timeout"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Agents"
-				],
-				"x-api-token-group": [
-					"Observability Write",
-					"Observability Read",
-					"Workers Metadata Read-Only",
-					"Workers Observability Write",
-					"Workers Observability Read"
-				],
-				"x-fern-availability": "beta",
-				"x-fern-sdk-group-name": "observability.agents.traces",
-				"x-fern-sdk-method-name": "list",
-				"x-forge-aliases": [
-					{
-						"x-forge-group-name": "o11y.agents.traces",
-						"x-forge-method-name": "list"
-					}
-				],
-				"x-forge-availability": "beta",
-				"x-forge-group-name": "observability.agents.traces",
-				"x-forge-method-name": "list",
-				"x-forge-oauth-scopes": [
-					"workers-observability.read",
-					"workers-observability.write",
-					"observability.read",
-					"observability.write",
-					"workers-scripts.metadata_read"
-				],
-				"x-stability": "beta"
-			},
-			"parameters": [
-				{
-					"name": "account_id",
-					"in": "path",
-					"description": "Your Cloudflare account ID.",
-					"required": true,
-					"schema": {
-						"$ref": "#/components/schemas/workers-observability_identifier"
-					}
-				}
-			]
-		},
-		"/accounts/{account_id}/workers/observability/agents/traces/{traceId}": {
-			"get": {
-				"operationId": "agents.traces.get",
-				"summary": "Get an Agent Trace",
-				"description": "Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.",
-				"parameters": [
-					{
-						"name": "traceId",
-						"in": "path",
-						"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
-						"required": true,
-						"schema": {
-							"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
-							"type": "string",
-							"pattern": "^[0-9a-f]{32}$"
-						}
-					},
-					{
-						"name": "from",
-						"in": "query",
-						"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
-						"schema": {
-							"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
-							"type": "integer",
-							"minimum": 0
-						}
-					},
-					{
-						"name": "to",
-						"in": "query",
-						"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
-						"schema": {
-							"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
-							"type": "integer",
-							"minimum": 0
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Successful request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string",
-														"enum": [
-															"Successful request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"result": {
-											"$ref": "#/components/schemas/workers-observability_agent_trace_summary"
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/workers-observability_agent_window_info"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
-										}
-									},
-									"required": [
-										"messages",
-										"success",
-										"errors",
-										"result",
-										"result_info"
-									]
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "Bad Request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Bad Request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"401": {
-						"description": "Unauthorized",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Unauthorized"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "Forbidden",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Forbidden"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not found",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Not found"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"429": {
-						"description": "Too many requests",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Too many requests"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"500": {
-						"description": "Internal error",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Internal error"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"504": {
-						"description": "Gateway timeout",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Gateway timeout"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Agents"
-				],
-				"x-api-token-group": [
-					"Observability Write",
-					"Observability Read",
-					"Workers Metadata Read-Only",
-					"Workers Observability Write",
-					"Workers Observability Read"
-				],
-				"x-fern-availability": "beta",
-				"x-fern-sdk-group-name": "observability.agents.traces",
-				"x-fern-sdk-method-name": "get",
-				"x-forge-aliases": [
-					{
-						"x-forge-group-name": "o11y.agents.traces",
-						"x-forge-method-name": "get"
-					}
-				],
-				"x-forge-availability": "beta",
-				"x-forge-group-name": "observability.agents.traces",
-				"x-forge-method-name": "get",
-				"x-forge-oauth-scopes": [
-					"workers-observability.read",
-					"workers-observability.write",
-					"observability.read",
-					"observability.write",
-					"workers-scripts.metadata_read"
-				],
-				"x-stability": "beta"
-			},
-			"parameters": [
-				{
-					"name": "account_id",
-					"in": "path",
-					"description": "Your Cloudflare account ID.",
-					"required": true,
-					"schema": {
-						"$ref": "#/components/schemas/workers-observability_identifier"
-					}
-				}
-			]
-		},
-		"/accounts/{account_id}/workers/observability/agents/traces/{traceId}/events": {
-			"get": {
-				"operationId": "agents.traces.events",
-				"summary": "List Agent Trace events",
-				"description": "Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.",
-				"parameters": [
-					{
-						"name": "traceId",
-						"in": "path",
-						"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
-						"required": true,
-						"schema": {
-							"description": "Trace ID: 32 hexadecimal characters, matched case-insensitively.",
-							"type": "string",
-							"pattern": "^[0-9a-f]{32}$"
-						}
-					},
-					{
-						"name": "from",
-						"in": "query",
-						"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
-						"schema": {
-							"description": "Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.",
-							"type": "integer",
-							"minimum": 0
-						}
-					},
-					{
-						"name": "to",
-						"in": "query",
-						"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
-						"schema": {
-							"description": "Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.",
-							"type": "integer",
-							"minimum": 0
-						}
-					},
-					{
-						"name": "per_page",
-						"in": "query",
-						"description": "Maximum items to return per page. Defaults to 100.",
-						"schema": {
-							"description": "Maximum items to return per page. Defaults to 100.",
-							"type": "integer",
-							"maximum": 500,
-							"minimum": 1
-						}
-					},
-					{
-						"name": "cursor",
-						"in": "query",
-						"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
-						"schema": {
-							"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
-							"type": "string",
-							"maxLength": 4096,
-							"minLength": 1
-						}
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Successful request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string",
-														"enum": [
-															"Successful request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"result": {
-											"type": "array",
-											"items": {
-												"$ref": "#/components/schemas/workers-observability_telemetry_event"
-											}
-										},
-										"result_info": {
-											"$ref": "#/components/schemas/workers-observability_agent_result_info"
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												true
-											]
-										}
-									},
-									"required": [
-										"messages",
-										"success",
-										"errors",
-										"result",
-										"result_info"
-									]
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "Bad Request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Bad Request"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"401": {
-						"description": "Unauthorized",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Unauthorized"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "Forbidden",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Forbidden"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"404": {
-						"description": "Not found",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Not found"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"429": {
-						"description": "Too many requests",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Too many requests"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"500": {
-						"description": "Internal error",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Internal error"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					},
-					"504": {
-						"description": "Gateway timeout",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"errors": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"detail": {
-														"type": "string"
-													},
-													"message": {
-														"type": "string",
-														"enum": [
-															"Gateway timeout"
-														]
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"messages": {
-											"type": "array",
-											"items": {
-												"properties": {
-													"message": {
-														"type": "string"
-													}
-												},
-												"required": [
-													"message"
-												],
-												"type": "object"
-											}
-										},
-										"success": {
-											"type": "boolean",
-											"enum": [
-												false
-											]
-										}
-									},
-									"required": [
-										"errors",
-										"success",
-										"messages"
-									]
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Agents"
-				],
-				"x-api-token-group": [
-					"Observability Write",
-					"Observability Read",
-					"Workers Metadata Read-Only",
-					"Workers Observability Write",
-					"Workers Observability Read"
-				],
-				"x-fern-availability": "beta",
-				"x-fern-sdk-group-name": "observability.agents.traces",
-				"x-fern-sdk-method-name": "events",
-				"x-forge-aliases": [
-					{
-						"x-forge-group-name": "o11y.agents.traces",
-						"x-forge-method-name": "events"
-					}
-				],
-				"x-forge-availability": "beta",
-				"x-forge-group-name": "observability.agents.traces",
-				"x-forge-method-name": "events",
-				"x-forge-oauth-scopes": [
-					"workers-observability.read",
-					"workers-observability.write",
-					"observability.read",
-					"observability.write",
-					"workers-scripts.metadata_read"
-				],
-				"x-stability": "beta"
-			},
-			"parameters": [
-				{
-					"name": "account_id",
-					"in": "path",
-					"description": "Your Cloudflare account ID.",
-					"required": true,
-					"schema": {
-						"$ref": "#/components/schemas/workers-observability_identifier"
-					}
-				}
-			]
-		},
 		"/accounts/{account_id}/workers/observability/destinations": {
 			"get": {
 				"operationId": "destination.list",
@@ -686525,19 +688337,7 @@
 			"post": {
 				"operationId": "feedback-send",
 				"summary": "Send feedback",
-				"description": "Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`.",
-				"parameters": [
-					{
-						"name": "User-Agent",
-						"in": "header",
-						"description": "Identifies the client. Must start with `cf-cli/<version>` or `cloudflare-mcp`.",
-						"required": true,
-						"schema": {
-							"type": "string",
-							"example": "cf-cli/1.4.0"
-						}
-					}
-				],
+				"description": "Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. Only the cf CLI and the Cloudflare MCP server can send feedback (`User-Agent` starting with `cf-cli/<version>` or `cloudflare-mcp`); other clients receive 400 `missing_client_header`.",
 				"requestBody": {
 					"required": true,
 					"content": {
@@ -851230,7 +853030,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/wad-public_api-response-common-2"
+									"$ref": "#/components/schemas/wad-public_response-toggle"
 								}
 							}
 						}
@@ -851297,7 +853097,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/wad-public_api-response-common-2"
+									"$ref": "#/components/schemas/wad-public_response-toggle"
 								}
 							}
 						}

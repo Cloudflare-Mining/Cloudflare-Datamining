@@ -1,9 +1,620 @@
 {
-	"GET /accounts/{account_id}/workers/observability/agents/traces": {
+	"GET /accounts/{account_id}/observability/agents/sessions": {
+		"operationId": "agents.sessions.list",
+		"summary": "List Agent sessions (beta)",
+		"description": "Lists Conversations (gen_ai.conversation.id) with named Agent invocations in the window, newest activity first. Read from the invocation lookup only: no status, model or token usage.",
+		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
+			{
+				"name": "service",
+				"in": "query",
+				"description": "Only include work in which an Agent of this Worker service took part.",
+				"schema": {
+					"description": "Only include work in which an Agent of this Worker service took part.",
+					"type": "string",
+					"maxLength": 512,
+					"minLength": 1
+				}
+			},
+			{
+				"name": "agent",
+				"in": "query",
+				"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+				"schema": {
+					"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+					"type": "string",
+					"maxLength": 512,
+					"minLength": 1
+				}
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+				"schema": {
+					"description": "Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.",
+					"type": "integer",
+					"minimum": 0
+				}
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+				"schema": {
+					"description": "End of the search window, as Unix epoch milliseconds. Defaults to now.",
+					"type": "integer",
+					"minimum": 0
+				}
+			},
+			{
+				"name": "per_page",
+				"in": "query",
+				"description": "Maximum items to return per page. Defaults to 20.",
+				"schema": {
+					"description": "Maximum items to return per page. Defaults to 20.",
+					"type": "integer",
+					"maximum": 100,
+					"minimum": 1
+				}
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+				"schema": {
+					"description": "Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.",
+					"type": "string",
+					"maxLength": 4096,
+					"minLength": 1
+				}
+			}
+		],
+		"responses": {
+			"200": {
+				"description": "Successful request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string",
+												"enum": [
+													"Successful request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"result": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"conversationId": {
+												"description": "OpenTelemetry gen_ai.conversation.id value that identifies the session within the account.",
+												"type": "string"
+											},
+											"lastActiveMs": {
+												"description": "End of the latest observed agent invocation in the session, as Unix epoch milliseconds. Sessions are ordered by this value.",
+												"type": "integer",
+												"minimum": 0
+											},
+											"sessionDurationMs": {
+												"description": "Elapsed time from sessionStartMs to lastActiveMs, in milliseconds.",
+												"type": "integer",
+												"minimum": 0
+											},
+											"sessionStartMs": {
+												"description": "Start of the earliest observed agent invocation in the session, as Unix epoch milliseconds.",
+												"type": "integer",
+												"minimum": 0
+											},
+											"traceCount": {
+												"description": "Distinct traces with an agent invocation in the session during the requested window.",
+												"type": "integer",
+												"minimum": 0
+											}
+										},
+										"required": [
+											"conversationId",
+											"sessionStartMs",
+											"lastActiveMs",
+											"sessionDurationMs",
+											"traceCount"
+										]
+									}
+								},
+								"result_info": {
+									"type": "object",
+									"properties": {
+										"count": {
+											"description": "Items returned on this page. Not a total: a page can be short or empty while more results remain.",
+											"type": "integer",
+											"minimum": 0
+										},
+										"cursors": {
+											"type": "object",
+											"properties": {
+												"after": {
+													"description": "Opaque cursor for the next page. Only null means there are no more results; earlier pages can be short or empty.",
+													"type": "string",
+													"nullable": true
+												}
+											},
+											"required": [
+												"after"
+											]
+										},
+										"from": {
+											"description": "Effective start of the time window, after defaults and retention clamping.",
+											"type": "integer",
+											"minimum": 0
+										},
+										"per_page": {
+											"description": "Maximum items requested for this page.",
+											"type": "integer",
+											"minimum": 1
+										},
+										"to": {
+											"description": "Effective end of the time window.",
+											"type": "integer",
+											"minimum": 0
+										}
+									},
+									"required": [
+										"count",
+										"per_page",
+										"from",
+										"to",
+										"cursors"
+									]
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										true
+									]
+								}
+							},
+							"required": [
+								"messages",
+								"success",
+								"errors",
+								"result",
+								"result_info"
+							]
+						}
+					}
+				}
+			},
+			"400": {
+				"description": "Bad Request",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Bad Request"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"401": {
+				"description": "Unauthorized",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Unauthorized"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"403": {
+				"description": "Forbidden",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Forbidden"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"429": {
+				"description": "Too many requests",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Too many requests"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"500": {
+				"description": "Internal error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Internal error"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			},
+			"504": {
+				"description": "Gateway timeout",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"errors": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"detail": {
+												"type": "string"
+											},
+											"message": {
+												"type": "string",
+												"enum": [
+													"Gateway timeout"
+												]
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"messages": {
+									"type": "array",
+									"items": {
+										"properties": {
+											"message": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"message"
+										],
+										"type": "object"
+									}
+								},
+								"success": {
+									"type": "boolean",
+									"enum": [
+										false
+									]
+								}
+							},
+							"required": [
+								"errors",
+								"success",
+								"messages"
+							]
+						}
+					}
+				}
+			}
+		},
+		"tags": [
+			"Agents"
+		],
+		"x-api-token-group": [
+			"Observability Write",
+			"Observability Read",
+			"Workers Metadata Read-Only",
+			"Workers Observability Write",
+			"Workers Observability Read"
+		],
+		"x-fern-availability": "beta",
+		"x-fern-sdk-group-name": "observability.agents.sessions",
+		"x-fern-sdk-method-name": "list",
+		"x-forge-aliases": [
+			{
+				"x-forge-group-name": "o11y.agents.sessions",
+				"x-forge-method-name": "list"
+			}
+		],
+		"x-forge-availability": "beta",
+		"x-forge-group-name": "observability.agents.sessions",
+		"x-forge-method-name": "list",
+		"x-forge-oauth-scopes": [
+			"workers-observability.read",
+			"workers-observability.write",
+			"observability.read",
+			"observability.write",
+			"workers-scripts.metadata_read"
+		],
+		"x-stability": "beta"
+	},
+	"GET /accounts/{account_id}/observability/agents/traces": {
 		"operationId": "agents.traces.list",
 		"summary": "List Agent Traces",
 		"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
 		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
 			{
 				"name": "service",
 				"in": "query",
@@ -805,11 +1416,24 @@
 		],
 		"x-stability": "beta"
 	},
-	"GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}": {
+	"GET /accounts/{account_id}/observability/agents/traces/{traceId}": {
 		"operationId": "agents.traces.get",
 		"summary": "Get an Agent Trace",
 		"description": "Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.",
 		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
 			{
 				"name": "traceId",
 				"in": "path",
@@ -1549,11 +2173,24 @@
 		],
 		"x-stability": "beta"
 	},
-	"GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events": {
+	"GET /accounts/{account_id}/observability/agents/traces/{traceId}/events": {
 		"operationId": "agents.traces.events",
 		"summary": "List Agent Trace events",
 		"description": "Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.",
 		"parameters": [
+			{
+				"name": "account_id",
+				"in": "path",
+				"description": "Your Cloudflare account ID.",
+				"required": true,
+				"schema": {
+					"description": "Identifier.",
+					"type": "string",
+					"example": "023e105f4ecef8ad9ca31a8372d0c353",
+					"maxLength": 32,
+					"x-auditable": true
+				}
+			},
 			{
 				"name": "traceId",
 				"in": "path",
