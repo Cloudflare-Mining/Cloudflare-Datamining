@@ -27419,11 +27419,12 @@
 						}
 					},
 					"custom_attributes": {
-						"description": "Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`.",
+						"description": "Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.",
 						"type": "array",
 						"items": {
 							"$ref": "#/components/schemas/analytics-sql_CustomAttribute"
-						}
+						},
+						"deprecated": true
 					},
 					"description": {
 						"description": "Human-readable description of the dataset.",
@@ -27576,9 +27577,10 @@
 				"type": "object",
 				"properties": {
 					"accountTag": {
-						"description": "Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.\n",
+						"description": "Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.\n",
 						"type": "string",
 						"example": "0123456789abcdef0123456789abcdef",
+						"deprecated": true,
 						"pattern": "^[0-9a-f]{32}$",
 						"x-fern-property-name": "account",
 						"x-forge-property-name": "account"
@@ -53566,7 +53568,6 @@
 				"type": "string",
 				"format": "uri",
 				"example": "http://www.example.com",
-				"default": "",
 				"x-auditable": true
 			},
 			"cws_BasicAuthCredential": {
@@ -312360,7 +312361,7 @@
 			"post": {
 				"operationId": "sql-api-query-post-account-scoped",
 				"summary": "Query analytics datasets",
-				"description": "Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.",
+				"description": "Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -312431,11 +312432,29 @@
 					"Account Analytics Read"
 				],
 				"x-fern-audiences": [
-					"sdk"
+					"sdk",
+					"cf-cli"
 				],
 				"x-fern-availability": "alpha",
 				"x-fern-sdk-group-name": "analytics.sql.accounts",
 				"x-fern-sdk-method-name": "post",
+				"x-forge-aliases": [
+					{
+						"x-forge-availability": "alpha",
+						"x-forge-group-name": "sql",
+						"x-forge-method-name": "query",
+						"x-forge-params": {
+							"query": {
+								"positional": true
+							}
+						}
+					},
+					{
+						"x-forge-availability": "deprecated",
+						"x-forge-group-name": "analytics.sql.accounts",
+						"x-forge-method-name": "post"
+					}
+				],
 				"x-forge-availability": "alpha",
 				"x-forge-group-name": "analytics.sql.accounts",
 				"x-forge-method-name": "post",
@@ -312460,7 +312479,7 @@
 			"get": {
 				"operationId": "sql-api-introspection-account-scoped",
 				"summary": "List available analytics datasets",
-				"description": "Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.",
+				"description": "Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -312484,11 +312503,12 @@
 					{
 						"name": "include_custom_attributes",
 						"in": "query",
-						"description": "Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.\n",
+						"description": "Deprecated. Use `include_attributes` instead.\nInclude a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.\n",
 						"schema": {
 							"type": "boolean",
 							"default": false
-						}
+						},
+						"deprecated": true
 					},
 					{
 						"name": "include_attributes",
@@ -312589,11 +312609,24 @@
 					"Account Analytics Read"
 				],
 				"x-fern-audiences": [
-					"sdk"
+					"sdk",
+					"cf-cli"
 				],
 				"x-fern-availability": "alpha",
 				"x-fern-sdk-group-name": "analytics.sql.accounts.introspection",
 				"x-fern-sdk-method-name": "get",
+				"x-forge-aliases": [
+					{
+						"x-forge-availability": "alpha",
+						"x-forge-group-name": "sql",
+						"x-forge-method-name": "datasets"
+					},
+					{
+						"x-forge-availability": "deprecated",
+						"x-forge-group-name": "analytics.sql.accounts.introspection",
+						"x-forge-method-name": "get"
+					}
+				],
 				"x-forge-availability": "alpha",
 				"x-forge-group-name": "analytics.sql.accounts.introspection",
 				"x-forge-method-name": "get",
@@ -560013,7 +560046,7 @@
 			"get": {
 				"operationId": "agents.traces.list",
 				"summary": "List Agent Traces",
-				"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
+				"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -560041,6 +560074,17 @@
 						"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
 						"schema": {
 							"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+							"type": "string",
+							"maxLength": 512,
+							"minLength": 1
+						}
+					},
+					{
+						"name": "conversation_id",
+						"in": "query",
+						"description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.",
+						"schema": {
+							"description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.",
 							"type": "string",
 							"maxLength": 512,
 							"minLength": 1
@@ -648543,7 +648587,7 @@
 			"get": {
 				"operationId": "durable-objects-namespace-export",
 				"summary": "Export a Durable Object's SQLite database",
-				"description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.",
+				"description": "Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -648667,12 +648711,11 @@
 					"Durable Objects Namespace"
 				],
 				"x-api-token-group": [
-					"Workers Metadata Read-Only",
-					"Workers Editor",
-					"Workers Content Read-Only",
-					"Workers Admin",
 					"Workers Scripts Write",
-					"Workers Scripts Read"
+					"Workers Admin",
+					"Workers Editor",
+					"Individual Workers Admin",
+					"Individual Workers Editor"
 				],
 				"x-fern-audiences": [
 					"sdk"
@@ -661728,6 +661771,63 @@
 							}
 						}
 					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
 					"429": {
 						"description": "Too many requests",
 						"content": {
@@ -663343,6 +663443,63 @@
 														"type": "string",
 														"enum": [
 															"Unauthorized"
+														]
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"messages": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"message": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"message"
+												],
+												"type": "object"
+											}
+										},
+										"success": {
+											"type": "boolean",
+											"enum": [
+												false
+											]
+										}
+									},
+									"required": [
+										"errors",
+										"success",
+										"messages"
+									]
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"errors": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"detail": {
+														"type": "string"
+													},
+													"message": {
+														"type": "string",
+														"enum": [
+															"Forbidden"
 														]
 													}
 												},
@@ -687882,6 +688039,7 @@
 						"$ref": "#/components/responses/analytics-sql_ResourceExhausted"
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -687896,10 +688054,17 @@
 				"x-fern-audiences": [
 					"sdk"
 				],
-				"x-fern-availability": "generally-available",
+				"x-fern-availability": "deprecated",
 				"x-fern-sdk-group-name": "analytics.sql",
 				"x-fern-sdk-method-name": "get",
-				"x-forge-availability": "generally-available",
+				"x-forge-aliases": [
+					{
+						"x-forge-availability": "deprecated",
+						"x-forge-group-name": "analytics.sql",
+						"x-forge-method-name": "get"
+					}
+				],
+				"x-forge-availability": "deprecated",
 				"x-forge-group-name": "analytics.sql",
 				"x-forge-method-name": "get"
 			},
@@ -687952,6 +688117,7 @@
 						"$ref": "#/components/responses/analytics-sql_ResourceExhausted"
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -687963,17 +688129,18 @@
 				"x-api-token-group": [
 					"Account Analytics Read"
 				],
-				"x-fern-availability": "generally-available",
+				"x-fern-availability": "deprecated",
 				"x-fern-sdk-group-name": "sql",
 				"x-fern-sdk-method-name": "query",
-				"x-forge-availability": "generally-available",
+				"x-forge-availability": "deprecated",
 				"x-forge-group-name": "sql",
 				"x-forge-method-name": "query",
 				"x-forge-params": {
 					"query": {
 						"positional": true
 					}
-				}
+				},
+				"x-forge-skip": true
 			}
 		},
 		"/analytics/sql/introspection": {
@@ -688004,11 +688171,12 @@
 					{
 						"name": "include_custom_attributes",
 						"in": "query",
-						"description": "Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.\n",
+						"description": "Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.\n",
 						"schema": {
 							"type": "boolean",
 							"default": false
-						}
+						},
+						"deprecated": true
 					},
 					{
 						"name": "include_attributes",
@@ -688097,6 +688265,7 @@
 						}
 					}
 				},
+				"deprecated": true,
 				"security": [
 					{
 						"api_token": []
@@ -688108,12 +688277,13 @@
 				"x-api-token-group": [
 					"Account Analytics Read"
 				],
-				"x-fern-availability": "generally-available",
+				"x-fern-availability": "deprecated",
 				"x-fern-sdk-group-name": "sql",
 				"x-fern-sdk-method-name": "datasets",
-				"x-forge-availability": "generally-available",
+				"x-forge-availability": "deprecated",
 				"x-forge-group-name": "sql",
-				"x-forge-method-name": "datasets"
+				"x-forge-method-name": "datasets",
+				"x-forge-skip": true
 			}
 		},
 		"/billing/address-validation": {

@@ -600,7 +600,7 @@
 	"GET /accounts/{account_id}/observability/agents/traces": {
 		"operationId": "agents.traces.list",
 		"summary": "List Agent Traces",
-		"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
+		"description": "Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.",
 		"parameters": [
 			{
 				"name": "account_id",
@@ -632,6 +632,17 @@
 				"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
 				"schema": {
 					"description": "Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.",
+					"type": "string",
+					"maxLength": 512,
+					"minLength": 1
+				}
+			},
+			{
+				"name": "conversation_id",
+				"in": "query",
+				"description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.",
+				"schema": {
+					"description": "Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.",
 					"type": "string",
 					"maxLength": 512,
 					"minLength": 1
