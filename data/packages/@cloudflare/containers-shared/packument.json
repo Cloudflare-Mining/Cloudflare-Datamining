@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/containers-shared",
 	"dist-tags": {
-		"latest": "0.30.0"
+		"latest": "0.30.1"
 	},
 	"versions": {
 		"0.16.0": {
@@ -2425,12 +2425,57 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIC3JGQdT5xcVU0KVysEwuHkuImlIWIbO23tKvGTcqyUxAiEAw+Tq+I6+PJ8ngQN0DcS3pjr/gWxvELXS2L5tk7I0Bq0="
+						"sig": "MEUCIC3JGQdT5xcVU0KVysEwuHkuImlIWIbO23tKvGTcqyUxAiEAw+Tq+I6+PJ8ngQN0DcS3pjr/gWxvELXS2L5tk7I0Bq0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcontainers-shared@0.30.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 471731
+			},
+			"engines": {
+				"node": ">=22.0.0"
+			}
+		},
+		"0.30.1": {
+			"name": "@cloudflare/containers-shared",
+			"version": "0.30.1",
+			"dependencies": {
+				"@cloudflare/config": "1.3.1",
+				"@cloudflare/workers-utils": "0.67.1",
+				"@cloudflare/build-output-utils": "1.0.5",
+				"@cloudflare/cli-shared-helpers": "0.4.9"
+			},
+			"devDependencies": {
+				"ws": "8.23.1",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"@types/ws": "^8.5.7",
+				"typescript": "6.0.3",
+				"@types/node": "22.15.17",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "7449bd962c94deff569cc92cd80dec17711a7924",
+				"tarball": "https://registry.npmjs.org/@cloudflare/containers-shared/-/containers-shared-0.30.1.tgz",
+				"fileCount": 5,
+				"integrity": "sha512-MF/4pZubsXHGhEAQHZSGrxkVXeo3lP4M0YkCF8XBgbP84yVEetBSwMCEGunIySmYvwRZ5aY9oFmQ7ypmjASaqg==",
+				"signatures": [
+					{
+						"sig": "MEQCICl56VKWg33kTPbRQMiwpDaT9z8i5mrrNZZjuPmurZYLAiBU9jLyGDR6fO8dDjOF2hEa1yJO6fPyuSAVBLSGNJ0LLw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIGFMNAxVadqEb5jo5SL2cBRpOMd9cdI6JDUHAzsHgynMAiEApO/oeeCuNDlH48VdrLAz0QLZb5Re2hgLbNMMgjpBEqg="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcontainers-shared@0.30.1",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}

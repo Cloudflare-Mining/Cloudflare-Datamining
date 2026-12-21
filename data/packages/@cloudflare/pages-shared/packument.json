@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-shared",
 	"dist-tags": {
-		"latest": "0.13.232"
+		"latest": "0.13.233"
 	},
 	"versions": {
 		"0.0.1": {
@@ -11684,12 +11684,53 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCtXZZa5FFyXaoXs7bGIaYuZWgWIX+7Xpj7ueYITOpYmwIhAPsoenlObaApQBTbEtwNkliw7DW5LGHWcb2dRVuKg5+c"
+						"sig": "MEYCIQCtXZZa5FFyXaoXs7bGIaYuZWgWIX+7Xpj7ueYITOpYmwIhAPsoenlObaApQBTbEtwNkliw7DW5LGHWcb2dRVuKg5+c",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-shared@0.13.232",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 320262
+			}
+		},
+		"0.13.233": {
+			"name": "@cloudflare/pages-shared",
+			"version": "0.13.233",
+			"dependencies": {
+				"miniflare": "5.20261217.0"
+			},
+			"devDependencies": {
+				"vitest": "5.0.4",
+				"esbuild": "0.28.2",
+				"typescript": "6.0.3",
+				"concurrently": "^8.2.2",
+				"html-rewriter-wasm": "^0.4.1",
+				"@cloudflare/vitest-plugin": "1.4.3",
+				"@cloudflare/workers-types": "5.20261217.1",
+				"@cloudflare/workers-shared": "0.20.4",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "47868f4e2fd611e72486e6a52f264f9fa6b9c646",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-shared/-/pages-shared-0.13.233.tgz",
+				"fileCount": 57,
+				"integrity": "sha512-KnpfU5bg8P+eo/okmuIEjLRzXUI7vNWTH2V1D4WEptrmUoZCItpbNYUzv3MzV/X5OTILeCmYNsEuqPVcMQVW1A==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDArlvOphBwfqT77qUe299bXgb8fAgKZOfWmJf5jEzb4QIgIowMMBeEYP+ecek/T5Bs5nz3TEi2g0ucGWndLDqbk30=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIEW7szAZXA987qYQJishZt9Mc2/SsHihyNUFLixboGFdAiBBqH+FSJEr81Jo/uC5DXDrEILjB6W8qKrDuBIbYe3vhg=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-shared@0.13.233",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}

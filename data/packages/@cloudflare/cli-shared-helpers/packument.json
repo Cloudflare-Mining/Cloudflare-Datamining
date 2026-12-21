@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/cli-shared-helpers",
 	"dist-tags": {
-		"latest": "0.4.8"
+		"latest": "0.4.9"
 	},
 	"versions": {
 		"0.0.1": {
@@ -2885,12 +2885,52 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCuAdwzptqtKs4WH8RJIJz+RIEZPC4cubb3GLtzW7DKVwIgRAFKiNyuU4Dm3rEIrSVxcrGk2xtfc2SpQaY0xRTNZ9E="
+						"sig": "MEUCIQCuAdwzptqtKs4WH8RJIJz+RIEZPC4cubb3GLtzW7DKVwIgRAFKiNyuU4Dm3rEIrSVxcrGk2xtfc2SpQaY0xRTNZ9E=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcli-shared-helpers@0.4.8",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 59737
+			}
+		},
+		"0.4.9": {
+			"name": "@cloudflare/cli-shared-helpers",
+			"version": "0.4.9",
+			"dependencies": {
+				"chalk": "5.3.0",
+				"ci-info": "4.4.0",
+				"log-update": "5.0.1",
+				"@clack/core": "1.2.0",
+				"cross-spawn": "7.0.6",
+				"@cloudflare/workers-utils": "0.67.1"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"@types/cross-spawn": "^6.0.2",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "cbc018c7357016f5253ce29530aeae810395e930",
+				"tarball": "https://registry.npmjs.org/@cloudflare/cli-shared-helpers/-/cli-shared-helpers-0.4.9.tgz",
+				"fileCount": 28,
+				"integrity": "sha512-aO/PBF1/ZjOLh0ouAjH9eHfepfn72cKerfVbQpBKDw/LZ7fQmXiORwRHTqMcIFECzQBwQg4kDFP4RXdvNMLpIg==",
+				"signatures": [
+					{
+						"sig": "MEQCIBAOlvVXpiyUq7ZSkLCCXBgdGg4qXN+v2z1UVZYf+KBvAiA0yiF5+8hFj29wSsZ9p1kSFvKapXxECwQBHWJXPbf3LQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQD7ekq1t4urShD3AVYbiclAkWPZsiZTXggOKohTiByS7gIhAIZ4zxtO45GJXnltnYAEDMZM5JvymhYzehs8SmIsPbzj"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fcli-shared-helpers@0.4.9",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}

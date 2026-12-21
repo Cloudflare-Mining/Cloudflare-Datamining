@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/test-server",
 	"dist-tags": {
-		"latest": "0.3.0"
+		"latest": "0.3.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -596,8 +596,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIAMFEzNviQNzjUbRUATJ9ngSWj51r/9O0M6Z1491RVcWAiAZp0wo6AiYb5oiiHjInP3TGy61FLiVKsVYeFfoW6C3Hw=="
+						"sig": "MEQCIAMFEzNviQNzjUbRUATJ9ngSWj51r/9O0M6Z1491RVcWAiAZp0wo6AiYb5oiiHjInP3TGy61FLiVKsVYeFfoW6C3Hw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -607,6 +607,55 @@
 					}
 				},
 				"unpackedSize": 2542404
+			}
+		},
+		"0.3.1": {
+			"name": "@cloudflare/test-server",
+			"version": "0.3.1",
+			"dependencies": {
+				"miniflare": "5.20261217.0",
+				"@cloudflare/config": "1.3.1",
+				"@cloudflare/build-output-utils": "1.0.5"
+			},
+			"devDependencies": {
+				"msw": "2.14.6",
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"typescript": "6.0.3",
+				"@cloudflare/workers-auth": "0.20.4",
+				"@cloudflare/workers-types": "5.20261217.1",
+				"@cloudflare/workers-utils": "0.67.1",
+				"@cloudflare/remote-bindings": "0.0.84",
+				"@cloudflare/workers-tsconfig": "0.0.0",
+				"@cloudflare/workflows-shared": "0.15.4",
+				"@cloudflare/containers-shared": "0.30.1",
+				"@cloudflare/cli-shared-helpers": "0.4.9"
+			},
+			"peerDependencies": {
+				"@cloudflare/workers-types": "^5.20261201.1"
+			},
+			"dist": {
+				"shasum": "9856e0f85dacf85fd2028ad707738ff76969de28",
+				"tarball": "https://registry.npmjs.org/@cloudflare/test-server/-/test-server-0.3.1.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-/8TG6sJ4DdjT0OQRQexwTma8NKiNEi8zR/+xBLAdELs3OulYPIzmRGTNYeRrHEa6BhHJ7wKXap+7k4531Phv+A==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDLwx4s07n6gqtx1iG0D2yzZOTcO4Mk2gnddV4LHzVPUAIgLmGzifrAfCEesY53G+Of1x7oSWRFaU2QGWje9gKnaqo=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCICa1tBbHMbmEh218+VRVa6lm/n/nIb6bHvi79ts/Fj7sAiEA6l05TgBK48Sv7EnhrOlmG3HZj3JR399xuVKumsbEPyM="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2ftest-server@0.3.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 2542429
 			}
 		}
 	}

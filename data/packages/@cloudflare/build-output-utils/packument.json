@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/build-output-utils",
 	"dist-tags": {
-		"latest": "1.0.4"
+		"latest": "1.0.5"
 	},
 	"versions": {
 		"0.0.0": {
@@ -1979,12 +1979,50 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQCOiVN6N4P7imqarX7ONA1GlOiWHn4QZebJ/XWoDEDwmAIgEJwZtgXJIku29q4xoqXlUzLJvPSDJDW/yV5e1mJDs8g="
+						"sig": "MEUCIQCOiVN6N4P7imqarX7ONA1GlOiWHn4QZebJ/XWoDEDwmAIgEJwZtgXJIku29q4xoqXlUzLJvPSDJDW/yV5e1mJDs8g=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fbuild-output-utils@1.0.4",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 36205
+			}
+		},
+		"1.0.5": {
+			"name": "@cloudflare/build-output-utils",
+			"version": "1.0.5",
+			"dependencies": {
+				"@cloudflare/config": "1.3.1"
+			},
+			"devDependencies": {
+				"tsdown": "0.23.8",
+				"vitest": "5.0.4",
+				"typescript": "6.0.3",
+				"@cloudflare/workers-types": "5.20261217.1",
+				"@cloudflare/workers-utils": "0.67.1",
+				"@cloudflare/workers-tsconfig": "0.0.0"
+			},
+			"dist": {
+				"shasum": "0d12cacac2f63e4fbdc4c8515708dbc465ae9841",
+				"tarball": "https://registry.npmjs.org/@cloudflare/build-output-utils/-/build-output-utils-1.0.5.tgz",
+				"fileCount": 4,
+				"integrity": "sha512-S6U7ySLsQqHHoPkliyd97G1JSzdklSb5WXzjmXkJhhAQWRbdLMBWvWI08Kt6Xk245HZ/MPqXWcYKPpEEFFt69A==",
+				"signatures": [
+					{
+						"sig": "MEUCIC9x5lbQapB9g5ZdgeAZ9c74VXIAeG3ob5k3SObqTqoiAiEAr7xAV0aR21VLFIFwT7h/kXKYojk/Ocyv2+tos5SU4RY=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIE83+xU/sVVKkTWL4ewx0JAeNVeKt4VPbC7IHmf/OQh9AiA2SF1Lzs44FeduLrQMVq+C35/+uC4qduqgbTq4FodxDg=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fbuild-output-utils@1.0.5",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
