@@ -3,92 +3,45 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: Austin, SF, NYC, Denver</strong></p>
-<h2>About the role</h2>
-<p>Cloudflare's Digital Marketing team is building a unified, signal-driven demand engine. It recognizes accounts at the web edge, acts on real-time intent, and turns anonymous traffic into high-velocity pipeline. Paid media and email nurtures are two of the main ways that engine reaches and nurtures audiences in the Americas. Today they run on separate tracks, and they need one owner who connects them.</p>
-<p>We're hiring a <strong>Senior Digital Marketing Manager </strong>to be the owner of paid media and nurture programs in the Americas. You'll work with our agency partners to set the strategy for AMER paid media across search, social, programmatic and content syndication, and oversee flawless execution that works within the region. You'll also own AMER email nurtures, building more personalized nurture streams, and connect them to paid media so both respond to the same account signals.</p>
-<p>We care about performance that shows up in the business. You'll optimize paid media and email to the signals that predict pipeline, not to clicks and impressions. You'll also help move agency execution onto Cloudflare OS, our internal agentic platform, so the way we run paid media and lifecycle gets faster and more consistent while you're doing it.</p>
-<p>The person we're looking for is a strategist and an operator. You're comfortable with ambiguity and you hold agencies to a high standard. You value relationships with stakeholders and work hard to deliver on their goals. You're a strong communicator able to build repeatable and scalable systems across global operations. You see paid media and lifecycle as one journey, and you like building the automation that connects them.</p>
-<h2>What you'll do</h2>
-<h3>Own the strategy</h3>
+<p><strong>Available Locations:&nbsp;</strong></p>
 <ul>
-	<li>Define and own the AMER paid media strategy across search, social, programmatic and content syndication, aligned to global direction while accounting for segment priorities in region.</li>
-	<li>Partner with regional leads to unify the global strategy while intentionally implementing regional nuance.</li>
-	<li>Plan paid media and lifecycle as one journey, so an account sees a coordinated message across ads and email instead of two separate campaigns.</li>
+	<li><strong>Austin, US </strong></li>
+	<li><strong>New York, US&nbsp;</strong></li>
+	<li><strong>San Francisco, US</strong></li>
 </ul>
-<h3>Lead performance and partners</h3>
+<p><strong>About the Team</strong></p>
+<p>The Strategy organization operates as a high-velocity engine at the intersection of business, technology, and go-to-market execution, driving enterprise growth, global expansion, market innovation, and strategic execution. Our multi-disciplinary team spans seven core strategic pillars: Network &amp; Infrastructure Strategy, Industry Solutions, Strategic Partnerships, International Expansion, Executive Customer Engagements, Corporate Development &amp; M&amp;A, and the new business model of the Internet. As primary connective tissue across the enterprise, we collaborate closely with Sales, Product &amp; Engineering, Finance, Legal, and Policy to translate corporate vision into measurable, real-world execution.</p>
+<p><strong>Role Summary</strong></p>
+<p>As a Strategic Partnerships Manager, you will work closely with Product, Engineering, and business leadership to identify, structure, and launch key partnerships that accelerate our<br>product roadmap and drive platform adoption. You'll manage co-build integrations, OEM relationships, and go-to-market alliances. This is a hands-on role. You'll own each initiative from start to finish: sizing the opportunity, getting&nbsp;internal alignment, scoping the technical work, closing the deal, launching, and running the commercial side afterward. It suits someone analytical and detail-oriented who would rather do the work than hand it off. You will flex across different technology domains as company priorities evolve, diving into<br>product details, validating integration use cases, and coordinating cross-functional teams (Product, Engineering, Legal, Security, GTM, and Finance) to ensure nothing falls through the<br>cracks and partnerships deliver measurable outcomes.</p>
+<p><strong>Role Responsibilities</strong></p>
 <ul>
-	<li>Drive channel performance by optimizing to business signals, not vanity metrics.</li>
-	<li>Manage our AMER agency partners, including delivery, performance, quarterly business reviews and the day-to-day relationship.</li>
-	<li>Work with agencies to pace spend so it lands at 100% of budget.</li>
+	<li>Partner directly with Product and Engineering teams to assess technical fit, integration requirements, and roadmap alignment.</li>
+	<li>Drive end-to-end deal execution with meticulous attention to detail—from initial scoping and term sheet structuring through contract execution, project tracking, and launch.</li>
+	<li>Act as the day-to-day connective tissue between external partner organizations and internal stakeholders (Product, Engineering, Legal, Marketing, Sales) to keep<br>workstreams on track and hold teams accountable to milestones.</li>
+	<li>Own ongoing commercial operations for active partnerships in collaboration with Finance—managing take-rate and discount structures, validating partner reporting/billing, and driving invoice reconciliation.</li>
+	<li>Move fluidly across product areas and partner types as priorities shift, ramping up on new technical domains quickly and independently.</li>
+	<li>Demonstrate strong technical fluency by independently reviewing technical documentation and engaging credibly with product managers and engineers to understand how a partner's technology works.</li>
 </ul>
-<h3>Connect lifecycle and paid media</h3>
+<p><strong>Role Requirements (Must-Have Skills)</strong></p>
 <ul>
-	<li>Own email nurtures for the Americas, and build more personalized nurture streams by segment, role and intent, including Magic Messenger nurtures and trigger emails, working with Growth &amp; lifecycle and Marketing Ops.</li>
-	<li>Design shared audiences and triggers, so a buying signal can start a nurture, suppress an ad, or add an account to a paid audience.</li>
-	<li>Feed pipeline and closed/won outcomes back into both email and paid media targeting.</li>
-	<li>Work with the demand engine and Marketing Ops teams on the automation, tagging and data flow across Marketo, Salesforce, Zaraz and the ad platforms.</li>
+	<li>3-6 years of relevant experience in product management, management consulting,<br>investment banking, or corporate strategy/partnerships.</li>
+	<li>Bachelor's degree required.</li>
+	<li>Exceptional attention to detail and organizational rigor, with a proven ability to manage<br>complex, multi-stakeholder workstreams and execute cleanly from start to finish.</li>
+	<li>Technical fluency: able to grasp product architecture, read technical documentation, and<br>understand engineering trade-offs well enough to evaluate integration opportunities<br>independently.</li>
+	<li>Prior exposure to or demonstrated ability to ramp quickly in cybersecurity, cloud<br>infrastructure, networking, developer platforms, or AI markets.</li>
+	<li>Strong analytical and structured problem-solving skills: comfortable navigating<br>ambiguous, open-ended questions, building commercial frameworks, and synthesizing<br>data into clear recommendations.</li>
 </ul>
-<h3>Build the operating model</h3>
+<p><strong>Nice-to-Have Skills</strong></p>
 <ul>
-	<li>Move agency execution into Cloudflare OS and drive adoption of global playbooks, and turn winning paid media and email plays into reusable workflows.</li>
-	<li>Uphold governance standards for taxonomy and attribution, and report AMER paid media and lifecycle outcomes to stakeholders and global leadership.</li>
+	<li>MBA or equivalent advanced degree (a plus, not a requirement).</li>
+	<li>Prior hands-on experience structuring or negotiating commercial technology<br>agreements, API/OEM integrations, or GTM alliances within a B2B software or cloud<br>organization.</li>
 </ul>
-<h2>First-year outcomes</h2>
-<ul>
-	<li>AMER paid media pipeline grows against a year-over-year target, and pipeline velocity improves.</li>
-	<li>Paid media and email respond to the same account signals, and speed to action improves from weeks to days.</li>
-	<li>Lifecycle and paid media run on shared audiences, with fewer manual handoffs and tickets.</li>
-	<li>Regional efficiency improves across journey stages compared with baseline.</li>
-	<li>You meet all agreed SLAs, and launches and reporting match stakeholder expectations.</li>
-	<li>The agency operating model moves forward in line with documented roadmaps.</li>
-	<li>You operate within global playbooks and help evolve them as needs change.</li>
-	<li>You reach 100% governance compliance on taxonomy and attribution.</li>
-</ul>
-<h2>What you'll bring</h2>
-<ul>
-	<li>8+ years in paid media experience, with a focus on B2B.</li>
-	<li>3+ years in email or lifecycle marketing, with a focus on designing nurture programs.</li>
-	<li>Understanding of ad platforms across biddable media.</li>
-	<li>Understanding of how marketing automation platforms such as Marketo work, so you can design personalized nurture streams.&nbsp;</li>
-	<li>Experience leveraging AI to build marketing tools.</li>
-	<li>Comfort with data signals, including tagging, UTMs, server-side events and CRM sync.</li>
-	<li>You work with autonomy in ambiguity.</li>
-	<li>You've set standards that other teams or regions have adopted.</li>
-	<li>You've owned agency relationships and kept improving how you work together.</li>
-	<li>You can represent paid media performance to stakeholders and senior leadership.</li>
-	<li>You mentor peers and raise the bar for the team.</li>
-	<li>Proven ability to connect brand and demand together meaningfully.</li>
-</ul>
-<h2>Bonus points</h2>
-<ul>
-	<li>Experience with ABM platforms and intent-data ecosystems.</li>
-	<li>Experience moving agency or vendor workflows onto internal automation.</li>
-	<li>Experience building AI-assisted email or lifecycle workflows.</li>
-	<li>Exposure to privacy-first, signal-driven, real-time personalization approaches.</li>
-</ul>
-<h2>Why this role matters</h2>
-<p>Many digital or paid media roles ask you to manage a budget and report on clicks. This one asks you to run a region's paid and email engine, connect them into one journey, and help change how that engine works while you do it. You'll own AMER performance, shape the playbooks other regions adopt, and have a direct line to global leadership. You'll also have a platform and a leadership team behind you to do it well.</p>
-<p>&nbsp;</p>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
-<p data-path-to-node="0"><strong data-path-to-node="0" data-index-in-node="0">Application Deadline:</strong> March 3, 2027</p>
-<h3 data-path-to-node="1"><strong data-path-to-node="1" data-index-in-node="0">Compensation</strong></h3>
-<ul data-path-to-node="2">
-	<li>
-		<p data-path-to-node="2,0,0">Compensation may be adjusted depending on work location.</p>
-	</li>
-	<li>
-		<p data-path-to-node="2,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $177,000 - $195,000.</p>
-	</li>
-	<li>
-		<p data-path-to-node="2,2,0">For New York City based hires: Estimated annual salary of $135,000 - $186,000.</p>
-	</li>
-	<li>
-		<p data-path-to-node="2,3,0">For Colorado based hires: Estimated annual salary of $123,000 - $169,000.</p>
-	</li>
+<ul>
+	<li><span data-sheets-root="1">For Bay Area based hires: Estimated annual salary of $128,000 - 176,000</span></li>
+	<li><span data-sheets-root="1">For New York based hires: Estimated annual salary of $122,000 - 167,000</span></li>
 </ul>
-<h3 data-path-to-node="3">&nbsp;</h3>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p><strong>Benefits</strong></p>

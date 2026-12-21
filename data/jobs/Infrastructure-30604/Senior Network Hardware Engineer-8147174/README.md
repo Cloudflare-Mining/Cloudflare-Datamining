@@ -3,47 +3,46 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Location:&nbsp;</strong>Austin, TX</p>
-<p><strong>Applications will be accepted until November 01, 2026.</strong></p>
-<p><strong>Job Title&nbsp;</strong></p>
-<p>Network Hardware Engineer&nbsp;</p>
+<p><strong>Available Location:&nbsp;</strong>New York, NY</p>
+<p><strong>Applications will be accepted until February 28, 2027.</strong></p>
+<p><strong>Job Title: Senior Network Hardware Engineer&nbsp;</strong></p>
 <p>&nbsp;</p>
-<p><strong>Role Summary</strong></p>
-<p>As a pivotal technical contributor within the Network Hardware Engineering (NetHW) team, you will drive the selection and qualification process for network devices used in Cloudflare's Global Network. The NetHW team manages the New Product Introduction (NPI) process for all network devices. Our responsibilities also include the evaluation and qualification of new production network operating system images and versions. Furthermore, we provide essential support by reproducing bugs to assist Operations with TAC cases and testing new features and major configuration updates.</p>
-<p><strong>Role Responsibilities</strong></p>
-<p>You will be involved in every stage of the New Product Introduction (NPI) process, including requirements gathering, device selection, Device Validation Testing (DVT), Production Validation Testing (PVT), and Operational Acceptance. Furthermore, you will be responsible for creating and automating test plans that align with both operational needs and hardware limitations, as well as driving efforts to improve testing efficiency.</p>
-<p>Network Hardware Systems Engineering Responsibilities:</p>
-<ul>
-	<li><strong>Product Lifecycle Management:</strong> Lead the introduction of new network hardware systems, including detailed engineering validation in lab environments</li>
-	<li><strong>Qualification &amp; Validation:</strong> Gather requirements, contribute to network architecture, and execute hardware design and product validation</li>
-	<li><strong>Cross-Functional Collaboration:</strong> Partner with Network Engineering &amp; Operations, Datacenter Engineering &amp; Operations, and other operational teams to make network hardware decisions</li>
-	<li><strong>Automation &amp; Performance Testing:</strong> Develop tools and automation to effectively evaluate network hardware performance</li>
-	<li><strong>Operational Support:</strong> Assist operational engineers by troubleshooting, reproducing, and resolving network hardware issues</li>
-	<li><strong>Communication:</strong> Document and share results and updates via blog/wiki posts, ticketing systems, and internal presentations</li>
-</ul>
+<h2><strong>About the Department</strong></h2>
+<p>Network Hardware Engineering (NetHW) owns the physical network foundation that powers Cloudflare's global network across hundreds of cities worldwide. Our team drives platform selection, hardware architecture evaluation, and the end-to-end New Product Introduction (NPI) lifecycle for every network device we deploy, from edge and peering routers to data center spines, top-of-rack switches, optical line systems, and high-speed transceivers.</p>
+<p>We also qualify production Network Operating System (NOS) releases across our multi-vendor fleet, build automated lab validation systems, and partner directly with hardware, silicon, and optical vendors to keep Cloudflare ahead of rapid traffic, AI, and storage growth. Rather than treating network hardware as off-the-shelf commodities, we push platforms to their engineering limits so Cloudflare can scale globally with unmatched reliability and capital efficiency.</p>
+<p><strong>What You'll Do</strong></p>
+<p>We are looking for a Senior Network Hardware Engineer to join the team and help drive the selection, qualification, and lifecycle of the network hardware underpinning Cloudflare's global infrastructure. You will own hardware programs from initial requirements and vendor evaluation through Device Validation Testing (DVT), Production Validation Testing (PVT), and Operational Acceptance. You will work alongside engineers across Network Engineering, Network OS, Data Center Operations, Capacity Planning, and Hardware Sourcing to bring next-generation routing, switching, and optical platforms into production. You will build the automated test frameworks, performance benchmarks, and qualification standards that let us deploy new silicon and hardware faster and with higher confidence.</p>
+<p>If you have evaluated switch and router silicon from the packet processing pipeline up, designed lab test plans that uncover subtle ASIC or NOS defects before they hit production, automated validation harnesses with Python and traffic generators, and worked directly with OEMs and ODMs to drive fixes and influence roadmaps, this is the role for you. You bring deep hands-on knowledge of data center and Internet routing protocols, optical transport, and white-box or multi-vendor networking platforms. You know how to balance technical performance, operability, power and thermal constraints, and Total Cost of Ownership (TCO).</p>
+<p>You are comfortable engaging in detailed network architecture and design discussions with Senior and Principal Network and Systems Engineers, challenging assumptions and influencing design decisions through a deep understanding of network protocols, silicon capabilities, hardware limitations, and empirical test results. Most importantly, you are a builder who uses automation and modern AI coding tools to turn manual qualification work into repeatable, scalable engineering systems.</p>
 <p>&nbsp;</p>
 <p><strong>Role Requirements (Must-Have Skills)</strong></p>
 <p><strong>Must-Have Skills</strong></p>
 <ul>
-	<li>BS, MS, or PhD in Computer Engineering, Electrical Engineering, Computer Science, or equivalent practical experience</li>
-	<li>Proven ability to conduct thorough evaluation and experimentation, including testing, measurement, and/or simulation of hardware performance</li>
-	<li>Extensive experience with networking hardware architecture, validation, performance benchmarking, debugging, and deployment</li>
-	<li>Deep knowledge of network engineering and protocols used in data center switching and routing as well as Internet routing</li>
-	<li>Track record of driving engineering projects from idea to experiment to implementation</li>
-	<li>Demonstrated success in working with OEM/ODMs and technology vendors</li>
-	<li>Professional-level proficiency in Python or similar programming and/or scripting languages</li>
-	<li>Familiarity with various coding agents and other AI tools and technologies</li>
+	<li>7+ years evaluating, qualifying, designing, or operating large-scale network hardware systems and infrastructure (or equivalent practical experience)</li>
+	<li>Extensive hands-on experience with networking hardware architecture, lab validation, performance benchmarking, diagnostics, debugging, and production deployment across routing, switching, and optical platforms</li>
+	<li>Deep knowledge of network engineering and protocols used in data center switching and routing as well as Internet routing (BGP, IS-IS, MPLS/SR, SRv6, QoS)</li>
+	<li>Proven ability to design and run thorough hardware evaluations, including scale testing, stress testing, soak testing, and failure-mode analysis in lab environments</li>
+	<li>Track record of driving hardware NPI programs end-to-end from requirements and vendor selection through DVT lab testing, PVT production trials, and mass deployment</li>
+	<li>Demonstrated success working directly with OEMs, ODMs, silicon vendors, and optical/interconnect suppliers to evaluate roadmaps, verify specifications, and drive defect resolution</li>
+	<li>Strong understanding of network hardware economics and TCO: cost per port and cost per Gbps, power and thermal envelopes, licensing models, and multi-vendor supplier diversity tradeoffs</li>
+	<li>Experience across the hardware-to-NOS boundary, including platform bring-up, switch telemetry, hardware diagnostics, and NOS image qualification (e.g., SAI-based or commercial NOS platforms)</li>
+	<li>Professional-level proficiency in Python (or similar programming languages) for building continuous automated validation frameworks, traffic-generator scripts, and telemetry pipelines</li>
+	<li>Practical fluency with coding agents and modern AI tools to accelerate test automation, debugging, and engineering documentation</li>
+	<li>Strong systems-level perspective spanning switches, routers, NIC-to-switch fabric interactions, optical/copper interconnects, provisioning and monitoring tooling, and data center physical constraints</li>
+	<li>Clear technical writing and presentation skills, able to author test plans, hardware specifications, tradeoff analyses, and executive-ready summaries</li>
+	<li>Comfortable collaborating across engineering, operations, capacity planning, sourcing, and rack integration teams to drive alignment and sign-off</li>
 </ul>
 <p>&nbsp;</p>
 <p><strong>NIce-to-Have Skills</strong></p>
 <ul>
-	<li>Adept at automating traffic generation equipment (Spirent/Ixia) and test cases</li>
-	<li>In-depth hardware knowledge of platforms (ASICs, TCAMs, Packet-Pipelines, etc)</li>
-	<li>Experience with Optical Line Systems and troubleshooting transceiver issues</li>
-	<li>Familiarity with different network operating systems such as Junos, IOS-XR, EOS, SONiC,&nbsp; and ArcOS</li>
-	<li>Experience with white-box network switches and open source projects</li>
-	<li>Proficient in using observability and monitoring tools like Prometheus and Grafana, with the ability to analyze and observe trends over time.</li>
-	<li>Hands-on experience with configuring and validating RoCEv2 (RDMA over Converged Ethernet) fabrics, specifically implementing Priority Flow Control (PFC) and Explicit Congestion Notification (ECN) on network devices.</li>
+	<li>Experience at a hyperscaler, AI cloud/lab, carrier, or large-scale infrastructure platform</li>
+	<li>Adept at automating traffic generation equipment (Spirent, Ixia, or equivalent) and building CI-style automated hardware regression suites</li>
+	<li>In-depth platform-level knowledge of switch and router silicon (ASICs, TCAMs, buffer architectures, SerDes, packet pipelines)</li>
+	<li>Experience with Optical Line Systems (OLS), coherent DWDM optics (400G/800G ZR/ZR+), 800G/1.6T pluggable optics, high-speed interconnects (DAC, AEC, AOC, LPO/CPO), and transceiver interoperability debugging</li>
+	<li>Familiarity with multiple network operating systems such as SONiC, Junos, IOS XR, EOS, or SR Linux</li>
+	<li>Experience with disaggregated/white-box network switches, OCP hardware, and open-source networking projects</li>
+	<li>Proficiency with observability and monitoring tools such as Prometheus and Grafana to analyze long-duration soak tests, fleet diagnostics, and performance trends</li>
+	<li>Hands-on experience configuring and validating lossless RoCEv2 (RDMA over Converged Ethernet) scale-out fabrics for AI or storage workloads, including PFC, ECN, and end-to-end NIC-to-switch validation</li>
 </ul>
 <p>&nbsp;</p>
 <h3>Equity</h3>
