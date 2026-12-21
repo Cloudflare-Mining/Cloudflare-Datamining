@@ -1,0 +1,30 @@
+{
+	"description": "",
+	"id": "72d754180e814648befec0450bdf4c64",
+	"kind": "managed",
+	"last_updated": "2026-12-21T17:00:09.873704Z",
+	"name": "rulesets-pdx-production-9b02372bd5088e22b7adb7bdaf9d9ee4-pytest-m99NJdIe0WIQLFPj4jAzGAcCNa9W7aWG",
+	"phase": "http_response_firewall_custom",
+	"rules": [
+		{
+			"action": "block",
+			"enabled": true,
+			"id": "8d8745308cef4ddc9cb82fe15d96bb40",
+			"last_updated": "2026-12-21T16:59:47.94718Z",
+			"ref": "managed-response-block",
+			"version": "1"
+		},
+		{
+			"action": "log",
+			"categories": [
+				"response-security"
+			],
+			"enabled": false,
+			"id": "e7e922e055a1450e8695420bed5018af",
+			"last_updated": "2026-12-21T17:00:09.873704Z",
+			"ref": "managed-response-log",
+			"version": "2"
+		}
+	],
+	"version": "2"
+}
