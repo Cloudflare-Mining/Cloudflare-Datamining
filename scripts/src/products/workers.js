@@ -72,7 +72,7 @@ const reqs = [
 	},
 	{
 		name: 'services-versions-get',
-		url: `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/services/${id}/environments/production/versions`,
+		url: `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/${id}/versions`,
 		method: 'GET',
 	},
 	{
