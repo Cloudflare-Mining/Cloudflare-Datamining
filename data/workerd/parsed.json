@@ -4840,6 +4840,27 @@
 						"experimental": true
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "rpcStubsCaptureAsyncContext",
+					"annotations": {
+						"compatEnableFlag": "rpc_stubs_capture_async_context",
+						"compatDisableFlag": "no_rpc_stubs_capture_async_context"
+					},
+					"type": "Bool"
+				},
+				{
+					"name": "websocketSendUsvString",
+					"annotations": {
+						"compatEnableFlag": "websocket_send_usv_string",
+						"compatDisableFlag": "websocket_send_legacy_string",
+						"compatEnableDate": "2027-01-26",
+						"impliedByAfterDate": {
+							"name": "pedanticWpt",
+							"date": "2027-01-26"
+						}
+					},
+					"type": "Bool"
 				}
 			]
 		},
@@ -6849,6 +6870,26 @@
 			]
 		},
 		{
+			"name": "workerd/server/workerd.capnp:InternetProxy",
+			"fields": [
+				{
+					"name": "http",
+					"annotations": {},
+					"type": "Text"
+				},
+				{
+					"name": "https",
+					"annotations": {},
+					"type": "Text"
+				},
+				{
+					"name": "noProxy",
+					"annotations": {},
+					"type": "Text"
+				}
+			]
+		},
+		{
 			"name": "workerd/server/workerd.capnp:Config",
 			"fields": [
 				{
@@ -6900,6 +6941,11 @@
 					"name": "shutdownDelayMs",
 					"annotations": {},
 					"type": "UInt32"
+				},
+				{
+					"name": "internetProxy",
+					"annotations": {},
+					"type": "workerd/server/workerd.capnp:InternetProxy"
 				}
 			]
 		},
