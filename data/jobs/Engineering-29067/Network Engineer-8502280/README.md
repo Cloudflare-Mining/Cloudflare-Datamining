@@ -3,63 +3,48 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong>Lisbon, Portugal&nbsp;</p>
-<p><strong>About the Role:&nbsp;</strong></p>
-<p>Do you love solving complex problems and interacting with people? Are you passionate about helping customers and are a standout colleague? Cloudflare is seeking a Technical Customer Support Engineer to join our team. You will work with our customers on a variety of technical support issues as well as the Technical Operations team that is responsible for running our global distributed network. This is a position where you will learn the inner workings of Cloudflare's technology and gain a deeper understanding of internet technologies. You will focus on providing support on our Developer Platform products: Workers, Workers AI, Pages, KV, Stream, R2, D1, DO etc.</p>
-<h3><strong>Examples of desirable skills, knowledge and experience:</strong></h3>
+<h2>Position Title: Network Engineer</h2>
+<h2>&nbsp;</h2>
+<h2>About the Team</h2>
+<p>Cloudflare operates one of the largest and most interconnected networks in the world, spanning more than 335 cities globally. The Edge Network &amp; Backbone team operates and improves the routing, switching, and transport infrastructure that keeps that network fast, available, and resilient.</p>
+<p>We are one global team. Engineers collaborate across regions, hand off work clearly between time zones, and use automation and AI-assisted tools to reduce toil and make network operations safer.</p>
+<h2>Responsibilities</h2>
+<p>You will help operate Cloudflare's global edge and backbone network, investigate production issues, execute reviewed network changes, improve operational documentation, and automate repetitive work. You do not need to know every technology we use—we value structured problem-solving, sound operational judgment, curiosity, and the ability to learn.</p>
+<p>This role participates in a shared on-call rotation. New team members receive structured training and shadowing before taking on independent on-call responsibilities.</p>
+<p>In this role, you will:</p>
 <ul>
-	<li>You are familiar with Developer Platform products</li>
-	<li>You have previous experience working as part of a team in a customer-facing role</li>
+	<li>Operate and engineer the Cloudflare network, including monitoring and managing global edge and backbone infrastructure.</li>
+	<li>Manage day-to-day network operations and fault investigations, escalating promptly when risk or complexity exceeds your current scope.</li>
+	<li>Diagnose routing, switching, hardware, and connectivity issues in close coordination with internal teams, peers, carriers, data centers, and vendors.</li>
+	<li>Participate in incident response, conduct clear regional handovers, contribute to post-incident reviews.</li>
+	<li>Create and maintain documentation, runbooks, standard operating procedures (SOPs), and technical knowledge bases.</li>
+	<li>Develop automation scripts and tools to reduce toil and enhance operational safety.</li>
+	<li>Use AI-assisted tooling responsibly while maintaining human validation and oversight on high-impact changes.</li>
+	<li>Collaborate across global teams in a respectful and inclusive manner across time zones.</li>
 </ul>
+<h2>Requirements</h2>
 <ul>
-	<li>You have experience solving HTTP, DNS and other networking-related problems</li>
-	<li>You have experience with a common web development language (for example, Javascript)</li>
+	<li>Knowledge of the OSI model and TCP/IP, with experience isolating network, hardware, and software issues.</li>
+	<li>Understanding of BGP and fundamental routing and switching concepts.</li>
+	<li>Working knowledge of network operating systems (such as Junos, IOS-XR, EOS, SONiC).</li>
+	<li>Experience writing code and automation scripts (Python, Go, TypeScript).</li>
+	<li>A structured problem-solving approach to diagnosing issues, gathering data, and safely mitigating impact.</li>
+	<li>Clear written and verbal communication skills for cross-team handovers and documentation.</li>
+	<li>Ability to prioritize effectively in high-pressure scenarios.</li>
+	<li>Ability to learn new technologies, systems, and features with guidance from mentors.</li>
+	<li>Willingness to participate in a shared on-call rotation.</li>
 </ul>
+<h2>Nice to Have</h2>
 <ul>
-	<li>You understand how the Internet works</li>
+	<li>Exposure to operating ISP- or cloud-scale networks.</li>
+	<li>Understanding of anycast routing, MPLS, or Segment Routing.</li>
+	<li>Experience solving operational problems with automation tools such as SaltStack or Ansible.</li>
+	<li>Hands-on experience in production network operations, observability, or incident response.</li>
+	<li>Experience with optical transport technologies such as CWDM/DWDM.</li>
+	<li>Associate-level network certification (e.g., JNCIA, CCNA) or higher.</li>
+	<li>Experience working on a team in a customer-facing or vendor role.</li>
+	<li>Experience leveraging AI tools to draft code or optimize operations with validated outcomes.</li>
 </ul>
-<ul>
-	<li>You have experience working in a support role where you thrived every time you resolved a ticket</li>
-</ul>
-<ul>
-	<li>You are comfortable communicating through various support channels and always put the customer first&nbsp; (Emails, Live Chats, Phone calls and&nbsp; virtual meetings)</li>
-</ul>
-<ul>
-	<li>You are a motivated self-starter and always looking to expand your existing skill set</li>
-</ul>
-<h3><strong>Bonus Points</strong></h3>
-<ul>
-	<li>You are fluent in German, Japanese, French, Spanish, Portuguese or Mandarin</li>
-</ul>
-<ul>
-	<li>You are familiar with Cloudflare and have a site actively using our platform</li>
-</ul>
-<ul>
-	<li>You have a solid grasp of problem-solving with command line tools (curl/dig/traceroute/tcpdump)</li>
-</ul>
-<ul>
-	<li>You are familiar with Nginx, Apache, IIS or any other web servers</li>
-</ul>
-<ul>
-	<li>You are committed to gaining a deeper understanding of the following technologies: DNS /&nbsp; CDN - Cache / SSL / Cloudflare Workers</li>
-</ul>
-<ul>
-	<li>You have worked with PostgreSQL, MySQL, MS SQL or other database servers</li>
-</ul>
-<ul>
-	<li>You have experience with Cloudflare Workers and/or JavaScript&nbsp;</li>
-</ul>
-<ul>
-	<li>You have experience with Video encoding and streaming solutions</li>
-</ul>
-<p>&nbsp;</p>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
-<ul>
-	<li><span data-sheets-root="1">For Portugal based hires: Estimated annual salary of €37,000-51,000.&nbsp;</span></li>
-</ul>
-<p><strong>Equity</strong></p>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
