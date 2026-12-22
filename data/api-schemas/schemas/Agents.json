@@ -737,6 +737,12 @@
 											{
 												"type": "object",
 												"properties": {
+													"cachedInputTokens": {
+														"description": "Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.",
+														"type": "number",
+														"minimum": 0,
+														"nullable": true
+													},
 													"errorCount": {
 														"description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.",
 														"type": "integer",
@@ -1521,6 +1527,12 @@
 										{
 											"type": "object",
 											"properties": {
+												"cachedInputTokens": {
+													"description": "Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.",
+													"type": "number",
+													"minimum": 0,
+													"nullable": true
+												},
 												"errorCount": {
 													"description": "Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.",
 													"type": "integer",
@@ -2187,7 +2199,7 @@
 	"GET /accounts/{account_id}/observability/agents/traces/{traceId}/events": {
 		"operationId": "agents.traces.events",
 		"summary": "List Agent Trace events",
-		"description": "Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.",
+		"description": "Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace's summary doesn't count MCP client spans that aren't Agent spans, such as initialize. Trace and span IDs are the same as in the Worker's trace, and a span's parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server's tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.",
 		"parameters": [
 			{
 				"name": "account_id",
