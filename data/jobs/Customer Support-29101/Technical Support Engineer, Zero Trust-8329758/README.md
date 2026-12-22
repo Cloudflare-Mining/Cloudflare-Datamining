@@ -35,6 +35,7 @@
 	<li>Relevant certifications such as Cloudflare Certified Zero Trust Specialist, CISSP, or CCSP.</li>
 	<li>Experience with building projects on Cloudflare or using Cloudflare Products.</li>
 </ul>
+<p><em>Due to this position having access to controlled technology and systems, US export control laws require that applicants for this position must be US persons (including US citizens, US nationals, lawful permanent residents, refugees and asylees).</em></p>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
 <p><strong>Equity</strong></p>
