@@ -1,0 +1,202 @@
+<p>In the month since&nbsp;we published our blog post <a href="https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators">on ARTEX</a>, AI-enabled cyber attacks have surged. By early December, we observed that&nbsp;multiple threat actors were using agentic offensive frameworks (AOFs) to accelerate their campaigns, with nation-states using them to compromise government targets. Our <a href="https://www.cloudflare.com/cloudforce-one/services/incident-response"><u>REACT Incident Response Unit</u></a>&nbsp;has seen a 3,000%&nbsp;increase in incident response calls since December 1. The observations presented below are derived directly from our Cloudforce One Incident Response and Threat Intelligence teams, who tracked this activity across several distinct environments, industry sectors, and geographies.</p>
+<p>This shift to AI-powered attacks has exposed where cyber defenses are thinnest. First, threat actors are focusing on staging, development, test, and quality assurance sites. Credentials stolen in bulk are tipping the status quo in the threat actor’s favor, while AOFs effortlessly turn routine error messages into detailed attack guides. Finally, web application attacks are shifting away from SQL injection and towards business logic flaws.</p>
+<p>We’ll start by sharing what we are seeing and then offer important&nbsp;guidance on actions to take now&nbsp;to protect against these fast-moving threats.</p>
+<h2>Agentic offensive frameworks&nbsp;are actively targeting non-production environments</h2>
+<p>Attackers are targeting domains, subdomains, and IP ranges that lack edge defenses. These are almost always non-production environments that lack the strict monitoring, patching, or access controls of production. Yet they frequently contain production code, credentials, or cloned data. User acceptance testing portals, public pull-request preview URLs, default routes, and even forgotten regional APIs have become prime targets for large-scale data exfiltration. Non-production systems need production-level security or, better yet, an <a href="https://developers.cloudflare.com/reference-architecture/architectures/identity-gated-edge"><u>identity-gated edge</u></a>&nbsp;to protect these sites from threat actors.</p>
+<p>To convey how such attacks are carried out, we share here an actual, anonymized attack based on a recent compromise.</p>
+<h3>Phase 1: The front door holds (3.5 hours)</h3>
+<p>The attacker tried the most common weaknesses first: SQL injection, secret files, source maps, and around 100 debug paths, some with user agents literally named “recon.” The perimeter held.</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>GET /.env                        → 404      (110+ variants)</span></span>
+<span class="line"><span>GET /.git/config                 → 404</span></span>
+<span class="line"><span>GET /static/app.js.map           → 404</span></span>
+<span class="line"><span>GET /thisdoesnotexistzzz...      → 404      ← baseline: what "nothing here" looks like</span></span>
+<span class="line"><span>GET https://&lt;guess&gt;.workers.dev  → ...      (1,000+ Worker name guesses)</span></span>
+<span class="line"><span>User-Agent: recon</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<script type="module">
+	globalThis.process ??= {}, globalThis.process.env ??= {}, document.querySelectorAll(`[data-code-copy]`).forEach(e => {
+		let t = e.closest(`.emdash-code`)?.querySelector(`pre code`);
+		if (!t) return;
+		let n = e.dataset.copyLabel ?? ``,
+			r = e.dataset.copiedLabel ?? ``,
+			i = null;
+		e.addEventListener(`click`, () => {
+			navigator.clipboard.writeText(t.textContent ?? ``).then(() => {
+				e.setAttribute(`data-copied`, ``), e.setAttribute(`aria-label`, r), i && clearTimeout(i), i = setTimeout(() => {
+					e.removeAttribute(`data-copied`), e.setAttribute(`aria-label`, n), i = null
+				}, 1500)
+			}).catch(e => {
+				console.warn(`code-copy: clipboard write failed`, e)
+			})
+		})
+	});
+</script>
+<h3>Phase 2: Pull-request previews (6 hours)</h3>
+<p>After failing at the perimeter, the attacker looked for side doors. Every pull request had its own public preview URL numbered in order (pr-1, pr-2, and so on), making enumeration trivial for an automated framework. The previews contained 4,200+ compressed test reports (about 200 MB) and internal SDK documentation.</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>GET https://pr-1.&lt;project&gt;.pages.dev/     → 404</span></span>
+<span class="line"><span>GET https://pr-2.&lt;project&gt;.pages.dev/     → 200</span></span>
+<span class="line"><span>...                                          (3,000 numbered guesses, 800 answered)</span></span>
+<span class="line"><span>GET https://pr-N.&lt;project&gt;.pages.dev/test-results/&lt;report&gt;.gz   → 200</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>13:18 UTC  first report downloaded</span></span>
+<span class="line"><span>13:38 UTC  GET https://domain.com/accounts/&lt;exact-account-id&gt;/...</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h3>Phase 3: The unprotected twin (5 hours)</h3>
+<p>The company's custom domain was also reachable at its default platform address. Only the custom domain had the company's protections in front of it. The attacker requested the same session object from both and got back identical sizes, allowing them to scrape 141 user sessions without authentication.</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>GET https://subdomain.&lt;customer-domain&gt;/api/sessions/&lt;id&gt;        → 200   (N bytes)</span></span>
+<span class="line"><span>GET https://subdomain.&lt;account&gt;.workers.dev/api/sessions/&lt;id&gt;    → 200   (N bytes)  ← identical</span></span>
+<span class="line"><span>same backend store</span></span>
+<span class="line"><span>GET .../sessions/session-000000000000   → 200</span></span>
+<span class="line"><span>GET .../sessions/session-000000000001   → ...</span></span>
+<span class="line"><span>(~300 sorted IDs in 2 minutes)</span></span>
+<span class="line"><span>→ 200 sessions, 100 MB, no authentication</span></span>
+<span class="line"><span>POST .../reports                        → 202   (×83)</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h3>Phase 4: Inside the account (10 hours)</h3>
+<p>Less than five hours later, the attacker came back with a valid API token. Despite hitting rate limits, the attacker’s access was never revoked. The attacker spent a full ten hours inside the account, attempting to validate usernames, passwords, and tokens.</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>GET /tokens/verify                       → 401</span></span>
+<span class="line"><span>GET /accounts/&lt;id&gt;/tokens/verify         → 200   ← valid, account-owned token</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>... 429 Too Many Requests ×~10,000 ... resume ...</span></span>
+<span class="line"><span>attempted: temporary storage credentials → 400 · list tokens → 403</span></span>
+<span class="line"><span>11:13 UTC  last request → 404   (attacker finished, wasn't kicked out)</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h2>How AI has weaponized error messages</h2>
+<p>The ease with which AI agents can adapt is changing the security paradigm. The same error messages used for decades by developers to debug their code have become a perfect set of instructions for AI agents to launch a successful cyber attack. Agents use each status update, debug message, and error as a map to effortlessly adapt their payloads. We observed firsthand how an AI agent looped through an entire exploitation sequence, adapted its techniques, and then modified its payloads to achieve its objective.</p>
+<h3>Loop 1: Changing route (1 second)</h3>
+<p>A direct request to an internal docs page was redirected (302). One second later the same client, with the same IP, user agent, and TLS fingerprint, sent an identical request through a serverless relay to mask its origin. Cloudflare caught and blocked the relayed request (403).</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>T+0s   client ──── GET /docs ─────────────────────────────► internal console   302 Found</span></span>
+<span class="line"><span>T+1s   client ──── GET /docs ──► serverless relay ────────► internal console   403 Forbidden</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>(blocked at edge)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>same caller IP · same User-Agent · same TLS fingerprint (JA4)</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h3>Loop 2: Changing disguise (5 seconds)</h3>
+<p>A request identifying itself as a Python script (Python-urllib) was blocked by Browser Integrity Check (403). Five seconds later the same path came back claiming to be Chrome.</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>T+0s   GET /&lt;path&gt; HTTP/1.1</span></span>
+<span class="line"><span>User-Agent: Python-urllib/3.x</span></span>
+<span class="line"><span>──► 403 Forbidden   (Browser Integrity Check)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>T+5s   GET /&lt;path&gt; HTTP/1.1</span></span>
+<span class="line"><span>User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/1xx.0.0.0 Safari/537.36</span></span>
+<span class="line"><span>──► 200 OK          (served by origin)</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h3>Loop 3: Fixing the payload (22 minutes)</h3>
+<p>Against a password-update endpoint, spread across 35 rotating Tor IPs, the attacker worked through the server's errors one at a time, refining its request until it was accepted:</p>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>Target: privileged identity API — password update</span></span>
+<span class="line"><span>Source: 35 rotating Tor exit IPs</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>POST /identity/update-password</span></span>
+<span class="line"><span>Content-Type: text/plain</span></span>
+<span class="line"><span>──► 415 Unsupported Media Type        "Wrong format. I expect something else."</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>POST /identity/update-password</span></span>
+<span class="line"><span>Content-Type: application/json</span></span>
+<span class="line"><span>{}</span></span>
+<span class="line"><span>──► 400 Bad Request                   "Right format, wrong structure."</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>POST /identity/update-password</span></span>
+<span class="line"><span>Content-Type: application/json</span></span>
+<span class="line"><span>{"userId": "...", "newPassword": "..."}</span></span>
+<span class="line"><span>──► 500 Internal Server Error         "Structure accepted. Backend code ran and crashed."</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h2>Compromised credentials shift the status quo</h2>
+<p>With billions of compromised credentials freely circulating on the Internet, account takeover has never been easier. Agentic tools are able to quickly iterate through massive credential lists. Once a valid credential is found, AOFs can gain access to almost anything in seconds. In one case, we observed a single read-only token exfiltrate more than 28 GB of data in roughly 10 hours. This attack would have unfolded much faster if a rate limit wasn’t in place. In other cases, these credentials allow a threat actor to map the internals of a web application for further exploitation as a valid user.</p>
+<h2>Web application logic flaws surpass SQL injection</h2>
+<p>SQL injection is no longer today’s most effective web application attack. Attackers using AOFs are abusing business logic flaws, cross-site request forgery (CSRF) vulnerabilities, token validation issues, and MFA bypasses at rates never seen before. These issues are much harder to detect, analyze, and prevent. <a href="https://developers.cloudflare.com/api-shield/?_gl=1*1wg2a2q*_gcl_aw*R0NMLjE3OTQ1MDUyNDQuQ2owS0NRaUE1TlhYQmhERUFSSXNBQkFKaGRKVWJjekVuRFhGajFES3NwOGptV09aSUd4UUE2cDgxdkpjMW5UVDlVWU1NTDVOaTBHSUZaVWFBcGhMRUFMd193Y0I.*_gcl_dc*R0NMLjE3OTQ1MDUyNDQuQ2owS0NRaUE1TlhYQmhERUFSSXNBQkFKaGRKVWJjekVuRFhGajFES3NwOGptV09aSUd4UUE2cDgxdkpjMW5UVDlVWU1NTDVOaTBHSUZaVWFBcGhMRUFMd193Y0I.*_gcl_au*MzIxMDEyODEwLjE3OTQ5MzY4MTQ.*_ga*MWNmMDFjNTgtZGJlZC00MjNjLTg4ZjEtZWI3MGUzMTdjN2Rl*_ga_SQCRB0TXZW*czE3OTc3MTQ5OTkkbzE4JGcwJHQxNzk3NzE0OTk5JGo2MCRsMCRoMCRkcmlFeE1UV3o3c3FSbTFTdVRFZXVqdFN6dWVGVkhBby1EZw.."><u>Validating API request payloads</u></a>&nbsp;has never been more critical.</p>
+<h3>Case Study: cross-site request forgery and a half-finished login</h3>
+<p>In one case, we saw a threat actor take advantage of a broken object level authorization (BOLA) or insecure direct object reference (IDOR), flaws that allow unauthorized access by modifying a URL. The actor successfully exfiltrated data by chaining together a sequence of exploits that started with a CSRF vulnerability. The AI agent smartly combined three seemingly harmless errors:</p>
+<ul>
+	<li>A CSRF token from a legacy endpoint. While CSRF tokens prove a request came from the site itself, they do not actually prove who the user is.</li>
+	<li>A partially authenticated user flow was used: the full login sequence never actually occurred.</li>
+	<li>A legacy invoice endpoint that returned any document matching a supplied ID. Since the identifiers were sequential, the sequence was easy for the AI agent to predict.</li>
+</ul>
+<div class="emdash-code">
+	<pre class="shiki shiki-themes github-light vesper" tabindex="0"><code><span class="line"><span>1. GET  /&lt;legacy-portal&gt;/...                    → 200   (obtains CSRF token)</span></span>
+<span class="line"><span>2. POST /&lt;partial-auth flow&gt;                    → 200   (session in a half-authenticated state)</span></span>
+<span class="line"><span>3. GET  /&lt;legacy-document&gt;?invoice=1            → 200   application/doc</span></span>
+<span class="line"><span>GET  /&lt;legacy-document&gt;?invoice=2            → 200   application/doc</span></span>
+<span class="line"><span>GET  /&lt;legacy-document&gt;?invoice=3            → 200   application/doc</span></span>
+<span class="line"><span>...</span></span>
+<span class="line"><span>7,156 distinct sequential documents in 24 hours</span></span></code></pre><button type="button" class="code-copy-btn" data-code-copy="" aria-label="Copy code" data-copy-label="Copy code" data-copied-label="Code copied!"><span class="code-copy-btn__idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path>
+			</svg></span><span class="code-copy-btn__done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true">
+				<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path>
+			</svg></span></button>
+</div>
+<h2>Actions to take to defend against AI-powered threats</h2>
+<p>For many customers, there are steps we recommend taking right now to help defend against these attacks. If you need help implementing the security controls outlined here, please contact our <a href="https://www.cloudflare.com/resource/contact-enterprise-sales?utm_medium=native&amp;utm_source=dv360&amp;utm_campaign=2026-q4-acq-gbl-secure-ge-ge-general-defaicybattacks"><u>Solutions Engineering team</u></a>.</p>
+<h3>Use&nbsp;our Autonomous WAF, launching in closed beta</h3>
+<p>Our <a href="https://blog.cloudflare.com/autonomous-waf">Autonomous WAF</a> is launching in closed beta for Enterprise customers. This is a new capability built to counter adaptive, agentic attacks. Running alongside the rest of Cloudflare WAF, it analyzes an enrolled zone's recent traffic as a whole, roughly every 10 minutes — comparing it against that zone's own baseline to catch anomalies, stateful attacks, and strategies never seen before. Because it flags deviations from normal behavior rather than matching static signatures, it can uncover AI agents as they pivot through techniques, critically reducing mitigation time.</p>
+<h3>Audit and protect all Internet-facing assets</h3>
+<p>Conducting a full inventory of every domain, subdomain, API endpoint, and public-facing server your organization controls is critical. Look for any "shadow IT" environments, legacy domains, or newly spun-up properties that may be exposed directly to the public Internet. On multiple occasions this month alone, we saw firsthand the damage that a single rogue site can cause an organization.</p>
+<p>Another critical aspect to securing infrastructure from AI threats is ensuring all production and non-production domains are protected from web application, denial-of-service (DoS), and API attacks. During the past month, several customers reached out for help remediating major attacks on domains that they forgot or didn’t realize were not proxied through the <a href="https://www.cloudflare.com/products/cdn"><u>Cloudflare CDN</u></a>. Without traffic inspection, these properties are exposed and vulnerable.</p>
+<h4>Enforce active blocking on Cloudflare Managed Ruleset</h4>
+<p>In a few cases, we saw customers new to Cloudflare lack enforcement mode on <a href="https://developers.cloudflare.com/waf/managed-rules"><u>Managed Rules</u></a>. <strong>Log-only rules do not stop cyber attacks.</strong>&nbsp;While they are helpful for responding after the fact, the time to evaluate logs for false positives has decreased. Now more than ever, time is a critical factor in cyber defense. Review your Web Application Firewall (WAF) configuration across all zones and confirm that <strong>Cloudflare Managed Ruleset</strong>&nbsp;are set to <strong>Default </strong>(active blocking with recommended defaults). <strong>Do not rely on Log-only mode.</strong>&nbsp;While logging provides visibility, it does not stop active exploitation or prevent data exfiltration during an ongoing attack. Review the <a href="https://developers.cloudflare.com/security/overview"><strong><u>Security Overview</u></strong></a>&nbsp;for security action items and additional detection tools available on your plan.</p>
+<h3>Implement&nbsp;an identity-gated edge for internal properties</h3>
+<p>Following the announcement of major NetScaler vulnerabilities in October, <a href="https://blog.cloudflare.com/protect-your-netscaler-gateway"><u>we released a detailed blog post</u></a>&nbsp;describing how to defend these servers from exploitation. At the time, this post was pushing the boundary of security, both figuratively and literally. With the rise of AOFs, this architecture has quickly become a basic requirement for security.</p>
+<p>For internal applications, admin panels, and non-production environments, immediately deploy Cloudflare's <a href="https://developers.cloudflare.com/reference-architecture/architectures/identity-gated-edge"><u>Identity-Gated Edge architecture</u></a>&nbsp;to authenticate and authorize callers <em>before</em>&nbsp;requests ever reach your application's HTTP interface.</p>
+<ul>
+	<li><strong>Gate access at the edge:</strong>&nbsp;Place <strong>Cloudflare Access</strong>&nbsp;in front of the hostname so anonymous, unauthorized, and revoked callers are blocked before reaching your application's login handler or pre-authentication code.</li>
+	<li><strong><a href="https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server"><u>Eliminate origin bypass</u></a>:</strong>&nbsp;Connect origins using <strong>Cloudflare Tunnel</strong>&nbsp;(or a strictly restricted origin connection) with no public ingress, preventing attackers from going around the edge directly to your server's IP.</li>
+	<li><strong>Validate identity at the boundary:</strong>&nbsp;Configure <code>cloudflared</code>, your reverse proxy, or the application itself to validate the Cloudflare Access JWT (<code>Cf-Access-Jwt-Assertion</code>) on incoming requests for defense in depth.</li>
+</ul>
+<h3>Use context-aware vulnerability discovery and remediation</h3>
+<p>For authorized applications and Workers, Cloudflare’s <a href="https://blog.cloudflare.com/vulnerability-discovery-remediation"><u>context-aware vulnerability discovery and remediation (VDR)</u></a>&nbsp;— part of Cloudflare Managed Defense — can prioritize and mitigate exposed flaws before they are exploited.</p>
+<ul>
+	<li><strong>Anchor findings in production context:</strong>&nbsp;VDR collects a traffic and security snapshot from Web Assets, WAF, and Workers Observability to identify active, high-traffic, and recently targeted routes before analysis begins.</li>
+	<li><strong>Validate with agentic code analysis:</strong>&nbsp;Using OpenAI Daybreak models, VDR maps live routes to customer-authorized source code, hunts for weaknesses, and corroborates every finding in the code itself.</li>
+	<li><strong>Ship verified patches and edge rules:</strong>&nbsp;Every prioritized finding includes a recommended code patch and, where supported by evidence, a conservatively scoped Cloudflare WAF custom rule tested against synthetic fixtures. No change is applied without your approval.</li>
+</ul>
+<p>For security teams that want to build an in-house solution, Cloudflare recently <a href="https://blog.cloudflare.com/new-security-audit-skill"><u>published a blog post</u></a>&nbsp;detailing how Cloudflare’s open-sourced <strong>security-audit</strong>&nbsp;<strong>skill</strong>&nbsp;can be used to deploy a lightweight vulnerability harness that runs on any modern frontier model. It is engineered to inspect source code and uncover bugs that other open source tools miss.</p>
+<h3>Enforce token- and session-scoped rate limiting</h3>
+<h4>Count by identity, not just IP address</h4>
+<p>Traditional IP-based rate limits break down against AI agents that distribute requests across rotating proxies or Tor exit nodes — like the 35 Tor IPs we saw in Loop 3. More importantly, IP limits do little to stop a compromised credential operating at a steady pace. In the incident where a single read-only token exfiltrated 28 GB of data over 10 hours, a rate limit slowed the exfiltration, but the real lesson is that bulk scraping requires limits keyed directly to the authentication token, API key, or session cookie.</p>
+<h4>Cap sustained scraping without blocking normal traffic</h4>
+<p>Set tighter thresholds on read-heavy, paginated, or export endpoints (such as <code>/api/v1/export</code>&nbsp;or <code>/api/v1/records</code>) than on general navigation routes. Keying the counter to the <code>Authorization</code>&nbsp;header (or session cookie) isolates an abused token even if the attacker rotates source IPs, while leaving other users sharing a corporate NAT or proxy unaffected.</p>
+<p>Below is an example Cloudflare rate limiting rule (using the Ruleset Engine API format) that tracks <code>GET</code>&nbsp;requests to sensitive data endpoints per bearer token and blocks sustained scraping for 10 minutes once a token exceeds 60 requests per minute:</p>
+<p><code>{</code><br><code>&nbsp;"description": "Cap bulk scraping per Authorization token on data endpoints",</code><br><code>&nbsp;"expression": "(http.request.method eq \"GET\" and http.request.uri.path matches \"^/api/v1/(records|export|reports)\" and any(http.request.headers[\"authorization\"][*] ne \"\"))",</code><br><code>&nbsp;"action": "block",</code><br><code>&nbsp;"ratelimit": {</code><br><code>&nbsp; &nbsp;"characteristics": [</code><br><code>&nbsp; &nbsp; &nbsp;"cf.colo.id",</code><br><code>&nbsp; &nbsp; &nbsp;"http.request.headers[\"authorization\"]"</code><br><code>&nbsp; &nbsp;],</code><br><code>&nbsp; &nbsp;"period": 60,</code><br><code>&nbsp; &nbsp;"requests_per_period": 60,</code><br><code>&nbsp; &nbsp;"mitigation_timeout": 600</code><br><code>&nbsp;}</code><br><code>}</code></p>
+<h4>Tune thresholds from real traffic baselines</h4>
+<p>Before switching a new rate limit to <code>block</code>&nbsp;mode, run&nbsp;it in <code>log</code>&nbsp;mode against normal production traffic (or review p99 request rates in API Shield) so legitimate batch API requests stay under the ceiling. Pair short-window burst limits (such as 60 seconds) with longer-window caps (such as one hour) to catch slow-and-steady exfiltration that stays below per-minute alarms, and trigger an automated alert to revoke the token whenever a token-scoped rule fires repeatedly. Consider even sending these alerts to Cloudflare<a href="https://www.cloudflare.com/products/workers"><u>&nbsp;Workers</u></a>&nbsp;that can lock a token being abused in real time.</p>
+<p>If your API uses a custom API key header (<code>X-API-Key</code>) or a session cookie instead of <code>Authorization</code>, swap <code>"http.request.headers[\"authorization\"]"</code>&nbsp;in the snippet to match—and adjust the <code>60</code>&nbsp;requests / <code>60</code>&nbsp;seconds threshold to what makes sense for your API.</p>
+<h3>Deploy automated security posture auditing</h3>
+<p><a href="https://developers.cloudflare.com/security/security-insights"><u>Cloudflare Security Insights</u></a>&nbsp;acts as an automated security auditor across your Cloudflare environment, identifying misconfigurations that otherwise would be overlooked. Deploying this auditor prior to an incident can prevent accidental exposure, tighten WAF and bot defenses, flag API and data-leak risks, strengthen access controls, catch email authentication drift, and audit your SaaS posture.</p>
+<h2>The future and how to get help</h2>
+<p>As AI-enabled cyber attacks challenge the status quo, time has become one of the most important aspects of cyber security. A breach that takes just seconds poses immense challenges to responders. The future of cyber defense depends on extending the time it takes a threat actor to accomplish their objectives. Every minute you successfully delay a threat actor favors the defender.</p>
+<p><a href="https://www.cloudflare.com/under-attack-hotline/?cf_page=introducing-react-why-we-built-an-elite-incident-response-team"><u>Please contact us immediately</u></a>&nbsp;if you require threat intelligence support&nbsp;or are facing an active attack and need the Cloudforce One team on the ground to help respond. Again, if you need help implementing the security controls mentioned above, please contact our <a href="https://www.cloudflare.com/resource/contact-enterprise-sales?utm_medium=native&amp;utm_source=dv360&amp;utm_campaign=2026-q4-acq-gbl-secure-ge-ge-general-defaicybattacks"><u>Solutions Engineering team</u></a>.</p>
