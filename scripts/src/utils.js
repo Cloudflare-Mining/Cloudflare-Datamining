@@ -7,7 +7,7 @@ import { flatten } from 'flat';
 import jsBeautify from 'js-beautify';
 import fetch from 'node-fetch';
 import puppeteer from 'puppeteer';
-import simpleGit from 'simple-git';
+import { simpleGit } from 'simple-git';
 
 
 // enablle keepalives for faster fetching

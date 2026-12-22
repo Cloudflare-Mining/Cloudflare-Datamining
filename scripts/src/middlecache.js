@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
 
 import dateFormat from 'dateformat';
 import fs from 'fs-extra';
@@ -72,7 +71,7 @@ async function fetchAndStore(endpoint) {
 		// Both known tarballs (skills.tar.gz, models.tar.gz) wrap their content
 		// in a single top-level directory; strip it so entries land directly
 		// under extractDir.
-		await pipeline(res.body, tar.x({ cwd: extractDir, strip: 1 }));
+		await tar.extract({ input: res.body, cwd: extractDir, strip: 1 });
 		console.log('Extracted', endpoint.path, '→', endpoint.extractTo);
 		return;
 	}
