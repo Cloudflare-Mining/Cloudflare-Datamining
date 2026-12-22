@@ -4,7 +4,7 @@
 		"next": "2.0.0",
 		"beta": "0.0.0-66edd2f3b",
 		"hotfix": "2.49.3",
-		"latest": "2.76.4"
+		"latest": "3.0.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -198616,8 +198616,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIG5W+4rRMT56lW/8rU2ha0ZiTI+21DuAc/5nko3n7cA4AiEAjNWYJ8SMNXIZKQlK6cqMm6f6J1U7r264hLbdAXbglPY="
+						"sig": "MEUCIG5W+4rRMT56lW/8rU2ha0ZiTI+21DuAc/5nko3n7cA4AiEAjNWYJ8SMNXIZKQlK6cqMm6f6J1U7r264hLbdAXbglPY=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -198630,6 +198630,36 @@
 			},
 			"engines": {
 				"node": ">=22.19.0"
+			}
+		},
+		"3.0.0": {
+			"name": "create-cloudflare",
+			"version": "3.0.0",
+			"bin": {
+				"create-cloudflare": "./bin/c3.js"
+			},
+			"dist": {
+				"shasum": "490023ebe23bbfacd22126ebf07116fc343a78a6",
+				"tarball": "https://registry.npmjs.org/create-cloudflare/-/create-cloudflare-3.0.0.tgz",
+				"fileCount": 3,
+				"integrity": "sha512-JxYV7p2yXF1wc1+rCyOZZMrUezR8DjG6cy1xcuxqW0MqiYAMLlv1Cn4+iqCOlp4uurvqKJ2ud2HYeV6AXWSs+A==",
+				"signatures": [
+					{
+						"sig": "MEQCIAifbhudg+b0AseRGc6D9oIRbaSajyJUOtI4jg4RzXNXAiAZzTYCgGttuWmTa/Jx94pSrx8zXmBqveLfDKBiEfNhtQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIAz3LshvpI9/w/PmgDi+F3rPyMuolo5dA1IZdJwaTEw7AiEAp7TwPYBHZLtOZUw8b0/ooEjhUqTtxV3/Ny8IgWCirIg="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/create-cloudflare@3.0.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1694
 			}
 		}
 	}
