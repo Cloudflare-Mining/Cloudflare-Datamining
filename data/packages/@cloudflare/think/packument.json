@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/think",
 	"dist-tags": {
-		"latest": "0.26.0"
+		"latest": "0.26.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -2847,8 +2847,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIEDlOCl0SwRP59MoiiQYIyzTzV8kaMdPqmWqMSQyqpbzAiAxHJKDEs0FlNZVzJSZIiwS9kxbggxZenTERdbFmAA/PA=="
+						"sig": "MEQCIEDlOCl0SwRP59MoiiQYIyzTzV8kaMdPqmWqMSQyqpbzAiAxHJKDEs0FlNZVzJSZIiwS9kxbggxZenTERdbFmAA/PA==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -2858,6 +2858,65 @@
 					}
 				},
 				"unpackedSize": 2172919
+			}
+		},
+		"0.26.1": {
+			"name": "@cloudflare/think",
+			"version": "0.26.1",
+			"dependencies": {
+				"chat": "^4.31.0",
+				"@ai-sdk/openai": "^4.0.0",
+				"@ai-sdk/anthropic": "^4.0.0",
+				"workers-ai-provider": "^4.0.0",
+				"@cloudflare/codemode": "^0.5.11"
+			},
+			"devDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.6.7",
+				"vite": "^8.1.7",
+				"jsdom": "^29.1.1",
+				"react": "^19.2.7",
+				"agents": "^0.38.0",
+				"react-dom": "^19.2.7",
+				"@types/react": "^19.2.17",
+				"@ai-sdk/react": "^4.0.0",
+				"@types/react-dom": "^19.2.3",
+				"@cloudflare/computer": "^0.10.0",
+				"@vitejs/plugin-react": "^6.0.3",
+				"@chat-adapter/telegram": "^4.31.0",
+				"@testing-library/react": "^16.3.2"
+			},
+			"peerDependencies": {
+				"ai": "^7.0.0",
+				"zod": "^4.0.0",
+				"react": "^19.0.0",
+				"agents": ">=0.38.0 <1.0.0",
+				"@ai-sdk/react": "^4.0.0",
+				"@cloudflare/computer": "^0.10.0",
+				"@chat-adapter/telegram": "^4.29.0"
+			},
+			"dist": {
+				"shasum": "52e071a22dc994c1b9b9687b2e25169101910094",
+				"tarball": "https://registry.npmjs.org/@cloudflare/think/-/think-0.26.1.tgz",
+				"fileCount": 57,
+				"integrity": "sha512-tG4D2ZELmDK2xqSADcV0HtpZXYj/QzLIO9+jArlpyvfIqxXompF0HCFvgcAca6hzgqpTcrqTzdxnLnPJK49bdA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCNJUyXRRFHYZyEfdGZ8GiC6RAFhVdTZOhqg9bWSWvo4wIgfpeSQsHwgRSw2k0Oiv/MWoJBkfx9oLyKBiPiHovWzqU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCacvNKh9G/z2MkUO+OiVw2WLCe+lDyKEuyYmy+yeO1AAIhAMWMIOAT5fBYqHKzqz10Pk/+eJF61b7F1/mAw7YYHnxE"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fthink@0.26.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 2176496
 			}
 		}
 	}
