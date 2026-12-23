@@ -3,46 +3,39 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong>Lisbon, Portugal&nbsp;</p>
-<h4>About the Role</h4>
-<p>Cloudflare is looking for a highly organized and detail-oriented Recruiting Coordinator to be a cornerstone of our hiring engine in Austin, Texas. This isn't just about managing calendars; you'll be a key player in bringing structure to our hiring efforts, ensuring an exceptional global candidate experience, and supporting the high-quality hiring decisions that drive our mission forward.</p>
-<p>If you're someone who thrives in a collaborative, fast-paced setting, possesses a keen eye for detail, and is dedicated to delivering positive experiences, we want to hear from you. You'll work closely with recruiters, hiring managers, and interviewers, ensuring every candidate interaction truly reflects Cloudflare's best. This is a fantastic opportunity to launch or pivot into a career in Talent Acquisition, where your organizational skills and candidate-centric approach will directly influence our ability to attract top talent and shape their perception of Cloudflare.&nbsp;</p>
-<h4>Responsibilities</h4>
+<p><strong>Job Location: Tokyo</strong></p>
+<p><strong>About the Role&nbsp;</strong></p>
+<p>Cloudflare is looking for a dynamic B2B Enterprise SaaS marketing manager, who is a driven, creative, and analytical business builder. Sounds like a fit? If so, you will have a track record of delivering high-profile programs aligned to business goals that exceed expectations. You will be dedicated to using all resources to grow our business in Japan: from direct lead generation, to expanding existing customer accounts and leveraging our channel and technology partner ecosystem.&nbsp;</p>
+<p>You will plan, launch, measure and optimize an omni-channel marketing strategy for the region, catering to multiple segments, focus industries and priority countries. You will be familiar and experienced with marketing tactics including events, account based marketing (ABM), Pay-per-click (PPC), display, retargeting, email, social, webinars, and content syndication, to name a few. You have a bias towards action and analytics: a desire to measure the effectiveness of marketing activities, strong project management skills, a firm approach to negotiation. You need to see the big picture and sweat the details. You will have the ability to work cross-functionally with all teams, including sales, channel, customer success, and operations, within Japan, APJC region and globally. Deep local market experience and expertise is required for this role.&nbsp;</p>
+<p><strong>What you'll do&nbsp;</strong></p>
+<p>As Japan marketing lead, you will be responsible for pipeline generation via online and offline marketing strategies and tactics&nbsp;</p>
 <ul>
-	<li>Manage interview logistics across various formats (video, phone, and in-person) with precision and efficiency, ensuring a seamless experience for all participants.</li>
-	<li>Deliver an exceptional candidate experience, both virtually and in-person, demonstrating empathy and a customer/candidate-oriented approach.</li>
-	<li>Utilize applicant tracking system, scheduling tools, dashboards, and candidate trackers to ensure accuracy and maximize efficiency for Cloudflare’s Interview Experience program.</li>
-	<li>Handle sensitive and confidential information with the utmost professionalism.&nbsp;</li>
-	<li>Communicate clearly, directly, and transparently with candidates, recruiters, and internal stakeholders</li>
-	<li>Partner with Recruiters and Hiring Managers to streamline processes and contribute to cross-functional recruiting operations projects and improvements.&nbsp;</li>
-	<li>Actively identify opportunities for process enhancements and suggesting solutions, as well as supporting program initiatives where bandwidth allows.</li>
-	<li>Collaborate with and provide mutual support to team members on shared tasks and challenges.</li>
+	<li>You will be a strong partner to the Japan leadership team, aligning marketing strategy to the business strategy.&nbsp;</li>
+	<li>You will work across cross-functional teams and collaborate closely with the regional and global demand generation team, product marketing, sales, marketing operations, sales ops and many others in the development, execution and measurement of marketing initiatives&nbsp;</li>
+	<li>Build a marketing strategy that leverages the full suite of marketing activities to support the sales goals for leads and opportunities</li>
+	<li>Measure campaign impact through SFDC and Tableau reporting, evaluate campaign ROI, and present recommendations for improvement&nbsp;</li>
+	<li>Plan, promote, and host field marketing events (trade shows, conferences, executive dinners, and workshops) across the country that capture prospects and help move them into customers&nbsp;</li>
+	<li>Be a champion to design and own experimental campaigns to help sales break into new markets and provide qualitative &amp; quantitative recommendations for optimisation.&nbsp;</li>
+	<li>You will be responsible for directing the design, production, execution, and optimization of online marketing campaigns across multiple channels (e.g. SEM, organic/SEO, retargeting, email, webinars, etc.) in line with the Japan marketing strategy</li>
+	<li>Work with the global marketing teams to optimise and localise global campaigns to ensure market relevancy&nbsp;</li>
+	<li>Help and support other marketing functions such as Communications and Customer Advocacy&nbsp;&nbsp;</li>
+	<li>Ongoing project management of campaign execution: timeline, ROI, and data-driven improvements through optimization&nbsp;</li>
+	<li>Communicate campaign results to key stakeholders&nbsp;</li>
+	<li>Reporting into the Senior Director of APAC and Japan Marketing based in Singapore&nbsp;</li>
 </ul>
-<h4>Desirable Skills, Knowledge, and Experience</h4>
+<p><br>Examples of desirable skills, knowledge and experience:</p>
 <ul>
-	<li>Experience in a fast-paced environment where exceptional <strong>organizational skills</strong>, <strong>high-volume coordination</strong>, or extensive <strong>client/customer support</strong> were essential.</li>
-	<li>Proven ability to prioritize tasks and manage time effectively.</li>
-	<li>Maintain meticulous attention to detail, even under pressure.</li>
-	<li>Consistently meet deadlines and service standards.</li>
-	<li>A resourceful and proactive approach to identifying and resolving routine challenges independently.</li>
-	<li>Quick to learn and adapt to ambiguous or changing situations.</li>
-	<li>View mistakes as opportunities for growth.</li>
-	<li>Outstanding written and verbal communication skills.</li>
-	<li>Able to engage professionally and empathetically with diverse stakeholders.</li>
-	<li>Possess a strong collaborative spirit.</li>
-	<li>Build positive professional relationships and contribute to a supportive team environment.</li>
-	<li>A genuine passion for delivering positive experiences.</li>
-	<li>Lead with empathy and assume good intentions in all interactions.</li>
+	<li>8+ years proven experience in B2B marketing: enterprise software, SaaS, regional marketing, developer and/or cybersecurity experience a plus&nbsp;</li>
+	<li>Strategy, planning, budgeting and managing trade shows, events, campaigns and ABM programs from start to finish&nbsp;</li>
+	<li>Track record of launching successful online and offline marketing campaigns and driving qualified leads in the funnel&nbsp;</li>
+	<li>Strong interpersonal skills, collaborative, and the ability to coordinate and influence across multiple departments in different time zones</li>
+	<li>Results-oriented with experience using qualitative and quantitative metrics with a focus on revenue, conversion, sales and other marketing goals&nbsp;</li>
+	<li>Ability to work effectively in a fast-paced and ever-changing environment with tight deadlines&nbsp;</li>
+	<li>Having a strong sense of curiosity and passion for learning&nbsp;</li>
+	<li>Exhibit strong stakeholders' management and communication skills&nbsp;</li>
+	<li>Hands-on experience with Salesforce, Tableau and other reporting tools, will be an advantage.&nbsp;</li>
+	<li>An established player in the business and marketing community with a strong business network which included media, marketing agencies, events organisers, social media platforms amongst others.</li>
 </ul>
-<p>&nbsp;</p>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
-<ul>
-	<li><span data-sheets-root="1">For Portugal based hires: Estimated annual salary of €22,000 to 31,000.&nbsp;</span></li>
-</ul>
-<p><strong>Equity</strong></p>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
