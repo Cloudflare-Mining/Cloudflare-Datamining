@@ -44,7 +44,7 @@
 		<p data-path-to-node="2,1,0">For San Francisco Bay Area based hires: Estimated annual salary of $131,000 - $180,000.</p>
 	</li>
 	<li>
-		<p data-path-to-node="2,2,0">For Seattle based hires: Estimated annual salary of $126,000 - $173,000.</p>
+		<p data-path-to-node="2,2,0">For Seattle &amp; NYC based hires: Estimated annual salary of $126,000 - $173,000.</p>
 	</li>
 	<li>
 		<p data-path-to-node="2,3,0">For Denver based hires: Estimated annual salary of $114,000 - $157,000.</p>

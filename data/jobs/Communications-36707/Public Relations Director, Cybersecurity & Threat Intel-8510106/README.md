@@ -3,52 +3,47 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Location:&nbsp;</strong>Austin, TX</p>
-<p><strong>Job Title&nbsp;</strong></p>
-<p>Principal Oracle Supply Chain Lead</p>
+<p><strong>Available Locations</strong></p>
+<ul>
+	<li><strong>Austin, TX</strong></li>
+	<li><strong>San Francisco, CA</strong></li>
+	<li><strong>New York, NY</strong></li>
+</ul>
+<p><strong>About the Role</strong></p>
+<p>Very few companies see the Internet the way Cloudflare does. Every day, our network gives us an unmatched view of how the Internet works, how it’s evolving, what the threat landscape looks like, and what it takes to keep it running. We’re looking for someone who knows what to do with that story.</p>
+<p>Cloudflare is seeking a <strong>Public Relations Director, Cybersecurity &amp; Threat Intel </strong>to join our global Communications team and lead a critical pillar of our narrative: how we’re helping secure the Internet. While contributing to our broader communications strategy, you’ll focus primarily on our security portfolio, thought leadership, and innovation—shaping how Cloudflare shows up in the defining conversations across cybersecurity, AI, and the future of the web.</p>
+<p>You’ll work directly with security researchers, the teams analyzing global Internet trends, and executives envisioning what the next five to ten years look like. Your job is to connect the dots, uncover the stories others miss, and tell them in a way that commands attention. As a rapidly growing public company, this is an exciting opportunity to join an expanding team and help define our next chapter.</p>
+<p><strong>What you’ll do:</strong></p>
+<ul>
+	<li><strong>Security communications strategy: </strong>Lead Cloudflare’s cybersecurity communications strategy, driving pivotal product launches, innovations, and announcements that educate the market.</li>
+	<li><strong>Translate complexity into narrative: </strong>Partner with technical, product, engineering, and policy teams to distill complex security concepts into compelling PR <strong>campaigns for </strong>trade and mainstream audiences.</li>
+	<li><strong>Threat intelligence &amp; research: </strong>Drive communications around original research, threat reporting, industry developments, and strategic partnerships.</li>
+	<li><strong>Rapid response &amp; crisis communications:</strong> Lead real-time narrative strategy and reactive media response during major threat events, zero-days, and active security incidents—working closely with engineering, legal, and leadership to keep messaging accurate and clear.</li>
+	<li><strong>Media &amp; executive thought leadership: </strong>Cultivate press relationships across cybersecurity, tech, and business outlets, partnering with executives to craft bylines, press releases, keynote talks, speaking submissions, and media materials.</li>
+	<li><strong>Global execution:</strong> Direct and scale these initiatives worldwide in partnership with our global PR agencies.</li>
+	<li><strong>AI-powered workflows: </strong>Champion and integrate generative AI tools into your daily workflow to research, draft, iterate, and scale content efficiently.</li>
+</ul>
+<p><strong>Requirements&nbsp;</strong></p>
+<ul>
+	<li><strong>Seasoned communications leadership: </strong>10+ years of communications experience with deep expertise in cybersecurity, threat intelligence, or related security fields (a mix of agency and in-house experience is a plus).</li>
+	<li><strong>Technical fluency &amp; storytelling: </strong>Proven success turning complex topics—like vulnerabilities, security incidents, and threat research—into resonant narratives for both technical leaders (security, IT, threat intel) and general audiences.</li>
+	<li><strong>Impeccable writing &amp; editorial instinct:</strong> Exceptional writing, editing, and presentation skills, with a track record of owning the pen on technical content, research reports, customer communications, and executive bylines.</li>
+	<li><strong>Disciplined execution: </strong>Experience building communications programs from the ground up, bringing strong project management across global, cross-functional teams.</li>
+	<li><strong>Proactive, agile mindset: </strong>A creative operator who thrives in a fast-paced environment, anticipates what’s next, and brings comfort using modern AI tools to work smarter and faster.</li>
+	<li><strong>Calm confidence in big moments: </strong>Strong instincts for accuracy, transparency, and confidentiality, paired with a curious, collaborative attitude focused on raising the bar and building an iconic brand.</li>
+</ul>
 <p>&nbsp;</p>
-<p><strong>Role Summary</strong></p>
-<p>The Oracle Procurement Lead is a key Architect responsible for driving the strategy, solution architecture and execution of our global procurement technology ecosystem. Our architecture leverages Oracle Fusion Cloud as our procurement and financial system of record with Zip as the orchestration layer.</p>
-<p>The ideal candidate is a Procurement technologist and architect who understands the nuances of the entire ERP Source-to-Pay (S2P) lifecycle. You will bridge the gap between user-centric intake and rigorous financial controls, ensuring that complex business requirements from Legal, Finance, and Global Sourcing are translated into seamless, automated workflows that maintain data integrity across both Zip and Oracle</p>
-<p>&nbsp;</p>
-<p><strong>Role Responsibilities:</strong></p>
+<p><strong>Compensation</strong></p>
+<p>Compensation may be adjusted depending on work location.</p>
 <ul>
-	<li><strong>Solution Architecture:</strong> Define and maintain the long-term technical architecture for the procurement ecosystem, ensuring system scalability, security, and seamless interoperability between Zip and Oracle Fusion.</li>
-	<li><strong>End-to-End Process Architecture:</strong> Design and optimize the global S2P process, ensuring a frictionless hand-off between upstream sourcing/intake and downstream purchasing/payables (Oracle Fusion).</li>
-	<li><strong>Platform Configuration:</strong> Act as the functional lead for Oracle Fusion Procurement. Build complex intake workflows and configure Requisitioning, Purchasing, and Supplier Portals in Oracle to match.</li>
-	<li><strong>Integration Ecosystem Management:</strong> Own the functional health of the Oracle procurement systems integration. Monitor data flow for Requisitions, Purchase Orders, and Supplier Master Data, Compliance screening, ensuring that "In-Flight" changes in one system are accurately reflected in the other.</li>
-	<li><strong>Strategic Business Partnership:</strong> Lead discovery sessions with Global Procurement, Legal, and Accounting. Translate high-level business policies&nbsp; into precise logic within the tech stack.</li>
-	<li><strong>Data Governance &amp; Compliance:</strong> Ensure that the "System of Record" (Oracle) remains audit-ready. Manage the mapping of Category Codes, Cost Centers, and Tax attributes between the Zip and the Oracle GL.</li>
-	<li><strong>Release Management:</strong> Manage the quarterly update cycles for Oracle. Conduct impact assessments on new features to ensure no disruption to the integrated workflow.</li>
-	<li><strong>AI Procurement Agent Strategy &amp; Governance:</strong> Lead the adoption and functional governance of Oracle's embedded and custom AI agents (e.g., Procurement Policy Advisor), ensuring all AI-driven automation and outputs within the S2P process are compliant, auditable, and drive process efficiency.</li>
-	<li><strong>Oracle Fusion Lifecycle Management:</strong> Oversee the full lifecycle management within Oracle Fusion, including requisitioning, purchase orders, receipts, and invoice matching to ensure accurate financial reporting and spend visibility.</li>
-	<li><strong>Oracle Fusion Supplier &amp; Trade Configuration:</strong> Configure and maintain Oracle Fusion supplier master data, trade management workflows, and complex approval hierarchies to support global procurement needs.</li>
+	<li><span data-sheets-root="1">For Bay Area based hires: Estimated annual salary of $186,000 - $256,000</span></li>
+	<li><span data-sheets-root="1">For New York City based hires: Estimated annual salary of $178,000 - $245,000</span></li>
 </ul>
-<p><strong>Role Requirements&nbsp;</strong></p>
-<p><strong>Must-Have Skills</strong></p>
-<ul>
-	<li>10+ years<strong> </strong>of hands-on experience in Oracle Procurement (Self-Service Procurement, Sourcing, Purchasing, Supplier Model, Contracts).&nbsp;</li>
-	<li>5+ years of experience in Oracle Fusion Procurement.</li>
-	<li>Deep understanding of the Source-to-Pay (S2P) lifecycle, including PR/PO lifecycle, Accounting, and Contract Lifecycle Management (CLM).</li>
-	<li>Proven experience managing API-based integrations between Intake-to-Procure tools and Tier-1 ERPs. You should understand how a requisition "Approval" translates into an Oracle "Approved Requisition."</li>
-	<li>Ability to map complex, cross-functional business processes and identify opportunities for automation or bottleneck removal.</li>
-	<li>Experience establishing technical standards and governing system changes in a live production environment.</li>
-	<li>Certifications in relevant Oracle Fusion Cloud Procurement module.</li>
-</ul>
-<p><strong>Nice-To-Have Skills</strong></p>
-<ul>
-	<li>Experience in an organization transitioning to Oracle Cloud Ecosystem.</li>
-	<li>Hands-on experience with Oracle Fusion Global Trade Management system..</li>
-	<li>Third-party supporting software experience like Ironclad, Navan, etc..</li>
-	<li>Exposure to the Data Center Infrastructure industry.</li>
-	<li>Working knowledge of AI Agent Studio for Oracle Fusion Cloud Applications.</li>
-</ul>
-<p><br><br><br></p>
-<h3>Equity</h3>
-<p>This role is eligible to participate in Cloudflare's equity plan.</p>
-<h3>Benefits</h3>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family. Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun! The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p>Health &amp; Welfare Benefits</p>
+<p><strong>Equity</strong></p>
+<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
+<p><strong>Benefits</strong></p>
+<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
+<p><strong>Health &amp; Welfare Benefits</strong></p>
 <ul>
 	<li>Medical/Rx Insurance</li>
 	<li>Dental Insurance</li>
@@ -59,14 +54,14 @@
 	<li>On-demand mental health support and Employee Assistance Program</li>
 	<li>Global Travel Medical Insurance</li>
 </ul>
-<p>Financial Benefits</p>
+<p><strong>Financial Benefits</strong></p>
 <ul>
 	<li>Short and Long Term Disability Insurance</li>
 	<li>Life &amp; Accident Insurance</li>
 	<li>401(k) Retirement Savings Plan</li>
 	<li>Employee Stock Participation Plan</li>
 </ul>
-<p>Time Off</p>
+<p><strong>Time Off</strong></p>
 <ul>
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
