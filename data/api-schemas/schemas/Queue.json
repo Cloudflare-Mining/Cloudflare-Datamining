@@ -166,6 +166,21 @@
 															"type": "object",
 															"properties": {
 																"type": {
+																	"type": "string",
+																	"enum": [
+																		"browserRun"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"type"
+															]
+														},
+														{
+															"type": "object",
+															"properties": {
+																"type": {
 																	"description": "Type of source",
 																	"type": "string",
 																	"enum": [
@@ -995,6 +1010,21 @@
 																"type": "object",
 																"properties": {
 																	"type": {
+																		"type": "string",
+																		"enum": [
+																			"browserRun"
+																		],
+																		"x-auditable": true
+																	}
+																},
+																"required": [
+																	"type"
+																]
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"type": {
 																		"description": "Type of source",
 																		"type": "string",
 																		"enum": [
@@ -1444,6 +1474,21 @@
 													"description": "Source configuration for the subscription",
 													"type": "object",
 													"oneOf": [
+														{
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"enum": [
+																		"browserRun"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"type"
+															]
+														},
 														{
 															"type": "object",
 															"properties": {
@@ -4174,6 +4219,21 @@
 															"type": "object",
 															"properties": {
 																"type": {
+																	"type": "string",
+																	"enum": [
+																		"browserRun"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"type"
+															]
+														},
+														{
+															"type": "object",
+															"properties": {
+																"type": {
 																	"description": "Type of source",
 																	"type": "string",
 																	"enum": [
@@ -5351,6 +5411,21 @@
 										"type": "object",
 										"properties": {
 											"type": {
+												"type": "string",
+												"enum": [
+													"browserRun"
+												],
+												"x-auditable": true
+											}
+										},
+										"required": [
+											"type"
+										]
+									},
+									{
+										"type": "object",
+										"properties": {
+											"type": {
 												"description": "Type of source",
 												"type": "string",
 												"enum": [
@@ -5622,6 +5697,21 @@
 													"description": "Source configuration for the subscription",
 													"type": "object",
 													"oneOf": [
+														{
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"enum": [
+																		"browserRun"
+																	],
+																	"x-auditable": true
+																}
+															},
+															"required": [
+																"type"
+															]
+														},
 														{
 															"type": "object",
 															"properties": {

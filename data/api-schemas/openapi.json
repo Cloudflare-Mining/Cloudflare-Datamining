@@ -107698,6 +107698,9 @@
 				"type": "object",
 				"oneOf": [
 					{
+						"$ref": "#/components/schemas/mq_event-source-browser-run"
+					},
+					{
 						"$ref": "#/components/schemas/mq_event-source-images"
 					},
 					{
@@ -107724,6 +107727,21 @@
 					{
 						"$ref": "#/components/schemas/mq_event-source-workflows-workflow"
 					}
+				]
+			},
+			"mq_event-source-browser-run": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"browserRun"
+						],
+						"x-auditable": true
+					}
+				},
+				"required": [
+					"type"
 				]
 			},
 			"mq_event-source-images": {
