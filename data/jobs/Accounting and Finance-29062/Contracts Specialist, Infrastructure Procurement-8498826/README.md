@@ -3,43 +3,33 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong>Austin, TX | Lisbon, Portugal | London, UK</p>
-<h4><strong>About the role</strong></h4>
-<p>The Snr Software Engineer, AI &amp; Infrastructure Planning role helps Cloudflare build, deploy, and operate one of the world's largest distributed networks. You will build an auditable multi-agent system on Cloudflare’s platform to replace notebooks and email threads with agent-driven forecasts, supply plans, cost models, and workflow approvals into agent workflows that planners &amp; executives rely on for decision analysis.</p>
-<h4><strong>Responsibilities</strong></h4>
+<p><strong>Available Locations: Austin, TX</strong></p>
+<p><strong>About the role</strong></p>
+<p>Who You Are You’re a detail oriented contracts professional who enjoys turning technical requirements into clear, practical vendor agreements. At Cloudflare, you’ll help procure the hardware, data center services, and network connectivity that keep our global network running and support its expansion. You’ll manage contracts from intake through signature and track key obligations after signing. You’re comfortable drafting redlines and negotiating within established guidelines, and you know when to bring in Legal or a sourcing lead on nonstandard terms. You work well with technical teams and suppliers, keep several agreements moving at once, and use metrics like turnaround time and upcoming renewals to spot bottlenecks before they become problems.&nbsp;</p>
+<p><strong>Key Responsibilities</strong></p>
 <ul>
-	<li>Collaborate closely with capacity planning, networking, and data center engineering teams to encode technical domain expertise into structured specifications, formal data contracts, and agent functional capabilities.</li>
-	<li>Architect, deploy, and maintain scalable production agents and durable workflows leveraging the Cloudflare Workers ecosystem, including Durable Objects, Workflows, D1, R2, Queues, Vectorize, Workers AI, and AI Gateway.</li>
-	<li>Translate core infrastructure planning functions—such as forecasting, supply planning, cost modeling, narrative documentation, and executive approvals—into automated&nbsp; LLM deployment or deterministic logic based agent workflows designed for critical decision-making analysis.</li>
-	<li>Implement rigorous risk tiering, formal approval checkpoints, detailed audit logs, and execution lineage to ensure safe autonomous operations.</li>
-	<li>Incorporate predictive statistical and machine learning models into agent systems, establishing robust BigQuery data pipelines, optimized access patterns, and continuous monitoring.</li>
-	<li>Author comprehensive technical specifications and Requests for Comments (RFCs), perform peer design reviews, and establish architectural standards for AI agent deployment across the organization.</li>
+	<li>Draft, review, and negotiate agreements, order forms, and statements of work for infrastructure hardware (servers, storage, switches, routers, and optics), data center services (colocation space, power, cross-connects, and remote hands), and network connectivity (IP transit, bandwidth, and fiber services).</li>
+	<li>Partner with Infrastructure, Network Engineering, Data Center Operations, Strategic Sourcing, Finance, and Legal to translate technical requirements and deployment timelines into clear commercial terms.</li>
+	<li>Review pricing and billing terms, delivery and installation milestones, acceptance criteria, hardware warranties and replacement commitments, service levels and credits, and renewal and termination provisions. Flag deviations from approved terms and escalate material risks with a clear summary of the issue and available options.</li>
+	<li>Own day-to-day contract coordination: confirm intake details, track redlines and approvals, coordinate signatures, and maintain accurate records in Cloudflare’s contract management and procurement systems. Support sourcing leads and Legal on higher-risk or more complex negotiations.</li>
+	<li>Track post-signature obligations, including delivery dates, renewal and notice deadlines, and service commitments. Help resolve supplier issues such as late deliveries, billing discrepancies, and missed service levels.</li>
+	<li>Monitor contract turnaround times, open requests, and upcoming renewals. Identify recurring delays and suggest improvements to templates, intake, or approval workflows.</li>
 </ul>
-<h4><strong>Desirable Skills, Knowledge, and Experience</strong></h4>
+<p><strong>Required Qualifications</strong></p>
 <ul>
-	<li>Senior-level software engineering experience, with security conscious production systems you can point to (repos, releases, services you operated).</li>
-	<li>Strong TypeScript, and comfort building on serverless or edge runtimes (Cloudflare Workers preferred). HTTP APIs, async, queues, performance.</li>
-	<li>Experience with LLMs and agents: tool calling, structured output, multi-step or multi-agent orchestration, prompt and eval iteration.</li>
-	<li>Experience with durable state and workflows (Durable Objects, Cloudflare Workflows, or equivalents such as Templets updraoral or Step Functions).</li>
-	<li>Demonstrated experience in infrastructure planning: capacity planning, forecasting, networking, CDN, cloud or data center capacity, or adjacent work. We will teach you our specific systems.</li>
-	<li>Solid data skills: SQL, a cloud data warehouse (BigQuery preferred), and working knowledge of forecasting and statistical modeling (backtesting, error metrics, knowing when a model is wrong).</li>
-	<li>Clear written communication: specs, RFCs, and explanations that planners and executives can use.</li>
+	<li>2–4 years of experience in commercial contracting, procurement, strategic sourcing, or a commercial legal support role.</li>
+	<li>Experience reviewing and redlining supplier agreements, order forms, or statements of work, and coordinating approvals through signature.</li>
+	<li>Working knowledge of common commercial terms, including payment, warranties, service levels, renewals, termination, and liability. Good judgment about what you can resolve and what needs escalation.</li>
+	<li>Strong written and verbal communication skills, attention to detail, and the ability to manage multiple agreements and deadlines.</li>
+	<li>Experience using a contract management, procurement, or comparable workflow system to track work and maintain accurate records.&nbsp;</li>
 </ul>
-<h4>Bonus Points</h4>
+<p><strong>Preferred Qualifications</strong></p>
 <ul>
-	<li>A data science or ML background (time series, optimization, predictive modeling) and Python for scientific computing.</li>
-	<li>Experience with Hono, Zod, OpenAPI, and a modern frontend framework (Astro or React).</li>
-	<li>Experience with peering, BGP, ASN and IX data, backbone or transit planning, or colo, power, and procurement planning.</li>
-	<li>Experience with agent frameworks (LangGraph, Autogen, A2A) and knowing what to borrow and what to discard.</li>
-	<li>CI/CD and infrastructure as code (GitLab CI, Terraform).</li>
-	<li>Experience building LLM evaluation frameworks or human-review workflows.</li>
-	<li>Bias for simple, scalable designs.</li>
+	<li>Experience with at least one infrastructure category: server or network hardware, colocation or data center services, or carrier and connectivity services.</li>
+	<li>Experience working with hardware manufacturers or resellers, data center operators, or telecom and network providers.</li>
 </ul>
 <p><strong>Compensation</strong></p>
 <p>Compensation may be adjusted depending on work location.</p>
-<ul>
-	<li><span data-sheets-root="1">For Portugal-based hires: Estimated annual salary of €66,000-€91,000</span></li>
-</ul>
 <p><strong>Equity</strong></p>
 <p>This role is eligible to participate in Cloudflare’s equity plan.</p>
 <p><strong>Benefits</strong></p>
@@ -67,7 +57,6 @@
 	<li>Flexible paid time off covering vacation and sick leave</li>
 	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
 </ul>
-<p>&nbsp;</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
