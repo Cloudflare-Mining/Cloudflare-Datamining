@@ -232,11 +232,11 @@ declare namespace WebAssembly {
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope)
  */
 interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
-  WorkerGlobalScope: typeof WorkerGlobalScope;
   fetch(
     input: RequestInfo | URL,
     init?: RequestInit<RequestInitCfProperties>,
   ): Promise<Response>;
+  WorkerGlobalScope: typeof WorkerGlobalScope;
   Event: typeof Event;
   ExtendableEvent: typeof ExtendableEvent;
   CustomEvent: typeof CustomEvent;
@@ -247,29 +247,7 @@ interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   ScheduledEvent: typeof ScheduledEvent;
   MessageEvent: typeof MessageEvent;
   CloseEvent: typeof CloseEvent;
-  ReadableStreamDefaultReader: typeof ReadableStreamDefaultReader;
-  ReadableStreamBYOBReader: typeof ReadableStreamBYOBReader;
-  ReadableStream: typeof ReadableStream;
-  WritableStream: typeof WritableStream;
-  WritableStreamDefaultWriter: typeof WritableStreamDefaultWriter;
-  TransformStream: typeof TransformStream;
-  ByteLengthQueuingStrategy: typeof ByteLengthQueuingStrategy;
-  CountQueuingStrategy: typeof CountQueuingStrategy;
   ErrorEvent: typeof ErrorEvent;
-  FileSystemHandle: typeof FileSystemHandle;
-  FileSystemFileHandle: typeof FileSystemFileHandle;
-  FileSystemDirectoryHandle: typeof FileSystemDirectoryHandle;
-  FileSystemWritableFileStream: typeof FileSystemWritableFileStream;
-  StorageManager: typeof StorageManager;
-  ReadableStreamBYOBRequest: typeof ReadableStreamBYOBRequest;
-  ReadableStreamDefaultController: typeof ReadableStreamDefaultController;
-  ReadableByteStreamController: typeof ReadableByteStreamController;
-  WritableStreamDefaultController: typeof WritableStreamDefaultController;
-  TransformStreamDefaultController: typeof TransformStreamDefaultController;
-  CompressionStream: typeof CompressionStream;
-  DecompressionStream: typeof DecompressionStream;
-  TextEncoderStream: typeof TextEncoderStream;
-  TextDecoderStream: typeof TextDecoderStream;
   Headers: typeof Headers;
   Body: typeof Body;
   Request: typeof Request;
@@ -280,7 +258,6 @@ interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   AbortController: typeof AbortController;
   AbortSignal: typeof AbortSignal;
   TextDecoder: typeof TextDecoder;
-  Navigator: typeof Navigator;
   Blob: typeof Blob;
   File: typeof File;
   FormData: typeof FormData;
@@ -289,9 +266,31 @@ interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   CryptoKey: typeof CryptoKey;
   CacheStorage: typeof CacheStorage;
   Cache: typeof Cache;
+  HTMLRewriter: typeof HTMLRewriter;
+  ReadableStreamDefaultReader: typeof ReadableStreamDefaultReader;
+  ReadableStreamBYOBReader: typeof ReadableStreamBYOBReader;
+  ReadableStream: typeof ReadableStream;
+  WritableStream: typeof WritableStream;
+  WritableStreamDefaultWriter: typeof WritableStreamDefaultWriter;
+  TransformStream: typeof TransformStream;
+  ByteLengthQueuingStrategy: typeof ByteLengthQueuingStrategy;
+  CountQueuingStrategy: typeof CountQueuingStrategy;
+  CompressionStream: typeof CompressionStream;
+  DecompressionStream: typeof DecompressionStream;
+  TextEncoderStream: typeof TextEncoderStream;
+  TextDecoderStream: typeof TextDecoderStream;
   FixedLengthStream: typeof FixedLengthStream;
   IdentityTransformStream: typeof IdentityTransformStream;
-  HTMLRewriter: typeof HTMLRewriter;
+  ReadableStreamBYOBRequest: typeof ReadableStreamBYOBRequest;
+  ReadableStreamDefaultController: typeof ReadableStreamDefaultController;
+  ReadableByteStreamController: typeof ReadableByteStreamController;
+  WritableStreamDefaultController: typeof WritableStreamDefaultController;
+  TransformStreamDefaultController: typeof TransformStreamDefaultController;
+  FileSystemHandle: typeof FileSystemHandle;
+  FileSystemFileHandle: typeof FileSystemFileHandle;
+  FileSystemDirectoryHandle: typeof FileSystemDirectoryHandle;
+  FileSystemWritableFileStream: typeof FileSystemWritableFileStream;
+  StorageManager: typeof StorageManager;
   Performance: typeof Performance;
   PerformanceEntry: typeof PerformanceEntry;
   PerformanceMark: typeof PerformanceMark;
@@ -305,6 +304,7 @@ interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   performance: Performance;
   Cloudflare: Cloudflare;
   navigator: Navigator;
+  Navigator: typeof Navigator;
   DOMException: typeof DOMException;
   QuotaExceededError: typeof QuotaExceededError;
   TextEncoder: typeof TextEncoder;
@@ -588,12 +588,6 @@ interface DurableObjectNamespaceGetDurableObjectOptionsVersionOptions {
 interface DurableObjectRetryOptions {
   maxRetries?: number;
   timeoutMs?: number;
-}
-interface DurableObjectHibernationInfo {
-  readonly reason: "inactive" | "codeUpdated" | "system" | (string & {});
-}
-declare module "cloudflare:durable-objects" {
-  export const onHibernate: unique symbol;
 }
 interface DurableObjectState<Props = unknown> {
   waitUntil(promise: Promise<any>): void;
@@ -3595,6 +3589,10 @@ interface TlsOptions {
 interface SocketInfo {
   remoteAddress?: string;
   localAddress?: string;
+  tls?: SocketTlsInfo;
+}
+interface SocketTlsInfo {
+  sni?: string;
 }
 interface ProxyToOptions {
   signal?: AbortSignal;
@@ -15751,7 +15749,23 @@ declare abstract class D1PreparedStatement {
 // TypeScript's interface merging will ensure our empty interface is effectively
 // ignored when `Disposable` is included in the standard lib.
 interface Disposable {}
+/** Passed to a Durable Object's `[onHibernate]` handler. */
+interface DurableObjectHibernationInfo {
+  /** Why the object is hibernating. More reasons may be added later. */
+  readonly reason: "inactive" | "codeUpdated" | "system" | (string & {});
+}
 declare module "cloudflare:durable-objects" {
+  /**
+   * Key of a Durable Object's hibernation handler, a best-effort hook that runs before
+   * the object hibernates:
+   *
+   * ```ts
+   * class MyObject extends DurableObject {
+   *   async [onHibernate](info: DurableObjectHibernationInfo) {}
+   * }
+   * ```
+   */
+  export const onHibernate: unique symbol;
   /**
    * Marks Durable Object methods as safe to run more than once. The runtime may then retry calls
    * to them after a disconnect that might have happened after the method started. It does not
