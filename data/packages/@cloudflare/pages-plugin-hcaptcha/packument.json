@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-hcaptcha",
 	"dist-tags": {
-		"latest": "1.0.4"
+		"latest": "1.0.5"
 	},
 	"versions": {
 		"1.0.0": {
@@ -89,6 +89,33 @@
 					}
 				],
 				"unpackedSize": 52479
+			}
+		},
+		"1.0.5": {
+			"name": "@cloudflare/pages-plugin-hcaptcha",
+			"version": "1.0.5",
+			"dist": {
+				"shasum": "5221303d75505fafe42df4e750d3e24f0427e12b",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-hcaptcha/-/pages-plugin-hcaptcha-1.0.5.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-ixUMQDF0wUmCjExTPXfdBKm8oyZfq3CM2Fs1mEXc+27xIr2jTAtuZF2VmiDS8OKfvwGPfv6E5mkoxsxRgjmZng==",
+				"signatures": [
+					{
+						"sig": "MEUCIH0iGWvy8NnlJyt2FbFdfqhGTWLgKFOWwt6MJrSefA61AiEAzXwPXgkNINRWyRhqbs16Lc+cbOsg27gJX7cPhxvKiGU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCnWPc1RLII4QVkmQVUu3iS/qftIfHRsIQKfJJ8A4V13QIhAO5tiPCbt8FdxELzHLVd95QPKezTzqq/QFuiyunWaatn"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-hcaptcha@1.0.5",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 54497
 			}
 		}
 	}

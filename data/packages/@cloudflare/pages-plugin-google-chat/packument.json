@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-google-chat",
 	"dist-tags": {
-		"latest": "1.0.4"
+		"latest": "1.0.5"
 	},
 	"versions": {
 		"1.0.0": {
@@ -121,6 +121,38 @@
 					}
 				],
 				"unpackedSize": 2710353
+			}
+		},
+		"1.0.5": {
+			"name": "@cloudflare/pages-plugin-google-chat",
+			"version": "1.0.5",
+			"devDependencies": {
+				"jsrsasign": "^10.6.1",
+				"@googleapis/chat": "^9.0.0",
+				"@types/jsrsasign": "^10.5.4"
+			},
+			"dist": {
+				"shasum": "486cf444a5e522240301960de33db4723681505c",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-google-chat/-/pages-plugin-google-chat-1.0.5.tgz",
+				"fileCount": 11,
+				"integrity": "sha512-mg7qT/OKoca+mu6/sSvv9leiWg2a0davYfnINoQiLBhXjWVLubRgk6+sEPENTcO+WPQg5EyoPmeFUgOv4uopBg==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDYAd4wZoQ+GSxkhCqd42+mto/P7xo0Z4jdO+nDvPUtRwIgaKVxu9jg4h8a9gdnS8sY1CbquFBl7IaPWpwHn8jLD0Q=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEMCIAr3DRjup7vF/lai/Uz34ZrIqP2ra3Ae4CWE9BE6SmQhAh9vWyFzEZuXoGuj78qObvZDGJhMFiO70Lj2KLbotnMp"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-google-chat@1.0.5",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 2711336
 			}
 		}
 	}

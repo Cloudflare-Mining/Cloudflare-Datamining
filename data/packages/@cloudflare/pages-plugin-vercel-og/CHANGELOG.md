@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-vercel-og
 
+## 0.1.3
+
+### Patch Changes
+
+- Release a patch version to validate npm Trusted Publishing.
+
 ## 0.1.2
 
 ### Patch Changes

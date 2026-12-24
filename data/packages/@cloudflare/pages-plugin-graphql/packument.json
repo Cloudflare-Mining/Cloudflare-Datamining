@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-graphql",
 	"dist-tags": {
-		"latest": "1.0.4"
+		"latest": "1.0.5"
 	},
 	"versions": {
 		"1.0.0": {
@@ -105,6 +105,36 @@
 					}
 				],
 				"unpackedSize": 51621
+			}
+		},
+		"1.0.5": {
+			"name": "@cloudflare/pages-plugin-graphql",
+			"version": "1.0.5",
+			"devDependencies": {
+				"graphql": "^16.6.0"
+			},
+			"dist": {
+				"shasum": "9999b3a9809a024c1b274eb953d644441e1b3aa7",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-graphql/-/pages-plugin-graphql-1.0.5.tgz",
+				"fileCount": 7,
+				"integrity": "sha512-wECX6HghiUKYmi1dIefikPwFVGBOEF9uFy8shWvthnKy2V1kg05hP2I9+h4ynfSuA4ZtJ/ydHM5/AUQ3ucM8BA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDwivEAmiwaZj4tGddvsNU/0L9MFbzjS31UUAAfaqrpYAIgL/CpCCwFg88L4YiCKKwNgiEGSOC9/7FMYhD6mZEojKE=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIEYlcR00IrI6aE2TKz9bRJNwvuMu+O5Op+HBP5kVHPZfAiEA7cETzDyZSutqh1DxIGzufZB9p8Jzlo+fA4Jg81dkCXw="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-graphql@1.0.5",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 53639
 			}
 		}
 	}

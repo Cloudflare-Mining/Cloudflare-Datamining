@@ -183,6 +183,11 @@ that depends on how Vite works internally isn't available:
 
 - Workers are rebuilt and reloaded when their code changes; there's no in-Worker
   HMR (`import.meta.hot`).
+- The Worker runs its own exports, rather than wrappers that load them through
+  the module runner, so workerd starts only once the Worker exports each
+  Durable Object and Workflow declared in its config. Until then, requests get
+  workerd's error, and the Worker starts when the class is added. The Vite
+  plugin runs the Worker meanwhile, and only that export fails.
 - Uncaught errors in the entry Worker aren't returned to the dev server with
   the `MF-Experimental-Error-Stack` header, as the Vite plugin's module runner
   does, so there's no error overlay or source-mapped stack: the browser gets a
@@ -214,6 +219,10 @@ Other differences:
 - In dev, Rsbuild also serves the Worker environments' output (e.g.
   `/index.js` and `/index.js.map`), as it serves the assets of every
   `web-worker` environment.
+- `rsbuild build --watch` is supported: each rebuild rewrites the Build Output,
+  and changes to the config (e.g. `cloudflare.config.ts`) restart the build. The
+  Vite plugin rejects `vite build --watch`, as Vite's watch builds can't keep the
+  Build Output in sync.
 - When workerd restarts, the Vite plugin restarts the dev server; the Rsbuild
   bundles don't depend on workerd's state, so the plugin doesn't.
 - Setting `output.externals` (other than Node.js built-ins) for a Worker's
@@ -222,7 +231,7 @@ Other differences:
 - Config changes (e.g. to `cloudflare.config.ts` or `.dev.vars`) restart
   Rsbuild's dev server, which closes the old server first: a broken config
   leaves no server running, whereas the Vite plugin keeps the old one. Miniflare
-  is recreated rather than updated.
+  and the remote bindings' proxy sessions are recreated rather than reused.
 - The Rsbuild CLI loads `.env`, `.env.local`, `.env.[mode]` and
   `.env.[mode].local` into `process.env`, using its own env mode and directory
   rather than `envMode` and `envDir`. `process.env` takes precedence over the

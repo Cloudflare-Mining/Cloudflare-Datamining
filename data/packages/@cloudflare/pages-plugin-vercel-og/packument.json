@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-vercel-og",
 	"dist-tags": {
-		"latest": "0.1.2"
+		"latest": "0.1.3"
 	},
 	"versions": {
 		"0.1.0": {
@@ -63,6 +63,36 @@
 					}
 				],
 				"unpackedSize": 3856799
+			}
+		},
+		"0.1.3": {
+			"name": "@cloudflare/pages-plugin-vercel-og",
+			"version": "0.1.3",
+			"devDependencies": {
+				"@vercel/og": "0.4.1"
+			},
+			"dist": {
+				"shasum": "954dce9c15a77804ea4ae551c45c2408d840585e",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-vercel-og/-/pages-plugin-vercel-og-0.1.3.tgz",
+				"fileCount": 14,
+				"integrity": "sha512-u2+xljo3QME+yW9ot1gDMYgGuaIcPt+VGS3owamn7g+oArKJcVqGHaRmeY5D1gE1H16Vhu5H/jMaFSjiWyuKvw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDhBdzxUmiQV3m9CtqTh43BCTlglBrwTOJ2sT0p7I6EvAIhANHrEnhdNIb59OLqIOHzEh0Ftwopl7swsWhlN9vEXLU8",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQCi45ZM8Jjyc3DeOLMKP8tCqah904vkUVIppk2R1hgq3QIhAMh2V9FKuAl4H9YqH/nFQ8ZVfQ2Tk+9opy+Qos9zYiIp"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-vercel-og@0.1.3",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 3858817
 			}
 		}
 	}

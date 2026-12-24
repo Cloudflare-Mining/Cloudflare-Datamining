@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-stytch",
 	"dist-tags": {
-		"latest": "1.0.3"
+		"latest": "1.0.4"
 	},
 	"versions": {
 		"1.0.0": {
@@ -84,6 +84,36 @@
 					}
 				],
 				"unpackedSize": 80641
+			}
+		},
+		"1.0.4": {
+			"name": "@cloudflare/pages-plugin-stytch",
+			"version": "1.0.4",
+			"devDependencies": {
+				"cookie": "^0.5.0"
+			},
+			"dist": {
+				"shasum": "0f05e2fbe86d2d3fb40e40155e49cb504d1e624c",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-stytch/-/pages-plugin-stytch-1.0.4.tgz",
+				"fileCount": 11,
+				"integrity": "sha512-7qSTbQVB3DTgdj2ZWrbgsTJZGERd43AsLXBhV0xo3a8I6ZkEQa9apt3STBbkI6CbC6wfmrtDgJ9XDM8dUU5VNw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCseBIxAT4AI0YVLPEshVk2Efp1b+QusdCbLHJp1mDVPQIhAJA4/E7L4nSzL3KCGOpbN+UJ4ql0xrhX/KCNBXb3gMzg",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQCCDa27hSxrTaalr9hPV/pmYZaCPMKm1+X8kQTC7rQjuAIgBm5j967nw/j2cM3/mmuKb6vthFRRnO3RXa8C3qaWiF4="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-stytch@1.0.4",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 81629
 			}
 		}
 	}

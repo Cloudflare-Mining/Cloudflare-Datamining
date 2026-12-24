@@ -86,7 +86,7 @@ The package ships its docs next to this file:
 - [Quickstart](docs/quickstart.md), then the guides: [Proxy from a Worker](docs/guides/proxy-worker.md),
   [Use with the Kumo Artifacts block](docs/guides/kumo-block.md),
   [Build a diff view](docs/guides/diff-view.md), [Start from a template](docs/guides/templates.md),
-  [Use the Effect client](docs/guides/effect-client.md), [Use the store without React](docs/guides/store.md),
+  [Use the Effect client](docs/guides/effect-client.md), [Read-only clients](docs/guides/read-only.md), [Use the store without React](docs/guides/store.md),
   [Run against the local simulator](docs/guides/local-simulator.md).
 - [How the real Artifacts API behaves](docs/artifacts-api.md).
 

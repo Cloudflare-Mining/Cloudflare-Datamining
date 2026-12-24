@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-hcaptcha
 
+## 1.0.5
+
+### Patch Changes
+
+- Release a patch version to validate npm Trusted Publishing.
+
 ## 1.0.4
 
 ### Patch Changes

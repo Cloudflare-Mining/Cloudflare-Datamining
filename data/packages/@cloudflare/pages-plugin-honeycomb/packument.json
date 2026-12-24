@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/pages-plugin-honeycomb",
 	"dist-tags": {
-		"latest": "1.0.4"
+		"latest": "1.0.5"
 	},
 	"versions": {
 		"1.0.0": {
@@ -105,6 +105,36 @@
 					}
 				],
 				"unpackedSize": 134481
+			}
+		},
+		"1.0.5": {
+			"name": "@cloudflare/pages-plugin-honeycomb",
+			"version": "1.0.5",
+			"devDependencies": {
+				"@cloudflare/workers-honeycomb-logger": "^2.3.3"
+			},
+			"dist": {
+				"shasum": "a09d247548dacd7daa6bc96727d9dd74161f06bf",
+				"tarball": "https://registry.npmjs.org/@cloudflare/pages-plugin-honeycomb/-/pages-plugin-honeycomb-1.0.5.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-eWHG8Q1Tn0Z+OD+wKtWUfCLl7YlQqOl16u5YVugP8vD7UKIPLzjhS4FExGhL5S2GObZaBodsdTbFlaqQHPhZkg==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDCQuNiPn+eXDT66u04MxrbFowXPbx6gOXPfwhm9n5Y0QIhAIMd+zTTsspf+wVboWsLItKc1rjLlVkQbY7ittE+uFCO",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDlHGrCC+ytY+UqIchQngcvzkqAoUPIXmPAuXgvV3WhAQIgXXJ522+LXGh5KeYg7rhfFzyaCcgJzWRLZR3paTul9IE="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fpages-plugin-honeycomb@1.0.5",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 135253
 			}
 		}
 	}

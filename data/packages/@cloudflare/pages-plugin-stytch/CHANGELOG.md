@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-stytch
 
+## 1.0.4
+
+### Patch Changes
+
+- Release a patch version to validate npm Trusted Publishing.
+
 ## 1.0.3
 
 ### Patch Changes
