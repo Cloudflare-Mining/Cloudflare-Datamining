@@ -56,7 +56,7 @@
 	"EdgeResponseStatus": "int; HTTP status code returned by Cloudflare to the client.",
 	"EdgeServerIP": "string; IP of the edge server making a request to the origin. Possible responses are string in IPv4 or IPv6 format, or empty string. Empty string means that there was no request made to the origin server.",
 	"EdgeStartTimestamp": "int or string; Timestamp at which the edge received request from the client.",
-	"EdgeTimeToFirstByteMs": "int; Total view of Time To First Byte as measured at Cloudflare's edge. Starts after a TCP connection is established and ends when Cloudflare begins returning the first byte of a response to eyeballs. Includes TLS handshake time (for new connections) and origin response time.",
+	"EdgeTimeToFirstByteMs": "int; Time To First Byte as measured at Cloudflare's edge. Starts when Cloudflare begins receiving the request headers and ends when Cloudflare begins returning the first byte of the response to the client. Can include the time the client takes to finish sending the request headers, and includes origin response time. Does not include the TCP or TLS handshake, or idle time on the connection before the request.",
 	"FirewallForAIInjectionScore": "int; The score indicating the likelihood of a prompt injection attack in the request, as determined by Firewall for AI. Deprecated: Use AISecurityInjectionScore instead.",
 	"FirewallForAIPIICategories": "array[string]; List of PII categories detected in the request by Firewall for AI. Deprecated: Use AISecurityPIICategories instead.",
 	"FirewallForAITokenCount": "int; The number of tokens in the request, as counted by Firewall for AI. Deprecated: Use AISecurityTokenCount instead.",
