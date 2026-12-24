@@ -3,66 +3,36 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<p><strong>Available Locations: </strong>Hybrid <strong>- </strong>Austin, TX</p>
-<h4><strong>About the Department</strong></h4>
-<p>Cloudflare’s Engineering Team builds and runs the software that handles large volumes of HTTP requests on the Internet today. We also build and run the internal tools that power our software. Within this organization, the <strong>Organizations and Partners</strong> team enables Cloudflare's biggest customers and partners to operate at scale on Cloudflare.</p>
-<h4><strong>What You'll Do</strong></h4>
+<p><strong>Available Location:&nbsp;</strong>Singapore</p>
+<h4>About the Role</h4>
+<p>Cloudflare is looking for a highly organized and detail-oriented Recruiting Coordinator to be a cornerstone of our hiring engine in Singapore. This isn't just about managing calendars; you'll be a key player in bringing structure to our hiring efforts, ensuring an exceptional global candidate experience, and supporting the high-quality hiring decisions that drive our mission forward.</p>
+<p>If you're someone who thrives in a collaborative, fast-paced setting, possesses a keen eye for detail, and is dedicated to delivering positive experiences, we want to hear from you. You'll work closely with recruiters, hiring managers, and interviewers, ensuring every candidate interaction truly reflects Cloudflare's best. This is a fantastic opportunity to launch or pivot into a career in Talent Acquisition, where your organizational skills and candidate-centric approach will directly influence our ability to attract top talent and shape their perception of Cloudflare.&nbsp;</p>
+<h4>Responsibilities</h4>
 <ul>
-	<li><strong>Feature development</strong>: design and build features for our <a href="https://developers.cloudflare.com/fundamentals/organizations" target="_blank">newly GA'd Organizations platform</a> and our upcoming Organizations Policies platform.</li>
-	<li><strong>AI-powered development</strong>: deeply integrate AI throughout your workflows while developing and operating our systems, and bring your best judgment on how to effectively utilize these new and rapidly changing tools.</li>
-	<li><strong>Customer empathy</strong>: always asking if what you're building is useful to our customers, and how could it be better?</li>
-	<li><strong>API and system design</strong>: generate and/or translate product and security requirements into robust, well-structured APIs and technical specifications in collaboration with Product, Security, and UX teams.</li>
-	<li><strong>Engineering excellence</strong>: maintain a high bar through thorough systems changes, technical design documents, and collaborative problem-solving.</li>
-	<li><strong>Operational stewardship</strong>: own the reliability of a platform under constant load, ensuring observability and resilience are built into every service.</li>
+	<li>Manage interview logistics across various formats (video, phone, and in-person) with precision and efficiency, ensuring a seamless experience for all participants.</li>
+	<li>Deliver an exceptional candidate experience, both virtually and in-person, demonstrating empathy and a customer/candidate-oriented approach.</li>
+	<li>Utilize applicant tracking system, scheduling tools, dashboards, and candidate trackers to ensure accuracy and maximize efficiency for Cloudflare’s Interview Experience program.</li>
+	<li>Handle sensitive and confidential information with the utmost professionalism.&nbsp;</li>
+	<li>Communicate clearly, directly, and transparently with candidates, recruiters, and internal stakeholders</li>
+	<li>Partner with Recruiters and Hiring Managers to streamline processes and contribute to cross-functional recruiting operations projects and improvements.&nbsp;</li>
+	<li>Actively identify opportunities for process enhancements and suggesting solutions, as well as supporting program initiatives where bandwidth allows.</li>
+	<li>Collaborate with and provide mutual support to team members on shared tasks and challenges.</li>
 </ul>
-<h4><strong>Desirable Skills, Knowledge, and Experience</strong></h4>
-<p>These are examples of what a strong candidate brings:</p>
+<h4>Desirable Skills, Knowledge, and Experience</h4>
 <ul>
-	<li><strong>Professional Experience:&nbsp;</strong>At least 5-10 years building and operating production systems at scale.</li>
-	<li><strong>High Agency: </strong>High standards for correctness and security; curious, self-directed, and comfortable driving ambiguous problems to resolution across team boundaries.</li>
-	<li><strong>AI Proficiency</strong>: Excited about aggressively scaling yourself and the team through using the latest AI developer tooling, along with creating your own.</li>
-	<li><strong>Product Sense</strong>: Understand what's important to our customers and use that to inform what you design and build</li>
-	<li><strong>Language Proficiency:&nbsp;</strong>Proficiency in languages like Go and Typescript and comfort working across Cloudflare’s tech stack.</li>
-	<li><strong>API Design:&nbsp;</strong>Experience designing and building REST APIs: routing, authentication, authorization, request lifecycle, and versioning.</li>
-	<li><strong>Database &amp; Storage:&nbsp;</strong>PostgreSQL and Redis experience: schema design, query optimization, caching strategies, and consistency tradeoffs.</li>
-	<li><strong>Distributed Systems:&nbsp;</strong>Strong distributed systems intuition: consistency models, event-driven replication, and the implications of global state propagation.</li>
-</ul>
-<h4><strong>Bonus Points</strong></h4>
-<ul>
-	<li>Experience working on or with similar primitives to Organizations like AWS's Organizations, GCP's Organizations, and Azure's Tenants/Groups. Particularly with their implementations of "Policies" that customers use to manage the configuration of child objects.</li>
-	<li>Familiarity with containerized deployment (Docker, Kubernetes), infrastructure as code (Terraform), and observability tooling (Prometheus, Grafana, Kibana).</li>
-	<li>UI/UX design and implementation proficiency.</li>
-	<li>IAM related knowledge of identity protocols and models (OAuth 2.0, OIDC, SAML, SCIM, RBAC/ABAC, and session management, etc.). Hands-on experience implementing identity protocols or fine-grained authorization systems, RBAC, ABAC, relationship-based access control, or policy engines (such as Cedar), in production. We work closely with the IAM team on some projects.</li>
-	<li>Familiarity with the Cloudflare developer platform: Workers, Durable Objects, KV, R2, etc.</li>
-</ul>
-<p><strong>Compensation</strong></p>
-<p>Compensation may be adjusted depending on work location.</p>
-<p><strong>Equity</strong></p>
-<p>This role is eligible to participate in Cloudflare’s equity plan.</p>
-<p><strong>Benefits</strong></p>
-<p>Cloudflare offers a complete package of benefits and programs to support you and your family.&nbsp; Our benefits programs can help you pay health care expenses, support caregiving, build capital for the future and make life a little easier and fun!&nbsp; The below is a description of our benefits for employees in the United States, and benefits may vary for employees based outside the U.S.</p>
-<p><strong>Health &amp; Welfare Benefits</strong></p>
-<ul>
-	<li>Medical/Rx Insurance</li>
-	<li>Dental Insurance</li>
-	<li>Vision Insurance</li>
-	<li>Flexible Spending Accounts</li>
-	<li>Commuter Spending Accounts</li>
-	<li>Fertility &amp; Family Forming Benefits</li>
-	<li>On-demand mental health support and Employee Assistance Program</li>
-	<li>Global Travel Medical Insurance</li>
-</ul>
-<p><strong>Financial Benefits</strong></p>
-<ul>
-	<li>Short and Long Term Disability Insurance</li>
-	<li>Life &amp; Accident Insurance</li>
-	<li>401(k) Retirement Savings Plan</li>
-	<li>Employee Stock Participation Plan</li>
-</ul>
-<p><strong>Time Off</strong></p>
-<ul>
-	<li>Flexible paid time off covering vacation and sick leave</li>
-	<li>Leave programs, including parental, pregnancy health, medical, and bereavement leave</li>
+	<li>Experience in a fast-paced environment where exceptional <strong>organizational skills</strong>, <strong>high-volume coordination</strong>, or extensive <strong>client/customer support</strong> were essential.</li>
+	<li>Proven ability to prioritize tasks and manage time effectively.</li>
+	<li>Maintain meticulous attention to detail, even under pressure.</li>
+	<li>Consistently meet deadlines and service standards.</li>
+	<li>A resourceful and proactive approach to identifying and resolving routine challenges independently.</li>
+	<li>Quick to learn and adapt to ambiguous or changing situations.</li>
+	<li>View mistakes as opportunities for growth.</li>
+	<li>Outstanding written and verbal communication skills.</li>
+	<li>Able to engage professionally and empathetically with diverse stakeholders.</li>
+	<li>Possess a strong collaborative spirit.</li>
+	<li>Build positive professional relationships and contribute to a supportive team environment.</li>
+	<li>A genuine passion for delivering positive experiences.</li>
+	<li>Lead with empathy and assume good intentions in all interactions.</li>
 </ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
