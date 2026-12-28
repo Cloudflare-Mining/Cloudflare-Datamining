@@ -7,27 +7,28 @@
 <p><strong>Public Policy at Cloudflare</strong></p>
 <p>Cloudflare is one of the most dynamic and innovative companies providing services on the Internet. Regulation of the Internet is exploding - across a number of subject areas and jurisdictions - at a rate previously unseen in the history of the Internet. We’re looking for a new team member who can help foster and promote our corporate philosophy and approach, in which the security and privacy of our customers are paramount.&nbsp;</p>
 <p><strong>What You’ll Do&nbsp;&nbsp;</strong></p>
-<p>We are looking for an exceptionally talented and energetic person to join our Public Policy team, with a focus on Korea and Japan but able to jump into issues across the Asia Pacific, China and Japan (APJC) region as needed, we’re looking for someone who can foster our unique corporate philosophy, develop public policy solutions to challenging technology issues and provide front line support on issues requiring engagement.&nbsp;</p>
+<p>We are looking for an exceptionally talented and energetic person to join our Public Policy team in<strong> Seoul</strong>. With a focus on <strong>Korea</strong> but able to jump into issues across the Asia Pacific, China and Japan (APJC) region as needed (particularly <strong>Japan</strong>), we’re looking for someone who can foster our unique corporate philosophy, develop public policy solutions to challenging technology issues and provide front line support on issues requiring engagement.&nbsp;</p>
 <p>You will work on some of the most complicated and rapidly evolving policy issues, such as AI, cybersecurity, privacy, and intermediary liability. The perfect candidate is also passionate about Trust &amp; Safety topics such as copyright, phishing, and child safety. You’ll help us develop and communicate real-world solutions to addressing these challenges.&nbsp;</p>
 <p>This person has a deep understanding of technology as well as regulatory environments. The ideal candidate can seamlessly go from a technical conversation with engineers to a high-level discussion with policymakers regarding where Cloudflare fits in the Internet stack. This person should be an expert at presenting technical topics at a level any audience will be able to understand.</p>
 <p>Because of the scope, complexity, and diversity of the company’s work, our Public Policy team members must be flexible, talented and able to work collaboratively across multi-functional teams to find and present policy solutions, to carry the Cloudflare narrative, and promote the public policy brand externally.&nbsp;</p>
 <p>This role is ideal for an experienced and energetic team player who is proactive, a strategic thinker, a skilled communicator and above all else, someone who has a thirst for knowledge and continued growth, all while working as part of a great team.&nbsp;&nbsp;&nbsp;&nbsp;</p>
-<p>This role has non-standard working hours.</p>
-<p>This position will report to the APJC Head of Public Policy based in Singapore.</p>
+<p>This role has non-standard working hours, and will report to the APJC Head of Public Policy based in Singapore.</p>
 <p><strong>Responsibilities</strong></p>
-<p>This role will lead Cloudflare’s government advocacy and outreach in Japan and Korea and support the APJC public policy team when needed. Specific areas of responsibility include:</p>
+<p>This role will lead Cloudflare’s government advocacy and outreach in Korea and support the APJC public policy team when needed, particularly for Japan. Specific areas of responsibility include:</p>
 <ul>
 	<li>Evaluate policy conversations, legislative developments and government requests, and work to understand the impact on Cloudflare and its customers and develop strategies in response.</li>
 	<li>Engage with trade associations, industry partners, non-profit groups, governments and law enforcement agencies and others to educate on Cloudflare’s position on public policy and trust and safety issues.</li>
 	<li>Develop talking points, policy narratives and presentation materials for use at external events and meetings and for other communication purposes (company blog, position papers, etc.).</li>
 	<li>Coordinate with cross-functional teams to address government and law enforcement requests, as appropriate.</li>
 	<li>Provide timely updates to colleagues from the Cloudflare Public Policy, Legal, Trust &amp; Safety Teams and other internal stakeholders.</li>
+	<li>Serves as a local point of contact for Korean authorities.&nbsp;</li>
 </ul>
 <p><strong>Minimum Qualification</strong></p>
 <ul>
 	<li>Bachelor’s degree or equivalent.</li>
-	<li>3-8+ years of related experience in public policy, trade associations, government and/or law enforcement.&nbsp;</li>
-	<li>Familiarity with South Korea's policy and legal system, including government and civil society stakeholders, laws and regulations related to technology companies.&nbsp;</li>
+	<li>5-8+ years of related experience in public policy, trade associations, government and/or law enforcement.&nbsp;</li>
+	<li>Familiarity with Korea’s policy and legal system, including government and civil society stakeholders, laws and regulations related to technology companies.&nbsp;</li>
+	<li>Fluency in both English and Korean.&nbsp;</li>
 	<li>Strong communications (written and oral) and interpersonal skills.</li>
 	<li>Team player, with a sense of humor.</li>
 	<li>Detail oriented, well organized and a sense of initiative.</li>
@@ -37,8 +38,8 @@
 </ul>
 <p><strong>Preferred Qualification</strong></p>
 <ul>
-	<li>Relevant experience in other APJC regions.</li>
-	<li>Fluency in another APJC language.&nbsp;</li>
+	<li>Relevant experience in other APJC regions, particularly Japan.</li>
+	<li>Fluency in another APJC language, particularly Japanese.</li>
 </ul>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
