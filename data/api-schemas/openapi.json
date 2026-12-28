@@ -27542,7 +27542,7 @@
 				]
 			},
 			"analytics-sql_IntrospectionSampling": {
-				"description": "Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.\n",
+				"description": "Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.\n",
 				"type": "string",
 				"enum": [
 					"unsampled",
@@ -82050,6 +82050,9 @@
 						"nullable": true,
 						"readOnly": true,
 						"x-auditable": true
+					},
+					"startup_options": {
+						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-startup-options"
 					}
 				},
 				"required": [
@@ -82083,6 +82086,9 @@
 					},
 					"origin_connection_limit": {
 						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-connection-limit"
+					},
+					"startup_options": {
+						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-startup-options"
 					}
 				},
 				"required": [
@@ -82197,6 +82203,9 @@
 					},
 					"origin_connection_limit": {
 						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-connection-limit"
+					},
+					"startup_options": {
+						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-startup-options"
 					}
 				}
 			},
@@ -82254,6 +82263,9 @@
 						"nullable": true,
 						"readOnly": true,
 						"x-auditable": true
+					},
+					"startup_options": {
+						"$ref": "#/components/schemas/hyperdrive_hyperdrive-origin-startup-options"
 					}
 				},
 				"required": [
@@ -82483,6 +82495,13 @@
 						"title": "Database reachable through a Workers VPC"
 					}
 				]
+			},
+			"hyperdrive_hyperdrive-origin-startup-options": {
+				"description": "Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `\"time_zone\": \"'+00:00'\"`).\nDouble an embedded single quote in a MySQL string literal; a backslash is treated as literal data.\nKeys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.\nOmit to start with no options on create or to preserve existing options on replace or edit.\nA supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.\nEmpty maps are omitted from responses. Do not include credentials or secrets in this field.\nSuccessful requests that supply startup options can include advisory messages in the top-level `messages` array.\n",
+				"type": "object",
+				"additionalProperties": {
+					"type": "string"
+				}
 			},
 			"hyperdrive_hyperdrive-planet-scale-integration": {
 				"description": "Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations.",
