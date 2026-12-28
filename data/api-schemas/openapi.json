@@ -459406,6 +459406,10 @@
 				"tags": [
 					"Applications"
 				],
+				"x-api-token-group": [
+					"Workers Containers Write",
+					"Workers Containers Read"
+				],
 				"x-fern-availability": "generally-available",
 				"x-fern-pagination": {
 					"cursor": "$request.page_token",
@@ -459515,6 +459519,9 @@
 				],
 				"tags": [
 					"Applications"
+				],
+				"x-api-token-group": [
+					"Workers Containers Write"
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "containers.applications",
@@ -460416,6 +460423,9 @@
 				"tags": [
 					"Rollouts"
 				],
+				"x-api-token-group": [
+					"Workers Containers Write"
+				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "containers.applications.rollouts",
 				"x-fern-sdk-method-name": "create",
@@ -460655,6 +460665,9 @@
 				],
 				"tags": [
 					"Container Images"
+				],
+				"x-api-token-group": [
+					"Workers Containers Write"
 				],
 				"x-fern-sdk-group-name": "containers.images",
 				"x-fern-sdk-method-name": "prepare",
@@ -461092,6 +461105,9 @@
 				"tags": [
 					"Image Registries"
 				],
+				"x-api-token-group": [
+					"Workers Containers Write"
+				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "containers.registries.credentials",
 				"x-fern-sdk-method-name": "generate",
@@ -461234,6 +461250,10 @@
 				],
 				"tags": [
 					"Snapshots"
+				],
+				"x-api-token-group": [
+					"Workers Containers Write",
+					"Workers Containers Read"
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-pagination": {
@@ -461619,6 +461639,10 @@
 				],
 				"tags": [
 					"Account"
+				],
+				"x-api-token-group": [
+					"Workers Containers Write",
+					"Workers Containers Read"
 				],
 				"x-fern-availability": "generally-available",
 				"x-fern-sdk-group-name": "containers",

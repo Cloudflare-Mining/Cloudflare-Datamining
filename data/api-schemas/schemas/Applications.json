@@ -2417,6 +2417,10 @@
 		"tags": [
 			"Applications"
 		],
+		"x-api-token-group": [
+			"Workers Containers Write",
+			"Workers Containers Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-pagination": {
 			"cursor": "$request.page_token",
@@ -11757,6 +11761,9 @@
 		],
 		"tags": [
 			"Applications"
+		],
+		"x-api-token-group": [
+			"Workers Containers Write"
 		],
 		"x-fern-availability": "generally-available",
 		"x-fern-sdk-group-name": "containers.applications",

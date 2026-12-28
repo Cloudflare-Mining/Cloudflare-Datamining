@@ -1750,6 +1750,10 @@
 		"tags": [
 			"Snapshots"
 		],
+		"x-api-token-group": [
+			"Workers Containers Write",
+			"Workers Containers Read"
+		],
 		"x-fern-availability": "generally-available",
 		"x-fern-pagination": {
 			"cursor": "$request.page_token",
