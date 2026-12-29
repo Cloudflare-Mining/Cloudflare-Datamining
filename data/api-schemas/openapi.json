@@ -124996,17 +124996,17 @@
 				"type": "object",
 				"properties": {
 					"max_snapshot_age": {
-						"description": "Specifies the maximum age for snapshots. The system deletes snapshots older than this age.\nFormat: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).\nExamples: \"7d\" (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes).\nDefaults to \"7d\".\n",
+						"description": "Specifies the maximum age for snapshots. The system deletes snapshots older than this age.\nFormat: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).\nExamples: \"7d\" (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes).\nDefaults to \"5d\".\n",
 						"type": "string",
-						"example": "7d",
+						"example": "5d",
 						"pattern": "^\\d+(d|h|m|s)$",
 						"x-auditable": true
 					},
 					"min_snapshots_to_keep": {
-						"description": "Specifies the minimum number of snapshots to retain. Defaults to 100.",
+						"description": "Specifies the minimum number of snapshots to retain. Defaults to 5.",
 						"type": "integer",
 						"format": "int64",
-						"example": 100,
+						"example": 5,
 						"minimum": 1,
 						"x-auditable": true
 					},
@@ -125324,17 +125324,17 @@
 				"type": "object",
 				"properties": {
 					"max_snapshot_age": {
-						"description": "Specifies the maximum age for snapshots.",
+						"description": "Specifies the maximum age for snapshots. Defaults to \"5d\".",
 						"type": "string",
-						"example": "7d",
+						"example": "5d",
 						"pattern": "^\\d+(d|h|m|s)$",
 						"x-auditable": true
 					},
 					"min_snapshots_to_keep": {
-						"description": "Specifies the minimum number of snapshots to retain. Defaults to 100.",
+						"description": "Specifies the minimum number of snapshots to retain. Defaults to 5.",
 						"type": "integer",
 						"format": "int64",
-						"example": 100,
+						"example": 5,
 						"minimum": 1,
 						"x-auditable": true
 					},
@@ -333192,8 +333192,8 @@
 														"target_size_mb": "128"
 													},
 													"snapshot_expiration": {
-														"max_snapshot_age": "7d",
-														"min_snapshots_to_keep": 100,
+														"max_snapshot_age": "5d",
+														"min_snapshots_to_keep": 5,
 														"state": "enabled"
 													}
 												},
@@ -333209,8 +333209,8 @@
 														"target_size_mb": "128"
 													},
 													"snapshot_expiration": {
-														"max_snapshot_age": "7d",
-														"min_snapshots_to_keep": 100,
+														"max_snapshot_age": "5d",
+														"min_snapshots_to_keep": 5,
 														"state": "disabled"
 													}
 												},
@@ -333355,8 +333355,8 @@
 												"target_size_mb": "128"
 											},
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"state": "enabled"
 											}
 										},
@@ -334157,8 +334157,8 @@
 												"target_size_mb": "128"
 											},
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"state": "enabled"
 											}
 										}
@@ -335171,8 +335171,8 @@
 											},
 											"interval": "1h",
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"next_eligible_at": "2026-09-01T12:00:00Z",
 												"next_eligible_reason": "scheduled",
 												"state": "enabled"
@@ -582009,8 +582009,8 @@
 														"target_size_mb": "128"
 													},
 													"snapshot_expiration": {
-														"max_snapshot_age": "7d",
-														"min_snapshots_to_keep": 100,
+														"max_snapshot_age": "5d",
+														"min_snapshots_to_keep": 5,
 														"state": "enabled"
 													}
 												},
@@ -582026,8 +582026,8 @@
 														"target_size_mb": "128"
 													},
 													"snapshot_expiration": {
-														"max_snapshot_age": "7d",
-														"min_snapshots_to_keep": 100,
+														"max_snapshot_age": "5d",
+														"min_snapshots_to_keep": 5,
 														"state": "disabled"
 													}
 												},
@@ -582174,8 +582174,8 @@
 												"target_size_mb": "128"
 											},
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"state": "enabled"
 											}
 										},
@@ -582988,8 +582988,8 @@
 												"target_size_mb": "128"
 											},
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"state": "enabled"
 											}
 										}
@@ -584012,8 +584012,8 @@
 											},
 											"interval": "1h",
 											"snapshot_expiration": {
-												"max_snapshot_age": "7d",
-												"min_snapshots_to_keep": 100,
+												"max_snapshot_age": "5d",
+												"min_snapshots_to_keep": 5,
 												"next_eligible_at": "2026-09-01T12:00:00Z",
 												"next_eligible_reason": "scheduled",
 												"state": "enabled"
@@ -603062,7 +603062,9 @@
 										},
 										"additionalProperties": {
 											"type": "string"
-										}
+										},
+										"x-forge-sensitive": true,
+										"x-sensitive": true
 									},
 									"headers": {
 										"description": "Headers added to tracing request",
