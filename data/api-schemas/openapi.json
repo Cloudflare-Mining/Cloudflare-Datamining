@@ -262821,7 +262821,8 @@
 															"identity_tracking": {
 																"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 																"type": "boolean",
-																"example": true
+																"example": true,
+																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"oidc_audience": {
 																"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
@@ -262856,7 +262857,8 @@
 																"enum": [
 																	"uuid",
 																	"email"
-																]
+																],
+																"x-stainless-terraform-configurability": "computed_optional"
 															},
 															"sts_region": {
 																"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -262914,7 +262916,9 @@
 														"default": 60
 													},
 													"secret_id": {
-														"type": "string"
+														"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+														"type": "string",
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"secret_name": {
 														"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
@@ -263030,8 +263034,8 @@
 			},
 			"post": {
 				"operationId": "aig-config-create-providers",
-				"summary": "Store a provider key",
-				"description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.",
+				"summary": "Add a provider key",
+				"description": "Adds an upstream AI provider API key to an AI Gateway, with an optional rate limit. The key must already be a secret in the Secrets Store configured on the gateway. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -263076,7 +263080,8 @@
 													"identity_tracking": {
 														"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 														"type": "boolean",
-														"example": true
+														"example": true,
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"role_arn": {
 														"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
@@ -263091,7 +263096,8 @@
 														"enum": [
 															"uuid",
 															"email"
-														]
+														],
+														"x-stainless-terraform-configurability": "computed_optional"
 													},
 													"sts_region": {
 														"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -263152,14 +263158,16 @@
 												"default": 60
 											},
 											"secret": {
-												"description": "Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.",
+												"description": "Provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: create the secret first, under the name the response's `secret_name` gives. The request fails if the secret's value differs. Omit it to check only that the secret exists.",
 												"type": "string",
 												"x-auditable": false,
 												"x-forge-sensitive": true,
 												"x-sensitive": true
 											},
 											"secret_id": {
-												"type": "string"
+												"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+												"type": "string",
+												"x-stainless-terraform-configurability": "computed_optional"
 											}
 										},
 										"required": [
@@ -263197,7 +263205,8 @@
 														"identity_tracking": {
 															"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 															"type": "boolean",
-															"example": true
+															"example": true,
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"oidc_audience": {
 															"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
@@ -263232,7 +263241,8 @@
 															"enum": [
 																"uuid",
 																"email"
-															]
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"sts_region": {
 															"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -263290,7 +263300,9 @@
 													"default": 60
 												},
 												"secret_id": {
-													"type": "string"
+													"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"secret_name": {
 													"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
@@ -263470,7 +263482,8 @@
 														"identity_tracking": {
 															"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 															"type": "boolean",
-															"example": true
+															"example": true,
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"oidc_audience": {
 															"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
@@ -263505,7 +263518,8 @@
 															"enum": [
 																"uuid",
 																"email"
-															]
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"sts_region": {
 															"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -263563,7 +263577,9 @@
 													"default": 60
 												},
 												"secret_id": {
-													"type": "string"
+													"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"secret_name": {
 													"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
@@ -263734,7 +263750,8 @@
 														"identity_tracking": {
 															"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 															"type": "boolean",
-															"example": true
+															"example": true,
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"oidc_audience": {
 															"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
@@ -263769,7 +263786,8 @@
 															"enum": [
 																"uuid",
 																"email"
-															]
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"sts_region": {
 															"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -263827,7 +263845,9 @@
 													"default": 60
 												},
 												"secret_id": {
-													"type": "string"
+													"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"secret_name": {
 													"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
@@ -263943,7 +263963,7 @@
 			"put": {
 				"operationId": "aig-config-update-providers",
 				"summary": "Update a provider config",
-				"description": "Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.",
+				"description": "Checks a new API key against the gateway's Secrets Store and updates the provider config's key preview, or changes the identity settings of a config that holds an IAM role. Nothing else can change.",
 				"parameters": [
 					{
 						"name": "account_id",
@@ -263984,14 +264004,21 @@
 								"type": "object",
 								"properties": {
 									"aws_role": {
-										"description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.",
+										"description": "Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values.",
 										"type": "object",
 										"additionalProperties": false,
 										"properties": {
 											"identity_tracking": {
 												"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 												"type": "boolean",
-												"example": true
+												"example": true,
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"role_arn": {
+												"description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+												"type": "string",
+												"example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+												"pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
 											},
 											"source_identity": {
 												"description": "The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.",
@@ -264000,12 +264027,19 @@
 												"enum": [
 													"uuid",
 													"email"
-												]
+												],
+												"x-stainless-terraform-configurability": "computed_optional"
+											},
+											"sts_region": {
+												"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+												"type": "string",
+												"example": "us-east-1",
+												"pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
 											}
 										}
 									},
 									"secret": {
-										"description": "Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.",
+										"description": "New provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: update the secret first. Required for a config that holds a key.",
 										"type": "string",
 										"x-auditable": false,
 										"x-forge-sensitive": true,
@@ -264038,7 +264072,8 @@
 														"identity_tracking": {
 															"description": "Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.",
 															"type": "boolean",
-															"example": true
+															"example": true,
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"oidc_audience": {
 															"description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
@@ -264073,7 +264108,8 @@
 															"enum": [
 																"uuid",
 																"email"
-															]
+															],
+															"x-stainless-terraform-configurability": "computed_optional"
 														},
 														"sts_region": {
 															"description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
@@ -264131,7 +264167,9 @@
 													"default": 60
 												},
 												"secret_id": {
-													"type": "string"
+													"description": "ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.",
+													"type": "string",
+													"x-stainless-terraform-configurability": "computed_optional"
 												},
 												"secret_name": {
 													"description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
