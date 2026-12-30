@@ -2,7 +2,7 @@
 	"name": "@cloudflare/voice-assemblyai",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.2.0"
+		"latest": "0.2.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -84,23 +84,56 @@
 				"agents": ">=0.23.0 <2.0.0"
 			},
 			"dist": {
-				"integrity": "sha512-H42SbRV/qSiUXd75u88HBa4koUuEHc1J7tMlJN2sUCrtiweo4o2CIGRfyvTCE249rbRTP0BdrgfPLsBCgl0kIA==",
 				"shasum": "7473f68d281c3181371b39ba051feec558222e2a",
 				"tarball": "https://registry.npmjs.org/@cloudflare/voice-assemblyai/-/voice-assemblyai-0.2.0.tgz",
 				"fileCount": 6,
-				"unpackedSize": 66482,
+				"integrity": "sha512-H42SbRV/qSiUXd75u88HBa4koUuEHc1J7tMlJN2sUCrtiweo4o2CIGRfyvTCE249rbRTP0BdrgfPLsBCgl0kIA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQC038QYFyjW/FurJPenlLEYhwJcefllG5X+R0ehkKFGmgIgblYHu69oguMdZKDVIUAHqA7T3RbiamsEzKgD2FEm0bY=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-assemblyai@0.2.0",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
 				},
+				"unpackedSize": 66482
+			}
+		},
+		"0.2.1": {
+			"name": "@cloudflare/voice-assemblyai",
+			"version": "0.2.1",
+			"devDependencies": {
+				"agents": "0.39.0"
+			},
+			"peerDependencies": {
+				"agents": ">=0.23.0 <2.0.0"
+			},
+			"dist": {
+				"shasum": "3f51fd5d8f761722fc1fe2a382448dae0118d2fa",
+				"tarball": "https://registry.npmjs.org/@cloudflare/voice-assemblyai/-/voice-assemblyai-0.2.1.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-WRn7Q1YzS3kPmsXBQ1YsaNlJ/tBIkCShOmUeP60u7PPYUDqxFpRpxjHqGOEVt409JxNwGDsvaftBZ7I4AvwRzA==",
 				"signatures": [
 					{
+						"sig": "MEUCIQD7jwGnqRVNwdN3aYCuM67oK99670TIspeNuk6mg+pNTgIgKQbsanC01UPsN6ymVXSJm3LN1WyDWslBDaWv8RhrGac=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQC038QYFyjW/FurJPenlLEYhwJcefllG5X+R0ehkKFGmgIgblYHu69oguMdZKDVIUAHqA7T3RbiamsEzKgD2FEm0bY="
+						"sig": "MEUCICfTzUoNpFfNFUSZ17Cr7+JORFIXkkeuN5dk3VJ5uKKtAiEA02zMK5lYsW2AqdVd5dLzmr9SpW9hzX6I7KtVGO2PJqU="
 					}
-				]
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-assemblyai@0.2.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 66511
 			}
 		}
 	}

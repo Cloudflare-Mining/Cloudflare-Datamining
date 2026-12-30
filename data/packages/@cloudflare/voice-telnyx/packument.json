@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/voice-telnyx",
 	"dist-tags": {
-		"latest": "0.2.0"
+		"latest": "0.2.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -92,23 +92,59 @@
 				"agents": ">=0.23.0 <2.0.0"
 			},
 			"dist": {
-				"integrity": "sha512-0DWh4z63wlXqB11w9/6EEbnra72jmFSJuddBsF9zoF8JLSxIucETcf7dJ3M1ZJh2dsjRrWB+Gd8vho2me8YsHA==",
 				"shasum": "1c3a40656949026e3ea79f55d9386bfd0ee8079e",
 				"tarball": "https://registry.npmjs.org/@cloudflare/voice-telnyx/-/voice-telnyx-0.2.0.tgz",
 				"fileCount": 22,
-				"unpackedSize": 189104,
+				"integrity": "sha512-0DWh4z63wlXqB11w9/6EEbnra72jmFSJuddBsF9zoF8JLSxIucETcf7dJ3M1ZJh2dsjRrWB+Gd8vho2me8YsHA==",
+				"signatures": [
+					{
+						"sig": "MEUCIQDcm3rmkhi/VcgspPOWuP1GPjUYuxiptM8xc59hDgGDMAIgLWL+zLiqUbyQQXLUcYeoiN5FrxxeFBXjoGIgg6siu64=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-telnyx@0.2.0",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
 				},
+				"unpackedSize": 189104
+			}
+		},
+		"0.2.1": {
+			"name": "@cloudflare/voice-telnyx",
+			"version": "0.2.1",
+			"dependencies": {
+				"@telnyx/webrtc": "^2.27.1"
+			},
+			"devDependencies": {
+				"agents": "0.39.0"
+			},
+			"peerDependencies": {
+				"agents": ">=0.23.0 <2.0.0"
+			},
+			"dist": {
+				"shasum": "2f75437c09c1422f9f23f5fbc61e6dbc0a4ab3d1",
+				"tarball": "https://registry.npmjs.org/@cloudflare/voice-telnyx/-/voice-telnyx-0.2.1.tgz",
+				"fileCount": 22,
+				"integrity": "sha512-LNnGVbkpBozXfo/ByQV6KTO5kVJFqABlpiTkzWLET92iialUEyvnPwyFc8ImQV/vCCCTU3WRiIT2i4UevC5ikw==",
 				"signatures": [
 					{
+						"sig": "MEUCIQCYgAmxKvDjp3iZpHVrokV1DGLf2XV4x3wvvKjFiUBrLgIgKvt2o3uikTfPx1Y0b2bIy8gWh9jXkVCF7hCC+d58Ljw=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDcm3rmkhi/VcgspPOWuP1GPjUYuxiptM8xc59hDgGDMAIgLWL+zLiqUbyQQXLUcYeoiN5FrxxeFBXjoGIgg6siu64="
+						"sig": "MEUCIQDx4RzivMspi9thSamLLTehDOJnQUXDDnsRlJZMLDllFgIgLK93AkXG/TybNjq2edwWV543FBRNpDEG7/r4zwbOOI4="
 					}
-				]
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-telnyx@0.2.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 189166
 			}
 		}
 	}

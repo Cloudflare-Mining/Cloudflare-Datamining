@@ -2,7 +2,7 @@
 	"name": "@cloudflare/voice-elevenlabs",
 	"dist-tags": {
 		"bootstrap": "0.0.0",
-		"latest": "0.2.0"
+		"latest": "0.2.1"
 	},
 	"versions": {
 		"0.0.0": {
@@ -84,23 +84,56 @@
 				"agents": ">=0.23.0 <2.0.0"
 			},
 			"dist": {
-				"integrity": "sha512-TeT9fE8sdjk0NfWSuYOFlzQPqztkww0vOaPkbck1BlZGpK6gXYMEBw643NMN2+HBPFlrcbBmmqQBTe1UlAR7yA==",
 				"shasum": "be73ca578e9571a1731c9cb67058848a6ecf1448",
 				"tarball": "https://registry.npmjs.org/@cloudflare/voice-elevenlabs/-/voice-elevenlabs-0.2.0.tgz",
 				"fileCount": 6,
-				"unpackedSize": 46923,
+				"integrity": "sha512-TeT9fE8sdjk0NfWSuYOFlzQPqztkww0vOaPkbck1BlZGpK6gXYMEBw643NMN2+HBPFlrcbBmmqQBTe1UlAR7yA==",
+				"signatures": [
+					{
+						"sig": "MEUCIBxpNYIyypNmHxn045yhdMmCXj/GiiwtzGHHjFGVqvokAiEA+fjQOvcrG8q4/HWTz3rpnHSa2szko/Di1pI2IL1JgHg=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
 				"attestations": {
 					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-elevenlabs@0.2.0",
 					"provenance": {
 						"predicateType": "https://slsa.dev/provenance/v1"
 					}
 				},
+				"unpackedSize": 46923
+			}
+		},
+		"0.2.1": {
+			"name": "@cloudflare/voice-elevenlabs",
+			"version": "0.2.1",
+			"devDependencies": {
+				"agents": "0.39.0"
+			},
+			"peerDependencies": {
+				"agents": ">=0.23.0 <2.0.0"
+			},
+			"dist": {
+				"shasum": "c99b7c558941819b67df554fda68110c24354fe2",
+				"tarball": "https://registry.npmjs.org/@cloudflare/voice-elevenlabs/-/voice-elevenlabs-0.2.1.tgz",
+				"fileCount": 6,
+				"integrity": "sha512-YbDcC2sJZW2PttfEEMXM5C3n/R8mhUsUpNahM1fPFn3DiYHlOAAP9UmJM3+ojptCP8hJxIdnz0dhlN0MJfvLLQ==",
 				"signatures": [
 					{
+						"sig": "MEYCIQDGXhTkvPaGbKsOJag5d+aMIcsYG3l/w71NqYls4H7JrQIhANTWIIt2lyedYnmyGqNtYs6w4U021eU+bcTO8bhYWhBZ",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIBxpNYIyypNmHxn045yhdMmCXj/GiiwtzGHHjFGVqvokAiEA+fjQOvcrG8q4/HWTz3rpnHSa2szko/Di1pI2IL1JgHg="
+						"sig": "MEUCIQDsB/x0XO97IB8XR+cS6s32UMrEgpjdo2XzS3FHMjChFAIgASFnF0zsFV52cRe8mPLbQ7Ruppp/FqXFaD+tcztP/oI="
 					}
-				]
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fvoice-elevenlabs@0.2.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 47181
 			}
 		}
 	}
