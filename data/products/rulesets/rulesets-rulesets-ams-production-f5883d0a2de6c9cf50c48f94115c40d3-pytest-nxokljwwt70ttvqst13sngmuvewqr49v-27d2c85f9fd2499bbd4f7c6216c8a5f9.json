@@ -1,0 +1,30 @@
+{
+	"description": "",
+	"id": "27d2c85f9fd2499bbd4f7c6216c8a5f9",
+	"kind": "managed",
+	"last_updated": "2026-12-31T12:18:13.303443Z",
+	"name": "rulesets-ams-production-f5883d0a2de6c9cf50c48f94115c40d3-pytest-NxoKLJWwT70tTvqsT13sNgMuvEWqr49v",
+	"phase": "http_response_firewall_custom",
+	"rules": [
+		{
+			"action": "log",
+			"categories": [
+				"response-security"
+			],
+			"enabled": true,
+			"id": "476433bcad2d4c1aa188b79f1f5a0d4f",
+			"last_updated": "2026-12-31T12:18:13.303443Z",
+			"ref": "managed-response-log",
+			"version": "1"
+		},
+		{
+			"action": "block",
+			"enabled": true,
+			"id": "e3b7f7a8af134e9ba49d4582c3b0d3c3",
+			"last_updated": "2026-12-31T12:18:13.303443Z",
+			"ref": "managed-response-block",
+			"version": "1"
+		}
+	],
+	"version": "1"
+}
