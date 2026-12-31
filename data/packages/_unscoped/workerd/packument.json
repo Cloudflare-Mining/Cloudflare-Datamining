@@ -2,7 +2,7 @@
 	"name": "workerd",
 	"dist-tags": {
 		"beta": "0.20250124.2",
-		"latest": "1.20261227.1"
+		"latest": "1.20261229.1"
 	},
 	"versions": {
 		"0.0.1": {
@@ -17042,8 +17042,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQDcDy4+krvfLzmzkOLYZYXwVWz3PBG8O9TRv31thTbVdgIgRiZiRfPEKmRfosG3WhJcF+fIJG+1aA0b3/MyvdBsmf4="
+						"sig": "MEUCIQDcDy4+krvfLzmzkOLYZYXwVWz3PBG8O9TRv31thTbVdgIgRiZiRfPEKmRfosG3WhJcF+fIJG+1aA0b3/MyvdBsmf4=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -17053,6 +17053,39 @@
 					}
 				},
 				"unpackedSize": 5116808
+			},
+			"engines": {
+				"node": ">=16"
+			}
+		},
+		"1.20261229.1": {
+			"name": "workerd",
+			"version": "1.20261229.1",
+			"bin": {
+				"workerd": "bin/workerd"
+			},
+			"dist": {
+				"shasum": "4600e82f021cbb1e09906583ab7fff7db9b8f4fb",
+				"tarball": "https://registry.npmjs.org/workerd/-/workerd-1.20261229.1.tgz",
+				"fileCount": 7,
+				"integrity": "sha512-jZBVXwGPCVA6s4KHq+h1Yeku0OMA0oT0pqR7fghhVks92pAqvl3BJhefC7lmDvQG+ebb/QZB81PSKVAovA01gw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCQ0hnzsIBa16SzN3OHbFru7gNmIiULL7dR/94dctDJcgIhAOvr1v+jDPb3KVpadxDnTl+CSUJSXIrugd0KStGjgdo9",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIHtLfQUatv4qvtaggp8AbdotGrHUThgasDNR0N1whCNDAiEArXvQgMisqrxGdkk16OXwJlJEJV7ODHPM9Ctvc+MgYec="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/workerd@1.20261229.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 5115814
 			},
 			"engines": {
 				"node": ">=16"
