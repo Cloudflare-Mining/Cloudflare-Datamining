@@ -4861,6 +4861,15 @@
 						}
 					},
 					"type": "Bool"
+				},
+				{
+					"name": "specCompliantStreams",
+					"annotations": {
+						"compatEnableFlag": "spec_compliant_streams",
+						"compatDisableFlag": "legacy_streams",
+						"experimental": true
+					},
+					"type": "Bool"
 				}
 			]
 		},
