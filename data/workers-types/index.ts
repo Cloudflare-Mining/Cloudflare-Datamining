@@ -236,8 +236,6 @@ export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
     input: RequestInfo | URL,
     init?: RequestInit<RequestInitCfProperties>,
   ): Promise<Response>;
-  Buffer: any;
-  process: any;
   WorkerGlobalScope: typeof WorkerGlobalScope;
   Event: typeof Event;
   ExtendableEvent: typeof ExtendableEvent;
@@ -321,6 +319,8 @@ export interface ServiceWorkerGlobalScope extends WorkerGlobalScope {
   setImmediate(callback: (...args: any[]) => void, ...args: any[]): Immediate;
   clearImmediate(immediate: Immediate | null): void;
   global: ServiceWorkerGlobalScope;
+  Buffer: any;
+  process: any;
 }
 export declare function addEventListener<
   Type extends keyof WorkerGlobalScopeEventMap,
@@ -349,8 +349,6 @@ export declare function fetch(
   input: RequestInfo | URL,
   init?: RequestInit<RequestInitCfProperties>,
 ): Promise<Response>;
-export declare var Buffer: any;
-export declare var process: any;
 /**
  * The Web Crypto API provides a set of low-level functions for common cryptographic tasks.
  * The Workers runtime implements the full surface of this API, but with some differences in
@@ -385,6 +383,8 @@ export declare function setImmediate(
 ): Immediate;
 export declare function clearImmediate(immediate: Immediate | null): void;
 export declare var global: ServiceWorkerGlobalScope;
+export declare var Buffer: any;
+export declare var process: any;
 export interface TestController {}
 export interface ExecutionContext<Props = unknown> {
   waitUntil(promise: Promise<any>): void;
@@ -3376,33 +3376,6 @@ export declare const WebSocketPair: {
     1: WebSocket;
   };
 };
-export interface SqlStorage {
-  exec<T extends Record<string, SqlStorageValue>>(
-    query: string,
-    ...bindings: any[]
-  ): SqlStorageCursor<T>;
-  get databaseSize(): number;
-  Cursor: typeof SqlStorageCursor;
-  Statement: typeof SqlStorageStatement;
-}
-export declare abstract class SqlStorageStatement {}
-export type SqlStorageValue = ArrayBuffer | string | number | null;
-export interface SqlStorageCursor<
-  T extends Record<string, SqlStorageValue>,
-> extends Disposable {}
-export declare abstract class SqlStorageCursor<
-  T extends Record<string, SqlStorageValue>,
-> {
-  next(): IteratorResult<T, undefined>;
-  toArray(): T[];
-  one(): T;
-  close(): void;
-  raw<U extends SqlStorageValue[]>(): IterableIterator<U>;
-  columnNames: string[];
-  get rowsRead(): number;
-  get rowsWritten(): number;
-  [Symbol.iterator](): IterableIterator<T>;
-}
 export interface Socket {
   get readable(): ReadableStream;
   get writable(): WritableStream;
@@ -17539,6 +17512,34 @@ export interface SecretsStoreSecret {
    * if it exists, or throws an error if it does not exist
    */
   get(): Promise<string>;
+}
+export interface SqlStorage {
+  exec<T extends Record<string, SqlStorageValue>>(
+    query: string,
+    ...bindings: any[]
+  ): SqlStorageCursor<T>;
+  get databaseSize(): number;
+  Cursor: typeof SqlStorageCursor;
+  Statement: typeof SqlStorageStatement;
+}
+export declare abstract class SqlStorageStatement {}
+export type SqlStorageValue = ArrayBuffer | string | number | null;
+// Extends `Disposable` because TypeScript before 5.2 has no `Symbol.dispose`.
+export interface SqlStorageCursor<
+  T extends Record<string, SqlStorageValue>,
+> extends Disposable {}
+export declare abstract class SqlStorageCursor<
+  T extends Record<string, SqlStorageValue>,
+> {
+  next(): IteratorResult<T, undefined>;
+  toArray(): T[];
+  one(): T;
+  close(): void;
+  raw<U extends SqlStorageValue[]>(): IterableIterator<U>;
+  columnNames: string[];
+  get rowsRead(): number;
+  get rowsWritten(): number;
+  [Symbol.iterator](): IterableIterator<T>;
 }
 /**
  * Binding entrypoint for Cloudflare Stream.
