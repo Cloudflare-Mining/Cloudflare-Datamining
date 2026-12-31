@@ -3,64 +3,51 @@
 	<p>At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company.</p>
 	<p>At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.</p>
 </div>
-<h4><strong>Available Locations: Singapore or Sydney</strong></h4>
-<h4><strong>About the Team</strong></h4>
-<p>In this role, you will be focused on the build out and expansion of our global network. You'll work closely with Cloudflare’s Network Infrastructure planning team, Network Engineering team, Infrastructure automation team, Site Reliability Engineering (SRE) team, Project Managers and with various vendors and partners (including hardware vendors, logistics, datacenter and network providers, and ISPs) to plan and aggressively execute the expansion of our network. You will further be responsible for the development and implementation of consistent processes and tools for consistent and effective management of our infrastructure. This is a highly visible position that requires deep technical understanding of datacenter infrastructure, physical and logical network configuration, system administration, server provisioning and troubleshooting, and basic experience with data analysis and project management.</p>
-<p>To be successful in this position, you should have excellent technical skills, communication skills, and be able to navigate a range of challenges and constraints (e.g. schedule adherence, time zones, and cultures). You will have the opportunity to (literally) build a faster, safer Internet for our millions of users and the billions of web surfers that visit their sites each month.</p>
-<p><strong>Key responsibilities</strong></p>
+<h4><strong>Available Locations: Singapore and Sydney</strong></h4>
+<h4><strong>About the role</strong></h4>
+<p>You will own the expansion of Cloudflare's infrastructure in APAC, from planning to live traffic. You will plan and run projects such as new site turn-ups, expansion, network optimization, migrations and upgrades. Cloudflare operates in 330+ cities and 700+ data centre locations.</p>
+<p>You will own both the physical and the logical turn-up:</p>
 <ul>
-	<li>Provisioning, monitoring and maintaining hardware, software, and network in new Cloudflare data centers.</li>
-	<li>Perform server administration tasks remotely using IPMI/BMC tools, including server provisioning, monitoring, troubleshooting and firmware updates.</li>
-	<li>Perform network configuration tasks to network devices in greenfield deployment and brownfield migration activities.</li>
-	<li>Managing remote contractors to complete datacenter installations and upgrades (rack and stack), including coordinating with hardware manufacturers, datacenter and network providers, logistics partners and other service providers in support of our 700+ growing datacenter locations.</li>
-	<li>Build automation to eliminate repetitive work using Python scripts and templated change management workflows (Python + Jinja-based) that standardize deployment steps. Our team also develops agentic AI tools to reduce admin overhead and handling other operational toil.</li>
-	<li>Planning and implementing network and server installations, including in the areas of facility power (AC/DC), cooling, security/access, rack layout and cable management.</li>
-	<li>Providing technical leadership and guidance to remote contractors and junior team members during deployment activities—walking them through configurations, troubleshooting steps, and quality checks.</li>
-	<li>Creating and maintaining documentation, plans, SOPs, MOPs and runbooks.</li>
-	<li>Collaborating with internal teams (Infrastructure Engineering and Planning, Network Engineering and SRE) on day-to-day operations and project planning.</li>
-	<li>Coordinating installation of cross-connects globally in support of physical network expansion.</li>
-	<li>Assisting with the definition, documentation and implementation of consistent processes and standardization across all regions.</li>
-	<li>Limited travel.</li>
+	<li><strong>Physical turn-up:</strong> Site readiness, BOM, MOP, oversight of installation (racking and cabling), and cross-connects.</li>
+	<li><strong>Logical turn-up:</strong> Configuration, validation and handover.</li>
 </ul>
-<p><strong>Required Experience</strong></p>
+<p>Technicians do the hands-on physical work. You direct them, review their work and unblock them. You will work with capacity planning, network engineering, systems reliability engineering, infrastructure software systems and automation engineering, logistics, vendors, colo providers and carriers.</p>
+<p>This role suits you if you have already owned the build and turn-up of sites end to end, and you want to do it at a larger scale. You will work independently on projects of your own.</p>
+<p><strong>Why this role</strong></p>
 <ul>
-	<li>Minimum of 5 years of prior relevant experience in Data Center Operations, Site Reliability Engineering, Linux Systems Administration, Network Engineering, and/or DevOps experience.</li>
-	<li>Familiarity with day-to-day tasks and projects common in Data Center Operations.</li>
-	<li>Experience with optical transport technologies such as CWDM/DWDM.</li>
-	<li>Configuration management tool experience like Saltstack, Chef, Puppet or Ansible.</li>
-	<li>Knowledge and exposure to Network Protocols, Topologies and Enterprise architecture.&nbsp;</li>
-	<li>Experience writing network configuration and design documentation.</li>
-	<li>Experience with network and server installation, configuration, and troubleshooting.</li>
-	<li>Experience with remote "lights-out" and out-of-band access to data center resources (IPMI/BMC for remote server administration).</li>
-	<li>Experience solving problems through automation, writing Python or Bash scripts for internal tools and workflow improvements.</li>
-	<li>Experience running and improving operational processes in a rapidly changing environment.</li>
-	<li>Strong verbal and written communication skills, problem-solving skills, and attention to detail. Must be proactive in performing due diligence, e.g. checking for blockers before executing work, spotting patterns in failures or process improvements.</li>
-	<li>Experience building or working with agentic AI tools for workflow automation</li>
+	<li>Cloudflare runs in 330+ cities, and APAC keeps growing with new sites, expansion, network optimization and upgrades projects.</li>
+	<li>You own each project from planning to handoff to production, and your work carries real internet traffic.</li>
+	<li>You work daily with global network, SRE and automation teams, and leverage AI tools to remove manual work.</li>
 </ul>
-<p><strong>Examples of desirable skills, knowledge and experience</strong></p>
+<p><strong>What you'll do</strong></p>
 <ul>
-	<li>Bachelor’s degree in Computer Science, Engineering, MIS, or a related field is a plus.</li>
-	<li>Direct experience executing on datacenter / infrastructure projects with many moving parts.</li>
-	<li>Experience installing / maintaining datacenter (and other IT) infrastructure and DCIM tools.</li>
-	<li>Experience running and improving operational processes in a rapidly changing environment.</li>
-	<li>Understanding of BGP and anycast routing.</li>
-	<li>Good working knowledge of major networking and optical device OS such as Juniper Junos, Cisco IOS, Cisco NX-OS, Arista EOS, SONiC, Ciena, Nokia (Infinera).</li>
-	<li>Proficient in one or more programming languages and willing to learn new ones when required.</li>
-	<li>Ability to write scripts for internal tools and automation workflows.</li>
-	<li>Ability to learn fast and execute on multiple tasks simultaneously while maintaining quality.</li>
-	<li>Ability to manage MS Excel and Google Spreadsheets.</li>
-	<li>Comfortable handling basic program management responsibilities (prioritization, planning, scheduling, status reporting) using tools like JIRA.</li>
-	<li>Experience managing remote contractors</li>
-	<li>Strong team player who collaborates across functions (planning, network engineering, SRE, vendors).</li>
+	<li>Run deployment projects end to end: scope the BOM, plan racks, power and cabling, drive site readiness, execute, validate and hand over.</li>
+	<li>Configure and turn up network devices for greenfield/brownfield builds and migrations, including disruptive changes in maintenance windows.</li>
+	<li>Direct on-site technicians and contractors with clear MOPs, and quality-check their work.</li>
+	<li>Coordinate cross-connects, circuits and LOAs with colocation providers and carriers.</li>
+	<li>Write the automation that is repeatable, for example with Python and Jinja templates. Use AI coding and agent tools to cut manual work.</li>
+	<li>Document everything (MOPs, SOPs, runbooks) and guide junior engineers and contractors.</li>
+	<li>Join the occasional weekend on-call rotation for network and data centre issues.</li>
 </ul>
-<p><strong>Bonus Points</strong></p>
+<p><strong>Must have</strong></p>
 <ul>
-	<li>Professional level network certification(s) (JNCIP, CCNP, etc) or higher.</li>
-	<li>Linux certifications.</li>
-	<li>Experience with continuous / rapid deployment.</li>
-	<li>Experience working in a 24/7/365 mission-critical service environment (on-call rotation required)</li>
-	<li>Knowledge of the OSI-model and experience isolating network, hardware and software issues.</li>
+	<li>7+ years in network engineering, including 3+ years deploying network infrastructure at data centre, colo or carrier PoP sites. You have personally worked on-site before and taken at least 3 new deployments or major expansions from plan to live traffic.</li>
+	<li>Hands-on experience with both the physical side (BOM, rack and cable plans, power, cross-connects) and the logical side (configuring switches or routers, such as Junos, Cisco or SONiC).</li>
+	<li>Experience managing vendors, contractors or on-site technicians for installation, and writing MOPs, designs and runbooks.</li>
+	<li>The right to work in Singapore or Australia.</li>
 </ul>
+<p><strong>Strong plus</strong></p>
+<ul>
+	<li>Python or Bash automation you have built that others use, plus Ansible, Salt or similar types of orchestration tools in a version-controlled environment.</li>
+	<li>Optical transport (DWDM or CWDM, and Ciena, Nokia or Infinera).</li>
+	<li>BGP and anycast routing.</li>
+	<li>Familiarity with AI coding or agent tools.</li>
+	<li>CCNP, JNCIP or higher, and DCIM such as NetBox.</li>
+	<li>Linux and BMC</li>
+	<li>Experience with 24/7 on-call in a mission-critical service.</li>
+</ul>
+<p><strong>This role may not suit you if</strong></p>
+<p>Your experience is mainly in server or SRE operations, cloud or DevOps, enterprise IT, firewall or security, managed-service NOC with zero on-site datacenter experience, or hands-on technician work without network configuration.</p>
 <div class="content-conclusion">
 	<h3>What Makes Cloudflare Special?</h3>
 	<p><span style="font-weight: 400;">We’re not just a highly ambitious, large-scale technology company. We’re a highly ambitious, large-scale technology company with a soul. Fundamental to our mission to help build a better Internet is protecting the free and open Internet.</span></p>
